@@ -1,4 +1,10 @@
-# Current BrewForge flow coverage — post-landing review 04/11/2026
+# Current BrewForge flow coverage — 18/11/2026
+
+Lượt Cloudinary test mới nhất: [capability/case/report](cloudinary-test-upload-20261118.md),5wrapper4pass/1G-19FAIL, có isolated faults riêng. Không thêm BE operations, denominator191 không đổi; không cộng số lượt training cũ vào lượt Cloudinary.
+
+Coverage hiện hành: [training-live-coverage-20261118.md](training-live-coverage-20261118.md), với toàn bộ191operations hiện tại và từng capability có case hoặc lý do NOT_RUN/BLOCKED. [Report](training-live-report-20261118.md). Bảng04/11 bên dưới được giữ làm lịch sử; không cộng kết quả cũ vào lượt mới.
+
+## Historical post-landing review — 04/11/2026
 
 Run E2E_REVIEW_MW1K2W7N; FE dc5c06a / branch feat/train; BE source33e2ed2. Current evidence only; earlier61 cases are historical in final-flow-report.md.
 

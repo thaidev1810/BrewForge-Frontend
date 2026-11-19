@@ -19,6 +19,8 @@ import { canCall, asRecord, useReadQuery, type RecordData } from '@/services/bac
 import { resourceByKey, type ActionSpec, type Filter } from './resources'
 import { confinedBranch } from '@/services/backend/learningFlow'
 import { RetrainingPanel } from './RetrainingPanel'
+import { ObligationPanel } from './ObligationPanel'
+import type { RetrainingObligationDto } from '@/services/backend/contracts'
 import { AssignmentResultView } from './AssignmentResultView'
 import { PosImportReceipt } from './PosImportReceipt'
 import { RecipeSections, CourseSections, ClassSections, PilotSections, AuditEvidence, AssignmentActions } from './sections'
@@ -46,7 +48,7 @@ export function ResourcePage({ resource, initialFilters = {} }: { resource: stri
   if(!record.branchName&&record.branchId)summaryFields.push('branchId')
   if(record.recipeVersionId)summaryFields.push('recipeVersionId')
   const summary=Object.fromEntries(Object.entries(record).filter(([key])=>summaryFields.includes(key)))
-  const extra=Object.fromEntries(Object.entries(record).filter(([key])=>!summaryFields.includes(key)&&!['modules','quiz','practicalChecklist','sessions','items','steps'].includes(key)))
+  const extra=Object.fromEntries(Object.entries(record).filter(([key])=>!summaryFields.includes(key)&&!['modules','quiz','practicalChecklist','sessions','items','steps','obligations'].includes(key)))
   const heading = isDetail ? String(record.name ?? record.title ?? record.fullName ?? record.courseTitle ?? spec.title) : spec.title
   const writable = !(resource === 'classes' && record.state !== 'PLANNED' || resource === 'pilots' && record.state !== 'DRAFT')
   const context: FormContext = { courseId: Number(record.courseId ?? (resource === 'courses' ? record.id : undefined)) || undefined, recipeId: Number(record.recipeId ?? (resource === 'recipes' ? record.id : undefined)) || undefined, branchId: Number(record.branchId) || undefined, readOnly: !isDetail ? [] : resource === 'users' ? ['username'] : resource === 'branches' ? ['branchCode'] : resource === 'ingredients' ? ['ingredientCode'] : resource === 'equipment' ? ['equipmentCode', 'equipmentClass'] : resource === 'categories' ? ['kind', 'code'] : resource === 'products' ? ['productCode'] : [] }
@@ -77,7 +79,7 @@ export function ResourcePage({ resource, initialFilters = {} }: { resource: stri
 ]}/>}
       {resource === 'corrective-actions' && <DetailTabs tabs={[
 {key:'overview',title:'Tổng quan khắc phục',content:<section className="panel"><DataView value={{description:record.description,retrainingRequired:record.retrainingRequired,createdAt:record.createdAt}}/><Fold title="Thông tin kết thúc"><DataView value={{closedAt:record.closedAt,closedBy:record.closedBy,closureNote:record.closureNote}}/></Fold></section>},
-{key:'retraining',title:'Học lại',content:<RetrainingPanel record={record}/>}
+{key:'retraining',title:'Học lại',content:<><ObligationPanel actionId={Number(record.id)} closed={record.status === 'CLOSED'} obligations={(Array.isArray(record.obligations) ? record.obligations : []) as RetrainingObligationDto[]} /><RetrainingPanel record={record}/></>}
 ]}/>}
       {resource === 'assignments' && <AssignmentActions record={record} />}
       {resource === 'agenda' && <Button variant="outline" onClick={() => navigate(`${prefix}/assessment/${record.enrollmentId}`)}>Xem học viên & đánh giá thực hành</Button>}
@@ -88,6 +90,6 @@ export function ResourcePage({ resource, initialFilters = {} }: { resource: stri
       {resource === 'recipes' && canCall('Recipes.ImportExisting', user.role) && <Button className="mt-6" variant="outline" onClick={() => setAction({ operation: 'Recipes.ImportExisting', label: 'Nhập công thức hiện có', note: 'Nhập các bước từ tài liệu hiện có. Công thức bắt đầu ở trạng thái nháp và cần kiểm tra, phát hành.' })}>Nhập công thức hiện có</Button>}
       {resource === 'sales' && canCall('Sales.Import', user.role) && <Button className="mt-6" variant="outline" onClick={() => setAction({ operation: 'Sales.Import', label: 'Nhập doanh số POS', note: 'Dùng tệp CSV hoặc XLSX với bốn cột theo thứ tự: mã chi nhánh, mã công thức đồ uống, ngày bán, số ly. Hàng tiêu đề cần giữ đúng mẫu tệp. Dòng hợp lệ có thể thay dữ liệu đã có; dòng bị từ chối được báo riêng.' })}>Nhập CSV / XLSX</Button>}
     </>}
-    {action && <ActionDialog key={action.operation + String(id ?? itemId ?? '') + location.pathname} action={action} record={record} initial={initial} context={{ ...context, creating: !isDetail }} renderResult={action.operation === 'Assignments.Assign' ? data => <AssignmentResultView result={data as import('@/services/backend/contracts').AssignmentResultDto} /> : action.operation === 'Sales.Import' ? data => <PosImportReceipt result={data as import('@/services/backend/contracts').PosImportResultDto}/> : undefined} onClose={() => setAction(null)} onSuccess={data => { if (!id && selected && data && typeof data === 'object' && !Array.isArray(data) && (asRecord(data).id !== undefined || asRecord(data).key !== undefined)) setSelected(asRecord(data)); void result.refetch() }} />}
+    {action && <ActionDialog key={action.operation + String(id ?? itemId ?? '') + location.pathname} action={action} record={record} initial={initial} context={{ ...context, creating: !isDetail }} errorAction={action.operation === 'CorrectiveActions.Close' ? <Button type="button" variant="outline" disabled={result.isFetching} onClick={() => void result.refetch()}>Tải lại tiến độ học lại</Button> : undefined} renderResult={action.operation === 'Assignments.Assign' ? data => <AssignmentResultView result={data as import('@/services/backend/contracts').AssignmentResultDto} /> : action.operation === 'Sales.Import' ? data => <PosImportReceipt result={data as import('@/services/backend/contracts').PosImportResultDto}/> : undefined} onClose={() => setAction(null)} onSuccess={data => { if (!id && selected && data && typeof data === 'object' && !Array.isArray(data) && (asRecord(data).id !== undefined || asRecord(data).key !== undefined)) setSelected(asRecord(data)); void result.refetch() }} />}
   </>
 }

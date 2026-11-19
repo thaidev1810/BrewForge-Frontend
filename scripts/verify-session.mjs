@@ -96,6 +96,20 @@ try {
   authTransport.defaults.adapter=async config=>reply(config,config.url==='/auth/me'?me('RD_MANAGER',null):{...fresh,user:me('RD_MANAGER',null)})
   await assert.rejects(apiClient.get('/branches'))
   check('fresh identity scope change clears RTK and legacy caches without trusting stale role',()=>{assert.equal(store.getState().auth.user.role,'RD_MANAGER');assert.equal(store.getState().auth.status,'authenticated');assert.equal(Object.keys(store.getState().backendApi.queries).length,0);assert.equal(Object.keys(store.getState().products.entities).length,0);assert.equal(authDestination('/trainer/courses/101','RD_MANAGER'),'/rd-manager/dashboard')});cached.unsubscribe()
+  for (const rule of ['TOKEN_INVALID','TOKEN_REVOKED','TOKEN_REUSED','SESSION_REVOKED','ACCOUNT_INACTIVE']) {
+    seed(old); let rotations=0
+    apiClient.defaults.adapter=config=>Promise.reject({isAxiosError:true,config,response:{config,status:401,data:{code:'UNAUTHENTICATED',rule,details:[]}}})
+    authTransport.defaults.adapter=async config=>{rotations++;return reply(config,fresh)}
+    await bootstrapAuth()
+    check(rule+' rejects revoked identity without consuming refresh',()=>{assert.equal(rotations,0);assert.equal(store.getState().auth.status,'unauthenticated');assert.equal(readStoredSession(),null)})
+  }
+  for (const refusal of ['TOKEN_ALREADY_USED',503]) {
+    seed(old); let rotations=0
+    apiClient.defaults.adapter=config=>fail(config,401)
+    authTransport.defaults.adapter=config=>{rotations++;return Promise.reject({isAxiosError:true,config,response:{config,status:typeof refusal==='number'?refusal:401,data:{rule:typeof refusal==='string'?refusal:null,details:[]}}})}
+    await bootstrapAuth();await bootstrapAuth();await bootstrapAuth()
+    check('uncertain refresh '+refusal+' retains pair and never reuses spent token',()=>{assert.equal(rotations,1);assert.deepEqual(readStoredSession(),old);assert.equal(store.getState().auth.status,'initializing')})
+  }
   Object.defineProperty(globalThis,'sessionStorage',{get(){throw Error('TEST_ONLY storage blocked')},configurable:true})
   check('blocked storage is handled without crashing',()=>{assert.equal(readStoredSession(),null);writeStoredSession(old)})
   Object.defineProperty(globalThis,'sessionStorage',{value:storage,configurable:true})

@@ -56,7 +56,7 @@ export class Actors {
     return page
   }
   async close() { for (const context of this.contexts) await context.close().catch(() => {}) }
-  async loginGenerated(username: string, password: string) {
+  async loginGenerated(username: string, password: string, destination = '/barista/dashboard') {
     const context = await this.browser.newContext({ baseURL: this.baseURL, viewport: { width: 1440, height: 1000 } }); this.contexts.push(context)
     const page = await context.newPage()
     observe(page, 'AUTHORIZED_TEST_TRAINEE', this.operationsFile)
@@ -71,7 +71,7 @@ export class Actors {
       element.dispatchEvent(new Event('input', { bubbles: true })); element.dispatchEvent(new Event('change', { bubbles: true }))
     }, secret)
     await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click()
-    await page.waitForURL('**/barista/dashboard')
+    await page.waitForURL(url => url.pathname === destination)
     return page
   }
 }
@@ -101,7 +101,7 @@ export async function ownCheckpoint(page: Page, m: Manifest) {
   entity(m, 'recipe', m.ids.recipe, String(recipe.data.origin)); entity(m, 'version', m.ids.version, String(version.data.state)); entity(m, 'course', m.ids.course, String(course.data.state))
   return { recipe: recipe.data, version: version.data, course: course.data }
 }
-export async function upload(page: Page, operation: 'Enrollments.UploadPracticalVideo' | 'BranchAudits.UploadEvidence' | 'Sales.Import', params: Record<string, number | string>, path: string, idempotencyKey?: string) {
+export async function upload(page: Page, operation: 'Enrollments.UploadPracticalVideo' | 'BranchAudits.UploadEvidence' | 'Sales.Import' | 'Lessons.AddMedia', params: Record<string, number | string>, path: string, idempotencyKey?: string) {
   const bytes = Array.from(fs.readFileSync(path)), name = path.split(/[\\/]/).at(-1)!
   return page.evaluate(async input => {
     const { bootstrapAuth } = await import(/* @vite-ignore */ String('/src/app/store.ts'))

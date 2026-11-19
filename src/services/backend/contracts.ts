@@ -415,6 +415,7 @@ export interface CorrectiveActionDto {
   closedAt: string | null
   closedBy: number | null
   closureNote: string | null
+  obligations: Array<RetrainingObligationDto>
 }
 
 export const CorrectiveActionStatusValues = ["OPEN","IN_PROGRESS","CLOSED"] as const
@@ -683,6 +684,11 @@ export interface EvidenceDto {
   key: string
   url: string
   sizeBytes: number
+}
+
+/** backend/src/BrewForge.Application/Quality/CorrectiveActionService.cs */
+export interface ExemptObligationRequest {
+  reason: string | null
 }
 
 /** backend/src/BrewForge.Application/Recipes/RecipeDtos.cs */
@@ -1007,7 +1013,13 @@ export interface NotificationDto {
   createdAt: string
   readAt: string | null
   read: boolean
+  referenceType: string | null
+  referenceId: number | null
+  context: unknown | null
 }
+
+export const ObligationStatusValues = ["PENDING","ASSIGNED","EXEMPTED"] as const
+export type ObligationStatus = typeof ObligationStatusValues[number]
 
 /** backend/src/BrewForge.Application/Training/TrainingDtos.cs */
 export interface OpenClassRequest {
@@ -1541,6 +1553,23 @@ export interface RetrainingCourseOption {
 }
 
 /** backend/src/BrewForge.Application/Quality/CorrectiveActionService.cs */
+export interface RetrainingObligationDto {
+  id: number
+  employeeId: number
+  status: ObligationStatus
+  courseId: number | null
+  recipeVersionId: number | null
+  enrollmentId: number | null
+  enrollmentState: EnrollmentState | null
+  assignedAt: string | null
+  completed: boolean
+  legacy: boolean
+  exemptReason: string | null
+  exemptedBy: number | null
+  exemptedAt: string | null
+}
+
+/** backend/src/BrewForge.Application/Quality/CorrectiveActionService.cs */
 export interface RetrainingOptionsDto {
   correctiveActionId: number
   branchAuditId: number
@@ -1573,6 +1602,7 @@ export interface RetrainingResultItem {
   outcome: RetrainingOutcome
   enrollmentId: number | null
   reasonCode: string | null
+  obligationId: number | null
 }
 
 /** backend/src/BrewForge.Application/Courses/CourseDtos.cs */
@@ -1678,6 +1708,16 @@ export type SalesSource = typeof SalesSourceValues[number]
 
 export const ScheduleStatusValues = ["SCHEDULED","COMPLETED","CANCELLED"] as const
 export type ScheduleStatus = typeof ScheduleStatusValues[number]
+
+/** backend/src/BrewForge.Infrastructure/Persistence/SystemInfoReader.cs */
+export interface SchemaInfoDto {
+  reachable: boolean
+  latestScript: string | null
+  expectedScripts: number
+  appliedScripts: number
+  missing: Array<string>
+  changed: Array<string>
+}
 
 /** backend/src/BrewForge.Application/Sales/SalesService.cs */
 export interface SellableDrinkDto {
@@ -1883,6 +1923,8 @@ export interface StockLossLineDto {
   loss: number
   variancePct: number | null
   flagged: boolean
+  openingCountedOn: string
+  closingCountedOn: string
 }
 
 /** backend/src/BrewForge.Application/Inventory/StockService.cs */
@@ -1912,6 +1954,17 @@ export interface StockReceiptRequest {
   quantity: number | null
   unit: string | null
   receivedOn: string | null
+}
+
+/** backend/src/BrewForge.Infrastructure/Persistence/SystemInfoReader.cs */
+export interface SystemInfoDto {
+  application: string
+  version: string
+  commit: string | null
+  environment: string
+  startedAt: string
+  database: SchemaInfoDto
+  ready: boolean
 }
 
 /** backend/src/BrewForge.Application/Courses/CourseDtos.cs */
@@ -2346,6 +2399,7 @@ export interface EndpointContracts {
   'CorrectiveActions.Start': { request: never; response: CorrectiveActionDto; params: {id: number;}; query: Record<string, never> }
   'CorrectiveActions.RetrainingOptions': { request: never; response: RetrainingOptionsDto; params: {id: number;}; query: Record<string, never> }
   'CorrectiveActions.AssignRetraining': { request: RetrainingRequest; response: RetrainingResultDto; params: {id: number;}; query: Record<string, never> }
+  'CorrectiveActions.ExemptObligation': { request: ExemptObligationRequest; response: CorrectiveActionDto; params: {id: number;employeeId: number;}; query: Record<string, never> }
   'CorrectiveActions.Close': { request: CloseCorrectiveActionRequest; response: CorrectiveActionDto; params: {id: number;}; query: Record<string, never> }
   'RecipeFeedback.Submit': { request: RecipeFeedbackRequest; response: RecipeFeedbackDto; params: {id: number;}; query: Record<string, never> }
   'RecipeFeedback.Summary': { request: never; response: RecipeFeedbackSummaryDto; params: {id: number;}; query: Record<string, never> }
@@ -2385,6 +2439,7 @@ export interface EndpointContracts {
   'Stock.Receive': { request: StockReceiptRequest; response: StockMovementDto; params: Record<string, never>; query: Record<string, never> }
   'Stock.Count': { request: StockCountRequest; response: StockMovementDto; params: Record<string, never>; query: Record<string, never> }
   'Stock.LossReport': { request: never; response: StockLossReportDto; params: Record<string, never>; query: {branchId?: number | null;from?: string | null;to?: string | null;} }
+  'System.Info': { request: never; response: SystemInfoDto; params: Record<string, never>; query: Record<string, never> }
   'TrainingRegulations.List': { request: never; response: Array<TrainingRegulationDto>; params: Record<string, never>; query: Record<string, never> }
   'TrainingRegulations.Create': { request: TrainingRegulationRequest; response: TrainingRegulationDto; params: Record<string, never>; query: Record<string, never> }
   'TrainingRegulations.Update': { request: TrainingRegulationRequest; response: TrainingRegulationDto; params: {id: number;}; query: Record<string, never> }

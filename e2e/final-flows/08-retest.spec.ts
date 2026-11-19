@@ -11,9 +11,11 @@ test('read-only checkpoint and protected-media live UI retest after shared fix',
     const action = await api(qa, 'CorrectiveActions.Get', { id: m.ids.action }); expect(action.data.status).toBe('CLOSED')
     const launches = await api(rd, 'BranchLaunchStatus.List', {}, undefined, { recipeId: m.ids.recipe, branchId: m.ids.branch })
     const launch = (launches.data as unknown as { status: string; coverageMet: boolean; certifiedCount: number }[])[0]; expect(launch.status).toBe('LIVE'); expect(launch.coverageMet).toBe(true); expect(launch.certifiedCount).toBeGreaterThanOrEqual(2)
-    const pilot = await api(rd, 'Pilots.Get', { id: m.ids.pilot }); expect(pilot.data.state).toBe('RUNNING')
+    const pilot = await api(rd, 'Pilots.Get', { id: m.ids.pilot })
+    const today = new Date().toISOString().slice(0, 10)
+    expect(pilot.data.state).toBe(today > String(pilot.data.endDate) ? 'ENDED' : 'RUNNING')
     m.refs ??= {}; m.refs.pilotStartDate = String(pilot.data.startDate); m.refs.pilotEndDate = String(pilot.data.endDate)
-    entity(m, 'pilot', m.ids.pilot, 'RUNNING', 'LIVE coverage2 confirmed; wait for actual EndDate ' + m.refs.pilotEndDate + ' before final decision')
+    entity(m, 'pilot', m.ids.pilot, String(pilot.data.state), today > String(pilot.data.endDate) ? 'Actual period has ended; inspect sales completeness before decision' : 'Wait for actual EndDate ' + m.refs.pilotEndDate)
     entity(m, 'practical video', m.ids.video, 'UPLOADED; used by PASSED evaluation1', '')
     const utility = await api(trainer, 'Courses.Get', { id: m.ids.utility_course }); expect(utility.data.state).toBe('PUBLISHED')
     entity(m, 'course', m.ids.utility_course, 'PUBLISHED owned upload-guard course')
@@ -46,10 +48,10 @@ test('read-only checkpoint and protected-media live UI retest after shared fix',
     expect(range.status).toBe(206); expect(range.bytes).toBe(100); expect(range.rangeExposed).toBe(true)
     record(m, 'video-byte-range', { flow: 'Authenticated server range', role: 'TRAINER', kind: 'happy', via: 'LIVE_API', status: 'PASS_LIVE_API', assertion: 'Real Range bytes=0-99 returns206/100 bytes; Content-Range exposed by CORS, distinct from blob UI seek', evidence: 'Only status/count booleans persisted; no Authorization value' })
     stage = 'interim pilot evaluation'
-    const interim = await api(rd, 'Pilots.Evaluation', { id: m.ids.pilot }); expect(interim.ok).toBe(true); expect(interim.data.state).toBe('RUNNING')
+    const interim = await api(rd, 'Pilots.Evaluation', { id: m.ids.pilot }); expect(interim.ok).toBe(true); expect(interim.data.state).toBe(pilot.data.state)
     const branch = (interim.data.byBranch as { branchId: number; cupsTotal: number }[]).find(row => row.branchId === m.ids.branch)!
     expect(branch.cupsTotal).toBe(11)
-    record(m, 'pilot-interim', { flow: 'Interim pilot evaluation', role: 'RD_MANAGER', kind: 'happy', via: 'LIVE_API', status: 'PASS_LIVE_API', assertion: 'RUNNING pilot evaluates actual owned sales11 cups; this is interim, not ended scheduler or final decision proof', evidence: 'State RUNNING and branch cupsTotal11' })
+    record(m, 'pilot-interim', { flow: 'Current pilot evaluation', role: 'RD_MANAGER', kind: 'happy', via: 'LIVE_API', status: 'PASS_LIVE_API', assertion: 'Current pilot state agrees with actual calendar and evaluation; retained owned sales11 cups; no final decision claimed', evidence: 'Current pilot state and branch cupsTotal11' })
   } catch { record(m, 'retest-failure', { flow: stage, role: 'test actors', kind: 'diagnostic', via: 'LIVE_UI/API', status: 'FAIL', assertion: 'Sanitized retest failure at ' + stage, evidence: 'No response payload retained' }); throw new Error('Sanitized retest failure at ' + stage) }
   finally { await actors.close() }
 })

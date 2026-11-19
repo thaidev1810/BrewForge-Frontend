@@ -1528,6 +1528,14 @@ export const schemas = {
     {
       "type": "bool",
       "name": "flagged"
+    },
+    {
+      "type": "DateOnly",
+      "name": "openingCountedOn"
+    },
+    {
+      "type": "DateOnly",
+      "name": "closingCountedOn"
     }
   ],
   "StockLossReportDto": [
@@ -2226,12 +2234,78 @@ export const schemas = {
     {
       "type": "bool",
       "name": "read"
+    },
+    {
+      "type": "string?",
+      "name": "referenceType"
+    },
+    {
+      "type": "long?",
+      "name": "referenceId"
+    },
+    {
+      "type": "JsonElement?",
+      "name": "context"
     }
   ],
   "UnreadCountDto": [
     {
       "type": "int",
       "name": "count"
+    }
+  ],
+  "RetrainingObligationDto": [
+    {
+      "type": "long",
+      "name": "id"
+    },
+    {
+      "type": "long",
+      "name": "employeeId"
+    },
+    {
+      "type": "ObligationStatus",
+      "name": "status"
+    },
+    {
+      "type": "long?",
+      "name": "courseId"
+    },
+    {
+      "type": "long?",
+      "name": "recipeVersionId"
+    },
+    {
+      "type": "long?",
+      "name": "enrollmentId"
+    },
+    {
+      "type": "EnrollmentState?",
+      "name": "enrollmentState"
+    },
+    {
+      "type": "DateTimeOffset?",
+      "name": "assignedAt"
+    },
+    {
+      "type": "bool",
+      "name": "completed"
+    },
+    {
+      "type": "bool",
+      "name": "legacy"
+    },
+    {
+      "type": "string?",
+      "name": "exemptReason"
+    },
+    {
+      "type": "long?",
+      "name": "exemptedBy"
+    },
+    {
+      "type": "DateTimeOffset?",
+      "name": "exemptedAt"
     }
   ],
   "CorrectiveActionDto": [
@@ -2286,12 +2360,22 @@ export const schemas = {
     {
       "type": "string?",
       "name": "closureNote"
+    },
+    {
+      "type": "IReadOnlyList<RetrainingObligationDto>",
+      "name": "obligations"
     }
   ],
   "CloseCorrectiveActionRequest": [
     {
       "type": "string?",
       "name": "note"
+    }
+  ],
+  "ExemptObligationRequest": [
+    {
+      "type": "string?",
+      "name": "reason"
     }
   ],
   "RetrainingRequest": [
@@ -2342,6 +2426,10 @@ export const schemas = {
     {
       "type": "string?",
       "name": "reasonCode"
+    },
+    {
+      "type": "long?",
+      "name": "obligationId"
     }
   ],
   "RetrainingResultDto": [
@@ -5409,6 +5497,62 @@ export const schemas = {
       "type": "bool",
       "name": "highlighted"
     }
+  ],
+  "SchemaInfoDto": [
+    {
+      "type": "bool",
+      "name": "reachable"
+    },
+    {
+      "type": "string?",
+      "name": "latestScript"
+    },
+    {
+      "type": "int",
+      "name": "expectedScripts"
+    },
+    {
+      "type": "int",
+      "name": "appliedScripts"
+    },
+    {
+      "type": "IReadOnlyList<string>",
+      "name": "missing"
+    },
+    {
+      "type": "IReadOnlyList<string>",
+      "name": "changed"
+    }
+  ],
+  "SystemInfoDto": [
+    {
+      "type": "string",
+      "name": "application"
+    },
+    {
+      "type": "string",
+      "name": "version"
+    },
+    {
+      "type": "string?",
+      "name": "commit"
+    },
+    {
+      "type": "string",
+      "name": "environment"
+    },
+    {
+      "type": "DateTimeOffset",
+      "name": "startedAt"
+    },
+    {
+      "type": "SchemaInfoDto",
+      "name": "database"
+    },
+    {
+      "type": "bool",
+      "name": "ready"
+    }
   ]
 } as const
 export const enumValues = {
@@ -5560,6 +5704,11 @@ export const enumValues = {
     "OPEN",
     "IN_PROGRESS",
     "CLOSED"
+  ],
+  "ObligationStatus": [
+    "PENDING",
+    "ASSIGNED",
+    "EXEMPTED"
   ],
   "RecipeCategory": [
     "TEA",
@@ -8626,6 +8775,32 @@ export const endpoints = {
     "idempotency": false,
     "status": 200
   },
+  "CorrectiveActions.ExemptObligation": {
+    "method": "POST",
+    "path": "/api/v1/corrective-actions/{id:long}/obligations/{employeeId:long}/exempt",
+    "roles": [
+      "QUALITY_AUDITOR"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/QualityController.cs",
+    "body": "ExemptObligationRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      },
+      {
+        "type": "long",
+        "name": "employeeId"
+      }
+    ],
+    "response": "CorrectiveActionDto",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
   "CorrectiveActions.Close": {
     "method": "POST",
     "path": "/api/v1/corrective-actions/{id:long}/close",
@@ -9641,6 +9816,21 @@ export const endpoints = {
     ],
     "params": [],
     "response": "StockLossReportDto",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "System.Info": {
+    "method": "GET",
+    "path": "/api/v1/system/info",
+    "roles": [],
+    "source": "backend/src/BrewForge.Api/Controllers/SystemController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [],
+    "response": "SystemInfoDto",
     "binary": false,
     "upload": false,
     "idempotency": false,

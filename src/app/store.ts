@@ -41,10 +41,12 @@ configureApiAuth(() => store.getState().auth.accessToken, () => { store.dispatch
   let data: LoginResponse
   try { ({ data } = await authTransport.post<LoginResponse>('/auth/refresh', { refreshToken: before.refreshToken })) }
   catch (error) {
-    if (store.getState().auth.generation === before.generation && normalizeApiError(error).status === undefined) {
+    const refusal = normalizeApiError(error)
+    if (store.getState().auth.generation === before.generation && (refusal.status === undefined || refusal.status >= 500 || refusal.rule === 'TOKEN_ALREADY_USED')) {
       markRefreshUncertain()
       store.dispatch(restoreFailed({ generation: before.generation, message: 'Mất kết nối khi làm mới phiên; máy chủ có thể đã đổi token. Hãy xóa phiên và đăng nhập lại.' }))
     }
+    if (refusal.rule === 'TOKEN_ALREADY_USED') throw new ApiError('Chưa nhận được phiên mới. Hãy xóa phiên trên tab này và đăng nhập lại.')
     throw error
   }
   if (store.getState().auth.generation !== before.generation) throw new ApiError('Phiên đăng nhập đã thay đổi.', 401)

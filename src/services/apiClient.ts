@@ -32,6 +32,7 @@ apiClient.interceptors.response.use(response => {
   const config = axios.isAxiosError(error) ? error.config as SessionRequest | undefined : undefined
   if (normalized.status !== 401 || !config || /\/auth\/(login|refresh|logout)/.test(config.url ?? '')) throw normalized
   if (config.sessionGeneration !== getGeneration()) throw normalized
+  if (['TOKEN_INVALID', 'TOKEN_REVOKED', 'TOKEN_REUSED', 'SESSION_REVOKED', 'ACCOUNT_INACTIVE'].includes(normalized.rule ?? '')) { onUnauthorized(); throw normalized }
   if (config.retried || !refreshSession || !getAccessToken()) { onUnauthorized(); throw normalized }
   config.retried = true
   try {

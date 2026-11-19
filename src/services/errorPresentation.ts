@@ -7,6 +7,8 @@ const messages: Record<string, string> = {
   'BR-39': 'Chưa thể thao tác lịch thực hành. Kiểm tra quiz trong chu kỳ hiện tại, lịch đang mở và trạng thái lịch.',
   'BR-21': 'Khóa học chưa đủ bài kiểm tra hoặc checklist thực hành. Kiểm tra chi tiết bên dưới.',
   IMPACT_ALREADY_COMMITTED: 'Lần phân tích này đã được áp dụng. Tải lại để xem trạng thái mới nhất.',
+  IMPACT_STALE: 'Kết quả xem trước đã cũ. Phân tích lại và xem kết quả mới trước khi áp dụng.',
+  OBLIGATION_EXEMPTED: 'Nhân viên đã được miễn học lại trong yêu cầu này. Tải lại để xem thông tin mới nhất.',
   'MSG-E12': 'Khóa học còn học phần thiếu nội dung hoặc thời lượng.',
   PREREQUISITE: 'Nhân viên chưa đạt nhóm khóa học tiên quyết. Kiểm tra lộ trình và hoàn thành nhóm học trước khi giao khóa này.',
   RETRAINING_INCOMPLETE: 'Còn nhân viên chưa đạt yêu cầu học lại. Giữ ghi chú và kiểm tra tiến độ học lại trước khi đóng yêu cầu.',
@@ -29,6 +31,9 @@ export function errorMessage(e: ServerError, operation?: Operation): string {
   return 'Chưa thể thực hiện yêu cầu. Kiểm tra thông tin đã chọn hoặc liên hệ người quản lý kèm mã hỗ trợ nếu có.'
 }
 export function issueMessage(issue: string, field?: string): string {
+  if (/^(Course|Certificate|BranchLaunchStatus) \d+: (NEWLY_AFFECTED|NO_LONGER_AFFECTED)$/.test(issue)) return 'Danh sách bị ảnh hưởng đã thay đổi. Phân tích lại để xem kết quả mới.'
+  const duty = issue.match(/^employee (\d+): (NOT_ASSIGNED|NOT_PASSED|LEGACY_PENDING)$/)
+  if (duty) return `Nhân viên #${duty[1]}: ${{ NOT_ASSIGNED: 'chưa được giao học lại.', NOT_PASSED: 'chưa đạt lần học lại được giao.', LEGACY_PENDING: 'nghĩa vụ cũ cần được giao học lại hoặc miễn có lý do.' }[duty[2]]}`
   const name = field ? label(field.replace(/\[\d+\]/g, '').split('.').at(-1) ?? field).toLocaleLowerCase('vi') : 'thông tin'
   if (['is required', 'Trường này bắt buộc.', 'required'].includes(issue)) return `${/Id(s)?$|Type$|status$|state$|unit$|passed$|role$/.test(field ?? '') ? 'Chọn' : 'Nhập'} ${name}.`
   const known: Record<string, string> = { 'has no content': 'Thiếu nội dung giảng viên hoặc chưa có bài học.', 'has no duration': 'Chưa thiết lập thời lượng (phút).', 'needs review after the rebuild': 'Cần rà soát sau khi cập nhật SOP.', 'is required': 'Trường này bắt buộc.', 'is empty': 'Chưa có dữ liệu.', 'has no questions': 'Bài kiểm tra chưa có câu hỏi.', 'must be in the future': 'Thời gian phải ở tương lai.' }

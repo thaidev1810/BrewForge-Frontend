@@ -1,4 +1,12 @@
-# Current UI review — 06/11/2026
+# Current live training review — 18/11/2026
+
+**Lượt mới nhất — Cloudinary unsigned FE-only:** [report](cloudinary-test-upload-20261118.md). Upload/save/F5/learner playback thật PASS;4pass/1G-19FAIL trong5wrapper gồm một isolated fault wrapper. Một asset tổng hợp nhỏ giữ lại; không BE endpoint/schema mới hoặc private-storage claim. Số18wrappers dưới đây thuộc lượt training trước.
+
+Sau lượt gộp17 ca, ca33 mixed outcome bổ sung PASS; ca32 unreachable/replace URL retest PASS. Tổng18wrappers riêng biệt qua các lượt chọn cuối:17pass/1G-19FAIL.90PNG current+regression, không đếm ảnh/request thành workflow.
+
+[Lượt mới: bulk assignment, TRAINER certification, lesson/practical video](training-live-report-20261118.md). [Coverage mới và NOT_RUN](training-live-coverage-20261118.md). Final selected17wrappers:16pass/1freshG-19FAIL; giữ exit1. Pilot1 đã ENDED, positive final decision BLOCKED_DATA vì kỳ không đủ sales. Các phần dưới là lịch sử, không phải số liệu lượt18/11.
+
+## Historical UI review — 06/11/2026
 
 See [UI/UX Pro Max report](ui-ux-test-report.md) for the current shared UI fixes, real before/after screenshots, actual skill searches, regression outcomes and limits. Historical business-flow counts below are preserved and are not the denominator for this UI review. Known BE G-19 remains FAIL.
 
