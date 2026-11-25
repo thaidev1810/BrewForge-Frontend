@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../../../backend/src/BrewForge.Domain/**/*.cs" Exclude="../../../backend/src/BrewForge.Domain/bin/**/*.cs;../../../backend/src/BrewForge.Domain/obj/**/*.cs" />
+    <Compile Include="../../../backend/tests/BrewForge.Domain.Tests/Recipes/RecipeFixtures.cs" />
+  </ItemGroup>
+</Project>

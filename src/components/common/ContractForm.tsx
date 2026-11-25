@@ -9,6 +9,7 @@ import { asRecord, rowsOf, canCall, useReadQuery, type OperationCall, type Recor
 import { fieldLimit, requiredField, type FieldIssue } from '@/services/backend/validation'
 import { label, display } from './presentation'
 import { ErrorState } from './AsyncState'
+import { ProductLearningNotice } from './ProductLearningNotice'
 import { EvidenceInput } from './EvidenceInput'
 import { changeQuestionField } from '@/services/backend/authoringRules'
 import { PeoplePicker } from './PeoplePicker'
@@ -118,9 +119,9 @@ export function ContractFields({ schema, value, onChange, context = {}, root = v
   if (schema === 'QuestionBankRequest' && value.questionType === 'TRUE_FALSE') fields = fields.filter(f => f.name !== 'options')
   if (schema === 'StepDecisionRequest' && value.action !== 'EDIT') fields = fields.filter(f => f.name !== 'editedText')
   if (schema === 'PilotCriterionRequest') fields = fields.filter(f => f.name === 'type' || value.type === 'ABSOLUTE' && f.name === 'cupsPerDayPerBranch' || value.type === 'RELATIVE' && ['controlRecipeId', 'minPercentOfControl'].includes(f.name) || value.type === 'RETENTION' && f.name === 'maxDropSecondHalfPct')
-  return <div className="form-grid">{fields.map(field => { const path = prefix + field.name, arrayOrRecord = field.type.startsWith('IReadOnlyList') || field.type.replace(/\?$/, '') in schemas
+  return <>{(schema === 'CreateCourseRequest' && value.courseType === 'PRODUCT' || schema === 'AssignmentRequest') && <ProductLearningNotice />}<div className="form-grid">{fields.map(field => { const path = prefix + field.name, arrayOrRecord = field.type.startsWith('IReadOnlyList') || field.type.replace(/\?$/, '') in schemas
     return <div key={path} data-field={path} role="group" aria-labelledby={path+'-label'} aria-invalid={issues.some(issue=>issue.field===path)||undefined} className={arrayOrRecord || ['content', 'description', 'actionText', 'comment'].includes(field.name) ? 'form-field span-full' : 'form-field'}><label id={path+'-label'} htmlFor={path}>{label(field.name)}{requiredField(schema, field.name, context.creating) && <span aria-label="bắt buộc"> *</span>}</label><FieldControl field={field} schema={schema} value={value[field.name]} onChange={v => { const next = changeQuestionField(schema, clearDependentPeople(value, field.name, v), field.name, v); if (schema === 'PilotCriterionRequest' && field.name === 'type') Object.assign(next, { cupsPerDayPerBranch: null, controlRecipeId: null, minPercentOfControl: null, maxDropSecondHalfPct: null }); if (schema.includes('UserRequest') && field.name === 'role' && !['TRAINEE', 'BRANCH_MANAGER', 'TRAINER'].includes(String(v))) next.branchId = null; if (schema === 'AssignmentRequest' && field.name === 'allTrainees') next.employeeIds = []; onChange(next) }} context={context} root={root} path={path} issues={issues} />{issues.filter(i => i.field === path).map((i, n) => <p id={path+'-error-'+n} role="alert" className="field-error" key={n}>{issueMessage(i.issue, path)}</p>)}</div>
-  })}</div>
+  })}</div></>
 }
 
 function RolePicker({ value, onChange, path }: { value: unknown; onChange: (v: unknown) => void; path: string }) {

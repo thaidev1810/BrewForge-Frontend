@@ -22,7 +22,7 @@ async function setup(page: Page, route: string, eligible = false) {
     const auth = await import(/* @vite-ignore */ String('/src/features/auth/authSlice.ts'))
     const { apiClient } = await import(/* @vite-ignore */ String('/src/services/apiClient.ts'))
     const course = (id: number, status: string) => ({ courseId: id, title: 'TEST_ONLY Quy trình phục vụ đồ uống và kiểm soát chất lượng tại quầy ' + id, status, enrollmentId: status === 'ENROLLED' ? 702 : null, enrollmentState: status === 'ENROLLED' ? 'IN_PROGRESS' : null, certificateId: null, recipeVersionId: null, dueDate: null })
-    const path = { userId: 991, username: 'TEST_ONLY', fullName: 'TEST_ONLY Học viên đối soát', role: 'TRAINER', branchId: 2, stages: [{ regulationId: 1, courseType: 'INDUCTION', prerequisiteType: null, blocked: false, dueDays: 7, courses: [course(701, 'AVAILABLE'), course(702, 'ENROLLED')] }, { regulationId: 2, courseType: 'PRODUCT', prerequisiteType: 'INDUCTION', blocked: true, dueDays: 7, courses: [course(703, 'BLOCKED')] }] }
+    const path = { userId: 991, username: 'TEST_ONLY', fullName: 'TEST_ONLY Học viên đối soát', role: 'TRAINER', branchId: 2, stages: [{ regulationId: 1, courseType: 'INDUCTION', prerequisiteType: null, blocked: false, dueDays: 7, courses: [course(701, 'AVAILABLE'), course(702, 'ENROLLED')] }, { regulationId: 2, courseType: 'EQUIPMENT', prerequisiteType: 'INDUCTION', blocked: true, dueDays: 7, courses: [course(703, 'BLOCKED')] }] }
     const w = window as unknown as { opsWrites: number; opsRelease?: () => void }; w.opsWrites = 0
     apiClient.defaults.adapter = async (config: InternalAxiosRequestConfig) => {
       let data: unknown = { items: [], total: 0, page: 1, size: 20 }

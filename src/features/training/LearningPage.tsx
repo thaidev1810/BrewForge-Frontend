@@ -1,4 +1,5 @@
 import { LessonVideo } from '@/components/common/LessonVideo'
+import { ProductLearningNotice } from '@/components/common/ProductLearningNotice'
 import { useRef, useState } from 'react'
 import { useUnsavedChanges } from '@/hooks/useUnsavedChanges'
 import { Link, useParams, useLocation, useSearchParams, useNavigate } from 'react-router-dom'
@@ -25,6 +26,7 @@ export function LearningPage() {
   const completing = useRef(false)
   async function finish(lessonId: number) { if (completing.current) return; completing.current = true; setError(null); try { await complete({ operation: 'Enrollments.CompleteLesson', params: { id: enrollmentId, lessonId } }).unwrap() } catch (err) { setError(err) } finally { completing.current = false } }
   return <><Link className="text-link" to={prefix + '/learning'}>← Khóa học của tôi</Link><PageHeader title={e?.courseTitle ?? 'Khóa học'} description="Theo dõi tiến độ, đọc từng bài và hoàn thành khóa học." />{enrollment.isLoading ? <LoadingState /> : enrollment.error && !e ? <ErrorState error={enrollment.error} /> : e && <>
+    {e.courseType === 'PRODUCT' && <ProductLearningNotice />}
     <section className="learning-summary"><div><span className="eyebrow">TIẾN ĐỘ CỦA BẠN</span><h2>{e.progressPercent}% hoàn thành</h2><progress value={e.progressPercent} max={100} /></div><div><span className="muted">Hạn hoàn thành</span><p>{e.dueDate ?? 'Chưa có hạn'} {e.overdue && <span className="badge tone-overdue">Quá hạn</span>}</p><span className="badge">{display(e.state)}</span></div></section>
     {!own && <Notice>Đây là đăng ký của người khác. Chỉ người học mới được hoàn thành học phần và làm quiz.</Notice>}
     {e.state === 'LOCKED' && <Notice>Đăng ký đã bị khóa theo điều kiện đào tạo. Xem điểm danh và số lượt thi, liên hệ quản lý đào tạo để được học lại.</Notice>}

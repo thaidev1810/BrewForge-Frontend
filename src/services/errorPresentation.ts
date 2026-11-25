@@ -10,7 +10,7 @@ const messages: Record<string, string> = {
   IMPACT_STALE: 'Kết quả xem trước đã cũ. Phân tích lại và xem kết quả mới trước khi áp dụng.',
   OBLIGATION_EXEMPTED: 'Nhân viên đã được miễn học lại trong yêu cầu này. Tải lại để xem thông tin mới nhất.',
   'MSG-E12': 'Khóa học còn học phần thiếu nội dung hoặc thời lượng.',
-  PREREQUISITE: 'Nhân viên chưa đạt nhóm khóa học tiên quyết. Kiểm tra lộ trình và hoàn thành nhóm học trước khi giao khóa này.',
+  PREREQUISITE: 'Nhân viên chưa đạt nhóm khóa học tiên quyết. Kiểm tra lộ trình và thiết lập với quản lý đào tạo. Khóa pha chế không cần hoàn thành hội nhập trước.',
   RETRAINING_INCOMPLETE: 'Còn nhân viên chưa đạt yêu cầu học lại. Giữ ghi chú và kiểm tra tiến độ học lại trước khi đóng yêu cầu.',
   RETRAINING_COURSE_NOT_ALLOWED: 'Khóa học lại không còn phù hợp với quy trình hiện hành. Tải lại lựa chọn và chọn khóa hợp lệ; nội dung đã nhập được giữ lại.',
   IDEMPOTENCY_KEY_MISMATCH: 'Tệp khác với lần gửi trước. Kiểm tra kết quả lần nhập cũ; chỉ chọn tệp mới khi muốn bắt đầu một lần nhập khác.',
@@ -31,6 +31,11 @@ export function errorMessage(e: ServerError, operation?: Operation): string {
   return 'Chưa thể thực hiện yêu cầu. Kiểm tra thông tin đã chọn hoặc liên hệ người quản lý kèm mã hỗ trợ nếu có.'
 }
 export function issueMessage(issue: string, field?: string): string {
+  const prerequisite = issue.match(/^user (\d+) has not passed a (INDUCTION|PRODUCT|EQUIPMENT|RECERTIFICATION) course$/)
+  if (prerequisite) {
+    const group: Record<string, string> = { INDUCTION: 'Hội nhập', PRODUCT: 'Sản phẩm', EQUIPMENT: 'Thiết bị', RECERTIFICATION: 'Chứng nhận lại' }
+    return `Nhân viên #${prerequisite[1]} chưa có chứng chỉ của nhóm ${group[prerequisite[2]]}. Kiểm tra điều kiện của loại khóa đang giao với quản lý đào tạo rồi tải lại lộ trình; khóa pha chế không yêu cầu học hội nhập trước.`
+  }
   if (/^(Course|Certificate|BranchLaunchStatus) \d+: (NEWLY_AFFECTED|NO_LONGER_AFFECTED)$/.test(issue)) return 'Danh sách bị ảnh hưởng đã thay đổi. Phân tích lại để xem kết quả mới.'
   const duty = issue.match(/^employee (\d+): (NOT_ASSIGNED|NOT_PASSED|LEGACY_PENDING)$/)
   if (duty) return `Nhân viên #${duty[1]}: ${{ NOT_ASSIGNED: 'chưa được giao học lại.', NOT_PASSED: 'chưa đạt lần học lại được giao.', LEGACY_PENDING: 'nghĩa vụ cũ cần được giao học lại hoặc miễn có lý do.' }[duty[2]]}`

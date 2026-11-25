@@ -1,5 +1,16 @@
 # Kết quả triển khai frontend theo backend
 
+## 20/11/2026 — quyết định PRODUCT trực tiếp
+
+PRODUCT được giao, học và cấp chứng chỉ trực tiếp; INDUCTION độc lập, không phải tiên quyết PRODUCT. Đây là nghiệp vụ chính thức, không phải workaround hoặc chỉ là mặc định có thể đổi lại thành INDUCTION bắt buộc. Giữ tiên quyết của các loại khóa khác và toàn bộ điều kiện SOP/nội dung/duyệt/bài học/quiz/practical-video/quyền-phạm vi/chứng chỉ.
+
+BE thực tế và runtime: `f76c8d0bf343fa86099a85ae1cde85ede329fd7c`, schema23/23 ready. GET quy định: PRODUCT id2 `prerequisiteType: null`; không sửa regulation dùng chung. `null` không kiểm tra chứng chỉ loại khóa trước. Cơ chế tổng quát vẫn có thể biểu diễn prerequisite khác null; nếu PRODUCT bị cấu hình INDUCTION, đó là lệch nghiệp vụ cần báo BE/quản trị, FE không bypass và không hướng dẫn học hội nhập để vượt lỗi. Endpoint quản trị tạo/cập nhật regulation tồn tại, lượt này chỉ đọc.
+
+Luồng chính: SOP → PRODUCT → giao học → bài học/quiz → practical có video và trainer độc lập → chứng chỉ PRODUCT. Hội nhập được giữ như luồng riêng. TRAINER tạo/submit, RD_MANAGER duyệt PRODUCT gắn SOP, TRAINING_MANAGER giao. Điều kiện giảng dạy lớp có SOP không tự áp dụng cho direct assessment.
+
+Lượt test mới: course21, SOP23; hai người mới user30/31 chưa có enrollment/chứng chỉ INDUCTION được chọn bulk qua UI. Kết quả live, giới hạn coverage, trainer5, ảnh BEFORE/AFTER và regression được ghi riêng trong [báo cáo PRODUCT trực tiếp](product-direct-20261120.md). Các mục cũ bên dưới là lịch sử, không dùng làm hướng dẫn bắt INDUCTION trước PRODUCT. Lỗi cross-trigger cũ giữ nguyên, không chạy lại hoặc sửa trong lượt này.
+
+
 ## 04/11/2026 — kiểm tra merge BE `33e2ed2`
 
 Không có thay đổi contract hay FE page. Inbox generic hiện tại tiêu thụ sáu subject mới qua `NotificationDto.subject/message`; DTO không có context để tạo link. Regression browser bổ sung dùng TEST_ONLY nội dung để xác nhận cả sáu subject render và không sinh link/action. Typecheck, lint, 93 Node regression checks, production build và 74 browser authoring checks đều pass. Browser authoring và Node transports chỉ dùng TEST_ONLY fixtures, không gửi business request tới BE. Build có cảnh báo chunk chính 558.28 kB vượt 500 kB.

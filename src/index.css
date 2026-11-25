@@ -99,3 +99,5 @@
 .quiz-outline{max-height:62vh;overflow-y:auto;overscroll-behavior:contain;padding-right:8px;scrollbar-width:thin}.quiz-outline>.detail-fold:first-child{margin-top:0}.quiz-outline>.detail-fold:last-child{margin-bottom:0}
 
 .form-error-summary:focus { outline: 2px solid var(--primary); outline-offset: 3px; }
+/* Keep long learner names within the tablet workspace header. */
+@media (min-width:768px) and (max-width:1000px){.workspace-header{gap:12px}.workspace-header>div,.workspace-header .user-chip{min-width:0}.workspace-header .user-chip strong{max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}

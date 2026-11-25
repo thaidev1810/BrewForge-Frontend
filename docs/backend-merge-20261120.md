@@ -1,5 +1,7 @@
 # Đồng bộ BE merge — 20/11/2026
 
+> Follow-up sau bàn giao: [prerequisite/legacy/cross-trigger/pilot](followup-20261120.md). Đã phát hiện **cross-trigger FAIL_BE** với duplicateaudit trên2graph riêng; pilot1 đã **ENDED/REVISE** (staff4/2, thiếu7ngàydoanh số). Các kết quả trong báo cáo merge dưới đây là lịch sử lượt trước, không nâng thành bảo đảm cross-trigger hoặc legacy mutation.
+
 ## Phạm vi và build
 
 BE `main` HEAD/merge **f76c8d0bf343fa86099a85ae1cde85ede329fd7c**, parents `33e2ed273b7fbb91ada2c0bbaf43a3cc4a3ed9d6` và `a66733724d6f09bd774554199ec7854cdf8b2cef`. Baseline tài liệu18/11 là first parent; cả hai phạm vi trùng nhau: **58 files, +2270/−227**. BE worktree sạch đầu/cuối lượt, chỉ đọc. FE `feat/train` có dirty work trước lượt; giữ nguyên cả staged/unstaged/untracked, không commit/push/pull/reset. Không thấy AGENTS.md áp dụng tại workspace/parents/source. Đã đọc guidelines và skill UI/UX Pro Max; query error recovery chọn hướng giữ form và nêu bước tiếp theo, không thay thiết kế.
@@ -66,3 +68,8 @@ Stock: cửa sổ mỗi ingredient `(openingCountedOn,closingCountedOn]`, bỏ d
 Không có FAIL_BE mới trong phạm vi đã chạy. Không đóng các gap ngoài delta bằng suy luận. NOT_RUN: configured prerequisite live (không đổi quy định toàn chuỗi), legacy impact live, cross-trigger race, notification deleted target/moved-branch live, legacy obligation live, stock writes/reports live, đầy đủ authorization action matrix8roles, full bulk/class booking/trainer-certification lifecycle mới. Bulk/search/paging/self-assessment/reset/video/POS dùng các regression nêu trên; không tuyên bố mọi biến thể đã live pass. Pilot1 hiện ENDED, endDate11/11, evaluation INCOMPLETE/coverageComplete=false: **BLOCKED_DATA** cho quyết định cuối, không còn blocker chờ ngày. Không ghi final decision hoặc sửa roster để vượt coverage.
 
 Lệnh chọn: `npm run typecheck`, `npm run lint`, `npm test`, `node scripts/verify-merge-delta.mjs`, `npm run build`, `npx tsc -p e2e/tsconfig.json --pretty false`; Playwright config `playwright.final-flows.config.ts`, specs36/37/38 và20/35/isolated-media. Specs36/38 dùng checkpoint riêng và tài khoản riêng, không chạy các spec G-19 lịch sử để ghi đè kết quả cũ. Không chạy lại mù toàn bộ lifecycle trên checkpoint đã đóng/inactive hoặc course17 đã OUT_OF_DATE; muốn vòng độc lập dùng run/ledger mới sau kiểm dữ liệu.
+
+
+## Quyết định nghiệp vụ tiếp theo cùng ngày
+
+PRODUCT trực tiếp, INDUCTION độc lập. Các kết quả/configuration trong báo cáo này giữ nguyên như lịch sử; hướng dẫn chấp nhận PRODUCT→INDUCTION được thay bởi [quyết định và lượt kiểm thử mới](product-direct-20261120.md). Không chạy lại cross-trigger, không thay quyết định pilot cũ.

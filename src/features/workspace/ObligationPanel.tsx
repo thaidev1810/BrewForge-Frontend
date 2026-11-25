@@ -7,10 +7,12 @@ import { display, displayField } from '@/components/common/presentation'
 import { canCall, rowsOf, useReadQuery } from '@/services/backend/operations'
 import type { RetrainingObligationDto } from '@/services/backend/contracts'
 
-export function ObligationPanel({ actionId, closed, obligations }: { actionId: number; closed: boolean; obligations: RetrainingObligationDto[] }) {
+export function ObligationPanel({ actionId, closed, required, obligations }: { actionId: number; closed: boolean; required: boolean; obligations: RetrainingObligationDto[] }) {
   const user = useAppSelector(s => s.auth.user), [employee, setEmployee] = useState<number | null>(null)
   const people = useReadQuery({ operation: 'UserLookup.Lookup', query: { ids: obligations.map(o => o.employeeId).join(','), includeInactive: true } }, { skip: !obligations.length || !canCall('UserLookup.Lookup', user?.role) })
   const names = new Map(rowsOf(people.currentData).map(p => [Number(p.id), String(p.fullName)]))
+  if (!required) return <section className="panel mt-6"><h2>Học lại</h2><Notice>Yêu cầu này không yêu cầu học lại.</Notice></section>
+  if (closed && !obligations.length) return <section className="panel mt-6"><h2>Lịch sử học lại</h2><Notice>Yêu cầu đã đóng trước khi ghi nhận nghĩa vụ học lại. Giữ hồ sơ lịch sử để đối chiếu; không tự tạo nghĩa vụ mới.</Notice></section>
   return <section className="panel mt-6" aria-label="Nghĩa vụ học lại"><h2>Nghĩa vụ học lại hiện tại</h2><Notice>Kết quả học hoặc chứng chỉ trước đây không thay thế lần học lại được giao trong yêu cầu này. Chỉ kết quả đối soát hiện tại hoặc miễn có lý do mới đáp ứng nghĩa vụ.</Notice>
     {!obligations.length && <p>Chưa có nghĩa vụ được ghi nhận. Với yêu cầu cũ còn mở, cần giao học lại hoặc đối soát trước khi đóng.</p>}
     {people.error && <ErrorState error={people.error} retry={() => void people.refetch()} />}

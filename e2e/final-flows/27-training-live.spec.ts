@@ -160,19 +160,21 @@ test('TRAINING trainer own learning, independent practical and exact SOP teachin
       const certs = await api(learner, 'Certificates.Mine'); const cert = (certs.data as unknown as { enrollmentId: number; status: string; assessedById: number; recipeVersionId: number | null }[]).find(c => c.enrollmentId === enrollment.id)!; expect(cert.status).toBe('VALID'); expect(cert.assessedById).toBe(ids.instructorB); expect(cert.recipeVersionId ?? null).toBe(course.data.recipeVersionId ?? null)
       proof('TRAINER-CERT-' + type, 'TM named assignment; TRAINER own lesson/quiz UI; own upload/evaluate403 BR-14; B uploads/evaluates; real VALID certificate with correct assessor/SOP')
     }
+    stage = 'product prerequisite graph'
+    const path = await api(tm, 'LearningPath.Get', { userId: who.id }); expect(path.ok).toBe(true)
+    const stages = path.data.stages as { courseType: string; prerequisiteType: string | null }[]
+    const product = stages.find(s => s.courseType === 'PRODUCT')
+    if (product?.prerequisiteType === 'INDUCTION') { proof('TRAINER-PRODUCT', 'Server requires INDUCTION for PRODUCT: business policy conflict; no prerequisite workaround', 'FAIL_BE'); throw new Error('PRODUCT policy conflict') }
+    if (product?.prerequisiteType) { proof('TRAINER-PRODUCT', 'Additional prerequisite required: ' + product.prerequisiteType, 'BLOCKED_DATA'); return }
+    const old = JSON.parse(fs.readFileSync('e2e-private/final-flows-manifest.json', 'utf8'))
+    const course = await api(evaluator, 'Courses.Get', { id: old.ids.course }); expect(course.data.recipeVersionId).toBe(old.ids.version); expect(course.data.title).toBe(old.runId + ' training')
+    await train(old.ids.course, 'PRODUCT')
+    // Independent INDUCTION coverage follows PRODUCT, never preparation for it.
     await train(s.course, 'INDUCTION')
     stage = 'TRAINER assigns named TRAINER'
     const trainerAssigned = await api(learner, 'Assignments.Assign', {}, { courseId: s.course, branchId: who.branchId, employeeIds: [who.id], allTrainees: false })
     expect(trainerAssigned.ok).toBe(true); expect(trainerAssigned.data.enrollmentIds).toEqual([]); expect(trainerAssigned.data.alreadyEnrolled).toEqual([who.id])
     proof('TRAINER-ASSIGN-TRAINER', 'Authenticated TRAINER also assigns named TRAINER through real operation; repeat returns existing user without duplicate')
-    stage = 'product prerequisite graph'
-    const path = await api(tm, 'LearningPath.Get', { userId: who.id }); expect(path.ok).toBe(true)
-    const stages = path.data.stages as { courseType: string; prerequisiteType: string | null }[]
-    const product = stages.find(s => s.courseType === 'PRODUCT')
-    if (product?.prerequisiteType && product.prerequisiteType !== 'INDUCTION') { proof('TRAINER-PRODUCT', 'Additional prerequisite required: ' + product.prerequisiteType, 'BLOCKED_DATA'); return }
-    const old = JSON.parse(fs.readFileSync('e2e-private/final-flows-manifest.json', 'utf8'))
-    const course = await api(evaluator, 'Courses.Get', { id: old.ids.course }); expect(course.data.recipeVersionId).toBe(old.ids.version); expect(course.data.title).toBe(old.runId + ' training')
-    await train(old.ids.course, 'PRODUCT')
     stage = 'exact SOP trainer lookup'
     const eligible = await api(tm, 'Courses.EligibleTrainers', { id: old.ids.course }, undefined, { branchId: who.branchId, ids: who.id, size: 100 })
     const rows = eligible.data.items as { id: number; eligible: boolean }[]; expect(rows.find(r => r.id === who.id)?.eligible).toBe(true)
