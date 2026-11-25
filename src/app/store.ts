@@ -16,6 +16,7 @@ import trainingReducer from '@/features/training/trainingSlice'
 import quizzesReducer from '@/features/quizzes/quizSlice'
 import assessmentsReducer from '@/features/assessments/assessmentSlice'
 import certificatesReducer from '@/features/certificates/certificateSlice'
+import attendanceReducer from '@/features/attendance/attendanceSlice'
 import branchesReducer from '@/features/branches/branchSlice'
 
 export const store = configureStore({
@@ -29,6 +30,7 @@ export const store = configureStore({
     quizzes: quizzesReducer,
     assessments: assessmentsReducer,
     certificates: certificatesReducer,
+    attendance: attendanceReducer,
     branches: branchesReducer,
     [backendApi.reducerPath]: backendApi.reducer,
   },

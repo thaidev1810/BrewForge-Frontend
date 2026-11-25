@@ -1,0 +1,32 @@
+/* Status only: category/counter/filter badges retain their existing presentation. */
+:root {
+  --status-success: #a8d8a6;
+  --status-warning: #f2d58e;
+  --status-error: #f0907a;
+  --status-info: #a9c8e8;
+  --status-neutral: #b6aaa2;
+}
+.status-label {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 6px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: inherit;
+  font-weight: 550;
+  line-height: 1.4;
+  color: var(--status-neutral);
+}
+.status-label > svg { width:15px;height:15px;flex:none; }
+.status-label__text { min-width:0;white-space:normal;overflow-wrap:anywhere; }
+.status-label--success { color:var(--status-success); }
+.status-label--warning { color:var(--status-warning); }
+.status-label--error { color:var(--status-error); }
+.status-label--info { color:var(--status-info); }
+.status-label--neutral { color:var(--status-neutral); }
+.table-wrap td:has(.status-label), .bf-table td:has(.status-label) { vertical-align:middle; }

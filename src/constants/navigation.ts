@@ -13,6 +13,8 @@ export function navigationFor(role: Role) {
     ...(canCall('Reports.Compliance', role) ? [{ key: 'compliance', title: 'Xuất báo cáo chứng nhận', group: 'Báo cáo' }] : []),
     ...(canCall('LearningPath.Mine', role) || canCall('LearningPath.Get', role) ? [{ key: 'learning-path', title: 'Lộ trình học', group: training }] : []),
     ...(canCall('Courses.Approve', role) ? [{ key: 'courses/pending', title: 'Khóa chờ duyệt', group: training }] : []),
+    ...(['ADMIN','RD_MANAGER','BRANCH_MANAGER'].includes(role) ? [{ key: 'finance-ai', title: 'Tài chính & dòng tiền', group: 'Báo cáo' }] : []),
+    ...(['ADMIN','RD_SPECIALIST','RD_MANAGER','TRAINER'].includes(role) ? [{ key: 'sensory-lab', title: 'Phân tích cảm quan', group: recipes }] : []),
     { key: 'notifications', title: 'Hộp thông báo', group: 'Cá nhân' },
     { key: 'account', title: 'Tài khoản', group: 'Cá nhân' }, { key: 'push', title: 'Thông báo trình duyệt', group: 'Cá nhân' },
   ]

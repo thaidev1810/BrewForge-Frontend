@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import process from 'node:process'
 import path from 'node:path'
 import type { Page } from '@playwright/test'
 
@@ -7,6 +8,7 @@ const safe = (value: string) => { if (!/^[A-Za-z0-9_-]+$/.test(value)) throw new
 
 /** Minimal, redacted UI evidence. Never exports storage, identity, API payload or raw DOM. */
 export async function captureEvidence(page: Page, input: Evidence) {
+  if (process.env.E2E_ASSERTIONS_ONLY === 'true') return 'assertions-only:no-screenshot'
   const viewport = page.viewportSize(); if (!viewport) throw new Error('A fixed viewport is required for comparable evidence')
   const folder = path.join('ui-test-results', safe(input.runId), safe(input.caseId), safe(input.role) + '-' + viewport.width + 'x' + viewport.height)
   fs.mkdirSync(folder, { recursive: true })

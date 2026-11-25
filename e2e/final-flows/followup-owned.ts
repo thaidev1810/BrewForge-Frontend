@@ -2,10 +2,15 @@ import { expect, type Page } from '@playwright/test'
 import fs from 'node:fs'
 import ts from 'typescript'
 import process from 'node:process'
-import { api } from './harness.js'
+import { api, approvedApiUrls } from './harness.js'
 
 export async function safeWrites(page: Page) {
   expect(process.env.E2E_ALLOW_BUSINESS_WRITES).toBe('true')
+  if (process.env.E2E_USE_ISOLATED_HOST === 'true') {
+    const system = await (await fetch(approvedApiUrls()[0] + '/system/info')).json()
+    expect(system.environment).toBe('Testing'); expect(system.ready).toBe(true)
+    return // Host factory replaces mail/push/model senders; no real providers are called.
+  }
   expect((await api(page, 'Notifications.PushConfig')).data.enabled).toBe(false)
   let email: Record<string, unknown> = {}
   for (const name of ['appsettings.json', 'appsettings.Development.json', 'appsettings.Local.json']) {

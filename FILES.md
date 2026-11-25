@@ -109,3 +109,19 @@ All paths are relative to BrewForge/frontend. This inventory includes the existi
 - src/types/standards.ts
 - src/utils/cn.ts
 - src/utils/createDomainSlice.ts
+
+## Added with the enrol / attendance / quiz / practical flow
+
+- src/features/attendance/ (types, rules, mock service, service binding, slice, selectors, AttendancePage)
+- src/features/training/trainingProgress.ts, src/features/training/pages/{BaristaLearningPage,TrainerAssignmentsPage}.tsx
+- src/features/quizzes/{quizBuilder.ts,QuizPage.tsx}
+- src/features/assessments/PracticalAssessmentsPage.tsx
+- src/features/certificates/CertificatesPage.tsx
+- src/features/branches/{branchReadiness.ts,BranchReadinessPage.tsx}
+- src/components/common/Panel.tsx, src/hooks/useTrainingData.ts, src/app/lazyPages.ts
+- scripts/verify-training-flow.mjs
+## Tích hợp 25/11/2026
+
+Router production: `src/app/router.tsx`, `src/components/common/WorkspacePages.tsx`; auth và transport thống nhất ở `src/features/auth/` và `src/services/apiClient.ts`. `src/app/lazyPages.ts` và các bộ trang role từ nhánh UI là source tham khảo chưa được router production mount; không thay thế các consumer nghiệp vụ đã xác minh. `src/features/intelligence/IntelligenceUnavailable.tsx` là trạng thái route tài chính/cảm quan hiện hành khi BE thiếu contract; AI công thức có thật nằm trong VersionPage.
+
+`playwright.merge-review.config.ts`, specs44–49 và `docs/merge-review-20261125.md` phục vụ review merge; báo cáo trình duyệt và ledger runtime nằm ngoài index, không chứa trong artifacts bàn giao.

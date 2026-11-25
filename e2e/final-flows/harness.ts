@@ -1,9 +1,17 @@
 import fs from 'node:fs'
+import process from 'node:process'
 import type { Browser, BrowserContext, Page } from '@playwright/test'
 import type { Operation } from '../../src/services/backend/contracts.js'
 import { loginAsRole } from '../helpers/auth.js'
 import type { TestRole } from '../helpers/environment.js'
 import catalog from '../fixtures/business-readiness.json' with { type: 'json' }
+
+export function approvedApiUrls(): string[] {
+  if (process.env.E2E_USE_ISOLATED_HOST !== 'true') return ['http://localhost:5113/api/v1', 'http://127.0.0.1:5113/api/v1']
+  const host = JSON.parse(fs.readFileSync(process.env.E2E_OPERATIONAL_HOST_MANIFEST || 'e2e-private/operations-host-20261125.json', 'utf8'))
+  if (!['http://localhost:5114/api/v1','http://localhost:5115/api/v1'].includes(host.api) || host.api !== process.env.E2E_APPROVED_API_BASE_URL || host.environment !== 'Testing' || !/^brewforge_test_[a-f0-9]{32}$/.test(host.database)) throw new Error('Isolated host identity not verified')
+  return [host.api]
+}
 
 function observe(page: Page, role: string, file: string) {
   page.on('response', response => {
@@ -46,12 +54,12 @@ export class Actors {
     observe(page, role, this.operationsFile)
     await page.route('**/*', route => {
       const url = new URL(route.request().url())
-      if (url.pathname.startsWith('/api/') && !['http://localhost:5113', 'http://127.0.0.1:5113'].includes(url.origin)) return route.abort()
+      if (url.pathname.startsWith('/api/') && !approvedApiUrls().some(base => new URL(base).origin === url.origin)) return route.abort()
       return route.continue()
     })
     const result = await loginAsRole(page, role)
     if (!result.ok) throw new Error('Authentication prerequisite rejected; HTTP ' + (result.status ?? 0))
-    const local = await page.evaluate(async () => { const { apiBaseUrl } = await import(/* @vite-ignore */ String('/src/constants/config.ts')); return ['http://localhost:5113/api/v1', 'http://127.0.0.1:5113/api/v1'].includes(apiBaseUrl) })
+    const local = await page.evaluate(async allowed => { const { apiBaseUrl } = await import(/* @vite-ignore */ String('/src/constants/config.ts')); return allowed.includes(apiBaseUrl) }, approvedApiUrls())
     if (!local) throw new Error('Destination did not match approved local test API')
     return page
   }
@@ -62,7 +70,7 @@ export class Actors {
     observe(page, 'AUTHORIZED_TEST_TRAINEE', this.operationsFile)
     await page.route('**/*', route => {
       const url = new URL(route.request().url())
-      if (url.pathname.startsWith('/api/') && !['http://localhost:5113', 'http://127.0.0.1:5113'].includes(url.origin)) return route.abort()
+      if (url.pathname.startsWith('/api/') && !approvedApiUrls().some(base => new URL(base).origin === url.origin)) return route.abort()
       return route.continue()
     })
     await page.goto('/login')

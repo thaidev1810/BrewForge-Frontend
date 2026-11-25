@@ -12,6 +12,7 @@ export class ApiError extends Error {
     this.code = envelope?.code; this.rule = envelope?.rule; this.traceId = envelope?.traceId; this.details = envelope?.details
   }
 }
+
 export function normalizeApiError(error: unknown): ApiError {
   if (error instanceof ApiError) return error
   if (!axios.isAxiosError(error) && error && typeof error === 'object' && 'message' in error && typeof error.message === 'string') {

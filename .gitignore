@@ -14,6 +14,7 @@ playwright-report/
 test-results/
 playwright/.auth/
 *.local
+.env
 
 # Editor directories and files
 .vscode/*
@@ -36,3 +37,5 @@ final-flow-test-results/
 ui-test-results/
 ops-live-results/
 ops-isolated-results/
+merge-live-test-results/
+merge-isolated-test-results/

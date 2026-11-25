@@ -35,6 +35,12 @@ export function ActionDialog({ action, record = {}, initial, context = {}, onClo
   const key = useRef(crypto.randomUUID()), [mutate, mutation] = useExecuteMutation()
   const busy = mutation.isLoading || uploading
   const [mediaBusy, setMediaBusy] = useState(false)
+  const pendingMedia = useRef(new Set<string>())
+  function trackMedia(busy: boolean, key = 'lesson-video') {
+    if (busy) pendingMedia.current.add(key)
+    else pendingMedia.current.delete(key)
+    setMediaBusy(pendingMedia.current.size > 0)
+  }
   const wholeBranch = action.operation === 'Assignments.Assign' && body.allTrainees === true
   const rosterCount = useReadQuery({ operation: 'UserLookup.Lookup', query: { branchId: body.branchId, role: 'TRAINEE', includeInactive: false, page: 1, size: 1 } }, { skip: !wholeBranch || !body.branchId || !canCall('UserLookup.Lookup', user?.role) })
   const dialog = useRef<HTMLElement>(null), errorSummary = useRef<HTMLElement>(null), close = useRef(onClose)
@@ -83,7 +89,7 @@ export function ActionDialog({ action, record = {}, initial, context = {}, onClo
     else focusIssue(fields[0]?.field)
   }
   async function submit() {
-    if (submitting.current || busy || mediaBusy) return
+    if (submitting.current || busy || mediaBusy || pendingMedia.current.size > 0) return
     setError(null)
     let checked = endpoint.body ? validateRequest(endpoint.body, body, context.creating) : []
     if (action.operation === 'CorrectiveActions.AssignRetraining' && !context.retrainingCourseIds?.includes(Number(body.courseId))) checked.push({ field: 'courseId', issue: 'Chọn khóa đã công bố từ danh sách học lại hợp lệ của action.' })
@@ -125,7 +131,7 @@ export function ActionDialog({ action, record = {}, initial, context = {}, onClo
     {action.operation === 'CorrectiveActions.Close' && record.retrainingRequired === true && <Notice>Kiểm tra tiến độ học lại của các nhân viên được yêu cầu trước khi đóng. Kết quả đạt từ trước không chứng minh nghĩa vụ học lại mới đã hoàn tất; nếu chưa đủ thông tin, giữ yêu cầu mở và liên hệ quản lý đào tạo.</Notice>}
     {action.note && <Notice>{action.note}</Notice>}{blocked && <Notice>{disabledReason ?? 'Chưa có lựa chọn phù hợp. Kiểm tra danh sách nhân viên và khóa học được phép rồi tải lại.'}</Notice>}
     {action.danger && <Notice>Thao tác này thay đổi trạng thái tài nguyên. Kiểm tra thông tin trước khi xác nhận.</Notice>}
-    {endpoint.body && (!blocked || action.operation==='CorrectiveActions.AssignRetraining') && <ContractFields schema={endpoint.body} value={body} onChange={setBody} context={{ ...context, lessonVideoUpload: ['Lessons.Update', 'CourseModules.AddLesson'].includes(action.operation) && user?.role === 'TRAINER', onMediaBusy: setMediaBusy, peopleRoles: ['AssignmentRequest', 'OpenClassRequest'].includes(endpoint.body) ? ['TRAINEE', 'TRAINER'] : context.peopleRoles, readOnly: [...(context.readOnly ?? []), ...(endpoint.body === 'UpdateUserRequest' ? ['username'] : [])] }} issues={issues} />}
+    {endpoint.body && (!blocked || action.operation==='CorrectiveActions.AssignRetraining') && <ContractFields schema={endpoint.body} value={body} onChange={setBody} context={{ ...context, lessonVideoUpload: ['Lessons.Update', 'CourseModules.AddLesson'].includes(action.operation) && user?.role === 'TRAINER', onMediaBusy: trackMedia, mediaBusy, peopleRoles: ['AssignmentRequest', 'OpenClassRequest'].includes(endpoint.body) ? ['TRAINEE', 'TRAINER'] : context.peopleRoles, readOnly: [...(context.readOnly ?? []), ...(endpoint.body === 'UpdateUserRequest' ? ['username'] : [])] }} issues={issues} />}
     {needsCourse && <ContractFields schema="RetrainingRequest" value={{ courseId: extra ? Number(extra) : null }} onChange={v => setExtra(String(v.courseId ?? ''))} issues={issues} />}
     {endpoint.upload && <div className="form-field"><label htmlFor="upload-file">Tệp ({accept}; tối đa {maxBytes / 1024 / 1024} MB)</label>{action.operation === 'Sales.Import' && <Button type="button" variant="outline" onClick={() => saveBlob(new Blob([posCsvTemplate], { type: 'text/csv;charset=utf-8' }), 'BrewForge-mau-doanh-so.csv')}>Tải tệp mẫu CSV</Button>}<input id="upload-file" type="file" accept={accept} onChange={e => { setUpload(e.target.files?.[0] ?? null); setError(null); key.current = crypto.randomUUID() }} />{uploading && <div role="status"><progress value={progress} max={100} /> Đang tải lên {progress}%</div>}</div>}
     {error !== null && action.operation === 'Sales.Import' && <Notice>Chưa xác nhận được kết quả nhập. Kiểm tra lịch sử nhập trước khi gửi lần nữa. Nếu cần gửi lại, giữ nguyên tệp để lấy kết quả lần xử lý trước; chỉ chọn tệp khác khi bắt đầu một lần nhập mới.</Notice>}

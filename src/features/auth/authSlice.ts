@@ -2,15 +2,18 @@ import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/tool
 import { normalizeApiError } from '@/services/apiError'
 import { authTransport } from '@/services/apiClient'
 import { authService } from './authService'
+import { detachBrowserPush } from './browserPushSession'
 import type { AuthSession, AuthState, LoginCredentials, User } from './authTypes'
 import type { TokenPair } from './sessionStorage'
 const initialState: AuthState = { user: null, accessToken: null, refreshToken: null, isAuthenticated: false, loading: false, error: null, requestId: null, generation: 0, status: 'initializing', bootstrapError: null }
 export const login = createAsyncThunk<AuthSession, LoginCredentials, { rejectValue: string }>('auth/login', async (credentials, { rejectWithValue }) => {
-  try { return await authService.login(credentials) } catch (error) { return rejectWithValue(normalizeApiError(error).message) }
+  try { await detachBrowserPush(); return await authService.login(credentials) } catch (error) { return rejectWithValue(normalizeApiError(error).message) }
 })
 export const signOut = createAsyncThunk<void, void, { state: { auth: AuthState } }>('auth/signOut', async (_, { getState, dispatch }) => {
   const { refreshToken, accessToken } = getState().auth
+  const detached = detachBrowserPush(accessToken)
   dispatch(logout())
+  await detached
   if (refreshToken && accessToken) await authTransport.post('/auth/logout', { refreshToken }, { headers: { Authorization: `Bearer ${accessToken}` } })
 })
 const slice = createSlice({ name: 'auth', initialState, reducers: {

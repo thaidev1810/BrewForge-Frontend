@@ -76,7 +76,7 @@ test('OPS inbox translates verified notification template without invented navig
 })
 test('OPS login refusal is understandable without exposing server wording',async({page})=>{
  await page.route('**/api/v1/auth/login',r=>r.fulfill({status:401,json:{code:'UNAUTHENTICATED',message:'Invalid username or password.',details:[]}}))
- await page.goto('/login');await page.getByLabel('Tên đăng nhập').fill('TEST_ONLY');await page.getByLabel('Mật khẩu').fill('TEST_ONLY');await page.getByRole('button',{name:'Đăng nhập',exact:true}).click();await expect(page.getByRole('alert')).toBeVisible()
+ await page.goto('/login');await page.getByLabel('Tên đăng nhập', { exact: true }).fill('TEST_ONLY');await page.getByLabel('Mật khẩu', { exact: true }).fill('TEST_ONLY');await page.getByRole('button',{name:'Đăng nhập',exact:true}).click();await expect(page.getByRole('alert')).toBeVisible()
  if(!before)await expect(page.getByRole('alert')).toContainText('Tên đăng nhập hoặc mật khẩu chưa đúng')
  await capture(page,'LOGIN-REFUSAL','/login','ANONYMOUS')
 })

@@ -7,6 +7,7 @@ import { RoleBasedRoute } from '@/features/auth/RoleBasedRoute'
 import { DashboardLayout } from '@/components/layout/DashboardLayout'
 import { RoleDashboard } from '@/components/common/RoleDashboard'
 import { roleConfig } from '@/constants/roles'
+import { IntelligenceUnavailable } from '@/features/intelligence/IntelligenceUnavailable'
 import { canCall } from '@/services/backend/operations'
 import { resources, reportPages } from '@/features/workspace/resources'
 import { ResourcePage, VersionPage, ReportPage, ImpactPage, TracePage, CompliancePage, SalesAnalyticsPage, AccountPage, PushPage, LearningPage, AssessmentPage, RecordPage, VideoPage, ImportResultPage, LearningPathPage, InboxPage, EnrollmentReviewPage } from '@/components/common/WorkspacePages'
@@ -34,6 +35,8 @@ export const router = createBrowserRouter([{ errorElement: <RouteError />, child
     ...(canCall('Reports.Compliance', role) ? [{ path: 'compliance', element: <CompliancePage /> }] : []),
     ...(canCall('LearningPath.Mine', role) || canCall('LearningPath.Get', role) ? [{ path: 'learning-path', element: <LearningPathPage /> }] : []),
     ...(canCall('Courses.Approve', role) ? [{ path: 'courses/pending', element: <ResourcePage key="courses-pending" resource="courses" initialFilters={{ state: 'PENDING_APPROVAL' }} /> }] : canCall('Courses.List',role)?[{path:'courses/pending',element:<Navigate to={roleConfig[role].prefix+'/dashboard'} replace/>}]:[]),
+    ...(['ADMIN','RD_MANAGER','BRANCH_MANAGER'].includes(role) ? [{ path: 'finance-ai', element: <IntelligenceUnavailable kind="finance" /> }] : []),
+    ...(['ADMIN','RD_SPECIALIST','RD_MANAGER','TRAINER'].includes(role) ? [{ path: 'sensory-lab', element: <IntelligenceUnavailable kind="sensory" /> }] : []),
     { path: 'notifications', element: <InboxPage /> },
     { path: 'account', element: <AccountPage /> }, { path: 'push', element: <PushPage /> },
   ] }] })) },

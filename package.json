@@ -16,7 +16,8 @@
     "verify:auth": "node scripts/verify-integration.mjs auth",
     "verify:business": "node scripts/verify-integration.mjs business",
     "contracts:generate": "node scripts/generate-backend-contracts.mjs",
-    "test": "node scripts/verify-integration.mjs all && node scripts/verify-authoring.mjs && node scripts/verify-session.mjs"
+    "test": "node scripts/verify-integration.mjs all && node scripts/verify-authoring.mjs && node scripts/verify-session.mjs",
+    "verify:training": "node scripts/verify-training-flow.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",

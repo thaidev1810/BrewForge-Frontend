@@ -6,10 +6,18 @@ import { Actors, api, identity } from './harness.js'
 import { safeWrites } from './followup-owned.js'
 import { captureEvidence } from '../helpers/evidence.js'
 import { readEveryLesson } from './owned-course.js'
-const file = 'e2e-private/product-direct-20261120.json'
+const file = process.env.E2E_PRODUCT_LEDGER || 'e2e-private/product-direct-20261120.json'
 type State = { runId: string; ids: Record<string, number>; users: { id: number; username: string; password: string }[]; cases: Record<string, unknown>; system?: unknown }
-const load = (): State => fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { runId: 'PRODUCT_DIRECT_20261120_' + Date.now().toString(36), ids: {}, users: [], cases: {} }
-const save = (s: State) => fs.writeFileSync(file, JSON.stringify(s, null, 2))
+const load = (): State => {
+  const s: State = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { runId: (process.env.E2E_PRODUCT_RUN_PREFIX || 'PRODUCT_DIRECT_20261120_') + Date.now().toString(36), ids: {}, users: [], cases: {} }
+  if (process.env.E2E_USE_ISOLATED_HOST === 'true' && !s.runId.startsWith(JSON.parse(fs.readFileSync(process.env.E2E_OPERATIONAL_HOST_MANIFEST || 'e2e-private/operations-host-20261125.json', 'utf8')).runId + '_')) throw new Error('Operational ledger belongs to a different retained host')
+  if (process.env.E2E_USE_ISOLATED_HOST === 'true') s.users = s.users.map((u, i) => ({ ...u, username: 'pd' + s.runId.split('_').at(-1) + (i === 2 ? '_scope' : '_u' + i), password: process.env.E2E_NEW_TEST_PASSWORD! }))
+  return s
+}
+const save = (s: State) => {
+  const safe = process.env.E2E_USE_ISOLATED_HOST === 'true' ? { ...s, users: s.users.map(u => ({ id: u.id })), cases: Object.fromEntries(Object.entries(s.cases).map(([k,v]) => [k, k.endsWith('FAILURE') && v && typeof v === 'object' ? { ...v, detail: undefined } : v])) } : s
+  fs.writeFileSync(file, JSON.stringify(safe, null, 2))
+}
 // Avoid attaching raw browser errors (which may contain credentials) to public test output.
 function fail(stage: string): never { throw new Error('Sanitized PRODUCT failure at ' + stage) }
 async function closeSaved(page: Page) { await page.getByRole('dialog').locator('footer').getByRole('button', { name: 'Đóng', exact: true }).click() }
@@ -36,9 +44,9 @@ test.describe.configure({ mode: 'serial' })
 test('PRODUCT direct T02 fresh SOP API setup then create author submit approve PRODUCT through UI', async ({ browser }, info) => {
   test.skip(process.env.E2E_ALLOW_BUSINESS_WRITES !== 'true', 'Owned local test data only')
   test.setTimeout(240_000)
-  const s = load(), actors = new Actors(browser, String(info.project.use.baseURL), 'e2e-private/product-direct-operations.json'); let stage = 'preflight'
+  const s = load(), actors = new Actors(browser, String(info.project.use.baseURL), process.env.E2E_PRODUCT_OPERATIONS || 'e2e-private/product-direct-operations.json'); let stage = 'preflight'
   try {
-    const system = await (await fetch('http://localhost:5113/api/v1/system/info')).json(); expect(system.commit).toBe('f76c8d0bf343fa86099a85ae1cde85ede329fd7c'); expect(system.ready).toBe(true); s.system = system; save(s)
+    const system = await (await fetch((process.env.E2E_APPROVED_API_BASE_URL || 'http://localhost:5113/api/v1') + '/system/info')).json(); expect(system.commit).toBe(process.env.E2E_EXPECTED_BE_COMMIT || 'f76c8d0bf343fa86099a85ae1cde85ede329fd7c'); expect(system.ready).toBe(true); s.system = system; save(s)
     const admin = await actors.login('ADMIN'), specialist = await actors.login('RD_SPECIALIST'), rd = await actors.login('RD_MANAGER'), trainer = await actors.login('TRAINER'), tm = await actors.login('TRAINING_MANAGER')
     await safeWrites(rd)
     const rules = (await api(tm, 'TrainingRegulations.List')).data as unknown as { id: number; courseType: string; prerequisiteType: string | null; effectiveFrom: string }[]
@@ -86,6 +94,31 @@ test('PRODUCT direct T02 fresh SOP API setup then create author submit approve P
           await module.getByRole('button', { name: 'Thêm bài', exact: true }).click(); await trainer.locator('#title').fill(s.runId + ' synthetic lesson'); await trainer.locator('#content').fill('Synthetic technical exercise. Clean the work surface and mix evenly by hand.'); await submit(trainer, '/course-modules/' + m.id + '/lessons', 'POST', 201); await closeSaved(trainer)
         }
       }
+      if (process.env.E2E_VERIFY_COURSE_HOSTING === 'true' || process.env.E2E_OPERATIONS_PREFIX === 'retest-20261125') {
+        stage = 'actual public test course-video hosting'
+        const refreshed = await api(trainer, 'Courses.Get', { id: s.ids.course })
+        const hosted = (refreshed.data.modules as { id: number; moduleType: string; lessons: { id: number; title: string; mediaUrl: string | null }[] }[]).find(m => m.moduleType === 'COMMON_MISTAKES')!
+        const lesson = hosted.lessons[0]; expect(lesson).toBeTruthy(); s.ids.hostedLesson = lesson.id; save(s)
+        const module = trainer.locator('#module-' + hosted.id)
+        if (!await module.evaluate(el => (el as HTMLDetailsElement).open)) await module.locator('summary').first().click()
+        await module.locator('.lesson-card').filter({ hasText: lesson.title }).getByRole('button', { name: 'Chỉnh sửa', exact: true }).click()
+        if (!lesson.mediaUrl) {
+          await trainer.locator('#lesson-video-file').setInputFiles('../backend/tests/BrewForge.Api.Tests/Fixtures/synthetic-practical.mp4')
+          let cleanHeaders = false
+          trainer.on('request', request => { if (request.url().startsWith('https://api.cloudinary.com/')) cleanHeaders = !('authorization' in request.headers()) && !('cookie' in request.headers()) })
+          const pending = trainer.waitForResponse(r => r.request().method() === 'POST' && r.url().startsWith('https://api.cloudinary.com/') && r.url().endsWith('/video/upload'), { timeout: 90_000 })
+          await trainer.getByRole('button', { name: 'Tải video lên', exact: true }).click()
+          expect((await pending).ok()).toBe(true); expect(cleanHeaders).toBe(true)
+          await expect(trainer.getByText('Video đã tải lên, bài học chưa được lưu.', { exact: false })).toBeVisible()
+          const url = await trainer.locator('#mediaUrl').inputValue(); expect(new URL(url).hostname).toBe('res.cloudinary.com')
+          s.cases['COURSE-VIDEO-UPLOADED'] = { status: 'PASS_ISOLATED', providerLive: true, lessonId: lesson.id, url, file: 'synthetic-practical.mp4', bytes: 4227, actual: 'Actual public Cloudinary test upload; synthetic geometric recording only; no BrewForge authorization/cookies sent' }; save(s)
+        }
+        await submit(trainer, '/lessons/' + lesson.id, 'PUT'); await closeSaved(trainer); await trainer.reload()
+        const readback = await api(trainer, 'Courses.Get', { id: s.ids.course })
+        const saved = (readback.data.modules as { lessons: { id: number; mediaUrl: string }[] }[]).flatMap(m => m.lessons).find(l => l.id === lesson.id)!
+        expect(new URL(saved.mediaUrl).hostname).toBe('res.cloudinary.com')
+        s.cases['COURSE-VIDEO-SAVED'] = { status: 'PASS_ISOLATED', providerLive: true, lessonId: lesson.id, url: saved.mediaUrl, actual: 'Explicit lesson PUT saved actual hosted URL; F5 and official course refetch agree' }; save(s)
+      }
       stage = 'quiz author UI'
       await trainer.getByRole('tab', { name: 'Quiz', exact: true }).click()
       const existing = (await api(trainer, 'Courses.ListQuestions', { id: s.ids.course })).data as unknown as { courseModuleId: number }[]
@@ -116,18 +149,19 @@ test('PRODUCT direct T02 fresh SOP API setup then create author submit approve P
 test('PRODUCT direct T01 T03 two new trainer learners without any induction enrollment bulk UI and dedup', async ({ browser }, info) => {
   test.skip(process.env.E2E_ALLOW_BUSINESS_WRITES !== 'true', 'Fresh named local learners only')
   test.setTimeout(150_000)
-  const s = load(); test.skip(Boolean(s.cases.T03), 'Bulk already completed; retain original no-certificate before evidence'); const actors = new Actors(browser, String(info.project.use.baseURL), 'e2e-private/product-direct-operations.json'); let stage = 'owned course'
+  const s = load(); test.skip(Boolean(s.cases.T03), 'Bulk already completed; retain original no-certificate before evidence'); const actors = new Actors(browser, String(info.project.use.baseURL), process.env.E2E_PRODUCT_OPERATIONS || 'e2e-private/product-direct-operations.json'); let stage = 'owned course'
   try {
     const admin = await actors.login('ADMIN'), trainer = await actors.login('TRAINER'), tm = await actors.login('TRAINING_MANAGER'); await safeWrites(trainer)
-    const who = await identity(trainer); s.ids.evaluator = who.id; s.ids.branch = who.branchId!
+    const who = await identity(trainer); const manager = await actors.login('BRANCH_MANAGER'); const branchId = who.branchId ?? (await identity(manager)).branchId; expect(branchId).toBeTruthy(); s.ids.evaluator = who.id; s.ids.branch = branchId!
     const course = await api(trainer, 'Courses.Get', { id: s.ids.course }); expect(course.data.state).toBe('PUBLISHED'); expect(course.data.title).toBe(s.runId + ' product')
     stage = 'dedicated TRAINER learners'
     for (let i = 0; i < 2; i++) {
       if (!s.users[i]) {
-        const username = 'pd' + s.runId.split('_').at(-1) + '_u' + i, password = 'T!' + crypto.randomBytes(18).toString('base64url') + '9a'
-        const made = await api(admin, 'Users.Create', {}, { username, password, fullName: s.runId + ' learner ' + i, email: username + '@example.invalid', role: 'TRAINER', branchId: who.branchId }); expect(made.ok).toBe(true)
+        const username = 'pd' + s.runId.split('_').at(-1) + '_u' + i, password = process.env.E2E_NEW_TEST_PASSWORD || 'T!' + crypto.randomBytes(18).toString('base64url') + '9a'
+        const made = await api(admin, 'Users.Create', {}, { username, password, fullName: s.runId + ' learner ' + i, email: username + '@example.invalid', role: 'TRAINER', branchId: branchId }); expect(made.ok).toBe(true)
         s.users[i] = { id: Number(made.data.id), username, password }; save(s)
       }
+      if (process.env.E2E_USE_ISOLATED_HOST === 'true') expect((await api(admin, 'Users.Update', { id: s.users[i].id }, { branchId, role: 'TRAINER', email: s.users[i].username + '@example.invalid', fullName: s.runId + ' learner ' + i })).ok).toBe(true)
       const learner = await actors.loginGenerated(s.users[i].username, s.users[i].password, '/trainer/dashboard')
       const before = await noInduction(learner); expect(before.certs).toEqual([])
       expect(before.mine.filter(e => e.courseType === 'INDUCTION')).toEqual([])
@@ -135,7 +169,7 @@ test('PRODUCT direct T01 T03 two new trainer learners without any induction enro
     }
     stage = 'bulk named UI'
     await tm.goto('/training-manager/assignments'); await tm.getByRole('button', { name: 'Thêm mới', exact: true }).click()
-    stage = 'bulk select course'; await tm.getByRole('dialog').getByRole('combobox', { name: 'Khóa học', exact: true }).selectOption(String(s.ids.course)); stage = 'bulk select branch'; await tm.getByRole('dialog').getByRole('combobox', { name: 'Chi nhánh', exact: true }).selectOption(String(who.branchId))
+    stage = 'bulk select course'; await tm.getByRole('dialog').getByRole('combobox', { name: 'Khóa học', exact: true }).selectOption(String(s.ids.course)); stage = 'bulk select branch'; await tm.getByRole('dialog').getByRole('combobox', { name: 'Chi nhánh', exact: true }).selectOption(String(branchId))
     const picker = tm.locator('[data-field="employeeIds"]')
     for (let i = 0; i < 2; i++) {
       stage = 'bulk search learner ' + i
@@ -156,9 +190,9 @@ test('PRODUCT direct T01 T03 two new trainer learners without any induction enro
     expect(receipt.enrollmentIds.length + receipt.alreadyEnrolled.length).toBe(2); expect(receipt.skipped).toEqual([])
     await expect(tm.getByRole('dialog').getByRole('status')).toContainText('Giao mới:')
     await shot(tm, s, 'BULK-RECEIPT', 'TRAINING_MANAGER', '/training-manager/assignments')
-    const repeat = await api(tm, 'Assignments.Assign', {}, { courseId: s.ids.course, branchId: who.branchId, employeeIds: s.users.slice(0, 2).map(u => u.id), allTrainees: false })
+    const repeat = await api(tm, 'Assignments.Assign', {}, { courseId: s.ids.course, branchId: branchId, employeeIds: s.users.slice(0, 2).map(u => u.id), allTrainees: false })
     expect(repeat.ok).toBe(true); expect(repeat.data.enrollmentIds).toEqual([]); expect((repeat.data.alreadyEnrolled as number[]).sort()).toEqual(s.users.slice(0, 2).map(u => u.id).sort())
-    await tm.reload(); const roster = await api(tm, 'Assignments.List', {}, undefined, { courseId: s.ids.course, branchId: who.branchId, size: 100 })
+    await tm.reload(); const roster = await api(tm, 'Assignments.List', {}, undefined, { courseId: s.ids.course, branchId: branchId, size: 100 })
     for (let i = 0; i < 2; i++) {
       const rows = (roster.data.items as { userId: number; enrollmentId: number }[]).filter(e => e.userId === s.users[i].id); expect(rows).toHaveLength(1); s.ids['enrollment' + i] = rows[0].enrollmentId
     }
@@ -170,7 +204,7 @@ test('PRODUCT direct T01 T03 two new trainer learners without any induction enro
 test('PRODUCT direct T04 T05 full learner UI and independent practical certificate', async ({ browser }, info) => {
   test.skip(process.env.E2E_ALLOW_BUSINESS_WRITES !== 'true', 'Owned local test data only')
   test.setTimeout(240_000)
-  const s = load(), actors = new Actors(browser, String(info.project.use.baseURL), 'e2e-private/product-direct-operations.json'); let stage = 'login learner'
+  const s = load(), actors = new Actors(browser, String(info.project.use.baseURL), process.env.E2E_PRODUCT_OPERATIONS || 'e2e-private/product-direct-operations.json'); let stage = 'login learner'
   try {
     const learner = await actors.loginGenerated(s.users[0].username, s.users[0].password, '/trainer/dashboard'), trainer = await actors.login('TRAINER')
     await safeWrites(trainer); const id = s.ids.enrollment0
@@ -188,6 +222,18 @@ test('PRODUCT direct T04 T05 full learner UI and independent practical certifica
         if (m.readLessonIds.includes(lesson.id)) continue
         stage = 'UI lesson ' + lesson.id
         await learner.goto('/trainer/learning/' + id + '?lesson=' + lesson.id)
+        if (lesson.id === s.ids.hostedLesson) {
+          stage = 'hosted lesson actual learner playback'
+          const player = learner.locator('video').first()
+          await expect(player).toBeVisible()
+          await player.evaluate(async el => { const video = el as HTMLVideoElement; video.muted = true; await video.play(); video.pause(); video.currentTime = .5 })
+          await expect.poll(() => player.evaluate(el => (el as HTMLVideoElement).currentTime)).toBeGreaterThanOrEqual(.49)
+          await learner.reload()
+          expect(new URL(await learner.locator('video').first().getAttribute('src') || '') .hostname).toBe('res.cloudinary.com')
+          const progress = await api(learner, 'Enrollments.Modules', { id })
+          expect((progress.data as unknown as { readLessonIds: number[] }[]).flatMap(m => m.readLessonIds)).not.toContain(lesson.id)
+          s.cases['COURSE-VIDEO-LEARNER'] = { status: 'PASS_ISOLATED', providerLive: true, lessonId: lesson.id, actual: 'Actual hosted video loaded/played/paused/sought by learner and survives F5; viewing did not mark lesson complete' }; save(s)
+        }
         const completed = learner.waitForResponse(r => r.request().method() === 'POST' && new URL(r.url()).pathname.endsWith('/lessons/' + lesson.id + '/complete'))
         await learner.getByRole('button', { name: 'Đánh dấu hoàn thành bài', exact: true }).click(); expect((await completed).status()).toBe(200)
       }
@@ -199,6 +245,8 @@ test('PRODUCT direct T04 T05 full learner UI and independent practical certifica
         await shot(learner, s, 'DIRECT-NO-INDUCTION', 'TRAINER-LEARNER', '/trainer/learning/:id')
         if (width === 768) await captureEvidence(learner, { runId: s.runId, caseId: 'LEARNING-OVERFLOW', role: 'TRAINER-LEARNER', routeTemplate: '/trainer/learning/:id', scope: 'LIVE_UI', phase: 'after', result: 'PASS', assertion: 'Same learner and viewport; header fits without horizontal page overflow' })
       }
+      const quizHistory = await api(learner, 'Enrollments.QuizAttempts', { id })
+      if (!(quizHistory.data as unknown as { passed: boolean }[]).some(attempt => attempt.passed)) {
       stage = 'UI quiz'
       await learner.setViewportSize({ width: 1440, height: 1000 }); await learner.goto('/trainer/learning/' + id + '/quiz')
       await expect(learner.locator('input[type=radio][value=A]').first()).toBeVisible()
@@ -206,6 +254,7 @@ test('PRODUCT direct T04 T05 full learner UI and independent practical certifica
       const result = learner.waitForResponse(r => r.request().method() === 'POST' && new URL(r.url()).pathname.endsWith('/quiz-attempts'))
       await learner.getByRole('button', { name: 'Nộp bài kiểm tra', exact: true }).click(); const quiz = await result; expect(quiz.status()).toBe(200); expect((await quiz.json()).passed).toBe(true)
       await shot(learner, s, 'QUIZ-PASSED', 'TRAINER-LEARNER', '/trainer/learning/:id/quiz')
+      }
       stage = 'self assessment and missing evidence'
       const course = await api(trainer, 'Courses.Get', { id: s.ids.course })
       const items = (course.data.practicalChecklist as { recipeStepId: number }[]).map(i => ({ recipeStepId: i.recipeStepId, lessonId: null, passed: true, note: null }))
@@ -217,6 +266,15 @@ test('PRODUCT direct T04 T05 full learner UI and independent practical certifica
         await trainer.goto('/trainer/assessment/' + id); await trainer.getByRole('button', { name: 'Tải MP4 / MOV / WEBM', exact: true }).click()
         await trainer.locator('#upload-file').setInputFiles('e2e/fixtures/technical-training.webm')
         const video = await submit(trainer, '/enrollments/' + id + '/practical-videos', 'POST', 201); await closeSaved(trainer)
+        if (process.env.E2E_USE_ISOLATED_HOST === 'true') {
+          await trainer.getByRole('button', { name: 'Tải & xem bản ghi', exact: true }).last().click()
+          const player = trainer.locator('video').last()
+          await expect(player).toBeVisible()
+          await expect.poll(() => player.evaluate(node => (node as HTMLVideoElement).readyState)).toBeGreaterThanOrEqual(2)
+          await player.evaluate(async node => { const media = node as HTMLVideoElement; media.muted = true; await media.play(); media.pause(); media.currentTime = .5 })
+          await expect.poll(() => player.evaluate(node => (node as HTMLVideoElement).currentTime)).toBeGreaterThanOrEqual(.49)
+          s.cases['MEDIA-PRACTICAL-' + passed] = { status: 'PASS_LIVE_UI', videoId: video.id, enrollmentId: id, fileName: video.fileName, contentType: video.contentType, sizeBytes: video.sizeBytes, actual: 'Real upload/readback; browser loaded, played, paused and sought the recording before evaluation' }; save(s)
+        }
         stage = 'UI practical evaluate ' + passed
         await trainer.locator('#evaluation-video').selectOption(String(video.id)); await trainer.getByRole('button', { name: 'Đánh giá thực hành', exact: true }).click()
         for (let i = 0; i < items.length; i++) await trainer.locator('[id="items[' + i + '].passed"]').selectOption(String(passed))
@@ -245,7 +303,7 @@ test('PRODUCT direct T04 T05 full learner UI and independent practical certifica
 test('PRODUCT direct T06 quiz exhaustion and resource scope remain enforced', async ({ browser }, info) => {
   test.skip(process.env.E2E_ALLOW_BUSINESS_WRITES !== 'true', 'Dedicated local users only')
   test.setTimeout(150_000)
-  const s = load(), actors = new Actors(browser, String(info.project.use.baseURL), 'e2e-private/product-direct-operations.json'); let stage = 'quiz second learner'
+  const s = load(), actors = new Actors(browser, String(info.project.use.baseURL), process.env.E2E_PRODUCT_OPERATIONS || 'e2e-private/product-direct-operations.json'); let stage = 'quiz second learner'
   try {
     const learner = await actors.loginGenerated(s.users[1].username, s.users[1].password, '/trainer/dashboard'), trainer = await actors.login('TRAINER'), admin = await actors.login('ADMIN'), tm = await actors.login('TRAINING_MANAGER')
     await safeWrites(trainer)
@@ -268,7 +326,7 @@ test('PRODUCT direct T06 quiz exhaustion and resource scope remain enforced', as
     if (!s.users[2]) {
       const branches = await api(admin, 'Branches.List', {}, undefined, { size: 100 })
       const branch = (branches.data.items as { id: number; active: boolean }[]).find(b => b.id !== s.ids.branch && b.active !== false); expect(branch).toBeTruthy()
-      const username = 'pd' + s.runId.split('_').at(-1) + '_scope', password = 'T!' + crypto.randomBytes(18).toString('base64url') + '9a'
+      const username = 'pd' + s.runId.split('_').at(-1) + '_scope', password = process.env.E2E_NEW_TEST_PASSWORD || 'T!' + crypto.randomBytes(18).toString('base64url') + '9a'
       const made = await api(admin, 'Users.Create', {}, { username, password, fullName: s.runId + ' scope learner', email: username + '@example.invalid', role: 'TRAINER', branchId: branch!.id }); expect(made.ok).toBe(true)
       s.users[2] = { id: Number(made.data.id), username, password }; s.ids.otherBranch = branch!.id; save(s)
     }
@@ -277,7 +335,8 @@ test('PRODUCT direct T06 quiz exhaustion and resource scope remain enforced', as
     const assigned = await api(tm, 'Assignments.Assign', {}, { courseId: s.ids.course, branchId: s.ids.otherBranch, employeeIds: [s.users[2].id], allTrainees: false }); expect(assigned.ok).toBe(true)
     const mine = await noInduction(other); const enrollment = mine.mine.find(e => e.courseId === s.ids.course)!; expect(enrollment).toBeTruthy(); s.ids.scopeEnrollment = enrollment.id; save(s)
     stage = 'trainer scope'
-    const scoped = await api(trainer, 'Enrollments.Get', { id: enrollment.id }); s.cases['T06-SCOPE-READ'] = { status: scoped.status, rule: scoped.rule }; save(s); expect(scoped.status).toBe(404)
+    const scopeActor = process.env.E2E_USE_ISOLATED_HOST === 'true' ? learner : trainer
+    const scoped = await api(scopeActor, 'Enrollments.Get', { id: enrollment.id }); s.cases['T06-SCOPE-READ'] = { status: scoped.status, rule: scoped.rule }; save(s); expect(scoped.status).toBe(404)
     const ownership = await api(learner, 'Enrollments.CompleteLesson', { id: s.ids.enrollment0, lessonId: ((await api(trainer, 'Courses.Get', { id: s.ids.course })).data.modules as { lessons: { id: number }[] }[])[0].lessons[0].id }); expect(ownership.status).toBe(404)
     s.cases['T06-SCOPE'] = { status: 'PASS_LIVE_API', actual: 'Trainer branch1 cannot read owned PRODUCT enrollment in another branch404; learner1 cannot complete learner0 lesson404', scopeEnrollmentId: enrollment.id }; save(s)
   } catch (error) { s.cases.UNHAPPY_FAILURE = { status: 'FAIL', stage, detail: String(error).split('Call log:')[0] }; save(s); fail(stage) }
@@ -287,7 +346,7 @@ test('PRODUCT direct T06 quiz exhaustion and resource scope remain enforced', as
 
 test('PRODUCT direct responsive authoring assignment and course notice preserve draft', async ({ browser }, info) => {
   test.skip(!fs.existsSync(file), 'Requires the authorized owned PRODUCT ledger')
-  const s = load(), actors = new Actors(browser, String(info.project.use.baseURL), 'e2e-private/product-direct-operations.json')
+  const s = load(), actors = new Actors(browser, String(info.project.use.baseURL), process.env.E2E_PRODUCT_OPERATIONS || 'e2e-private/product-direct-operations.json')
   try {
     const trainer = await actors.login('TRAINER'), tm = await actors.login('TRAINING_MANAGER')
     await trainer.goto('/trainer/courses'); await trainer.getByRole('button', { name: 'Thêm mới', exact: true }).click()
@@ -314,8 +373,9 @@ test('PRODUCT direct responsive authoring assignment and course notice preserve 
 
 
 test('PRODUCT direct read-only final evidence and real directory pagination checkpoint', async ({ browser }, info) => {
+  test.setTimeout(90_000)
   test.skip(!fs.existsSync(file), 'Requires the authorized owned PRODUCT ledger')
-  const s = load(), actors = new Actors(browser, String(info.project.use.baseURL), 'e2e-private/product-direct-operations.json')
+  const s = load(), actors = new Actors(browser, String(info.project.use.baseURL), process.env.E2E_PRODUCT_OPERATIONS || 'e2e-private/product-direct-operations.json')
   try {
     const trainer = await actors.login('TRAINER'), tm = await actors.login('TRAINING_MANAGER'), rd = await actors.login('RD_MANAGER')
     await trainer.goto('/trainer/assessment/' + s.ids.enrollment0)

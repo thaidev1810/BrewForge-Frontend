@@ -1,6 +1,6 @@
 /* Operational records: composition, not decorative cards. */
-.workspace-shell { --ledger-ink:#322820;--ledger-rule:#d8cabc;--ledger-tea:#45614b;line-height:1.6 }
-.workspace-shell .eyebrow { color:#805a3e;font-size:.7rem;letter-spacing:.13em }
+.workspace-shell { --ledger-ink:var(--foreground);--ledger-rule:var(--border);--ledger-tea:var(--mint);line-height:1.6 }
+.workspace-shell .eyebrow { color:var(--latte);font-size:.7rem;letter-spacing:.13em }
 .page-heading { display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;border-bottom:1px solid var(--ledger-rule,var(--border));padding-bottom:24px;margin-bottom:28px }
 .page-heading h1 { font-size:clamp(1.6rem,2.5vw,2.15rem);font-weight:650;line-height:1.25;letter-spacing:-.035em;margin:8px 0 12px;max-width:30ch;overflow-wrap:anywhere }
 .page-purpose { max-width:66ch;color:var(--muted-foreground);font-size:.95rem }
@@ -36,8 +36,6 @@
 .import-issues li { padding:20px 0;border-top:1px solid var(--border) }
 .import-issues p { max-width:65ch }
 .workspace-shell .detail-grid>div { border-bottom:1px solid var(--border);padding-bottom:16px }
-.status-text { display:inline-flex;align-items:center;gap:7px;font-weight:550;line-height:1.5 }
-.status-text::before { content:'';width:5px;height:5px;background:currentColor;border-radius:50%;flex-shrink:0 }
 @media(max-width:900px) { .desk-actions { grid-template-columns:1fr }.desk-actions>a+a { border-left:0;border-top:1px solid var(--ledger-rule) }.work-agenda--trainee .desk-actions { grid-template-columns:1fr }.work-agenda--trainee .desk-actions>a:first-child { border-right:0;grid-row:auto }.desk-queue { padding:20px } }
 @media(max-width:540px) { .queue-entry { flex-wrap:wrap;gap:12px }.queue-entry>.text-link { margin-left:30px }.audit-ledger { grid-template-columns:1fr;gap:16px }.audit-ledger>div { display:flex;justify-content:space-between;gap:16px;align-items:baseline }.audit-ledger dd { margin:0;font-size:1.65rem }.page-action { padding-top:0 }.desk-actions>a { padding:20px 8px } }
 .assignment-receipt h3,.appointment-record h3 { font-size:1.35rem;font-weight:650;line-height:1.4;overflow-wrap:anywhere }

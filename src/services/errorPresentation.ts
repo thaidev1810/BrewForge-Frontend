@@ -31,6 +31,13 @@ export function errorMessage(e: ServerError, operation?: Operation): string {
   return 'Chưa thể thực hiện yêu cầu. Kiểm tra thông tin đã chọn hoặc liên hệ người quản lý kèm mã hỗ trợ nếu có.'
 }
 export function issueMessage(issue: string, field?: string): string {
+  const mediaIssues: Record<string, string> = {
+    'must contain a complete, decodable image': 'Ảnh bị thiếu dữ liệu hoặc không đọc được. Chọn một ảnh hợp lệ.',
+    'decoded image exceeds pixel or frame limits': 'Ảnh có kích thước hoặc số khung hình quá lớn. Hãy chọn ảnh nhỏ hơn.',
+    'must contain a complete video container': 'Video bị thiếu dữ liệu hoặc không có nội dung hình ảnh hợp lệ. Chọn bản ghi đầy đủ.',
+    'content does not match the named video container': 'Nội dung video không khớp đuôi tệp. Chọn bản ghi đúng định dạng.',
+  }
+  if (mediaIssues[issue]) return mediaIssues[issue]
   const prerequisite = issue.match(/^user (\d+) has not passed a (INDUCTION|PRODUCT|EQUIPMENT|RECERTIFICATION) course$/)
   if (prerequisite) {
     const group: Record<string, string> = { INDUCTION: 'Hội nhập', PRODUCT: 'Sản phẩm', EQUIPMENT: 'Thiết bị', RECERTIFICATION: 'Chứng nhận lại' }

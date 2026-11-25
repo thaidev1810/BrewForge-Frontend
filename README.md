@@ -1,5 +1,15 @@
 # BrewForge frontend
 
+## Merge UI + nghiệp vụ — 25/11/2026
+
+Hướng dẫn hiện hành: [báo cáo resolve merge](docs/merge-review-20261125.md). Nhánh `feat/complete` giữ một router, auth/sessionStorage và API registry 193 operations; thiết kế espresso, assets, login và landing được tích hợp từ `full-flow-ai-phela`. Các ghi chú theo ngày bên dưới là lịch sử.
+
+Không bật mock auth hoặc mock services trong ứng dụng. PRODUCT học trực tiếp, không yêu cầu INDUCTION; RD_MANAGER duyệt PRODUCT gắn SOP theo quyền server. AI nháp/sửa công thức dùng backend thật; tài chính/cảm quan hiện báo chưa khả dụng vì BE local không có `/intelligence/*`. Các trang thử nghiệm song song từ nhánh UI được giữ để tham khảo, không được router production sử dụng.
+
+Checks: `npm run typecheck`, `npm run lint`, `npm test`, `npm run verify:training`, `node scripts/verify-merge-delta.mjs`, `npx tsc --noEmit -p e2e/tsconfig.json`, `npm run build`. `verify:training` đăng ký adapter fixture riêng, không kiểm chứng nghiệp vụ live.
+
+Browser review dùng `playwright.merge-review.config.ts` với `E2E_ASSERTIONS_ONLY=true`; khởi động FE riêng, không khởi động BE. Live local dùng `http://localhost:5173` vì origin thử nghiệm khác bị CORS chặn. Không tạo screenshot/trace/HAR hoặc xuất session. Giữ merge chưa commit để review.
+
 ### Đồng bộ BE 52be9a7 (22/10/2026)
 
 Contract hiện có 188 endpoint. Không đổi npm commands hoặc biến môi trường; giữ .env hiện tại. Form người dùng lấy role catalogue từ GET /api/v1/roles. Token vẫn theo sessionStorage từng tab. Nếu mất response refresh, giữ pair nhưng đánh dấu không chắc đã rotate, yêu cầu xóa phiên/đăng nhập lại thay vì gửi lại token single-use. POS retry trong cùng dialog giữ file/key; đóng hoặc reload không khôi phục pending upload. Cần người vận hành áp dụng migrations014–016 trên môi trường test phù hợp; FE không tự migrate. Xem ../docs/current-work.md và ../docs/integration-gaps.md để phân biệt READY_STATIC với runtime chưa xác minh.
