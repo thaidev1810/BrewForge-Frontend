@@ -1,3 +1,4 @@
+import { LessonMediaGallery, LessonMediaManager } from '@/components/common/LessonMedia'
 import { InlineOrDrawer } from '@/components/common/Drawer'
 import { useCallback, useEffect, useState } from 'react'
 import { CheckCircle2 } from 'lucide-react'
@@ -408,6 +409,8 @@ export function TrainerCoursesPage() {
                       )}
                       <LessonReferenceView moduleType={activeModule.moduleType} reference={lesson.reference} />
                       {lesson.mediaUrl && <p className="mt-1 text-xs text-blue-600 underline">{lesson.mediaUrl}</p>}
+                      <LessonMediaGallery media={lesson.media} compact />
+                      <LessonMediaManager lessonId={lesson.id} media={lesson.media} onChange={() => void loadDetail(selectedDetail.id)} />
                     </div>
                   ))}
                   {activeModule.lessons.length === 0 && (

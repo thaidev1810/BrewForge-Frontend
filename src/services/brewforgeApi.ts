@@ -3,6 +3,8 @@ import type { MeProfile } from '@/features/auth/authTypes'
 import type {
   AiModelInfoDto,
   ModelServerStatusDto,
+  LessonMediaDto,
+  UploadedMediaDto,
   TrendOverviewDto,
   TrendDraftResultDto,
   ExamSessionDto,
@@ -310,6 +312,23 @@ export const brewforgeApi = {
       (await apiClient.get<LessonDto[]>(`/course-modules/${moduleId}/lessons`)).data,
     addLesson: async (moduleId: number, body: LessonRequest) =>
       (await apiClient.post<LessonDto>(`/course-modules/${moduleId}/lessons`, body)).data,
+    uploadLessonMedia: async (file: File, onProgress?: (percent: number) => void) => {
+      const form = new FormData()
+      form.append('file', file)
+      return (
+        await apiClient.post<UploadedMediaDto>('/courses/lessons/media', form, {
+          timeout: 120000,
+          onUploadProgress: (e) => onProgress?.(e.total ? Math.round((e.loaded / e.total) * 100) : 0),
+        })
+      ).data
+    },
+    attachLessonMedia: async (lessonId: number, body: { url: string; fileName?: string; caption?: string | null; sortOrder?: number }) =>
+      (await apiClient.post<LessonMediaDto>(`/lessons/${lessonId}/media`, body)).data,
+    editLessonMedia: async (mediaId: number, body: { caption?: string | null; sortOrder?: number }) =>
+      (await apiClient.put<LessonMediaDto>(`/lesson-media/${mediaId}`, body)).data,
+    detachLessonMedia: async (mediaId: number) => {
+      await apiClient.delete(`/lesson-media/${mediaId}`)
+    },
     updateLesson: async (lessonId: number, body: LessonRequest) =>
       (await apiClient.put<LessonDto>(`/lessons/${lessonId}`, body)).data,
     deleteLesson: async (lessonId: number) => {

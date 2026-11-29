@@ -58,7 +58,11 @@ const realAuthService: AuthService = {
   },
   async logout(refreshToken) {
     if (!refreshToken) return
-    await apiClient.post('/auth/logout', { refreshToken })
+    try {
+      await apiClient.post('/auth/logout', { refreshToken })
+    } catch {
+      // Signing out locally must always succeed; an expired session is already over on the server side.
+    }
   },
   async me() {
     const { data } = await apiClient.get<MeProfile>('/auth/me')

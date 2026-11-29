@@ -33,9 +33,37 @@ export const apiClient = axios.create({
   headers: { Accept: 'application/json' },
 })
 
-apiClient.interceptors.request.use((config) => {
+/** Seconds until a JWT expires, or null when the token cannot be read. */
+function secondsLeft(token: string): number | null {
+  try {
+    const part = token.split('.')[1]
+    if (!part) return null
+    const payload = JSON.parse(atob(part.replace(/-/g, '+').replace(/_/g, '/'))) as { exp?: number }
+    return typeof payload.exp === 'number' ? payload.exp - Date.now() / 1000 : null
+  } catch {
+    return null
+  }
+}
+
+function sharedRefresh(): Promise<string | null> {
+  if (!tryRefreshToken) return Promise.resolve(null)
+  refreshInFlight ??= tryRefreshToken().finally(() => {
+    refreshInFlight = null
+  })
+  return refreshInFlight
+}
+
+apiClient.interceptors.request.use(async (config) => {
   if (!config.baseURL) throw new ApiError('Set VITE_API_BASE_URL before using the backend API.')
-  const token = getAccessToken()
+  let token = getAccessToken()
+  const url = config.url ?? ''
+  // Refresh before sending when the access token is (nearly) expired, so the server never sees a stale
+  // token — this is what turned sign-out into a 401. Login and refresh themselves never wait on it.
+  const refreshable = !url.includes('/auth/login') && !url.includes('/auth/refresh')
+  if (token && refreshable) {
+    const left = secondsLeft(token)
+    if (left !== null && left < 15) token = (await sharedRefresh()) ?? token
+  }
   if (token) config.headers.set('Authorization', `Bearer ${token}`)
   return config
 })
@@ -63,10 +91,7 @@ apiClient.interceptors.response.use(
       const isAuthCall = url.includes('/auth/login') || url.includes('/auth/refresh') || url.includes('/auth/logout')
       if (!isAuthCall && !config._retried && tryRefreshToken) {
         config._retried = true
-        refreshInFlight ??= tryRefreshToken().finally(() => {
-          refreshInFlight = null
-        })
-        const refreshed = await refreshInFlight
+        const refreshed = await sharedRefresh()
         if (refreshed) {
           config.headers.set('Authorization', `Bearer ${refreshed}`)
           return apiClient.request(config)

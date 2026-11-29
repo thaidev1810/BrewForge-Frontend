@@ -1,3 +1,4 @@
+import { LessonMediaGallery } from '@/components/common/LessonMedia'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import {
@@ -930,6 +931,7 @@ export function TraineeLearningPage() {
                               Mở tài liệu / video minh họa <ArrowRight className="size-3.5" aria-hidden="true" />
                             </a>
                           )}
+                          <LessonMediaGallery media={lesson.media} />
                           <LessonReferenceView moduleType={activeModule.module.moduleType} reference={lesson.reference} />
                         </section>
                       )

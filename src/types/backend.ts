@@ -403,6 +403,30 @@ export interface LessonDto {
   mediaUrl: string | null
   generated: boolean
   reference: Record<string, unknown> | null
+  /** Images and PDFs attached to the lesson, in display order. */
+  media?: LessonMediaDto[]
+}
+
+export interface LessonMediaDto {
+  id: number
+  lessonId: number
+  url: string
+  fileName: string
+  contentType: string
+  kind: 'IMAGE' | 'DOCUMENT'
+  sizeBytes: number
+  caption: string | null
+  sourcePage: number | null
+  sortOrder: number
+}
+
+export interface UploadedMediaDto {
+  key: string
+  url: string
+  fileName: string
+  contentType: string
+  kind: 'IMAGE' | 'DOCUMENT'
+  sizeBytes: number
 }
 
 export interface CourseModuleDto {
