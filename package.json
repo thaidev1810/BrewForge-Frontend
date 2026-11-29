@@ -11,7 +11,8 @@
                     "typecheck":  "tsc -b --pretty false",
                     "verify:auth":  "node scripts/verify-auth.mjs",
                     "verify:business":  "node scripts/verify-business.mjs",
-                    "verify:training":  "node scripts/verify-training-flow.mjs"
+                    "verify:training":  "node scripts/verify-training-flow.mjs",
+                    "load-test":  "node scripts/load-test.mjs"
                 },
     "dependencies":  {
                          "@hookform/resolvers":  "^5.9.1",

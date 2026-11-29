@@ -1048,21 +1048,11 @@ export function QuizPage() {
   const action = useAction()
 
   const [quizData, setQuizData] = useState<LearnerQuizDto | null>(null)
-  const [answers, setAnswers] = useState<Record<number, string>>({})
-  const [current, setCurrent] = useState(0)
   const [attemptResult, setAttemptResult] = useState<QuizAttemptResultDto | null>(null)
   const [pastAttempts, setPastAttempts] = useState<QuizAttemptResultDto[]>([])
   const [loadError, setLoadError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
 
-  const loadQuiz = useCallback(async (id: number) => {
-    const [q, att] = await Promise.all([
-      brewforgeApi.enrollments.getQuiz(id),
-      brewforgeApi.enrollments.listQuizAttempts(id),
-    ])
-    setQuizData(q)
-    setPastAttempts(att)
-  }, [])
 
   useEffect(() => {
     if (!enrollmentId) return
@@ -1090,32 +1080,10 @@ export function QuizPage() {
   }, [enrollmentId])
 
   const questions = useMemo(() => quizData?.questions ?? [], [quizData])
-  const answered = questions.filter((q) => answers[q.id] != null).length
-  const question = questions[current]
-  const allAnswered = questions.length > 0 && answered === questions.length
-
-  const handleSubmitQuiz = () => {
-    if (!enrollmentId || !quizData) return
-    const formatted = Object.entries(answers).map(([qId, opt]) => ({
-      questionId: Number(qId),
-      selectedOption: opt,
-    }))
-
-    void action.run(
-      () => brewforgeApi.enrollments.attemptQuiz(Number(enrollmentId), formatted),
-      undefined,
-      (res) => {
-        setAttemptResult(res)
-        window.scrollTo({ top: 0, behavior: 'smooth' })
-        void loadQuiz(Number(enrollmentId))
-      },
-    )
-  }
 
   const retake = () => {
     setAttemptResult(null)
-    setAnswers({})
-    setCurrent(0)
+    navigate(`/trainee/exam/${enrollmentId}`)
   }
 
   const back = (
@@ -1175,76 +1143,20 @@ export function QuizPage() {
         </section>
       )}
 
-      {quizData && !attemptResult && question && (
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
-          <section className="quiz-stage p-6 md:p-10" aria-labelledby={`q-${question.id}-text`}>
-            <div className="mb-8">
-              <div className="mb-2 flex items-baseline justify-between text-sm">
-                <span className="font-medium tabular-nums">Câu hỏi {current + 1} <span className="text-muted-foreground">/ {questions.length}</span></span>
-                <span className="text-muted-foreground tabular-nums">Đã chọn {answered}/{questions.length}</span>
-              </div>
-              <ProgressBar value={((current + 1) / questions.length) * 100} label="Quiz position" />
-            </div>
-
-            <p className="kicker">{moduleLabel(question.moduleType)}</p>
-            <h2 id={`q-${question.id}-text`} className="quiz-q mt-3">{question.questionText}</h2>
-
-            <fieldset className="mt-8 space-y-3">
-              <legend className="sr-only">Chọn một đáp án đúng</legend>
-              {question.options.map((opt) => (
-                <label key={opt.key} className="opt">
-                  <input
-                    type="radio"
-                    name={`q-${question.id}`}
-                    value={opt.key}
-                    checked={answers[question.id] === opt.key}
-                    onChange={() => setAnswers({ ...answers, [question.id]: opt.key })}
-                  />
-                  <span className="opt-key" aria-hidden="true">{opt.key}</span>
-                  <span>{opt.text}</span>
-                </label>
-              ))}
-            </fieldset>
-
-            <div className="mt-10 flex items-center justify-between gap-3">
-              <Button variant="ghost" disabled={current === 0} onClick={() => setCurrent(current - 1)}>
-                <ArrowLeft aria-hidden="true" /> Câu trước
-              </Button>
-              {current < questions.length - 1 ? (
-                <Button onClick={() => setCurrent(current + 1)}>
-                  Câu tiếp <ArrowRight aria-hidden="true" />
-                </Button>
-              ) : (
-                <Button variant="accent" disabled={action.busy || !allAnswered} onClick={handleSubmitQuiz}>
-                  {action.busy ? 'Đang nộp bài…' : 'Nộp bài trắc nghiệm'}
-                </Button>
-              )}
-            </div>
-          </section>
-
-          <aside className="quiz-stage h-fit p-5 lg:sticky lg:top-24" aria-label="Question navigator">
-            <p className="text-sm font-semibold">Danh sách câu hỏi</p>
-            <p className="mt-0.5 text-[13px] text-muted-foreground">Đã trả lời {answered} / {questions.length}</p>
-            <div className="qnav mt-4">
-              {questions.map((q, i) => (
-                <button
-                  key={q.id}
-                  type="button"
-                  className={cn(answers[q.id] != null && 'is-answered')}
-                  aria-current={i === current}
-                  aria-label={`Question ${i + 1}${answers[q.id] != null ? ', answered' : ''}`}
-                  onClick={() => setCurrent(i)}
-                >
-                  {i + 1}
-                </button>
-              ))}
-            </div>
-            <Button className="mt-5 w-full" variant="accent" disabled={action.busy || !allAnswered} onClick={handleSubmitQuiz}>
-              Nộp bài trắc nghiệm
-            </Button>
-            {!allAnswered && <p className="mt-2 text-center text-[12.5px] text-muted-foreground">Hãy chọn đáp án cho tất cả các câu hỏi.</p>}
-          </aside>
-        </div>
+      {quizData && !attemptResult && (
+        <section className="exam-launch mb-8" aria-labelledby="exam-launch-title">
+          <div>
+            <p className="kicker">Phòng thi trực tiếp · chế độ khóa</p>
+            <h2 id="exam-launch-title" className="display-serif mt-2 text-[28px] font-semibold leading-tight">Bài thi lý thuyết làm trong phòng thi</h2>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+              {questions.length} câu · điểm đạt {quizData.passScore}% · còn {quizData.retakesLeft} lượt thi lại. Bài thi chạy toàn màn hình, đồng hồ do máy chủ giữ,
+              bài làm được lưu liên tục và người giám sát thấy bạn đang thi. Rời tab, thoát toàn màn hình hay sao chép đều bị ghi lại; 3 lần là bài thi dừng.
+            </p>
+          </div>
+          <Button size="default" variant="accent" onClick={() => navigate(`/trainee/exam/${enrollmentId}`)}>
+            Vào phòng thi <ArrowRight aria-hidden="true" />
+          </Button>
+        </section>
       )}
 
       {/* Essay & Scenario Section right inside QuizPage as well */}

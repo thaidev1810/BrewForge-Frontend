@@ -42,7 +42,8 @@ import { roleConfig } from '@/constants/roles'
 import type { Role } from '@/features/auth/authTypes'
 import { brewforgeApi } from '@/services/brewforgeApi'
 import { normalizeApiError } from '@/services/apiError'
-import { StatCard, type StatCardProps } from './StatCard'
+import { type StatCardProps } from './StatCard'
+import { CountUp, LiveClock, Marquee, RevealWords, Spotlight } from './dashboardMotion'
 import { StatusBadge } from './StatusBadge'
 import { TRACK_DEFINITIONS, classifyCourseTrack } from '@/features/trainee/trainingTracks'
 
@@ -590,56 +591,77 @@ export function RoleDashboard({ role }: { role: Role }) {
 
   return (
     <div className="space-y-8">
-      {/* Executive Editorial Hero Banner */}
-      <section className="dash-hero p-6 md:p-8">
-        <div className="relative z-10 flex flex-wrap items-start justify-between gap-6">
-          <div className="min-w-0 max-w-3xl">
+      {/* Editorial hero */}
+      <section className="dash-hero hero-x grain p-6 md:p-10">
+        <div className="hero-mesh" aria-hidden="true" />
+        <div className="relative z-10 grid gap-8 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-end">
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/30 bg-brand/15 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-brand">
                 <Coffee className="size-3.5" aria-hidden="true" />
                 {roleCopy.badge}
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-                <CalendarDays className="size-3.5" aria-hidden="true" />
-                {todayLabel}
               </span>
               <StatusBadge variant={isDemoMode ? 'warning' : 'success'}>
                 {isDemoMode ? 'Sandbox' : 'Live Sync'}
               </StatusBadge>
             </div>
 
-            <h1 className="display-serif mt-4 text-[clamp(28px,3.2vw,42px)] font-semibold leading-[1.12] text-foreground">
-              {greeting}
-              {firstName ? `, ${firstName}` : ''}
+            <h1 className="hero-headline mt-6">
+              <RevealWords text={`${greeting},`} />
+              {firstName && (
+                <em className="hero-name">
+                  <RevealWords text={`${firstName}.`} delay={260} />
+                </em>
+              )}
             </h1>
-            <p className="mt-2 text-base font-medium text-foreground/90">{roleCopy.titleVi}</p>
-            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              {roleCopy.subtitleVi}
+            <p className="hero-lede mt-5 max-w-2xl">
+              <span className="text-foreground">{roleCopy.titleVi}.</span> {roleCopy.subtitleVi}
             </p>
+
+            {bundle && (
+              <div className="mt-7 flex flex-wrap items-center gap-2.5">
+                <Link to={bundle.primaryCta.to} className="hero-cta">
+                  <span>{bundle.primaryCta.label}</span>
+                  <span className="hero-cta-ico"><ArrowRight className="size-4" aria-hidden="true" /></span>
+                </Link>
+                {bundle.secondaryCta && (
+                  <Link
+                    to={bundle.secondaryCta.to}
+                    className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-4 py-2.5 text-sm font-medium text-foreground transition hover:border-brand/50 hover:bg-card"
+                  >
+                    <span>{bundle.secondaryCta.label}</span>
+                    <ArrowUpRight className="size-4 text-brand" aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
+            )}
           </div>
 
-          {bundle && (
-            <div className="flex shrink-0 flex-wrap items-center gap-2.5 self-end">
-              <Link
-                to={bundle.primaryCta.to}
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-brand hover:text-[#17110d]"
-              >
-                <span>{bundle.primaryCta.label}</span>
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-              {bundle.secondaryCta && (
-                <Link
-                  to={bundle.secondaryCta.to}
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-4 py-2.5 text-sm font-medium text-foreground transition hover:border-brand/50 hover:bg-card"
-                >
-                  <span>{bundle.secondaryCta.label}</span>
-                  <ArrowUpRight className="size-4 text-brand" aria-hidden="true" />
-                </Link>
-              )}
-            </div>
-          )}
+          <div className="hero-side">
+            <LiveClock />
+            <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
+              <CalendarDays className="size-3.5" aria-hidden="true" /> {todayLabel}
+            </p>
+          </div>
         </div>
       </section>
+
+      {bundle && (
+        <Marquee
+          items={[
+            ...bundle.stats.map((s) => (
+              <>
+                <span className="text-muted-foreground">{s.title}</span> <strong>{typeof s.value === 'number' ? s.value.toLocaleString('vi-VN') : s.value}</strong>
+              </>
+            )),
+            ...bundle.feedItems.slice(0, 4).map((f) => (
+              <>
+                <span className="text-muted-foreground">{f.badge}</span> <strong>{f.title}</strong>
+              </>
+            )),
+          ]}
+        />
+      )}
 
       {error && (
         <p role="alert" className="note note-error">
@@ -656,11 +678,14 @@ export function RoleDashboard({ role }: { role: Role }) {
         </div>
       ) : (
         <>
-          <div className="stat-grid grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {bundle.stats.map((stat) => (
-              <StatCard key={stat.title} {...stat} />
+          <SectionHead index="01" kicker="Chỉ số chính" title="Hôm nay trong một cái nhìn" />
+          <Spotlight className="stat-grid grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {bundle.stats.map((stat, i) => (
+              <KpiTile key={stat.title} index={i} total={bundle.stats.length} {...stat} />
             ))}
-          </div>
+          </Spotlight>
+
+          <SectionHead index="02" kicker="Diễn biến & hàng đợi" title="Đang diễn ra trong chuỗi" />
 
           {/* Main Analytical Bento Grid: Chart + Progress & Live Queue */}
           <div className="grid gap-6 xl:grid-cols-[1.45fr_1fr]">
@@ -834,40 +859,60 @@ export function RoleDashboard({ role }: { role: Role }) {
         </>
       )}
 
-      {/* Workspace Quick Access Grid */}
+      {/* Workspace modules: an editorial index */}
       <section aria-labelledby="workspace-modules">
-        <div className="mb-4 flex items-baseline justify-between gap-4">
-          <div>
-            <p className="kicker">WORKSPACE MODULES</p>
-            <h2 id="workspace-modules" className="mt-0.5 text-lg font-bold tracking-tight">
-              Truy cập nhanh phân hệ nghiệp vụ ({quickLinks.length})
-            </h2>
-          </div>
-        </div>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {quickLinks.map((item) => {
+        <SectionHead index="03" kicker="Phân hệ" title={`Đi đến việc cần làm (${quickLinks.length})`} id="workspace-modules" />
+        <ol className="module-index">
+          {quickLinks.map((item, i) => {
             const Icon = item.icon
             return (
               <li key={item.to}>
-                <Link className="module-card" to={item.to}>
-                  <span className="m-ico">
-                    <Icon className="size-[18px]" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <span className="block truncate text-[14.5px] font-semibold text-foreground">
-                      {item.label}
-                    </span>
-                    <span className="block truncate font-mono text-[11px] text-muted-foreground">
-                      {item.to}
-                    </span>
-                  </div>
-                  <ArrowUpRight className="m-arrow size-5 shrink-0" aria-hidden="true" />
+                <Link className="module-row" to={item.to}>
+                  <span className="module-no">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="module-label">{item.label}</span>
+                  <Icon className="module-ico size-5" aria-hidden="true" />
+                  <span className="module-path">{item.to}</span>
+                  <ArrowUpRight className="module-arrow size-6" aria-hidden="true" />
                 </Link>
               </li>
             )
           })}
-        </ul>
+        </ol>
       </section>
+    </div>
+  )
+}
+
+function SectionHead({ index, kicker, title, id }: { index: string; kicker: string; title: string; id?: string }) {
+  return (
+    <div className="section-head">
+      <span className="section-no">({index})</span>
+      <div className="min-w-0">
+        <p className="kicker">{kicker}</p>
+        <h2 id={id} className="section-title">{title}</h2>
+      </div>
+      <span className="section-rule" aria-hidden="true" />
+    </div>
+  )
+}
+
+function KpiTile({ title, value, description, icon: Icon, trend, index, total }: StatCardProps & { index: number; total: number }) {
+  return (
+    <div className="stat-card kpi-tile flex flex-col justify-between" data-spot style={{ ['--d' as string]: index }}>
+      <div className="flex items-start justify-between gap-3">
+        <p className="font-mono text-[11px] tabular-nums text-muted-foreground">{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</p>
+        <span className="stat-chip shrink-0">
+          <Icon className="size-[18px]" aria-hidden="true" />
+        </span>
+      </div>
+      <p className="kpi-value"><CountUp value={value} /></p>
+      <div>
+        <div className="flex items-center justify-between gap-2">
+          <p className="eyebrow">{title}</p>
+          {trend && <span className="kpi-trend">{trend}</span>}
+        </div>
+        {description && <p className="stat-desc">{description}</p>}
+      </div>
     </div>
   )
 }

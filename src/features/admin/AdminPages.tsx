@@ -1,3 +1,4 @@
+import { EditSurface } from '@/components/common/Drawer'
 import { useCallback, useState } from 'react'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Panel } from '@/components/common/Panel'
@@ -97,7 +98,7 @@ export function UsersPage() {
       <PageHeader title="Users & Roles" description="Create, edit, reset passwords, deactivate/reactivate accounts. Users are never deleted." />
       <ErrorBox error={action.error ?? users.error} />
       <SuccessBox message={action.message} />
-      <Panel title={editing ? `Edit user #${editing.id}` : 'Create user'}>
+      <EditSurface editing={Boolean(editing)} editTitle={`Edit user #${editing?.id ?? ""}`} createTitle={'Create user'} onClose={() => { setEditing(null); setForm(emptyUser) }}>
         <div className="grid gap-3 md:grid-cols-3">
           <Field label="Username"><TextInput value={form.username} onChange={(e) => setForm({ ...form, username: e.target.value })} /></Field>
           <Field label="Email"><TextInput type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></Field>
@@ -121,7 +122,7 @@ export function UsersPage() {
           <Button size="sm" disabled={action.busy} onClick={submit}>{editing ? 'Save changes' : 'Create user'}</Button>
           {editing && <Button size="sm" variant="outline" onClick={() => { setEditing(null); setForm(emptyUser) }}>Cancel</Button>}
         </div>
-      </Panel>
+      </EditSurface>
       <Panel title="All users">
         <Toolbar>
           <Field label="Search"><TextInput value={q} onChange={(e) => { setQ(e.target.value); setPage(1) }} placeholder="username, name, email" /></Field>
@@ -190,7 +191,7 @@ export function BranchesPage() {
       <PageHeader title="Branches" description="Store locations. Closing a branch keeps all history (never deleted)." />
       <ErrorBox error={action.error ?? branches.error} />
       <SuccessBox message={action.message} />
-      <Panel title={editing ? `Edit ${editing.branchCode}` : 'Create branch'}>
+      <EditSurface editing={Boolean(editing)} editTitle={`Edit ${editing?.branchCode ?? ""}`} createTitle={'Create branch'} onClose={() => { setEditing(null); setForm(empty) }}>
         <div className="grid gap-3 md:grid-cols-3">
           <Field label="Code"><TextInput value={form.branchCode} onChange={(e) => setForm({ ...form, branchCode: e.target.value })} /></Field>
           <Field label="Name"><TextInput value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
@@ -200,7 +201,7 @@ export function BranchesPage() {
           <Button size="sm" disabled={action.busy} onClick={submit}>{editing ? 'Save' : 'Create'}</Button>
           {editing && <Button size="sm" variant="outline" onClick={() => { setEditing(null); setForm(empty) }}>Cancel</Button>}
         </div>
-      </Panel>
+      </EditSurface>
       <Panel title="All branches">
         <Loading show={branches.loading} />
         <DataTable
@@ -256,7 +257,7 @@ export function CategoriesPage() {
       <PageHeader title="Categories" description="Drink, ingredient, training and equipment categories." />
       <ErrorBox error={action.error ?? categories.error} />
       <SuccessBox message={action.message} />
-      <Panel title={editing ? `Edit ${editing.code}` : 'Create category'}>
+      <EditSurface editing={Boolean(editing)} editTitle={`Edit ${editing?.code ?? ""}`} createTitle={'Create category'} onClose={() => { setEditing(null); setForm(empty) }}>
         <div className="grid gap-3 md:grid-cols-3">
           <Field label="Kind">
             <Select value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value as CategoryKind })}>
@@ -270,7 +271,7 @@ export function CategoriesPage() {
           <Button size="sm" disabled={action.busy} onClick={submit}>{editing ? 'Save' : 'Create'}</Button>
           {editing && <Button size="sm" variant="outline" onClick={() => { setEditing(null); setForm(empty) }}>Cancel</Button>}
         </div>
-      </Panel>
+      </EditSurface>
       <Panel title="All categories">
         <Toolbar>
           <Field label="Kind">
@@ -333,7 +334,7 @@ export function IngredientsPage() {
       <PageHeader title="Ingredients" description="Master ingredient catalog used by the INGREDIENT validation check." />
       <ErrorBox error={action.error ?? ingredients.error} />
       <SuccessBox message={action.message} />
-      <Panel title={editing ? `Edit ${editing.ingredientCode}` : 'Create ingredient'}>
+      <EditSurface editing={Boolean(editing)} editTitle={`Edit ${editing?.ingredientCode ?? ""}`} createTitle={'Create ingredient'} onClose={() => { setEditing(null); setForm(empty) }}>
         <div className="grid gap-3 md:grid-cols-5">
           <Field label="Code"><TextInput value={form.ingredientCode} onChange={(e) => setForm({ ...form, ingredientCode: e.target.value })} /></Field>
           <Field label="Name"><TextInput value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
@@ -349,7 +350,7 @@ export function IngredientsPage() {
           <Button size="sm" disabled={action.busy} onClick={submit}>{editing ? 'Save' : 'Create'}</Button>
           {editing && <Button size="sm" variant="outline" onClick={() => { setEditing(null); setForm(empty) }}>Cancel</Button>}
         </div>
-      </Panel>
+      </EditSurface>
       <Panel title="All ingredients">
         <Loading show={ingredients.loading} />
         <DataTable
@@ -407,7 +408,7 @@ export function EquipmentPage() {
       <PageHeader title="Equipment Standards" description="Standard equipment classes with dosing bounds used by the EQUIPMENT validation check." />
       <ErrorBox error={action.error ?? equipment.error} />
       <SuccessBox message={action.message} />
-      <Panel title={editing ? `Edit ${editing.equipmentCode}` : 'Create equipment class'}>
+      <EditSurface editing={Boolean(editing)} editTitle={`Edit ${editing?.equipmentCode ?? ""}`} createTitle={'Create equipment class'} onClose={() => { setEditing(null); setForm(empty) }}>
         <div className="grid gap-3 md:grid-cols-5">
           <Field label="Code"><TextInput value={form.equipmentCode} onChange={(e) => setForm({ ...form, equipmentCode: e.target.value })} /></Field>
           <Field label="Class"><TextInput value={form.equipmentClass} onChange={(e) => setForm({ ...form, equipmentClass: e.target.value })} /></Field>
@@ -423,7 +424,7 @@ export function EquipmentPage() {
           <Button size="sm" disabled={action.busy} onClick={submit}>{editing ? 'Save' : 'Create'}</Button>
           {editing && <Button size="sm" variant="outline" onClick={() => { setEditing(null); setForm(empty) }}>Cancel</Button>}
         </div>
-      </Panel>
+      </EditSurface>
       <Panel title="All equipment classes">
         <Loading show={equipment.loading} />
         <DataTable

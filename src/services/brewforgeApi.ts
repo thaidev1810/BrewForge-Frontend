@@ -2,6 +2,13 @@ import { apiClient } from './apiClient'
 import type { MeProfile } from '@/features/auth/authTypes'
 import type {
   AiModelInfoDto,
+  ModelServerStatusDto,
+  TrendOverviewDto,
+  TrendDraftResultDto,
+  ExamSessionDto,
+  LiveExamDto,
+  HealthDto,
+  LoadSnapshotDto,
   AssignmentDto,
   AssignmentRequest,
   AssignmentResultDto,
@@ -571,8 +578,33 @@ export const brewforgeApi = {
     },
   },
 
+  trends: {
+    overview: async (params?: { season?: string; date?: string }) =>
+      (await apiClient.get<TrendOverviewDto>('/trends', { params })).data,
+    draft: async (key: string) =>
+      (await apiClient.post<TrendDraftResultDto>(`/trends/suggestions/${encodeURIComponent(key)}/draft`)).data,
+  },
+  exams: {
+    start: async (enrollmentId: number, clientInfo?: string) =>
+      (await apiClient.post<ExamSessionDto>(`/enrollments/${enrollmentId}/exam-sessions`, { clientInfo })).data,
+    history: async (enrollmentId: number) =>
+      (await apiClient.get<ExamSessionDto[]>(`/enrollments/${enrollmentId}/exam-sessions`)).data,
+    get: async (id: number) => (await apiClient.get<ExamSessionDto>(`/exam-sessions/${id}`)).data,
+    saveAnswers: async (id: number, answers: Array<{ questionId: number; selectedOption: string | null }>) =>
+      (await apiClient.put<ExamSessionDto>(`/exam-sessions/${id}/answers`, { answers })).data,
+    event: async (id: number, type: string, detail?: string) =>
+      (await apiClient.post<ExamSessionDto>(`/exam-sessions/${id}/events`, { type, detail })).data,
+    submit: async (id: number, answers: Array<{ questionId: number; selectedOption: string | null }>) =>
+      (await apiClient.post<ExamSessionDto>(`/exam-sessions/${id}/submit`, { answers })).data,
+    live: async () => (await apiClient.get<LiveExamDto[]>('/exam-sessions/live')).data,
+  },
+  system: {
+    health: async () => (await apiClient.get<HealthDto>('/system/health', { validateStatus: (s) => s === 200 || s === 503 })).data,
+    load: async () => (await apiClient.get<LoadSnapshotDto>('/system/load')).data,
+  },
   intelligence: {
     models: async () => (await apiClient.get<AiModelInfoDto[]>('/intelligence/models')).data,
+    modelServer: async () => (await apiClient.get<ModelServerStatusDto>('/intelligence/model-server')).data,
     analyzeSensory: async (body: SensoryAnalyzeRequest) =>
       (await apiClient.post<SensoryProfileDto>('/intelligence/sensory/analyze', body)).data,
     financeOverview: async (params?: { branchId?: number | null; days?: number }) =>

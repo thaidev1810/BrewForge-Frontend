@@ -1,3 +1,4 @@
+import { Drawer } from '@/components/common/Drawer'
 import { useCallback, useMemo, useState } from 'react'
 import { Award, CheckCircle2, Coffee, TrendingUp, Users, AlertTriangle } from 'lucide-react'
 import {
@@ -433,21 +434,22 @@ export function BranchSalesPage() {
         <Pager page={page} size={PAGE_SIZE} total={sales.data.total} onPage={setPage} />
       </Panel>
 
-      {editingSale && (
-        <Panel
-          title={`Correct Sales: #${editingSale.id} · ${editingSale.recipeCode} (${editingSale.tradingDate})`}
-          action={<Button size="sm" variant="ghost" onClick={() => setEditingSale(null)}>Cancel</Button>}
-        >
-          <div className="flex items-end gap-3 max-w-sm">
-            <Field label="Corrected Cups Sold">
-              <TextInput type="number" value={correctionCount} onChange={(e) => setCorrectionCount(e.target.value)} />
-            </Field>
-            <Button size="sm" disabled={action.busy} onClick={handleCorrectSale}>
-              Save Correction
-            </Button>
-          </div>
-        </Panel>
-      )}
+      <Drawer
+        open={editingSale !== null}
+        title={editingSale ? `Sửa doanh số #${editingSale.id} · ${editingSale.recipeCode}` : ''}
+        description={editingSale ? `Ngày bán ${editingSale.tradingDate}. Số cũ: ${editingSale.cupsSold} ly.` : undefined}
+        onClose={() => setEditingSale(null)}
+        footer={
+          <>
+            <Button size="sm" variant="outline" onClick={() => setEditingSale(null)}>Hủy</Button>
+            <Button size="sm" disabled={action.busy} onClick={handleCorrectSale}>Lưu số đã sửa</Button>
+          </>
+        }
+      >
+        <Field label="Số ly bán đúng">
+          <TextInput type="number" min={0} value={correctionCount} onChange={(e) => setCorrectionCount(e.target.value)} />
+        </Field>
+      </Drawer>
     </div>
   )
 }

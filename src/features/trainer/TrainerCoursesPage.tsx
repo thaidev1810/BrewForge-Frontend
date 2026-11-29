@@ -1,3 +1,4 @@
+import { InlineOrDrawer } from '@/components/common/Drawer'
 import { useCallback, useEffect, useState } from 'react'
 import { CheckCircle2 } from 'lucide-react'
 import { PageHeader } from '@/components/common/PageHeader'
@@ -414,6 +415,7 @@ export function TrainerCoursesPage() {
                   )}
                 </div>
 
+                <InlineOrDrawer drawer={editingLessonId !== null} title="Sửa bài học" onClose={() => { setEditingLessonId(null); setLessonTitle(''); setLessonContent(''); setLessonMedia('') }}>
                 <div className="mt-4 rounded border bg-muted/40 p-3">
                   <h5 className="mb-2 text-xs font-semibold">{editingLessonId ? 'Edit Lesson' : 'Add New Lesson to Module'}</h5>
                   <div className="grid gap-2 md:grid-cols-2">
@@ -477,6 +479,7 @@ export function TrainerCoursesPage() {
                     )}
                   </div>
                 </div>
+                </InlineOrDrawer>
               </div>
             </div>
           )}

@@ -75,3 +75,9 @@ export const CertificatesPage = lazyWithReload(() => import('@/features/trainee/
 // AI INTELLIGENCE & FINANCE ML
 export const FinanceIntelligencePage = lazyWithReload(() => import('@/features/intelligence/IntelligencePages').then((m) => ({ default: m.FinanceIntelligencePage })))
 export const SensoryTwinPage = lazyWithReload(() => import('@/features/intelligence/IntelligencePages').then((m) => ({ default: m.SensoryTwinPage })))
+
+// TRENDS, EXAMS & TEST LAB
+export const TrendsPage = lazyWithReload(() => import('@/features/trends/TrendsPage').then((m) => ({ default: m.TrendsPage })))
+export const ExamPage = lazyWithReload(() => import('@/features/exam/ExamPage').then((m) => ({ default: m.ExamPage })))
+export const ExamLiveRoomPage = lazyWithReload(() => import('@/features/exam/ExamLiveRoomPage').then((m) => ({ default: m.ExamLiveRoomPage })))
+export const TestLabPage = lazyWithReload(() => import('@/features/test-lab/TestLabPage').then((m) => ({ default: m.TestLabPage })))

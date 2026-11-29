@@ -1,3 +1,4 @@
+import { EditSurface } from '@/components/common/Drawer'
 import { useCallback, useState } from 'react'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Panel } from '@/components/common/Panel'
@@ -295,7 +296,7 @@ export function TrainingRegulationsPage() {
       <ErrorBox error={action.error ?? regulations.error} />
       <SuccessBox message={action.message} />
 
-      <Panel title={editingId ? `Edit Regulation #${editingId}` : 'Establish Regulation'}>
+      <EditSurface editing={Boolean(editingId)} editTitle={`Edit Regulation #${editingId}`} createTitle={'Establish Regulation'} onClose={() => setEditingId(null)}>
         <div className="grid gap-3 md:grid-cols-4">
           <Field label="Course Type">
             <Select value={formType} onChange={(e) => setFormType(e.target.value as CourseType)}>
@@ -329,7 +330,7 @@ export function TrainingRegulationsPage() {
             </Button>
           )}
         </div>
-      </Panel>
+      </EditSurface>
 
       <Panel title="Active Training Regulations">
         <Loading show={regulations.loading} />

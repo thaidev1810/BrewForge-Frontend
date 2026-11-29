@@ -1445,6 +1445,34 @@ export interface BranchFinanceBreakdownDto {
   predictedSpoilagePct: number
 }
 
+export interface ModelServerMetricDto {
+  name: 'demand' | 'spoilage'
+  testR2: number
+  /** The best R² any model could reach on the same test data. */
+  ceilingR2: number
+  testMapePct: number
+}
+
+export interface ModelServerStatusDto {
+  status: 'NOT_CONFIGURED' | 'NO_ANSWER' | 'CONNECTED'
+  modelVersion: string | null
+  trainedAt: string | null
+  simulatedTrainingData: boolean
+  metrics: ModelServerMetricDto[]
+}
+
+/** Which figures of a finance overview came from the model server. A pair is one drink at one branch. */
+export interface ForecastSourceDto {
+  status: 'NOT_CONFIGURED' | 'NOT_ASKED' | 'NO_ANSWER' | 'CONNECTED'
+  modelVersion: string | null
+  spoilagePairsPredicted: number
+  spoilagePairsAsked: number
+  demandForecastFromModel: boolean
+  weekendDemandLiftPct: number | null
+  /** There are no sales, so the history itself is an estimate. */
+  historyEstimated: boolean
+}
+
 export interface FinanceOverviewDto {
   modelName: string
   modelTrainedAt: string
@@ -1467,6 +1495,9 @@ export interface FinanceOverviewDto {
   forecast30DayNetCashflowVnd: number
   timeline: CashflowPointDto[]
   branches: BranchFinanceBreakdownDto[]
+  /** Missing when the backend is older than this frontend. */
+  sources?: ForecastSourceDto
+  formulas?: FinanceFormulaDto[]
 }
 
 export interface BomIngredientCostDto {
@@ -1561,3 +1592,226 @@ export interface FinanceOptimizationResultDto {
 }
 
 
+
+// ------------------------------------------------------------------ Finance formulas
+
+export interface FormulaInputDto {
+  key: string
+  label: string
+  value: number
+  unit: string
+  source: string
+}
+
+export interface FinanceFormulaDto {
+  key: string
+  group: string
+  name: string
+  expression: string
+  inputs: FormulaInputDto[]
+  result: number
+  unit: string
+  meaning: string
+}
+
+// ------------------------------------------------------------------ Trends & seasonal suggestions
+
+export interface SeasonDto {
+  code: 'TET' | 'SPRING' | 'SUMMER' | 'AUTUMN' | 'WINTER'
+  name: string
+  weather: string
+  leaning: string
+  keywords: string[]
+}
+
+export interface SalesTrendDto {
+  recipeId: number
+  recipeCode: string
+  name: string
+  cupsNow: number
+  cupsBefore: number
+  growthPct: number | null
+}
+
+export interface IngredientTrendDto {
+  code: string
+  name: string
+  cupsNow: number
+  cupsBefore: number
+  growthPct: number | null
+}
+
+export interface ExternalTrendDto {
+  title: string
+  source: string
+  approxTraffic: string | null
+  publishedAt: string | null
+  link: string | null
+  matched: string[]
+  headlines: string[]
+}
+
+export interface ExternalTrendsDto {
+  sources: string[]
+  reachable: boolean
+  fetchedAt: string
+  totalItems: number
+  drinkRelated: ExternalTrendDto[]
+  others: ExternalTrendDto[]
+}
+
+export interface ScorePartDto {
+  label: string
+  points: number
+  reason: string
+}
+
+export interface SuggestionIngredientDto {
+  code: string
+  name: string | null
+  quantity: number
+  unit: string
+  inCatalog: boolean
+  costVnd: number | null
+}
+
+export interface SuggestionStepDto {
+  stepOrder: number
+  action: string
+  equipment: string | null
+  gate: string | null
+  seconds: number
+  ingredients: SuggestionIngredientDto[]
+}
+
+export interface RecipeSuggestionDto {
+  key: string
+  name: string
+  category: string
+  hot: boolean
+  seasons: string[]
+  pitch: string
+  score: number
+  scoreParts: ScorePartDto[]
+  suggestedPriceVnd: number
+  estimatedCostVnd: number
+  costComplete: boolean
+  estimatedMarginPct: number | null
+  available: boolean
+  missingIngredients: string[]
+  draftRecipeCode: string
+  existingRecipeId: number | null
+  steps: SuggestionStepDto[]
+}
+
+export interface TrendOverviewDto {
+  date: string
+  currentSeasons: SeasonDto[]
+  nextSeason: SeasonDto
+  focusSeason: SeasonDto | null
+  salesWindowEnd: string | null
+  salesWindowDays: number
+  rising: SalesTrendDto[]
+  falling: SalesTrendDto[]
+  ingredientTrends: IngredientTrendDto[]
+  external: ExternalTrendsDto
+  suggestions: RecipeSuggestionDto[]
+}
+
+export interface TrendDraftResultDto {
+  recipeId: number
+  recipeCode: string
+  versionId: number
+  versionNo: number
+  steps: number
+}
+
+// ------------------------------------------------------------------ Exam mode (lockdown)
+
+export type ExamSessionStatus = 'ACTIVE' | 'SUBMITTED' | 'EXPIRED' | 'TERMINATED'
+
+export interface ExamEventDto {
+  type: string
+  at: string
+  detail: string | null
+  violation: boolean
+}
+
+export interface ExamSessionDto {
+  id: number
+  enrollmentId: number
+  status: ExamSessionStatus
+  startedAt: string
+  expiresAt: string
+  serverNow: string
+  violationCount: number
+  maxViolations: number
+  answers: Array<{ questionId: number; selectedOption: string | null }>
+  quiz: LearnerQuizDto | null
+  result: QuizAttemptResultDto | null
+  note: string | null
+  events: ExamEventDto[]
+}
+
+export interface LiveExamDto {
+  id: number
+  enrollmentId: number
+  userId: number
+  traineeName: string
+  username: string
+  courseTitle: string
+  status: ExamSessionStatus
+  startedAt: string
+  expiresAt: string
+  remainingSeconds: number
+  answered: number
+  total: number
+  violationCount: number
+  online: boolean
+  lastEvent: ExamEventDto | null
+  score: number | null
+  passed: boolean | null
+}
+
+// ------------------------------------------------------------------ System health & load
+
+export interface HealthPartDto {
+  name: string
+  status: string
+  latencyMs: number | null
+  detail: string | null
+}
+
+export interface HealthDto {
+  status: 'ok' | 'degraded' | 'down'
+  time: string
+  version: string
+  parts: HealthPartDto[]
+}
+
+export interface LoadSnapshotDto {
+  startedAt: string
+  inFlight: number
+  peakInFlight: number
+  totalRequests: number
+  rejected429: number
+  rejected503: number
+  timedOut: number
+  serverErrors: number
+  requestsPerSecond: number
+  p50Ms: number
+  p95Ms: number
+  p99Ms: number
+  sampleSize: number
+  limits: {
+    enabled: boolean
+    maxConcurrentRequests: number
+    queueLimit: number
+    perClientPerSecond: number
+    perClientBurst: number
+    loginPerMinute: number
+    requestTimeoutSeconds: number
+  }
+  managedMemoryMb: number
+  processorCount: number
+}

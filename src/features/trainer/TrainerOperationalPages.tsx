@@ -1028,11 +1028,6 @@ export function TrainerLearningPage() {
     if (mList.length > 0) setActiveModule(mList[0])
   }
 
-  const openQuiz = async (enrollmentId: number) => {
-    const q = await brewforgeApi.enrollments.getQuiz(enrollmentId)
-    setQuizData(q)
-    setAnswers({})
-  }
 
   return (
     <>
@@ -1168,7 +1163,7 @@ export function TrainerLearningPage() {
           description={`State: ${selectedEnrollment.state} · Progress: ${selectedEnrollment.progressPercent}%`}
           action={
             eligibility?.eligible ? (
-              <Button size="sm" onClick={() => void openQuiz(selectedEnrollment.id)}>
+              <Button size="sm" onClick={() => { window.location.assign(`/trainer/exam/${selectedEnrollment.id}`) }}>
                 Open Theory Quiz
               </Button>
             ) : null

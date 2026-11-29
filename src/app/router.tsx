@@ -45,6 +45,10 @@ import {
   CertificatesPage,
   FinanceIntelligencePage,
   SensoryTwinPage,
+  TrendsPage,
+  ExamPage,
+  ExamLiveRoomPage,
+  TestLabPage,
 } from './lazyPages'
 
 // Pages of each role beyond its dashboard. Paths are relative to the role's prefix.
@@ -57,16 +61,20 @@ const rolePages: Record<Role, RouteObject[]> = {
     { path: 'equipment', element: <EquipmentPage /> },
     { path: 'settings', element: <SettingsPage /> },
     { path: 'audit-logs', element: <AdminAuditLogsPage /> },
+    { path: 'trends', element: <TrendsPage /> },
+    { path: 'test-lab', element: <TestLabPage /> },
     { path: 'finance-ai', element: <FinanceIntelligencePage /> },
     { path: 'sensory-lab', element: <SensoryTwinPage /> },
   ],
   RD_SPECIALIST: [
     { path: 'products', element: <ProductsPage /> },
     { path: 'recipes', element: <RecipesPage /> },
+    { path: 'trends', element: <TrendsPage /> },
     { path: 'sensory-lab', element: <SensoryTwinPage /> },
   ],
   RD_MANAGER: [
     { path: 'recipes', element: <RdManagerRecipesPage /> },
+    { path: 'trends', element: <TrendsPage /> },
     { path: 'pilots', element: <PilotsPage /> },
     { path: 'impact', element: <ImpactAnalysisPage /> },
     { path: 'analytics', element: <SalesAnalyticsPage /> },
@@ -81,6 +89,8 @@ const rolePages: Record<Role, RouteObject[]> = {
     { path: 'assignments', element: <TrainerAssignmentsPage /> },
     { path: 'assessments', element: <PracticalAssessmentsPage /> },
     { path: 'my-learning', element: <TrainerLearningPage /> },
+    { path: 'exam/:enrollmentId', element: <ExamPage /> },
+    { path: 'exam-room', element: <ExamLiveRoomPage /> },
     { path: 'sensory-lab', element: <SensoryTwinPage /> },
   ],
   TRAINING_MANAGER: [
@@ -88,6 +98,7 @@ const rolePages: Record<Role, RouteObject[]> = {
     { path: 'regulations', element: <TrainingRegulationsPage /> },
     { path: 'enrollments', element: <EnrollmentGovernancePage /> },
     { path: 'effectiveness', element: <TrainingEffectivenessPage /> },
+    { path: 'exam-room', element: <ExamLiveRoomPage /> },
   ],
   QUALITY_AUDITOR: [
     { path: 'audits', element: <BranchAuditsPage /> },
@@ -104,6 +115,7 @@ const rolePages: Record<Role, RouteObject[]> = {
   TRAINEE: [
     { path: 'learning', element: <TraineeLearningPage /> },
     { path: 'quiz/:enrollmentId', element: <QuizPage /> },
+    { path: 'exam/:enrollmentId', element: <ExamPage /> },
     { path: 'certificates', element: <CertificatesPage /> },
   ],
 }

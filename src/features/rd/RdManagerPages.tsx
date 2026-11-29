@@ -1,3 +1,4 @@
+import { EditSurface } from '@/components/common/Drawer'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   AlertTriangle,
@@ -132,7 +133,7 @@ export function PilotsPage() {
       <ErrorBox error={action.error ?? pilots.error ?? lookups.error} />
       <SuccessBox message={action.message} />
 
-      <Panel title={editing ? `Edit pilot #${editing.id} (DRAFT only)` : 'Plan a pilot'}>
+      <EditSurface editing={Boolean(editing)} editTitle={`Edit pilot #${editing?.id ?? ""} (DRAFT only)`} createTitle={'Plan a pilot'} onClose={() => { setEditing(null); setForm(emptyPilot) }}>
         <div className="grid gap-3 md:grid-cols-3">
           <Field label="Released recipe version">
             <Select value={form.recipeVersionId} onChange={(e) => setForm({ ...form, recipeVersionId: e.target.value })}>
@@ -184,7 +185,7 @@ export function PilotsPage() {
           </Button>
           {editing && <Button size="sm" variant="outline" onClick={() => { setEditing(null); setForm(emptyPilot) }}>Cancel</Button>}
         </div>
-      </Panel>
+      </EditSurface>
 
       <Panel title="Pilots">
         <Toolbar>
