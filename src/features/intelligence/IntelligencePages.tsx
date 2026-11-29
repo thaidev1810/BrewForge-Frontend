@@ -700,11 +700,11 @@ export function SensoryTwinPage() {
                   key={idx}
                   className={`rounded-lg border p-3 text-xs ${
                     d.severity === 'HIGH'
-                      ? 'border-rose-300 bg-rose-50/70 text-rose-950'
+                      ? 'border-rose-500/40 bg-rose-950/50 text-rose-100'
                       : d.severity === 'MEDIUM'
-                        ? 'border-amber-300 bg-amber-50/70 text-amber-950'
+                        ? 'border-amber-500/40 bg-amber-950/50 text-amber-100'
                         : d.severity === 'OK'
-                          ? 'border-emerald-300 bg-emerald-50/70 text-emerald-950'
+                          ? 'border-emerald-500/40 bg-emerald-950/50 text-emerald-100'
                           : 'bg-muted/40'
                   }`}
                 >

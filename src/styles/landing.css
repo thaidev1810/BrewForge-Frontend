@@ -1,16 +1,18 @@
 /* BrewForge Editorial Design System & Kinetic Experience
    Tailored for Specialty Coffee Franchise, Recipe R&D, SOP Standardization, and Barista Academy. */
-:root {
+:root,
+html.landing-page,
+.landing-root {
   --ink: #18110e;
   --accent: #c84b31;
   --gold: #e09238;
   --paper: #faf8f5;
   --fog: #f3ebe3;
   --coal: #120b09;
-  --mute: #75665e;
-  --mute-d: #a19188;
-  --line: rgba(75, 48, 40, 0.12);
-  --line-d: rgba(255, 255, 255, 0.12);
+  --mute: #4f4139;
+  --mute-d: #b8a99f;
+  --line: rgba(75, 48, 40, 0.22);
+  --line-d: rgba(255, 255, 255, 0.16);
   --f-display: "Inter Tight", "Inter Display", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --f-mono: "Geist Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   --f-wm: "Archivo", "Arial Black", "Helvetica Neue", Impact, sans-serif;
@@ -20,6 +22,11 @@
   --ph: 618px;
   --ease: cubic-bezier(0.2, 0.8, 0.1, 1);
   color-scheme: light;
+}
+
+.landing-root {
+  color: var(--ink);
+  background: var(--paper);
 }
 
 /* The landing page owns these resets only while it is mounted. Unlayered element rules would otherwise
@@ -220,22 +227,29 @@ html.landing-page body {
 }
 
 .btn-ghost {
-  --bb: transparent;
-  --bf: var(--ink);
+  --bb: #f3ebe3;
+  --bf: #18110e;
 }
 
 .btn-ghost .btn-l,
 .btn-ghost .btn-a {
-  box-shadow: inset 0 0 0 1px var(--line);
+  box-shadow: inset 0 0 0 1px rgba(24, 17, 14, 0.25);
+  font-weight: 600;
 }
 
 .btn-light {
-  --bb: var(--paper);
-  --bf: var(--ink);
+  --bb: #faf8f5;
+  --bf: #18110e;
+}
+
+.btn-light .btn-l,
+.btn-light .btn-a {
+  color: #18110e;
+  font-weight: 600;
 }
 
 .btn-red {
-  --bb: var(--accent);
+  --bb: #c84b31;
   --bf: #ffffff;
 }
 
@@ -561,12 +575,13 @@ html.landing-page body {
 
 .tag {
   display: block;
-  background: var(--paper);
-  color: var(--ink);
-  padding: 5px 9px 4px;
+  background: #ffffff;
+  color: #18110e;
+  font-weight: 600;
+  padding: 5px 10px 4px;
   border-radius: 4px;
   white-space: nowrap;
-  box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(24, 17, 14, 0.15);
 }
 
 .js .tag {
@@ -785,8 +800,11 @@ html.landing-page body {
 }
 
 .chip {
-  border: 1px solid var(--ink);
-  padding: 3px 6px 2px;
+  border: 1px solid #18110e;
+  background: #ffffff;
+  color: #18110e;
+  font-weight: 600;
+  padding: 3px 7px 2px;
   border-radius: 2px;
   font-size: 10px;
 }
@@ -797,10 +815,11 @@ html.landing-page body {
   z-index: 6;
   left: calc(50% + var(--sx) * var(--pw));
   top: calc(50% + var(--sy) * var(--ph));
-  background: var(--paper);
+  background: #ffffff;
+  color: #18110e;
   padding: 7px 11px 6px;
   border-radius: 4px;
-  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(24, 17, 14, 0.14);
 }
 
 .stat b {
@@ -1187,8 +1206,8 @@ html.landing-page body {
 }
 
 .pcard {
-  background: var(--paper);
-  color: var(--ink);
+  background: #faf8f5;
+  color: #18110e;
   border-radius: 6px;
   padding: 22px 20px 24px;
   will-change: transform;
@@ -1197,7 +1216,7 @@ html.landing-page body {
 
 .pcard:nth-child(2) {
   margin-top: 24px;
-  border: 1px solid var(--accent);
+  border: 2px solid #c84b31;
 }
 
 .pcard:nth-child(3) {
@@ -1208,10 +1227,12 @@ html.landing-page body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  color: #18110e;
 }
 
 .pcard-h .lab {
-  font-weight: 500;
+  font-weight: 600;
+  color: #18110e;
 }
 
 .price {
@@ -1225,7 +1246,7 @@ html.landing-page body {
   font-family: var(--f-wm);
   font-stretch: 62%;
   font-weight: 700;
-  color: var(--accent);
+  color: #c84b31;
   font-size: clamp(38px, 3.2vw, 48px);
   line-height: 0.9;
   font-variant-numeric: tabular-nums;
@@ -1234,13 +1255,14 @@ html.landing-page body {
 
 .price small {
   font-family: var(--f-mono);
-  font-size: 10px;
+  font-size: 10.5px;
+  font-weight: 600;
   letter-spacing: 0.06em;
-  color: var(--mute);
+  color: #4f4139;
 }
 
 .pcard p {
-  color: var(--mute);
+  color: #3d302a;
   font-size: 14px;
   margin-top: 10px;
   max-width: 24em;
@@ -1258,12 +1280,15 @@ html.landing-page body {
   display: grid;
   gap: 8px;
   font-size: 14px;
+  color: #18110e;
 }
 
 .feat li {
   display: flex;
   gap: 8px;
   align-items: center;
+  color: #18110e;
+  font-weight: 500;
 }
 
 .feat li::before {
@@ -1271,8 +1296,8 @@ html.landing-page body {
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  border: 1px solid #9a9a96;
-  background: radial-gradient(circle, var(--accent) 0 2px, transparent 2.5px);
+  border: 1.5px solid #5c4e47;
+  background: radial-gradient(circle, #c84b31 0 2.5px, transparent 3px);
 }
 
 .custom {
@@ -1644,17 +1669,18 @@ html.landing-page body {
   gap: 6px;
   padding: 6px 12px;
   border-radius: 99px;
-  border: 1px solid var(--line);
-  background: var(--paper);
+  border: 1px solid rgba(24, 17, 14, 0.24);
+  background: #ffffff;
   font-family: var(--f-mono);
   font-size: 11px;
-  color: var(--ink);
+  font-weight: 600;
+  color: #18110e;
   transition: all 0.25s var(--ease);
 }
 
 .role-pill:hover {
-  background: var(--ink);
-  color: var(--paper);
+  background: #18110e;
+  color: #faf8f5;
   transform: translateY(-2px);
   box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.3);
 }
