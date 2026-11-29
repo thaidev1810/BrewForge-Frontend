@@ -153,12 +153,13 @@ export function RoleDashboard({ role }: { role: Role }) {
 
     const run = async (): Promise<DashboardBundle> => {
       if (role === 'ADMIN') {
-        const [users, branches, ingredients, equipment, courses, recipes] = await Promise.all([
+        const [users, branches, ingredients, equipment, categories, recipes] = await Promise.all([
           brewforgeApi.users.list({ page: 1, size: 12 }),
           brewforgeApi.branches.list({ page: 1, size: 20 }),
           brewforgeApi.ingredients.list({ page: 1, size: 25 }),
           brewforgeApi.equipment.list({ page: 1, size: 20 }),
-          brewforgeApi.courses.list({ page: 1, size: 10 }),
+          // Courses belong to the training roles; an administrator gets 403 there, so the catalogue is shown instead.
+          brewforgeApi.categories.list({ page: 1, size: 10 }),
           brewforgeApi.recipes.list({ page: 1, size: 10 }),
         ])
         const activeBranches = branches.items.filter((b) => b.status === 'ACTIVE').length
@@ -176,7 +177,7 @@ export function RoleDashboard({ role }: { role: Role }) {
             { label: 'Nhân sự', primary: users.total, color: '#d8b48f' },
             { label: 'Nguyên liệu', primary: ingredients.total, color: '#a8d8a6' },
             { label: 'Công thức', primary: recipes.total, color: '#e09238' },
-            { label: 'Khóa học', primary: courses.total, color: '#a9c8e8' },
+            { label: 'Danh mục', primary: categories.total, color: '#a9c8e8' },
             { label: 'Thiết bị', primary: equipment.total, color: '#f2d58e' },
             { label: 'Chi nhánh', primary: branches.total, color: '#f0907a' },
           ],
@@ -185,7 +186,7 @@ export function RoleDashboard({ role }: { role: Role }) {
           progressItems: [
             { label: 'Chi nhánh đang hoạt động', value: activeBranches, max: Math.max(branches.total, 1), detail: `${activeBranches}/${branches.total} chi nhánh`, color: '#a8d8a6' },
             { label: 'Công thức đã chuẩn hóa', value: recipes.total, max: Math.max(recipes.total, 20), detail: `${recipes.total} công thức SOP`, color: '#d8b48f' },
-            { label: 'Khóa đào tạo đã phát hành', value: courses.total, max: Math.max(courses.total, 20), detail: `${courses.total} khóa học 7-module`, color: '#f2d58e' },
+            { label: 'Danh mục sản phẩm & nguyên liệu', value: categories.total, max: Math.max(categories.total, 10), detail: `${categories.total} danh mục`, color: '#f2d58e' },
           ],
           feedTitle: 'Chi Nhánh Đang Vận Hành',
           feedItems: branches.items.slice(0, 5).map((b) => ({
