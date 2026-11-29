@@ -12,19 +12,19 @@ export function AppSidebar() {
   return (
     <aside className="sticky top-0 hidden h-screen w-[272px] shrink-0 p-4 pr-0 lg:block">
       <div className="side-panel">
-        <Link to={dashboardPath(user.role)} className="flex items-center gap-2.5 px-2" aria-label="BrewForge home">
+        <Link to={dashboardPath(user.role)} className="flex items-center gap-3 px-2 py-1" aria-label="BrewForge home">
           <img
             src="/brewforge-icon.png"
             alt="BrewForge Logo"
-            className="size-10 shrink-0 rounded-[12px] border border-border/60 object-cover shadow-xs"
+            className="size-10 shrink-0 rounded-[12px] border border-brand/30 object-cover shadow-sm"
           />
           <span className="leading-tight">
-            <span className="block text-[17px] font-semibold tracking-[-0.01em]">BrewForge</span>
-            <span className="block text-[12px] text-muted-foreground">{config.label}</span>
+            <span className="block font-display text-[17px] font-bold tracking-[-0.02em] text-foreground">BrewForge</span>
+            <span className="block font-mono text-[10.5px] uppercase tracking-wider text-brand">{config.label}</span>
           </span>
         </Link>
 
-        <p className="mt-8 mb-2 px-3 text-[12px] font-medium text-muted-foreground">Workspace</p>
+        <p className="mt-7 mb-2 px-3 font-mono text-[10.5px] font-semibold uppercase tracking-[0.09em] text-muted-foreground">Workspace</p>
         <nav aria-label="Main navigation" className="flex flex-col gap-1">
           {config.nav.map(({ to, label, icon: Icon }) => (
             <NavLink key={to} to={to} className="side-pill">
