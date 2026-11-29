@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { CheckCircle2 } from 'lucide-react'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Panel } from '@/components/common/Panel'
 import { Button } from '@/components/ui/button'
@@ -892,9 +893,10 @@ function CourseEssayAuthoringSection({
                     {ep.rubricKeywords.map((rk, i) => (
                       <span
                         key={i}
-                        className="rounded border border-border bg-card px-2 py-0.5 text-[11px] font-medium"
+                        className="inline-flex items-center gap-1 rounded border border-border bg-card px-2 py-0.5 text-[11px] font-medium"
                       >
-                        ✓ {rk.label}
+                        <CheckCircle2 className="size-3 shrink-0 text-[var(--mint)]" />
+                        <span>{rk.label}</span>
                       </span>
                     ))}
                   </div>
@@ -1312,8 +1314,9 @@ function QuestionBankEssaySection() {
                 <p className="mt-1.5 text-muted-foreground">{p.scenarioPrompt}</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {p.rubricKeywords.map((k, idx) => (
-                    <span key={idx} className="rounded border px-2 py-0.5 text-[10.5px]">
-                      ✓ {k.label}
+                    <span key={idx} className="inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[10.5px]">
+                      <CheckCircle2 className="size-3 shrink-0 text-[var(--mint)]" />
+                      <span>{k.label}</span>
                     </span>
                   ))}
                 </div>

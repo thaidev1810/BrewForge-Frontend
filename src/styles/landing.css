@@ -1381,10 +1381,13 @@ html.landing-page body {
 }
 
 .cmp td:nth-child(3)::before {
-  content: "★";
+  content: "";
   display: inline-block;
-  color: var(--gold);
-  font-size: 11px;
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  border-radius: 50%;
+  vertical-align: middle;
   margin-right: 9px;
 }
 

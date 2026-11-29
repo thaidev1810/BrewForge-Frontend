@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   Award,
   BookOpen,
+  BookOpenCheck,
   CalendarDays,
   Check,
   CheckCircle2,
+  ClipboardPaste,
   Clock,
   Flame,
   Gauge,
@@ -17,7 +20,6 @@ import {
   PenTool,
   RotateCcw,
   Scale,
-  Sparkles,
   Timer,
   UserRound,
 } from 'lucide-react'
@@ -197,7 +199,7 @@ function InteractiveEssayTrainer({
             Bài làm tự luận của bạn (Trình bày rõ định lượng g/ml, nhiệt độ °C, số vòng sục/giây chiết xuất và cách xử lý):
           </label>
           <Button size="sm" variant="outline" type="button" onClick={handleFillSampleDraft}>
-            <Sparkles className="mr-1 size-3.5" /> Điền bài mẫu tham khảo chuẩn SOP
+            <ClipboardPaste className="mr-1.5 size-3.5" /> Điền bài mẫu tham khảo chuẩn SOP
           </Button>
         </div>
         <TextArea
@@ -266,8 +268,9 @@ function InteractiveEssayTrainer({
 
           <div className="mt-3 grid gap-3 md:grid-cols-2 text-xs">
             <div className="rounded-lg border border-emerald-500/30 bg-emerald-950/25 p-3">
-              <p className="font-bold text-[var(--mint)]">
-                ✓ Các tiêu chí chuẩn SOP bạn đã nêu chính xác ({existingRecord.matchedLabels.length}):
+              <p className="flex items-center gap-1.5 font-bold text-[var(--mint)]">
+                <CheckCircle2 className="size-3.5 shrink-0" />
+                <span>Các tiêu chí chuẩn SOP bạn đã nêu chính xác ({existingRecord.matchedLabels.length}):</span>
               </p>
               <ul className="mt-1.5 space-y-1 text-foreground/90">
                 {existingRecord.matchedLabels.map((lbl, i) => (
@@ -280,8 +283,9 @@ function InteractiveEssayTrainer({
             </div>
 
             <div className="rounded-lg border border-amber-500/30 bg-amber-950/25 p-3">
-              <p className="font-bold text-[var(--butter)]">
-                ⚡ Các thông số / kỹ thuật cần bổ sung để đạt tối ưu 100% ({existingRecord.missingLabels.length}):
+              <p className="flex items-center gap-1.5 font-bold text-[var(--butter)]">
+                <AlertCircle className="size-3.5 shrink-0" />
+                <span>Các thông số / kỹ thuật cần bổ sung để đạt tối ưu 100% ({existingRecord.missingLabels.length}):</span>
               </p>
               <ul className="mt-1.5 space-y-1 text-foreground/90">
                 {existingRecord.missingLabels.map((lbl, i) => (
@@ -1390,7 +1394,7 @@ export function CertificatesPage() {
         <div className="rounded-2xl border border-border bg-card p-4">
           <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span>MỨC ĐỘ HIỂU BIẾT (COMPREHENSION)</span>
-            <Sparkles className="size-4 text-brand" />
+            <BookOpenCheck className="size-4 text-brand" />
           </div>
           <p className="mt-2 text-2xl font-black text-brand tabular-nums">
             {overallKnowledgeAvg}% · Xuất sắc

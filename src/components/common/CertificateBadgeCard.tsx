@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Award, CheckCircle2, Download, Eye, Gauge, Sparkles, X } from 'lucide-react'
+import { Award, BookOpenCheck, CheckCircle2, Download, Eye, Gauge, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { StateBadge, fmtDate } from '@/components/common/Kit'
 import { computeCertificateMastery, type CertificateMasteryMeta } from '@/features/trainee/trainingTracks'
@@ -267,8 +267,9 @@ export function CertificateSurface({
             </div>
           </div>
           {large && (
-            <p className="mt-1 truncate font-sans text-[10px] font-medium text-[#5c3d28]">
-              ✓ Kỹ năng: {meta.verifiedSkills[0]}
+            <p className="mt-1 flex items-center gap-1 truncate font-sans text-[10px] font-medium text-[#5c3d28]">
+              <CheckCircle2 className="size-3 shrink-0 text-[#2e6f40]" />
+              <span className="truncate">Kỹ năng: {meta.verifiedSkills[0]}</span>
             </p>
           )}
         </div>
@@ -378,7 +379,7 @@ export function CertificatePreviewModal({
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-lg border border-border bg-card p-3">
                 <div className="flex items-center gap-1.5 text-muted-foreground">
-                  <Sparkles className="size-3.5 text-brand" />
+                  <BookOpenCheck className="size-3.5 text-brand" />
                   <span className="font-semibold">Mức độ hiểu biết</span>
                 </div>
                 <p className="mt-1 text-2xl font-black text-foreground tabular-nums">
@@ -496,8 +497,9 @@ export function CertificateBadgeCard({
 
         <div className="mt-2.5 space-y-1 text-[11.5px] text-muted-foreground">
           {meta.verifiedSkills.slice(0, 2).map((sk, i) => (
-            <p key={i} className="truncate text-foreground/90">
-              ✓ {sk}
+            <p key={i} className="flex items-center gap-1.5 truncate text-foreground/90">
+              <CheckCircle2 className="size-3.5 shrink-0 text-[var(--mint)]" />
+              <span className="truncate">{sk}</span>
             </p>
           ))}
         </div>

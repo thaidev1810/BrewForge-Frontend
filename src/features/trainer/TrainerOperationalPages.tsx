@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react'
+import { Check } from 'lucide-react'
 import { useAppSelector } from '@/app/hooks'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Panel } from '@/components/common/Panel'
@@ -1186,7 +1187,7 @@ export function TrainerLearningPage() {
                 >
                   <div className="flex items-center justify-between">
                     <span>{m.module.moduleOrder}. {m.module.moduleType}</span>
-                    {m.completed ? <span className="text-green-700 font-bold">✓</span> : <span>—</span>}
+                    {m.completed ? <Check className="size-3.5 text-green-700" strokeWidth={3} /> : <span>—</span>}
                   </div>
                 </button>
               ))}

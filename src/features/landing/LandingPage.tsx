@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { ArrowUpRight, CheckCircle2, Coffee } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { login } from '@/features/auth/authSlice';
 import { DEMO_PASSWORD } from '@/features/auth/mockAuthService';
@@ -972,9 +973,9 @@ export const LandingPage: React.FC = () => {
                 <div className="ph-swap" id="phBottom">
                   <p className="ph-cap" id="phCap">Draft the recipe, validate it, send it to review.</p>
                   <div className="ph-meta">
-                    <span>★ <span id="phLikes">Draft → Released</span></span>
-                    <span>↗ One standard</span>
-                    <span>☕ BrewForge</span>
+                    <span className="inline-flex items-center gap-1"><CheckCircle2 className="size-3" /> <span id="phLikes">Draft → Released</span></span>
+                    <span className="inline-flex items-center gap-1"><ArrowUpRight className="size-3" /> One standard</span>
+                    <span className="inline-flex items-center gap-1"><Coffee className="size-3" /> BrewForge</span>
                   </div>
                 </div>
               </div>
@@ -1013,7 +1014,7 @@ export const LandingPage: React.FC = () => {
           <div className="slot slot-hero" id="slotHero"></div>
           <div className="tags mono" aria-hidden="true">
             <span className="tag-p t1" data-depth="22" style={{ left: 'calc(57.5% - var(--pw)*.98)', top: 'calc(max(10.5vh,84px) + var(--ph)*.44)' }}>
-              <span className="tag" style={{ '--k': 0 } as React.CSSProperties}>★ Recipe &amp; SOP R&amp;D</span>
+              <span className="tag" style={{ '--k': 0 } as React.CSSProperties}>Recipe &amp; SOP R&amp;D</span>
             </span>
             <span className="tag-p t2" data-depth="-16" style={{ left: 'calc(57.5% + var(--pw)*.36)', top: 'calc(max(10.5vh,84px) + var(--ph)*.5)' }}>
               <span className="tag" style={{ '--k': 1 } as React.CSSProperties}>Released Recipe Versions</span>
