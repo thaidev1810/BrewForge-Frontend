@@ -198,7 +198,15 @@ function RecipeList({
           { header: 'Name', cell: (r) => r.name },
           { header: 'Category', cell: (r) => r.category },
           { header: 'Origin', cell: (r) => r.origin },
-          { header: 'Released', cell: (r) => (r.releasedVersionNo ? `v${r.releasedVersionNo} (#${r.releasedVersionId})` : '—') },
+          {
+            header: 'Released',
+            cell: (r) =>
+              r.releasedVersionNo ? (
+                <span className="font-medium text-emerald-400">v{r.releasedVersionNo} (#{r.releasedVersionId})</span>
+              ) : (
+                <StateBadge value="DRAFT" />
+              ),
+          },
           { header: 'Versions', cell: (r) => r.versionCount },
           { header: 'Status', cell: (r) => <StateBadge value={r.status} /> },
           {

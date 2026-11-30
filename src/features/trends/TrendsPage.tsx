@@ -134,8 +134,8 @@ function SuggestionCard({
       <footer className="mt-5 flex flex-wrap items-center gap-3">
         {suggestion.existingRecipeId !== null ? (
           <>
-            <StatusBadge variant="success">Đã có trong hệ thống · {suggestion.draftRecipeCode}</StatusBadge>
-            <Link to={recipesPath} className="text-sm font-medium text-[var(--latte)] underline-offset-4 hover:underline">Mở danh sách công thức</Link>
+            <StatusBadge variant="warning">Đã tạo bản nháp · {suggestion.draftRecipeCode} (Chờ kiểm định &amp; duyệt)</StatusBadge>
+            <Link to={recipesPath} className="text-sm font-medium text-[var(--latte)] underline-offset-4 hover:underline">Mở Recipes để kiểm định &amp; trình duyệt →</Link>
           </>
         ) : (
           <Button
@@ -144,7 +144,7 @@ function SuggestionCard({
             onClick={() => onDraft(suggestion)}
             title={canDraft ? undefined : 'Chỉ R&D Specialist tạo được công thức nháp'}
           >
-            <Send /> Đưa vào hệ thống
+            <Send /> Tạo công thức nháp (DRAFT)
           </Button>
         )}
         {!canDraft && suggestion.existingRecipeId === null && (
