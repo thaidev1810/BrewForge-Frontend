@@ -1,0 +1,82 @@
+{
+  "id": "T06",
+  "status": "PASS_LIVE_UI",
+  "role": "TRAINER",
+  "route": "/trainer/classes",
+  "prepared": "Own published Equipment course and fresh learner through API",
+  "expected": "Class/session edits, opening named enrollment, attendance and close/cancel without granting certificate",
+  "actual": "All principal actions via UI; F5/readbacks retained attendance and enrollment not passed; wrongrole403",
+  "readback": {
+    "class": {
+      "id": 1,
+      "courseId": 6,
+      "branchId": 1,
+      "name": "FULL_UI_20261128-223800 CLASS EDITED",
+      "startDate": "2026-11-28",
+      "endDate": "2026-11-28",
+      "openedBy": 5,
+      "state": "CLOSED",
+      "enrolledCount": 1,
+      "sessions": [
+        {
+          "id": 1,
+          "trainingClassId": 1,
+          "sessionNo": 1,
+          "scheduledDate": "2026-11-28",
+          "startTime": "09:00",
+          "durationMinutes": 45,
+          "location": "INVENTORY54 ROOM",
+          "trainerId": 5,
+          "moduleIds": [
+            36
+          ]
+        }
+      ]
+    },
+    "cancelled": {
+      "id": 2,
+      "courseId": 6,
+      "branchId": 1,
+      "name": "FULL_UI_20261128-223800 CANCEL CLASS",
+      "startDate": "2026-11-28",
+      "endDate": "2026-11-28",
+      "openedBy": 5,
+      "state": "CANCELLED",
+      "enrolledCount": 0,
+      "sessions": []
+    },
+    "attendance": {
+      "sessionId": 1,
+      "trainingClassId": 1,
+      "classState": "CLOSED",
+      "entries": [
+        {
+          "enrollmentId": 52,
+          "userId": 29,
+          "fullName": "FULL_UI_20261128-223800 CLASS LEARNER",
+          "status": "PRESENT",
+          "note": "FULL_UI_20261128-223800 attended",
+          "recordedAt": "2026-11-28T15:52:10.519897+00:00",
+          "attendanceStillReachable": true
+        }
+      ]
+    },
+    "enrollment": {
+      "id": 52,
+      "courseId": 6,
+      "courseTitle": "FULL_UI_20261128-223800 EQUIPMENT mx0l8vpb",
+      "courseType": "EQUIPMENT",
+      "recipeVersionId": null,
+      "trainingClassId": 1,
+      "userId": 29,
+      "dueDate": "2026-12-12",
+      "progressPercent": 0,
+      "state": "ASSIGNED",
+      "enrolledAt": "2026-11-28T15:52:09.335804+00:00",
+      "completedAt": null,
+      "overdue": false
+    },
+    "userId": 29
+  },
+  "recordedAt": "2026-11-28T15:52:16.243Z"
+}

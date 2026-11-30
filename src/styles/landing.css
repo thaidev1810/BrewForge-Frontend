@@ -5,19 +5,19 @@ body.landing-active { overflow-x: clip; }
 /* BrewForge Editorial Design System & Kinetic Experience
    Tailored for Specialty Coffee Franchise, Recipe R&D, SOP Standardization, and Barista Academy. */
 & {
-  --ink: #18110e;
-  --accent: #c84b31;
+  --ink: #3B2418;
+  --accent: #28659B;
   --gold: #e09238;
-  --paper: #faf8f5;
-  --fog: #f3ebe3;
-  --coal: #120b09;
-  --mute: #75665e;
+  --paper: #F2E8DA;
+  --fog: #EADCCB;
+  --coal: #3B2418;
+  --mute: #705745;
   --mute-d: #a19188;
   --line: rgba(75, 48, 40, 0.12);
   --line-d: rgba(255, 255, 255, 0.12);
-  --f-display: "Inter Tight", "Inter Display", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --f-mono: "Geist Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  --f-wm: "Archivo", "Arial Black", "Helvetica Neue", Impact, sans-serif;
+  --f-display: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --f-wm: "Be Vietnam Pro", sans-serif;
   --g: clamp(16px, 2.1vw, 30px);
   --r: clamp(18px, 2vw, 28px);
   --pw: 300px;
@@ -240,7 +240,7 @@ body.landing-active { overflow-x: clip; }
 
 .btn-red {
   --bb: var(--accent);
-  --bf: #ffffff;
+  --bf: #3B2418;
 }
 
 .btn-amber {
@@ -641,7 +641,7 @@ body.landing-active { overflow-x: clip; }
 &.js.ready .wm-hero .wm-g {
   transform: none;
   opacity: 1;
-  color: var(--accent);
+  color: var(--ink);
   transition: transform 1.3s var(--ease) calc(0.5s + var(--k) * 80ms), opacity 0.6s ease calc(0.5s + var(--k) * 80ms), color 1.6s ease calc(0.9s + var(--k) * 80ms);
 }
 

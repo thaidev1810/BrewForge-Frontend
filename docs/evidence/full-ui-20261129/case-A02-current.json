@@ -1,0 +1,11 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": "Two TRAINEEs one browser",
+  "route": "/barista/certificates; /barista/workshops",
+  "actual": "Logout/login clears old certificate and participant; F5 retains second identity",
+  "readback": {
+    "firstUserId": 16,
+    "secondUserId": 17,
+    "supplementalSelfEvaluation403": true
+  }
+}

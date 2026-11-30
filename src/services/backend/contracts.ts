@@ -40,6 +40,26 @@ export interface AffectedDto {
   liveBranches: Array<AffectedBranchDto>
 }
 
+/** backend/src/BrewForge.Application/Inventory/BranchInventoryService.cs */
+export interface AssetRequest {
+  equipmentClass: string
+  assetCode: string
+  location: string
+}
+
+/** backend/src/BrewForge.Application/Inventory/BranchInventoryService.cs */
+export interface AssetStateRequest {
+  status: string
+  reason: string
+}
+
+/** backend/src/BrewForge.Application/Inventory/BranchInventoryService.cs */
+export interface AssetTransferRequest {
+  destinationBranchId: number
+  reason: string
+  commandKey: string
+}
+
 /** backend/src/BrewForge.Application/Training/AssignmentService.cs */
 export interface AssignmentDto {
   enrollmentId: number
@@ -159,6 +179,19 @@ export interface AuditSummaryDto {
   openCorrectiveActions: number
   lowestCompliance: BranchComplianceDto | null
   branches: Array<BranchComplianceDto>
+}
+
+/** backend/src/BrewForge.Domain/Inventory/BranchInventory.cs */
+export interface BranchAsset {
+  id: number
+  branchId: number
+  equipmentClass: string
+  assetCode: string
+  location: string
+  status: string
+  reason: string
+  confirmedBy: number
+  updatedAt: string
 }
 
 /** backend/src/BrewForge.Application/Quality/QualityAuditService.cs */
@@ -729,6 +762,16 @@ export const FeedbackCategoryValues = ["PREPARATION_NOTE","COMMON_MISTAKE","TAST
 export type FeedbackCategory = typeof FeedbackCategoryValues[number]
 
 /** backend/src/BrewForge.Application/Recipes/RecipeFeedbackService.cs */
+export interface FeedbackChoiceDto {
+  recipeId: number
+  recipeName: string
+  recipeVersionId: number
+  versionNo: number
+  staffCertified: boolean
+  onSale: boolean
+}
+
+/** backend/src/BrewForge.Application/Recipes/RecipeFeedbackService.cs */
 export interface FeedbackReviewRequest {
   note: string | null
 }
@@ -762,6 +805,14 @@ export interface FieldNoteDto {
 /** backend/src/BrewForge.Application/Recipes/RecipeDtos.cs */
 export interface GenerateDraftRequest {
   description: string | null
+}
+
+/** backend/src/BrewForge.Application/Inventory/BranchInventoryService.cs */
+export interface HoldRequest {
+  recipeId: number | null
+  ingredientId: number | null
+  active: boolean
+  reason: string
 }
 
 /** backend/src/BrewForge.Application/Impact/ImpactAnalysisService.cs */
@@ -865,6 +916,36 @@ export interface IngredientsReference {
   ingredients: Array<IngredientReference>
 }
 
+/** backend/src/BrewForge.Application/Inventory/BranchInventoryService.cs */
+export interface InventoryDestinationDto {
+  id: number
+  branchCode: string
+  name: string
+}
+
+/** backend/src/BrewForge.Application/Inventory/BranchInventoryService.cs */
+export interface InventoryIngredientDto {
+  id: number
+  name: string
+  unit: string
+}
+
+/** backend/src/BrewForge.Application/Inventory/BranchInventoryService.cs */
+export interface InventoryView {
+  branchId: number
+  businessDate: string
+  lots: Array<LotView>
+  assets: Array<BranchAsset>
+  entries: Array<StockEntry>
+  transfers: Array<StockTransfer>
+  serving: Array<ServingView>
+  stockUpdatedAt: string | null
+  salesRecordedAt: string | null
+  ingredients: Array<InventoryIngredientDto>
+  equipmentClasses: Array<string>
+  destinations: Array<InventoryDestinationDto>
+}
+
 /** backend/src/BrewForge.Application/Launch/PilotService.cs */
 export interface LaunchDecisionDto {
   decision: LaunchDecisionType
@@ -906,6 +987,22 @@ export interface LearningPathDto {
   role: RoleName
   branchId: number | null
   stages: Array<PathStageDto>
+}
+
+/** backend/src/BrewForge.Application/Training/LearningRequestService.cs */
+export interface LearningRequestCreateRequest {
+  kind: string
+  requirementId: number | null
+  note: string | null
+}
+
+/** backend/src/BrewForge.Application/Training/LearningRequestService.cs */
+export interface LearningRequestDto {
+  id: number
+  kind: string
+  requirementId: number | null
+  note: string | null
+  createdAt: string
 }
 
 /** backend/src/BrewForge.Application/Training/TrainingDtos.cs */
@@ -959,6 +1056,43 @@ export interface LoginResponse {
   accessToken: string
   refreshToken: string
   user: UserDto
+}
+
+/** backend/src/BrewForge.Application/Inventory/BranchInventoryService.cs */
+export interface LotMoveRequest {
+  quantity: number
+  reason: string
+  commandKey: string
+}
+
+/** backend/src/BrewForge.Application/Inventory/BranchInventoryService.cs */
+export interface LotReceiptRequest {
+  ingredientId: number
+  lotCode: string
+  expiresOn: string
+  receivedOn: string
+  location: string
+  quantity: number
+  unit: string
+  commandKey: string
+}
+
+/** backend/src/BrewForge.Application/Inventory/BranchInventoryService.cs */
+export interface LotReconcileRequest {
+  lotCode: string
+  expiresOn: string
+  location: string
+  quantity: number
+  reason: string
+  commandKey: string
+}
+
+/** backend/src/BrewForge.Application/Inventory/BranchInventoryService.cs */
+export interface LotView {
+  lot: StockLot
+  ingredientName: string
+  unit: string
+  usable: boolean
 }
 
 /** backend/src/BrewForge.Application/Auth/AuthService.cs */
@@ -1043,6 +1177,14 @@ export interface OverviewReference {
   totalDurationSeconds: number
 }
 
+/** backend/src/BrewForge.Application/Auth/AuthService.cs */
+export interface OwnAccountRequest {
+  fullName: string | null
+  email: string | null
+  currentPassword: string | null
+  newPassword: string | null
+}
+
 /** backend/src/BrewForge.Application/Training/LearningPathService.cs */
 export interface PathAssignmentDto {
   path: LearningPathDto
@@ -1091,6 +1233,12 @@ export interface PilotBranchDto {
 export const PilotBranchStateValues = ["PREPARING","READY","LIVE"] as const
 export type PilotBranchState = typeof PilotBranchStateValues[number]
 
+/** backend/src/BrewForge.Application/Launch/PilotDemoPolicy.cs */
+export interface PilotCapabilitiesDto {
+  demoTenMinutes: boolean
+  durationMinutes: number
+}
+
 /** backend/src/BrewForge.Domain/Launch/PilotCriteria.cs */
 export interface PilotCriterion {
   type: CriterionType
@@ -1126,6 +1274,10 @@ export interface PilotDto {
   criteria: Array<PilotCriterion>
   branches: Array<PilotBranchDto>
   decision: LaunchDecisionDto | null
+  isDemo: boolean
+  demoStartedAt: string | null
+  demoEndsAt: string | null
+  serverNow: string
 }
 
 /** backend/src/BrewForge.Domain/Launch/PilotEvaluation.cs */
@@ -1159,6 +1311,7 @@ export interface PilotRequest {
   minCertifiedStaff: number | null
   branchIds: Array<number> | null
   criteria: Array<PilotCriterionRequest> | null
+  demoTenMinutes: boolean | null
 }
 
 export const PilotStateValues = ["DRAFT","RUNNING","ENDED","CANCELLED"] as const
@@ -1288,6 +1441,129 @@ export interface PushSubscriptionKeys {
 export interface PushSubscriptionRequest {
   endpoint: string | null
   keys: PushSubscriptionKeys | null
+}
+
+/** backend/src/BrewForge.Application/Training/TrainerQualificationService.cs */
+export interface QualificationApprovalRequest {
+  reason: string
+  experts: Array<QualificationExpertRequest>
+}
+
+/** backend/src/BrewForge.Application/Training/TrainerQualificationService.cs */
+export interface QualificationAttendanceRequest {
+  present: boolean
+  note: string
+}
+
+/** backend/src/BrewForge.Application/Training/TrainerQualificationService.cs */
+export interface QualificationCandidateView {
+  candidate: TrainerQualificationCandidate
+  name: string
+  theoryComplete: boolean
+  quizPassed: boolean
+  attended: boolean
+  performancePassed: boolean
+  teachingPassed: boolean
+  certificateId: number | null
+  canTeach: boolean
+  currentCycle: boolean
+  recordings: Array<PracticalVideoDto>
+  evaluations: Array<TrainerQualificationEvaluation>
+}
+
+/** backend/src/BrewForge.Application/Training/TrainerQualificationService.cs */
+export interface QualificationChecklistItem {
+  item: string
+  stepOrder: number
+  actionText: string
+}
+
+/** backend/src/BrewForge.Application/Training/TrainerQualificationService.cs */
+export interface QualificationCourse {
+  id: number
+  title: string
+  recipeVersionId: number
+  recipeName: string
+  versionNo: number
+}
+
+/** backend/src/BrewForge.Application/Training/TrainerQualificationService.cs */
+export interface QualificationCreateRequest {
+  courseId: number
+  name: string
+  candidateIds: Array<number>
+  teachingChecklist: Array<string>
+}
+
+/** backend/src/BrewForge.Application/Training/TrainerQualificationService.cs */
+export interface QualificationEvaluationRequest {
+  part: string
+  practicalVideoId: number
+  marks: Array<QualificationMark>
+  comment: string
+  submissionKey: string
+}
+
+/** backend/src/BrewForge.Application/Training/TrainerQualificationService.cs */
+export interface QualificationExpertRequest {
+  expertId: number
+  scope: string
+  rationale: string
+}
+
+/** backend/src/BrewForge.Application/Training/TrainerQualificationService.cs */
+export interface QualificationMark {
+  item: string
+  passed: boolean
+  note: string
+}
+
+/** backend/src/BrewForge.Application/Training/TrainerQualificationService.cs */
+export interface QualificationOptions {
+  courses: Array<QualificationCourse>
+  candidates: Array<QualificationPerson>
+  experts: Array<QualificationPerson>
+}
+
+/** backend/src/BrewForge.Application/Training/TrainerQualificationService.cs */
+export interface QualificationPerson {
+  id: number
+  name: string
+  role: string
+}
+
+/** backend/src/BrewForge.Application/Training/TrainerQualificationService.cs */
+export interface QualificationReasonRequest {
+  reason: string
+}
+
+/** backend/src/BrewForge.Application/Training/TrainerQualificationService.cs */
+export interface QualificationRoundView {
+  round: TrainerQualificationRound
+  courseTitle: string
+  experts: Array<TrainerExpertAssignment>
+  sessions: Array<TrainerQualificationSession>
+  attendance: Array<TrainerQualificationAttendance>
+  candidates: Array<QualificationCandidateView>
+  sop: QualificationSop
+  performanceItems: Array<QualificationChecklistItem>
+  people: Array<QualificationPerson>
+}
+
+/** backend/src/BrewForge.Application/Training/TrainerQualificationService.cs */
+export interface QualificationSessionRequest {
+  expertAssignmentId: number
+  startsAt: string
+  endsAt: string
+  location: string
+}
+
+/** backend/src/BrewForge.Application/Training/TrainerQualificationService.cs */
+export interface QualificationSop {
+  recipeId: number
+  recipeName: string
+  recipeCode: string
+  versionNo: number
 }
 
 /** backend/src/BrewForge.Application/Training/QuestionBankService.cs */
@@ -1763,6 +2039,41 @@ export interface ServedStepDto {
   ingredients: Array<ServedIngredientDto>
 }
 
+/** backend/src/BrewForge.Domain/Inventory/BranchInventory.cs */
+export interface ServiceHold {
+  id: number
+  branchId: number
+  recipeId: number | null
+  ingredientId: number | null
+  active: boolean
+  reason: string
+  confirmedBy: number
+  updatedAt: string
+}
+
+/** backend/src/BrewForge.Application/Inventory/BranchInventoryService.cs */
+export interface ServingVariantView {
+  code: string
+  name: string
+  canServe: boolean
+  reasons: Array<string>
+  warnings: Array<string>
+}
+
+/** backend/src/BrewForge.Application/Inventory/BranchInventoryService.cs */
+export interface ServingView {
+  recipeId: number
+  name: string
+  recipeVersionId: number
+  canServe: boolean
+  reasons: Array<string>
+  warnings: Array<string>
+  variants: Array<ServingVariantView>
+  salesBasisNote: string
+  observedSince: string
+  evaluatedAt: string
+}
+
 /** backend/src/BrewForge.Application/Training/TrainingDtos.cs */
 export interface SessionRequest {
   sessionNo: number | null
@@ -1910,6 +2221,22 @@ export interface StockCountRequest {
   countedOn: string | null
 }
 
+/** backend/src/BrewForge.Domain/Inventory/BranchInventory.cs */
+export interface StockEntry {
+  id: number
+  branchId: number
+  ingredientId: number
+  lotId: number | null
+  salesRecordId: number | null
+  quantity: number
+  reason: string
+  reference: string
+  reversesId: number | null
+  recordedBy: number
+  createdAt: string
+  businessDate: string
+}
+
 /** backend/src/BrewForge.Application/Inventory/StockService.cs */
 export interface StockLossLineDto {
   ingredientId: number
@@ -1925,6 +2252,10 @@ export interface StockLossLineDto {
   flagged: boolean
   openingCountedOn: string
   closingCountedOn: string
+  workshopUsed: number
+  declaredWaste: number
+  transferIn: number
+  transferOut: number
 }
 
 /** backend/src/BrewForge.Application/Inventory/StockService.cs */
@@ -1935,6 +2266,20 @@ export interface StockLossReportDto {
   to: string
   varianceThresholdPct: number
   lines: Array<StockLossLineDto>
+}
+
+/** backend/src/BrewForge.Domain/Inventory/BranchInventory.cs */
+export interface StockLot {
+  id: number
+  branchId: number
+  ingredientId: number
+  lotCode: string
+  expiresOn: string | null
+  receivedOn: string
+  location: string
+  quantity: number
+  createdBy: number
+  updatedAt: string
 }
 
 /** backend/src/BrewForge.Application/Inventory/StockService.cs */
@@ -1954,6 +2299,21 @@ export interface StockReceiptRequest {
   quantity: number | null
   unit: string | null
   receivedOn: string | null
+}
+
+/** backend/src/BrewForge.Domain/Inventory/BranchInventory.cs */
+export interface StockTransfer {
+  id: number
+  sourceBranchId: number
+  destinationBranchId: number
+  lotId: number
+  quantity: number
+  received: number | null
+  status: string
+  reason: string
+  recordedBy: number
+  confirmedBy: number | null
+  createdAt: string
 }
 
 /** backend/src/BrewForge.Infrastructure/Persistence/SystemInfoReader.cs */
@@ -2041,6 +2401,20 @@ export interface TraceVersionDto {
   supersededAt: string | null
 }
 
+/** backend/src/BrewForge.Domain/Training/TrainerQualification.cs */
+export interface TrainerExpertAssignment {
+  id: number
+  roundId: number
+  expertId: number
+  scope: string
+  rationale: string
+  approvedBy: number
+  approvedAt: string
+  revokedBy: number | null
+  revokedAt: string | null
+  revocationReason: string | null
+}
+
 /** backend/src/BrewForge.Application/Courses/CourseService.cs */
 export interface TrainerOptionDto {
   id: number
@@ -2048,6 +2422,69 @@ export interface TrainerOptionDto {
   branchId: number | null
   eligible: boolean
   reason: string | null
+}
+
+/** backend/src/BrewForge.Domain/Training/TrainerQualification.cs */
+export interface TrainerQualificationAttendance {
+  id: number
+  sessionId: number
+  candidateId: number
+  present: boolean
+  note: string
+  markedBy: number
+  markedAt: string
+}
+
+/** backend/src/BrewForge.Domain/Training/TrainerQualification.cs */
+export interface TrainerQualificationCandidate {
+  id: number
+  roundId: number
+  userId: number
+  enrollmentId: number
+  cycleStartedAt: string
+}
+
+/** backend/src/BrewForge.Domain/Training/TrainerQualification.cs */
+export interface TrainerQualificationEvaluation {
+  id: number
+  candidateId: number
+  expertAssignmentId: number
+  part: string
+  practicalVideoId: number
+  marksJson: string
+  comment: string
+  passed: boolean
+  evaluatedBy: number
+  evaluatedAt: string
+  submissionKey: string
+  practicalEvaluationId: number | null
+}
+
+/** backend/src/BrewForge.Domain/Training/TrainerQualification.cs */
+export interface TrainerQualificationRound {
+  id: number
+  courseId: number
+  recipeVersionId: number
+  name: string
+  state: string
+  performanceChecklistJson: string
+  teachingChecklistJson: string
+  createdBy: number
+  createdAt: string
+  approvedBy: number | null
+  approvedAt: string | null
+  approvalReason: string | null
+}
+
+/** backend/src/BrewForge.Domain/Training/TrainerQualification.cs */
+export interface TrainerQualificationSession {
+  id: number
+  roundId: number
+  expertAssignmentId: number
+  startsAt: string
+  endsAt: string
+  location: string
+  createdBy: number
 }
 
 /** backend/src/BrewForge.Application/Training/TrainingDtos.cs */
@@ -2140,6 +2577,21 @@ export interface TrainingSessionDto {
   location: string | null
   trainerId: number
   moduleIds: Array<number>
+}
+
+/** backend/src/BrewForge.Application/Inventory/BranchInventoryService.cs */
+export interface TransferReceiveRequest {
+  quantity: number
+  reason: string
+  commandKey: string
+}
+
+/** backend/src/BrewForge.Application/Inventory/BranchInventoryService.cs */
+export interface TransferRequest {
+  destinationBranchId: number
+  quantity: number
+  reason: string
+  commandKey: string
 }
 
 /** backend/src/BrewForge.Application/Notifications/NotificationService.cs */
@@ -2281,6 +2733,155 @@ export interface WeekResult {
   cups: number
 }
 
+/** backend/src/BrewForge.Application/Training/WorkshopService.cs */
+export interface WorkshopAssignRequest {
+  trainerId: number
+}
+
+/** backend/src/BrewForge.Application/Training/WorkshopService.cs */
+export interface WorkshopCourseOption {
+  id: number
+  title: string
+  state: CourseState
+}
+
+/** backend/src/BrewForge.Application/Training/WorkshopService.cs */
+export interface WorkshopGateDto {
+  eligible: boolean
+  items: Array<WorkshopGateItem>
+}
+
+/** backend/src/BrewForge.Application/Training/WorkshopService.cs */
+export interface WorkshopGateItem {
+  requirementId: number
+  name: string
+  met: boolean
+  message: string
+}
+
+/** backend/src/BrewForge.Application/Training/WorkshopService.cs */
+export interface WorkshopMarkRequest {
+  attendance: string
+  skills: Record<string, boolean> | null
+  reason: string
+}
+
+/** backend/src/BrewForge.Domain/Training/Workshop.cs */
+export interface WorkshopParticipant {
+  cycleStartedAt: string
+  id: number
+  sessionId: number
+  enrollmentId: number
+  attendance: string | null
+  skillsJson: string | null
+  reason: string | null
+  confirmedBy: number | null
+  updatedAt: string | null
+}
+
+/** backend/src/BrewForge.Application/Training/WorkshopService.cs */
+export interface WorkshopParticipantView {
+  participant: WorkshopParticipant
+  fullName: string
+  userId: number
+}
+
+/** backend/src/BrewForge.Application/Training/WorkshopService.cs */
+export interface WorkshopReplyRequest {
+  accept: boolean
+  reason: string
+}
+
+/** backend/src/BrewForge.Domain/Training/Workshop.cs */
+export interface WorkshopRequirement {
+  id: number
+  courseId: number
+  recipeVersionId: number | null
+  name: string
+  skill: string
+  durationMinutes: number
+  mandatory: boolean
+  passCriteria: string
+  criticalSkillsJson: string
+  preparationModuleIdsJson: string
+}
+
+/** backend/src/BrewForge.Application/Training/WorkshopService.cs */
+export interface WorkshopRequirementRequest {
+  name: string
+  skill: string
+  durationMinutes: number
+  mandatory: boolean
+  passCriteria: string
+  criticalSkills: Array<string>
+  preparationModuleIds: Array<number> | null
+}
+
+/** backend/src/BrewForge.Application/Training/WorkshopService.cs */
+export interface WorkshopRosterRequest {
+  enrollmentIds: Array<number>
+}
+
+/** backend/src/BrewForge.Application/Training/WorkshopService.cs */
+export interface WorkshopSchedulingRequest {
+  branchId: number
+  reason: string
+}
+
+/** backend/src/BrewForge.Domain/Training/Workshop.cs */
+export interface WorkshopSession {
+  id: number
+  requirementId: number
+  courseId: number
+  recipeVersionId: number | null
+  branchId: number
+  startsAt: string | null
+  endsAt: string | null
+  timeZone: string
+  room: string
+  address: string
+  capacity: number
+  trainerId: number | null
+  state: string
+  equipmentClass: string | null
+  assetId: number | null
+  reason: string
+  createdBy: number
+  updatedAt: string
+}
+
+/** backend/src/BrewForge.Application/Training/WorkshopService.cs */
+export interface WorkshopSessionRequest {
+  requirementId: number
+  branchId: number
+  startsAt: string | null
+  endsAt: string | null
+  timeZone: string
+  room: string
+  address: string
+  capacity: number
+  draft: boolean
+  equipmentClass: string | null
+  assetId: number | null
+}
+
+/** backend/src/BrewForge.Application/Training/WorkshopService.cs */
+export interface WorkshopSessionView {
+  session: WorkshopSession
+  requirement: WorkshopRequirement
+  branchName: string
+  trainerName: string | null
+  participants: Array<WorkshopParticipantView>
+  equipmentWarnings: Array<string>
+}
+
+/** backend/src/BrewForge.Application/Training/WorkshopService.cs */
+export interface WorkshopUsageRequest {
+  ingredientId: number
+  quantity: number
+  reason: string
+}
+
 export type LessonReference = OverviewReference | IngredientsReference | EquipmentListReference | StepReference | TechniqueGateReference | null
 
 export interface EndpointContracts {
@@ -2294,11 +2895,24 @@ export interface EndpointContracts {
   'Auth.Refresh': { request: RefreshRequest; response: LoginResponse; params: Record<string, never>; query: Record<string, never> }
   'Auth.Logout': { request: RefreshRequest; response: Blob; params: Record<string, never>; query: Record<string, never> }
   'Auth.Me': { request: never; response: MeResponse; params: Record<string, never>; query: Record<string, never> }
+  'Auth.UpdateMe': { request: OwnAccountRequest; response: MeResponse; params: Record<string, never>; query: Record<string, never> }
   'Branches.List': { request: never; response: PagedResult<BranchDto>; params: Record<string, never>; query: {page?: number | null;size?: number | null;sort?: string | null;q?: string | null;status?: string | null;} }
   'Branches.Get': { request: never; response: BranchDto; params: {id: number;}; query: Record<string, never> }
   'Branches.Create': { request: BranchRequest; response: BranchDto; params: Record<string, never>; query: Record<string, never> }
   'Branches.Update': { request: BranchRequest; response: BranchDto; params: {id: number;}; query: Record<string, never> }
   'Branches.Deactivate': { request: never; response: BranchDto; params: {id: number;}; query: Record<string, never> }
+  'BranchInventory.Read': { request: never; response: InventoryView; params: Record<string, never>; query: {branchId?: number | null;} }
+  'BranchInventory.Receive': { request: LotReceiptRequest; response: number; params: Record<string, never>; query: Record<string, never> }
+  'BranchInventory.Replenish': { request: LotMoveRequest; response: number; params: {id: number;}; query: Record<string, never> }
+  'BranchInventory.Waste': { request: LotMoveRequest; response: number; params: {id: number;}; query: Record<string, never> }
+  'BranchInventory.Reconcile': { request: LotReconcileRequest; response: number; params: {id: number;}; query: Record<string, never> }
+  'BranchInventory.TransferAsset': { request: AssetTransferRequest; response: number; params: {id: number;}; query: Record<string, never> }
+  'BranchInventory.Count': { request: LotMoveRequest; response: number; params: {id: number;}; query: Record<string, never> }
+  'BranchInventory.Transfer': { request: TransferRequest; response: number; params: {id: number;}; query: Record<string, never> }
+  'BranchInventory.ReceiveTransfer': { request: TransferReceiveRequest; response: number; params: {id: number;}; query: Record<string, never> }
+  'BranchInventory.Asset': { request: AssetRequest; response: BranchAsset; params: Record<string, never>; query: Record<string, never> }
+  'BranchInventory.AssetState': { request: AssetStateRequest; response: BranchAsset; params: {id: number;}; query: Record<string, never> }
+  'BranchInventory.Hold': { request: HoldRequest; response: ServiceHold; params: Record<string, never>; query: Record<string, never> }
   'Products.List': { request: never; response: PagedResult<ProductDto>; params: Record<string, never>; query: {page?: number | null;size?: number | null;sort?: string | null;q?: string | null;categoryId?: number | null;status?: string | null;} }
   'Products.Get': { request: never; response: ProductDto; params: {id: number;}; query: Record<string, never> }
   'Products.Create': { request: ProductRequest; response: ProductDto; params: Record<string, never>; query: Record<string, never> }
@@ -2368,6 +2982,8 @@ export interface EndpointContracts {
   'LearningPath.Mine': { request: never; response: LearningPathDto; params: Record<string, never>; query: Record<string, never> }
   'LearningPath.Get': { request: never; response: LearningPathDto; params: {userId: number;}; query: Record<string, never> }
   'LearningPath.Assign': { request: never; response: PathAssignmentDto; params: {userId: number;}; query: Record<string, never> }
+  'LearningRequests.List': { request: never; response: Array<LearningRequestDto>; params: {id: number;}; query: Record<string, never> }
+  'LearningRequests.Send': { request: LearningRequestCreateRequest; response: Blob; params: {id: number;}; query: Record<string, never> }
   'Notifications.PushConfig': { request: never; response: PushConfigDto; params: Record<string, never>; query: Record<string, never> }
   'Notifications.Inbox': { request: never; response: PagedResult<NotificationDto>; params: Record<string, never>; query: {page?: number | null;size?: number | null;sort?: string | null;unread?: boolean | null;} }
   'Notifications.UnreadCount': { request: never; response: UnreadCountDto; params: Record<string, never>; query: Record<string, never> }
@@ -2376,6 +2992,7 @@ export interface EndpointContracts {
   'Notifications.Mine': { request: never; response: Array<PushSubscriptionDto>; params: Record<string, never>; query: Record<string, never> }
   'Notifications.Subscribe': { request: PushSubscriptionRequest; response: PushSubscriptionDto; params: Record<string, never>; query: Record<string, never> }
   'Notifications.Unsubscribe': { request: never; response: Blob; params: Record<string, never>; query: {endpoint?: string | null;} }
+  'Pilots.Capabilities': { request: never; response: PilotCapabilitiesDto; params: Record<string, never>; query: Record<string, never> }
   'Pilots.List': { request: never; response: PagedResult<PilotDto>; params: Record<string, never>; query: {page?: number | null;size?: number | null;sort?: string | null;state?: string | null;recipeVersionId?: number | null;} }
   'Pilots.Create': { request: PilotRequest; response: PilotDto; params: Record<string, never>; query: Record<string, never> }
   'Pilots.Get': { request: never; response: PilotDto; params: {id: number;}; query: Record<string, never> }
@@ -2401,6 +3018,7 @@ export interface EndpointContracts {
   'CorrectiveActions.AssignRetraining': { request: RetrainingRequest; response: RetrainingResultDto; params: {id: number;}; query: Record<string, never> }
   'CorrectiveActions.ExemptObligation': { request: ExemptObligationRequest; response: CorrectiveActionDto; params: {id: number;employeeId: number;}; query: Record<string, never> }
   'CorrectiveActions.Close': { request: CloseCorrectiveActionRequest; response: CorrectiveActionDto; params: {id: number;}; query: Record<string, never> }
+  'RecipeFeedback.Choices': { request: never; response: Array<FeedbackChoiceDto>; params: Record<string, never>; query: Record<string, never> }
   'RecipeFeedback.Submit': { request: RecipeFeedbackRequest; response: RecipeFeedbackDto; params: {id: number;}; query: Record<string, never> }
   'RecipeFeedback.Summary': { request: never; response: RecipeFeedbackSummaryDto; params: {id: number;}; query: Record<string, never> }
   'RecipeFeedback.List': { request: never; response: PagedResult<RecipeFeedbackDto>; params: Record<string, never>; query: {page?: number | null;size?: number | null;sort?: string | null;recipeId?: number | null;state?: string | null;source?: string | null;category?: string | null;branchId?: number | null;mine?: boolean;} }
@@ -2440,6 +3058,18 @@ export interface EndpointContracts {
   'Stock.Count': { request: StockCountRequest; response: StockMovementDto; params: Record<string, never>; query: Record<string, never> }
   'Stock.LossReport': { request: never; response: StockLossReportDto; params: Record<string, never>; query: {branchId?: number | null;from?: string | null;to?: string | null;} }
   'System.Info': { request: never; response: SystemInfoDto; params: Record<string, never>; query: Record<string, never> }
+  'TrainerQualifications.Options': { request: never; response: QualificationOptions; params: Record<string, never>; query: Record<string, never> }
+  'TrainerQualifications.List': { request: never; response: Array<TrainerQualificationRound>; params: Record<string, never>; query: Record<string, never> }
+  'TrainerQualifications.Get': { request: never; response: QualificationRoundView; params: {id: number;}; query: Record<string, never> }
+  'TrainerQualifications.Create': { request: QualificationCreateRequest; response: TrainerQualificationRound; params: Record<string, never>; query: Record<string, never> }
+  'TrainerQualifications.Approve': { request: QualificationApprovalRequest; response: TrainerQualificationRound; params: {id: number;}; query: Record<string, never> }
+  'TrainerQualifications.AssignExpert': { request: QualificationExpertRequest; response: boolean; params: {id: number;}; query: Record<string, never> }
+  'TrainerQualifications.Revoke': { request: QualificationReasonRequest; response: boolean; params: {id: number;assignmentId: number;}; query: Record<string, never> }
+  'TrainerQualifications.Session': { request: QualificationSessionRequest; response: TrainerQualificationSession; params: {id: number;}; query: Record<string, never> }
+  'TrainerQualifications.Attendance': { request: QualificationAttendanceRequest; response: TrainerQualificationAttendance; params: {id: number;sessionId: number;candidateId: number;}; query: Record<string, never> }
+  'TrainerQualifications.Upload': { request: FormData; response: PracticalVideoDto; params: {id: number;candidateId: number;}; query: Record<string, never> }
+  'TrainerQualifications.Content': { request: never; response: Blob; params: {id: number;candidateId: number;videoId: number;}; query: Record<string, never> }
+  'TrainerQualifications.Evaluate': { request: QualificationEvaluationRequest; response: TrainerQualificationEvaluation; params: {id: number;candidateId: number;}; query: Record<string, never> }
   'TrainingRegulations.List': { request: never; response: Array<TrainingRegulationDto>; params: Record<string, never>; query: Record<string, never> }
   'TrainingRegulations.Create': { request: TrainingRegulationRequest; response: TrainingRegulationDto; params: Record<string, never>; query: Record<string, never> }
   'TrainingRegulations.Update': { request: TrainingRegulationRequest; response: TrainingRegulationDto; params: {id: number;}; query: Record<string, never> }
@@ -2477,5 +3107,20 @@ export interface EndpointContracts {
   'Users.Update': { request: UpdateUserRequest; response: UserDto; params: {id: number;}; query: Record<string, never> }
   'Users.Deactivate': { request: never; response: UserDto; params: {id: number;}; query: Record<string, never> }
   'UserLookup.Lookup': { request: never; response: PagedResult<UserLookupDto>; params: Record<string, never>; query: {page?: number | null;size?: number | null;sort?: string | null;q?: string | null;role?: string | null;branchId?: number | null;includeInactive?: boolean;ids?: string | null;} }
+  'Workshops.List': { request: never; response: Array<WorkshopSessionView>; params: Record<string, never>; query: Record<string, never> }
+  'Workshops.RequestScheduling': { request: WorkshopSchedulingRequest; response: Blob; params: {courseId: number;}; query: Record<string, never> }
+  'Workshops.Courses': { request: never; response: Array<WorkshopCourseOption>; params: Record<string, never>; query: Record<string, never> }
+  'Workshops.Requirements': { request: never; response: Array<WorkshopRequirement>; params: {courseId: number;}; query: Record<string, never> }
+  'Workshops.Requirement': { request: WorkshopRequirementRequest; response: WorkshopRequirement; params: {courseId: number;}; query: Record<string, never> }
+  'Workshops.Create': { request: WorkshopSessionRequest; response: WorkshopSession; params: Record<string, never>; query: Record<string, never> }
+  'Workshops.Reschedule': { request: WorkshopSessionRequest; response: WorkshopSession; params: {id: number;}; query: Record<string, never> }
+  'Workshops.Participants': { request: WorkshopRosterRequest; response: Blob; params: {id: number;}; query: Record<string, never> }
+  'Workshops.Assign': { request: WorkshopAssignRequest; response: Blob; params: {id: number;}; query: Record<string, never> }
+  'Workshops.Reply': { request: WorkshopReplyRequest; response: Blob; params: {id: number;}; query: Record<string, never> }
+  'Workshops.Cancel': { request: WorkshopReplyRequest; response: Blob; params: {id: number;}; query: Record<string, never> }
+  'Workshops.Mark': { request: WorkshopMarkRequest; response: Blob; params: {id: number;enrollmentId: number;}; query: Record<string, never> }
+  'Workshops.Gate': { request: never; response: WorkshopGateDto; params: {enrollmentId: number;}; query: Record<string, never> }
+  'Workshops.Usage': { request: WorkshopUsageRequest; response: Blob; params: {id: number;}; query: Record<string, never> }
+  'Workshops.Scope': { request: never; response: Blob; params: {trainerId: number;branchId: number;}; query: Record<string, never> }
 }
 export type Operation = keyof EndpointContracts

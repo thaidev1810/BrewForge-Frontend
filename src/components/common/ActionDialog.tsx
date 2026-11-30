@@ -1,12 +1,13 @@
 import { useUnsavedChanges } from '@/hooks/useUnsavedChanges'
-import { useEffect, useRef, useState } from 'react'
+import { useModalIsolation } from '@/hooks/useModalIsolation'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { X } from 'lucide-react'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { Button } from '@/components/ui/button'
 import { endpoints } from '@/services/backend/schema'
 import { backendApi, canCall, executeOperation, useReadQuery, useExecuteMutation, asRecord, type RecordData } from '@/services/backend/operations'
-import { normalizeApiError, type ApiError } from '@/services/apiError'
+import { normalizeApiError, ApiError } from '@/services/apiError'
 import { validateRequest, type FieldIssue } from '@/services/backend/validation'
 import type { ActionSpec } from '@/features/workspace/resources'
 import { ContractFields, type FormContext } from './ContractForm'
@@ -44,8 +45,9 @@ export function ActionDialog({ action, record = {}, initial, context = {}, onClo
   const wholeBranch = action.operation === 'Assignments.Assign' && body.allTrainees === true
   const rosterCount = useReadQuery({ operation: 'UserLookup.Lookup', query: { branchId: body.branchId, role: 'TRAINEE', includeInactive: false, page: 1, size: 1 } }, { skip: !wholeBranch || !body.branchId || !canCall('UserLookup.Lookup', user?.role) })
   const dialog = useRef<HTMLElement>(null), errorSummary = useRef<HTMLElement>(null), close = useRef(onClose)
+  useModalIsolation(dialog)
   function requestClose() { if (!busy && (!(dirty || mediaBusy) || window.confirm('Bạn có thay đổi chưa lưu. Bỏ thay đổi và đóng?'))) onClose() }
-  useEffect(() => { close.current = requestClose })
+  useLayoutEffect(() => { close.current = requestClose })
   useUnsavedChanges(dirty || mediaBusy,busy || mediaBusy)
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null
@@ -70,12 +72,13 @@ export function ActionDialog({ action, record = {}, initial, context = {}, onClo
   const params = action.params?.(record) ?? (action.operation === 'Settings.Update' ? { key: String(record.key) } : { id: Number(record.id ?? record.enrollmentId) })
   const maxBytes = action.operation === 'Enrollments.UploadPracticalVideo' ? 200 * 1024 * 1024 : 5 * 1024 * 1024
   const accept = action.operation === 'Enrollments.UploadPracticalVideo' ? '.mp4,.mov,.webm' : action.operation === 'BranchAudits.UploadEvidence' ? '.jpg,.jpeg,.png,.webp' : '.csv,.xlsx'
+  const uploadIssue = issues.find(issue => issue.field === 'file')
   const blocked = action.operation === 'CorrectiveActions.AssignRetraining' && !context.retrainingCourseIds?.length || !!disabledReason
   function focusIssue(field?: string) {
     if (!field) return
     requestAnimationFrame(() => {
       const group = dialog.current?.querySelector<HTMLElement>('[data-field="' + CSS.escape(field) + '"]')
-      const target = document.getElementById(field) ?? group?.querySelector<HTMLElement>('input,select,textarea,button')
+      const target = document.getElementById(field === 'file' && endpoint.upload ? 'upload-file' : field) ?? group?.querySelector<HTMLElement>('input,select,textarea,button')
       let ancestor = target?.parentElement
       while (ancestor) { if (ancestor instanceof HTMLDetailsElement) ancestor.open = true; ancestor = ancestor.parentElement }
       target?.focus(); target?.scrollIntoView({ block: 'center', behavior: 'auto' })
@@ -112,7 +115,8 @@ export function ActionDialog({ action, record = {}, initial, context = {}, onClo
     try {
       let data: unknown
       if (endpoint.upload) {
-        if (!upload || upload.size === 0 || upload.size > maxBytes || !accept.split(',').includes('.' + upload.name.split('.').at(-1)?.toLowerCase())) throw new Error(`Chọn tệp hợp lệ, không rỗng, tối đa ${maxBytes / 1024 / 1024} MB (${accept}).`)
+        if (!upload || upload.size === 0 || upload.size > maxBytes || !accept.split(',').includes('.' + upload.name.split('.').at(-1)?.toLowerCase()))
+          throw new ApiError('Tệp chưa hợp lệ.', 400, { file: [`Chọn tệp hợp lệ, không rỗng, tối đa ${maxBytes / 1024 / 1024} MB (${accept}).`] }, { code: 'VALIDATION_FAILED' })
         const form = new FormData(); form.append('file', upload)
         setUploading(true)
         data = await executeOperation(action.operation, { params, body: form, idempotencyKey: endpoint.idempotency ? key.current : undefined }, { onUploadProgress: event => setProgress(event.total ? Math.round(event.loaded / event.total * 100) : 0) })
@@ -133,8 +137,8 @@ export function ActionDialog({ action, record = {}, initial, context = {}, onClo
     {action.danger && <Notice>Thao tác này thay đổi trạng thái tài nguyên. Kiểm tra thông tin trước khi xác nhận.</Notice>}
     {endpoint.body && (!blocked || action.operation==='CorrectiveActions.AssignRetraining') && <ContractFields schema={endpoint.body} value={body} onChange={setBody} context={{ ...context, lessonVideoUpload: ['Lessons.Update', 'CourseModules.AddLesson'].includes(action.operation) && user?.role === 'TRAINER', onMediaBusy: trackMedia, mediaBusy, peopleRoles: ['AssignmentRequest', 'OpenClassRequest'].includes(endpoint.body) ? ['TRAINEE', 'TRAINER'] : context.peopleRoles, readOnly: [...(context.readOnly ?? []), ...(endpoint.body === 'UpdateUserRequest' ? ['username'] : [])] }} issues={issues} />}
     {needsCourse && <ContractFields schema="RetrainingRequest" value={{ courseId: extra ? Number(extra) : null }} onChange={v => setExtra(String(v.courseId ?? ''))} issues={issues} />}
-    {endpoint.upload && <div className="form-field"><label htmlFor="upload-file">Tệp ({accept}; tối đa {maxBytes / 1024 / 1024} MB)</label>{action.operation === 'Sales.Import' && <Button type="button" variant="outline" onClick={() => saveBlob(new Blob([posCsvTemplate], { type: 'text/csv;charset=utf-8' }), 'BrewForge-mau-doanh-so.csv')}>Tải tệp mẫu CSV</Button>}<input id="upload-file" type="file" accept={accept} onChange={e => { setUpload(e.target.files?.[0] ?? null); setError(null); key.current = crypto.randomUUID() }} />{uploading && <div role="status"><progress value={progress} max={100} /> Đang tải lên {progress}%</div>}</div>}
-    {error !== null && action.operation === 'Sales.Import' && <Notice>Chưa xác nhận được kết quả nhập. Kiểm tra lịch sử nhập trước khi gửi lần nữa. Nếu cần gửi lại, giữ nguyên tệp để lấy kết quả lần xử lý trước; chỉ chọn tệp khác khi bắt đầu một lần nhập mới.</Notice>}
+    {endpoint.upload && <div className="form-field"><label htmlFor="upload-file">Tệp ({accept}; tối đa {maxBytes / 1024 / 1024} MB)</label>{action.operation === 'Sales.Import' && <Button type="button" variant="outline" onClick={() => saveBlob(new Blob([posCsvTemplate], { type: 'text/csv;charset=utf-8' }), 'BrewForge-mau-doanh-so.csv')}>Tải tệp mẫu CSV</Button>}<input id="upload-file" type="file" accept={accept} aria-invalid={!!uploadIssue} aria-describedby={uploadIssue ? 'upload-file-feedback' : undefined} onChange={e => { setUpload(e.target.files?.[0] ?? null); setError(null); setIssues(previous => previous.filter(issue => issue.field !== 'file')); key.current = crypto.randomUUID() }} />{uploadIssue && <p id="upload-file-feedback" className="text-sm text-destructive">{fieldFeedback('file', uploadIssue.issue)}</p>}{uploading && <div role="status"><progress value={progress} max={100} /> Đang tải lên {progress}%</div>}</div>}
+    {error !== null && action.operation === 'Sales.Import' && asRecord(error).status !== 400 && <Notice>Chưa xác nhận được kết quả nhập. Kiểm tra lịch sử nhập trước khi gửi lần nữa. Nếu cần gửi lại, giữ nguyên tệp để lấy kết quả lần xử lý trước; chỉ chọn tệp khác khi bắt đầu một lần nhập mới.</Notice>}
     {error !== null && <ErrorState operation={action.operation} error={asRecord(error).message ? error : normalizeApiError(error)} />}{errorAction}
     {!canCall(action.operation, user?.role) && <Notice>Bạn không có quyền thực hiện thao tác này.</Notice>}
     </fieldset></form>}</div><footer><Button variant="outline" disabled={busy} onClick={requestClose}>{result !== undefined ? 'Đóng' : 'Hủy'}</Button>{result === undefined && !blocked && <Button type="submit" form="action-form" disabled={busy || mediaBusy || !canCall(action.operation, user?.role)}>{busy ? 'Đang xử lý…' : submitLabel(action.operation, action.label)}</Button>}</footer></section></div>

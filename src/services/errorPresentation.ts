@@ -2,6 +2,7 @@ import type { ServerError } from './backend/operations'
 import type { Operation } from './backend/contracts'
 import { label, fieldContext } from '@/components/common/presentation'
 const messages: Record<string, string> = {
+  CATALOG_UNIT_IN_USE: 'Nguyên liệu đã có định mức hoặc lịch sử kho nên không thể đổi đơn vị cơ sở. Giữ đơn vị hiện tại; tạo nguyên liệu mới nếu cần đơn vị khác.',
   'BR-31': 'Khóa học chưa đủ nội dung, thời lượng hoặc chưa rà soát xong. Kiểm tra từng học phần bên dưới.',
   'BR-34': 'Giảng viên phải có chứng nhận hiệu lực trên đúng phiên bản SOP của khóa học.',
   'BR-39': 'Chưa thể thao tác lịch thực hành. Kiểm tra quiz trong chu kỳ hiện tại, lịch đang mở và trạng thái lịch.',

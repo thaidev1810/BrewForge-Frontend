@@ -1,0 +1,51 @@
+{
+  "status": "PASS_LIVE_UI",
+  "originalSequence": "The initial run already asserted 1220→1020→1020→1070 but used an incorrect report date and a per-lot count. This run repeats and corrects the retained total, records the separate daily closing count and uses the recorded opening date.",
+  "readbacks": [
+    {
+      "total": 150,
+      "physical": 1070
+    },
+    {
+      "total": 200,
+      "physical": 1020
+    },
+    {
+      "total": 200,
+      "physical": 1020
+    },
+    {
+      "total": 150,
+      "physical": 1070
+    }
+  ],
+  "closing": {
+    "id": 4,
+    "branchId": 1,
+    "ingredientId": 8,
+    "ingredientCode": "ING-MILK",
+    "quantity": 1070,
+    "unit": "ml",
+    "date": "2026-11-29"
+  },
+  "report": {
+    "ingredientId": 8,
+    "ingredientCode": "ING-MILK",
+    "unit": "ml",
+    "openingStock": 650,
+    "received": 1000,
+    "closingStock": 1070,
+    "actualUsed": 580,
+    "theoreticalUsed": 320,
+    "loss": 10,
+    "variancePct": 3.12,
+    "flagged": false,
+    "openingCountedOn": "2026-11-25",
+    "closingCountedOn": "2026-11-29",
+    "workshopUsed": 150,
+    "declaredWaste": 100,
+    "transferIn": 0,
+    "transferOut": 0
+  },
+  "salesUnchanged": true
+}

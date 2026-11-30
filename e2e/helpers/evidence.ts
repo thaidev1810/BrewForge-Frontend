@@ -15,7 +15,12 @@ export async function captureEvidence(page: Page, input: Evidence) {
   if (input.phase === 'before' && fs.existsSync(path.join(folder, 'before.png'))) throw new Error('Before evidence already exists; preserve original capture and select after/retest')
   await page.evaluate(async () => { await document.fonts.ready })
   await page.evaluate(async () => {
-    const { store } = await import(/* @vite-ignore */ String('/src/app/store.ts'))
+    // Read the live module, including Vite's HMR query. Loading a second store here
+    // reconfigures the shared API client and can invalidate a pending test request.
+    const storeUrl = performance.getEntriesByType('resource').map(e => e.name)
+      .find(name => new URL(name).origin === location.origin && new URL(name).pathname === '/src/app/store.ts')
+    if (!storeUrl) throw new Error('The live store module is unavailable; no unverified identity capture was made.')
+    const { store } = await import(/* @vite-ignore */ String(storeUrl))
     const user = store.getState().auth.user as { name?: string; username?: string; email?: string } | null
     const privateText = [user?.name, user?.username, user?.email].filter((value): value is string => !!value && value.length > 2 && !value.startsWith('TEST_ONLY'))
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)

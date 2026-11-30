@@ -1,0 +1,25 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": [
+    "TRAINEE",
+    "QUALITY_AUDITOR"
+  ],
+  "route": "/barista/notifications; /quality-auditor/compliance",
+  "expected": "Own unread notification can be read, reference opens correct role route; actual scoped export contains source course",
+  "readback": {
+    "notificationId": 384,
+    "unreadBefore": 14,
+    "unreadAfter": 13,
+    "courseId": 14,
+    "exports": [
+      {
+        "format": "csv",
+        "bytes": 356
+      },
+      {
+        "format": "xlsx",
+        "bytes": 1955
+      }
+    ]
+  }
+}

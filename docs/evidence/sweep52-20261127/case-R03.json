@@ -1,0 +1,75 @@
+{
+  "id": "R03",
+  "status": "PASS_LIVE_UI",
+  "role": [
+    "RD_SPECIALIST",
+    "RD_MANAGER"
+  ],
+  "route": "/rd-specialist/versions; /rd-manager/versions",
+  "prepared": "Own base recipe/draft cloned from a valid SOP through official API, no protected recipe18 used",
+  "branches": [
+    "actual variant form + scale0 rejection/draft",
+    "scale and ingredient override saved/F5",
+    "validate/review/release through UI",
+    "immutable editor absent and API409",
+    "every served step/ingredient exact: override×0.5, default×1.2",
+    "wrong role403"
+  ],
+  "expected": "Independent variant scaling and immutable released SOP",
+  "actual": "Variant L persisted and exact served quantity verified",
+  "readback": {
+    "recipeId": 17,
+    "versionId": 18,
+    "served": {
+      "versionId": 18,
+      "versionNo": 1,
+      "variantCode": "L",
+      "variantName": "SWEEP52_20261126T154057Z SIZE L",
+      "scale": 1.2,
+      "steps": [
+        {
+          "stepId": 48,
+          "stepOrder": 1,
+          "actionText": "Dose the special leaf",
+          "equipmentClass": "DOSER_FAEE429D",
+          "techniqueGate": "Level the dose with one tap",
+          "durationSeconds": 30,
+          "temperatureC": null,
+          "pressureBar": null,
+          "ingredients": [
+            {
+              "ingredientId": 17,
+              "ingredientCode": "ING-FAEE429D",
+              "ingredientName": "Special leaf FAEE429D",
+              "quantity": 216,
+              "baseQuantity": 180,
+              "unit": "ml"
+            }
+          ]
+        },
+        {
+          "stepId": 49,
+          "stepOrder": 2,
+          "actionText": "Add the water",
+          "equipmentClass": null,
+          "techniqueGate": null,
+          "durationSeconds": 20,
+          "temperatureC": null,
+          "pressureBar": null,
+          "ingredients": [
+            {
+              "ingredientId": 7,
+              "ingredientCode": "ING-WATER",
+              "ingredientName": "Filtered water",
+              "quantity": 100,
+              "baseQuantity": 200,
+              "unit": "ml"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "fix": "Exposed existing ReplaceVariants API in the SOP editor under existing permission/mutability gate",
+  "recordedAt": "2026-11-26T15:49:30.095Z"
+}

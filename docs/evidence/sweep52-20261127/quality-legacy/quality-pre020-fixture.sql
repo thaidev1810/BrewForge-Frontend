@@ -1,0 +1,7 @@
+WITH ca AS (INSERT INTO branch_audit(branch_id,recipe_version_id,auditor_id,score,result,comment) VALUES(1,1,8,0,'FAILED','SWEEP52 pre020 CLOSED historical fixture') RETURNING id),
+ci AS (INSERT INTO branch_audit_item(branch_audit_id,criterion,expected,actual,passed,critical) SELECT id,'SWEEP52 closed historic observation','Safe operation','Synthetic mismatch',false,false FROM ca RETURNING id),
+cc AS (INSERT INTO corrective_action(branch_audit_id,branch_id,description,retraining_required,employee_ids,status,closed_at,closed_by,closure_note) SELECT id,1,'SWEEP52 pre020 CLOSED history retention fixture',true,ARRAY[12]::bigint[],'CLOSED',now(),8,'SWEEP52 historical closure captured before020; retained fixture only' FROM ca RETURNING id),
+oa AS (INSERT INTO branch_audit(branch_id,recipe_version_id,auditor_id,score,result,comment) VALUES(1,1,8,0,'FAILED','SWEEP52 pre020 OPEN legacy fixture') RETURNING id),
+oi AS (INSERT INTO branch_audit_item(branch_audit_id,criterion,expected,actual,passed,critical) SELECT id,'SWEEP52 open historic observation','Safe operation','Synthetic mismatch',false,false FROM oa RETURNING id),
+oc AS (INSERT INTO corrective_action(branch_audit_id,branch_id,description,retraining_required,employee_ids,status) SELECT id,1,'SWEEP52 pre020 OPEN legacy reconciliation fixture',true,ARRAY[12]::bigint[],'OPEN' FROM oa RETURNING id)
+SELECT json_build_object('closedAuditId',(select id from ca),'closedActionId',(select id from cc),'openAuditId',(select id from oa),'openActionId',(select id from oc))::text

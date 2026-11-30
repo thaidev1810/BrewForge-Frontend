@@ -1,10 +1,10 @@
 /* Status only: category/counter/filter badges retain their existing presentation. */
 :root {
-  --status-success: #a8d8a6;
-  --status-warning: #f2d58e;
-  --status-error: #f0907a;
-  --status-info: #a9c8e8;
-  --status-neutral: #b6aaa2;
+  --status-success: var(--success);
+  --status-warning: var(--warning);
+  --status-error: var(--danger);
+  --status-info: var(--ring);
+  --status-neutral: var(--muted-foreground);
 }
 .status-label {
   display: inline-flex;

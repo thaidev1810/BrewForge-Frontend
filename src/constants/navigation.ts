@@ -4,6 +4,9 @@ import { resources, reportPages } from '@/features/workspace/resources'
 export function navigationFor(role: Role) {
   const training = 'Đào tạo', recipes = 'Công thức & sản phẩm', operations = 'Vận hành chi nhánh', quality = 'Chất lượng', admin = 'Quản trị hệ thống'
   const entries = [
+    ...(['TRAINING_MANAGER','RD_MANAGER','RD_SPECIALIST','TRAINER'].includes(role) ? [{key:'trainer-qualifications',title:'Thẩm định giảng viên SOP',group:training}] : []),
+    ...(['BRANCH_MANAGER','TRAINING_MANAGER','TRAINER','TRAINEE'].includes(role) ? [{key:'workshops',title:'Workshop thực hành',group:training}] : []),
+    ...(['BRANCH_MANAGER','ADMIN','RD_MANAGER','TRAINING_MANAGER'].includes(role) ? [{key:'branch-inventory',title:'Kho chi nhánh',group:operations}] : []),
     { key: 'dashboard', title: 'Tổng quan', group: 'Tổng quan' },
     ...resources.filter(r => canCall(r.list, role)).map(r => ({ key: r.key, title: r.key === 'courses' ? 'Quản lý khóa học' : r.key === 'learning' ? 'Khóa học của tôi' : r.key === 'users' ? 'Quản lý tài khoản' : r.title, group: ['users','settings','categories','audit-log'].includes(r.key) ? admin : ['ingredients','equipment','products','recipes'].includes(r.key) ? recipes : ['branches','pilots','launch','sales'].includes(r.key) ? operations : ['branch-audits','corrective-actions'].includes(r.key) ? quality : training })),
     ...reportPages.filter(p => canCall(p.operation, role)).map(p => ({ key: p.key, title: p.title, group: 'Báo cáo' })),
@@ -13,8 +16,8 @@ export function navigationFor(role: Role) {
     ...(canCall('Reports.Compliance', role) ? [{ key: 'compliance', title: 'Xuất báo cáo chứng nhận', group: 'Báo cáo' }] : []),
     ...(canCall('LearningPath.Mine', role) || canCall('LearningPath.Get', role) ? [{ key: 'learning-path', title: 'Lộ trình học', group: training }] : []),
     ...(canCall('Courses.Approve', role) ? [{ key: 'courses/pending', title: 'Khóa chờ duyệt', group: training }] : []),
-    ...(['ADMIN','RD_MANAGER','BRANCH_MANAGER'].includes(role) ? [{ key: 'finance-ai', title: 'Tài chính & dòng tiền', group: 'Báo cáo' }] : []),
-    ...(['ADMIN','RD_SPECIALIST','RD_MANAGER','TRAINER'].includes(role) ? [{ key: 'sensory-lab', title: 'Phân tích cảm quan', group: recipes }] : []),
+    ...(['ADMIN','RD_MANAGER','BRANCH_MANAGER'].includes(role) ? [{ key: 'finance-ai', title: 'Tài chính & dòng tiền (chưa khả dụng)', group: 'Báo cáo' }] : []),
+    ...(['ADMIN','RD_SPECIALIST','RD_MANAGER','TRAINER'].includes(role) ? [{ key: 'sensory-lab', title: 'Phân tích cảm quan (chưa khả dụng)', group: recipes }] : []),
     { key: 'notifications', title: 'Hộp thông báo', group: 'Cá nhân' },
     { key: 'account', title: 'Tài khoản', group: 'Cá nhân' }, { key: 'push', title: 'Thông báo trình duyệt', group: 'Cá nhân' },
   ]

@@ -1,3 +1,33 @@
+## 29/11/2026 —237 operations,325 wire types/enums
+
+Thêm 12 route `TrainerQualifications.*` sinh từ controller/DTO thật. [Quy trình và contract nghiệp vụ](../../docs/trainer-qualification.md), [kết quả full retest](../../docs/full-retest-20261129.md). Tạo đợt bởi TRAINING_MANAGER; duyệt nội dung/phân công bởi RD_MANAGER; grading còn phải qua approved assignment đúng scope, không tự chấm/tự duyệt và không suy quyền từ role R&D. Certificate SOP mới không bắt buộc với chuyên gia được chỉ định.
+
+`QualificationRoundView` cung cấp SOP name/versionNo, checklist stepOrder/actionText và tên người liên quan trong scope. `TrainerQualifications.Upload` nhận FormData, path chỉ gồm `id/candidateId`; authorization chạy trước đọc multipart. `PERFORMANCE`/`TEACHING` có hai kết quả riêng; replay409; retake chỉ phần chưa đạt, giữ history/certificate đã có. Eligible trainer và workshop assignment cùng kiểm tra qualification hai phần, exact valid certificate và điều kiện course/version/account hiện tại; scope chi nhánh/lịch vẫn giữ. UI không tạo certificate hoặc bypass workshop bằng role TRAINER. Migration027 chỉ chạy ở DB test riêng trong đợt này.
+
+Các ghi chú225/304 bên dưới là lịch sử, không phải số operation/type hiện hành.
+
+## Inventory completion26/11/2026 —225 operations
+
+Bổ sung PUT `/api/v1/auth/me` (mọi identity đăng nhập, currentPassword bắt buộc, không đổi role/branch; đổi password tăng SecurityVersion/revoke phiên) và GET `/api/v1/recipe-feedback/choices` (TRAINEE/TRAINER/BRANCH_MANAGER, chỉ SOP từng được chứng nhận của chính mình hoặc SOP LIVE tại branch mình).225 operations/304 wiretypes/enums đã generate và verify consumers. Variant editor dùng PUT variants hiện có; feedback Address cho chọn cả draft later-version theo contract, không tự ép release. Không thêm migration trong lượt hoàn thiện này.
+
+## 26/11/2026 — pilot demo / 223 endpoints
+
+`GET /pilots/capabilities` (RD_MANAGER) advertises server support. PilotRequest adds nullable `demoTenMinutes`; omitted on update preserves mode. DTO adds `isDemo`, UTC `demoStartedAt/demoEndsAt`, `serverNow`. Explicit `PilotDemo:Enabled` plus permitted environment/loopback-owned UUID required; defaultfalse. Demo Start freezes +600s and requires zero daily baseline, ABSOLUTE only, no trading-day crossover. Calendar mode untouched. EndDue lazy/scheduled and decision locks prevent duplicate END/DECIDE; ROLLOUT still requires separate branch go-live. Sales remain daily totals, not ten-minute transactions.
+
+[Current walkthrough/tests/evidence](pilot-ten-minute-20261126.md) · [Acceptance rates and per-case required evidence](acceptance-rates-20261126.md). Earlier222/220 figures below are historical.
+
+## 26/11/2026 — UI acceptance follow-up / 222 endpoints
+
+Current generated contract has222 endpoints. GET/POST `/enrollments/{id}/requests` is own-enrollment only: MAKEUP references a missing current snapshot requirement; PRACTICAL requires workshop/theory/quiz eligibility and no open appointment. Requests are current-cycle audited, locked/deduplicated and send in-app references; they do not book, grade or certify. UI exposes learner requests and existing dated stock counts/loss reports under actual role permissions. TM inventory does not show unauthorized report/Sales controls.
+
+[Current UI cases, exact test runs, limitations and route inventory](branch-workshop-ui-followup-20261126.md). Earlier220/621 figures below remain historical.
+
+## 26/11/2026 — inventory / workshops
+
+Contracts generated from current BE: 220 endpoints. `/branch-inventory` supplies scoped lots, ledger, assets, transfers, serving variants and observed timestamps plus narrow form metadata; commands are branch-scoped and stock keys protect retries. `/workshops` supplies course requirements, scheduling handoff, draft/session/roster/assignment/reply/marks/usage and enrollment gate. Practical booking/upload/evaluation enforce the gate at BE. Existing sales/POS keys, replace and authorization remain authoritative.
+
+[Rules, migrations024/025, case evidence and demo](branch-workshop-20261126.md). Historical contract notes below are preserved.
+
 # Business service contracts for future .NET integration
 
 ## 20/11/2026 — quyết định PRODUCT trực tiếp

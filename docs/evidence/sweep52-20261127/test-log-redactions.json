@@ -1,0 +1,15 @@
+{
+  "purpose": "Test JWT redaction only; assertion/status/business outcomes unchanged",
+  "files": [
+    {
+      "file": "ui-impact-cross-retest.log",
+      "beforeSha256": "bd454ec5f5ce8ce60db182aaedc446f85f21939bf707e07929f25a6010e24093",
+      "afterSha256": "95fa3cd0992886ade1eba88b32696e557ee00f5e60db2d59ad206c7166edd57d"
+    },
+    {
+      "file": "ui-impact-cross-retest-results\\sweep52-impact-cross-SWEEP-730ee-I-commits-cannot-both-apply-chromium\\error-context.md",
+      "beforeSha256": "d0e76b14ac6b602d02908a6616bc80e639f8108ed1d155909b2e344e7acbf6a7",
+      "afterSha256": "f96e7062a24b6e34256d33880a03dfd8b10ae772381f511d0a422d5624e6f849"
+    }
+  ]
+}

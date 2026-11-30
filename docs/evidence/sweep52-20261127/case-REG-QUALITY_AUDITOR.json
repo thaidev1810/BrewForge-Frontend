@@ -1,0 +1,151 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": "QUALITY_AUDITOR",
+  "route": "/quality-auditor/*",
+  "expected": "Role menu reaches its own UI, deep links and reload; logout revokes access",
+  "actual": "Every sidebar route opened, primary heading visible; logout and protected redirect verified",
+  "readback": [
+    {
+      "route": "/quality-auditor/dashboard",
+      "label": "Tổng quan",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/quality-auditor/branch-audits",
+      "label": "Kiểm định chi nhánh",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/quality-auditor/corrective-actions",
+      "label": "Khắc phục sai lệch",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/quality-auditor/trace",
+      "label": "Truy vết tiêu chuẩn",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/quality-auditor/training-progress",
+      "label": "Tiến độ đào tạo",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/quality-auditor/branch-performance",
+      "label": "Hiệu quả chi nhánh",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/quality-auditor/quality-summary",
+      "label": "Tổng quan tuân thủ",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/quality-auditor/compliance",
+      "label": "Xuất báo cáo chứng nhận",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/quality-auditor/feedback",
+      "label": "Phản hồi SOP",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/quality-auditor/sales",
+      "label": "Doanh số",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/quality-auditor/branches",
+      "label": "Chi nhánh",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/quality-auditor/ingredients",
+      "label": "Nguyên liệu",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/quality-auditor/equipment",
+      "label": "Nhóm thiết bị",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/quality-auditor/products",
+      "label": "Sản phẩm",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/quality-auditor/recipes",
+      "label": "Công thức & SOP",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/quality-auditor/categories",
+      "label": "Danh mục",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/quality-auditor/audit-log",
+      "label": "Nhật ký hệ thống",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/quality-auditor/notifications",
+      "label": "Hộp thông báo",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/quality-auditor/account",
+      "label": "Tài khoản",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/quality-auditor/push",
+      "label": "Thông báo trình duyệt",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    }
+  ],
+  "limits": "Read coverage does not prove CRUD, external delivery or every filter. Mutation scenarios are reported separately.",
+  "recordedAt": "2026-11-26T15:50:31.276Z"
+}

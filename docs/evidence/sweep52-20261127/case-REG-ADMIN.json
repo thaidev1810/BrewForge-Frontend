@@ -1,0 +1,165 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": "ADMIN",
+  "route": "/admin/*",
+  "expected": "Role menu reaches its own UI, deep links and reload; logout revokes access",
+  "actual": "Every sidebar route opened, primary heading visible; logout and protected redirect verified",
+  "readback": [
+    {
+      "route": "/admin/dashboard",
+      "label": "Tổng quan",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/users",
+      "label": "Quản lý tài khoản",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/categories",
+      "label": "Danh mục",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/audit-log",
+      "label": "Nhật ký hệ thống",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/settings",
+      "label": "Cấu hình công ty",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/ingredients",
+      "label": "Nguyên liệu",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/equipment",
+      "label": "Nhóm thiết bị",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/products",
+      "label": "Sản phẩm",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/recipes",
+      "label": "Công thức & SOP",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/sensory-lab",
+      "label": "Phân tích cảm quan",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/branch-inventory",
+      "label": "Kho chi nhánh",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/branches",
+      "label": "Chi nhánh",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/feedback",
+      "label": "Phản hồi SOP",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/regulations",
+      "label": "Quy định đào tạo",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/employees",
+      "label": "Kỹ năng đội ngũ",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/branch-audits",
+      "label": "Kiểm định chi nhánh",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/corrective-actions",
+      "label": "Khắc phục sai lệch",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/quality-summary",
+      "label": "Tổng quan tuân thủ",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/finance-ai",
+      "label": "Tài chính & dòng tiền",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/notifications",
+      "label": "Hộp thông báo",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/account",
+      "label": "Tài khoản",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/admin/push",
+      "label": "Thông báo trình duyệt",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    }
+  ],
+  "limits": "Read coverage does not prove CRUD, external delivery or every filter. Mutation scenarios are reported separately.",
+  "recordedAt": "2026-11-26T15:48:52.572Z"
+}

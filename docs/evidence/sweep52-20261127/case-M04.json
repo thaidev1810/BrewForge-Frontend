@@ -1,0 +1,42 @@
+{
+  "id": "M04",
+  "status": "PASS_LIVE_UI",
+  "role": "admin",
+  "route": "/admin/equipment",
+  "prepared": "Own draft SOP reference created by API after UI catalogue creation",
+  "branches": [
+    "create/view/edit/deactivate through actual UI",
+    "invalid input blocks and preserves draft",
+    "F5 and GET persistence",
+    "wrong role URL and API403",
+    "SOP reference retained after soft deactivation"
+  ],
+  "expected": "Own entity lifecycle and immutable reference identifiers retained",
+  "actual": "Form actions, rejected input and readback all matched",
+  "readback": {
+    "createdId": 10,
+    "edited": {
+      "id": 10,
+      "equipmentCode": "M04MWXQ81VT",
+      "equipmentClass": "M04MWXQ81VT",
+      "minThreshold": 1,
+      "maxThreshold": 25,
+      "dosingUnit": "g",
+      "status": "ACTIVE"
+    },
+    "persisted": {
+      "id": 10,
+      "equipmentCode": "M04MWXQ81VT",
+      "equipmentClass": "M04MWXQ81VT",
+      "minThreshold": 1,
+      "maxThreshold": 25,
+      "dosingUnit": "g",
+      "status": "INACTIVE"
+    },
+    "reference": {
+      "recipeId": 15,
+      "versionId": 15
+    }
+  },
+  "recordedAt": "2026-11-26T15:48:02.873Z"
+}

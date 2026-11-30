@@ -1,0 +1,4740 @@
+{
+  "recordedAt": "2026-11-26T21:32:07.543355+00:00",
+  "scope": "Tỷ lệ nghiệm thu của inventory hiện tại; không đại diện phần trăm phát triển hay toàn sản phẩm",
+  "sourceEvidenceSha256": "ad31a3c1429e8609cf0d48b947f3741be6fd4a0e5fa8de3dd5d2680be3537e92",
+  "sourceInventory": "branch-workshop-ui-inventory-20261126.md",
+  "requiredEvidence": "UI principal actions with persisted readback; API prerequisites and invariant readbacks supplemental, not substitute",
+  "before": {
+    "main": {
+      "numerator": 17,
+      "denominator": 17,
+      "percentage": 100.0,
+      "statuses": {
+        "PASS_LIVE_UI": 17
+      }
+    },
+    "inventory": {
+      "numerator": 31,
+      "denominator": 54,
+      "percentage": 57.41,
+      "statuses": {
+        "PASS_LIVE_UI": 27,
+        "PASS_ISOLATED": 4,
+        "NOT_RUN": 21,
+        "BLOCKED_TIME": 2
+      }
+    }
+  },
+  "after": {
+    "main": {
+      "numerator": 16,
+      "denominator": 17,
+      "percentage": 94.12,
+      "statuses": {
+        "PASS_LIVE_UI": 16,
+        "BLOCKED_DATA": 1
+      }
+    },
+    "inventory": {
+      "numerator": 50,
+      "denominator": 54,
+      "percentage": 92.59,
+      "statuses": {
+        "PASS_LIVE_UI": 50,
+        "BLOCKED_DATA": 1,
+        "BLOCKED_TIME": 1,
+        "DEFERRED_BY_USER": 2
+      }
+    }
+  },
+  "excluded": [
+    {
+      "ids": [
+        "PREP"
+      ],
+      "reason": "Fixture setup, not a business acceptance case"
+    },
+    {
+      "ids": [
+        "REG-RESPONSIVE-KEYBOARD"
+      ],
+      "reason": "Cross-cutting acceptance assertions attached to flows, not a new business case per viewport"
+    },
+    {
+      "ids": [
+        "REG-QUALITY-PHOTO-REQUIRED"
+      ],
+      "reason": "No mandatory-photo rule in current contract; optional photo is part of Q01, not an unimplemented business case"
+    },
+    {
+      "ids": [
+        "154 menu reads",
+        "256 route rows",
+        "API/unit test executions"
+      ],
+      "reason": "Inventory/evidence granularity, not business case denominator"
+    }
+  ],
+  "cases": [
+    {
+      "id": "K01",
+      "title": "Bán/correct/tiếp quầy theo chi nhánh",
+      "acceptanceCondition": "2000→200→20→1020, ngừng/phục vụ đúng, F5 và nhánh khác",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": true,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "K01",
+          "recordedAt": "2026-11-26T02:48:24.737Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "K01",
+          "recordedAt": "2026-11-26T02:48:24.737Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "K01",
+        "title": "Bán/correct/tiếp quầy theo chi nhánh",
+        "role": "BRANCH_MANAGER",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/store-manager/sales; /store-manager/branch-inventory",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-K01.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "2000→200→20→1020, ngừng/phục vụ đúng, F5 và nhánh khác",
+        "actual": [
+          200,
+          20,
+          1020
+        ],
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-K01.json",
+            "sha256": "ef47309f3f1702971676cee04f87c7adfea041564ca8d05f5703f0f393456e5a",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-K01.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "K02",
+      "title": "POS CSV/XLSX và retry",
+      "acceptanceCondition": "File thật, tăng/giảm tổng, partial errors, cùng key/new submission, một tổng hiệu lực",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": true,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "K02",
+          "recordedAt": "2026-11-26T07:43:03.953Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "K02",
+          "recordedAt": "2026-11-26T07:43:03.953Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "K02",
+        "title": "POS CSV/XLSX và retry",
+        "role": "BRANCH_MANAGER",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/store-manager/sales",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-K02.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "File thật, tăng/giảm tổng, partial errors, cùng key/new submission, một tổng hiệu lực",
+        "actual": "Real files selected and submitted; same retry key, new dialogs have new keys; final single daily sale11 and original balance after F5",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-K02.json",
+            "sha256": "ec21c12ea174f1d701fe5e7e81dcfed2b2acb71aac0d76b421b647f9ca175782",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-K02.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "K03",
+      "title": "FEFO/hết hạn/hủy/kiểm kê và POS muộn",
+      "acceptanceCondition": "Hai hạn lô, hủy vật lý một lần, hai mốc và số kỳ vọng khớp, late correction không trừ hai lần",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": true,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "K03",
+          "recordedAt": "2026-11-26T07:53:57.547Z"
+        }
+      ],
+      "aliases": [
+        "K03-expiry"
+      ],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "K03",
+          "recordedAt": "2026-11-26T07:53:57.547Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "K03",
+        "title": "FEFO/hết hạn/hủy/kiểm kê và POS muộn",
+        "role": "BRANCH_MANAGER",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/store-manager/branch-inventory; /store-manager/sales",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-K03-fresh-historical.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Hai hạn lô, hủy vật lý một lần, hai mốc và số kỳ vọng khớp, late correction không trừ hai lần",
+        "actual": {
+          "ingredientId": 8,
+          "ingredientCode": "ING-MILK",
+          "unit": "ml",
+          "openingStock": 650,
+          "received": 1000,
+          "closingStock": 1220,
+          "actualUsed": 430,
+          "theoreticalUsed": 320,
+          "loss": 10,
+          "variancePct": 3.12,
+          "flagged": false,
+          "openingCountedOn": "2026-11-23",
+          "closingCountedOn": "2026-11-26",
+          "workshopUsed": 0,
+          "declaredWaste": 100,
+          "transferIn": 0,
+          "transferOut": 0
+        },
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-K03-fresh-historical.json",
+            "sha256": "62bbc4635294ac953599937f610568c8b6e49a78c0bf1e57363c963f962aba5e",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-K03-fresh-historical.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "K04",
+      "title": "Điều chuyển nhận thiếu",
+      "acceptanceCondition": "In-transit chưa khả dụng; nhận thiếu và quyền nhánh đúng",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": true,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "K04",
+          "recordedAt": "2026-11-26T07:42:53.189Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "K04",
+          "recordedAt": "2026-11-26T07:42:53.189Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "K04",
+        "title": "Điều chuyển nhận thiếu",
+        "role": [
+          "BRANCH_MANAGER_A",
+          "BRANCH_MANAGER_B"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/store-manager/branch-inventory",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-K04.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "In-transit chưa khả dụng; nhận thiếu và quyền nhánh đúng",
+        "actual": "UI writes, double click guard, F5 and scoped readback",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-K04.json",
+            "sha256": "062a4d2fd980f9771d61a687f843b72b82965fbb14e574df6cafa127ca97f12f",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-K04.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "K05",
+      "title": "Thiết bị và nhiều lý do ngừng phục vụ",
+      "acceptanceCondition": "Máy đầu/cuối, sửa máy vẫn giữ chặn nguyên liệu",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": true,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "K05",
+          "recordedAt": "2026-11-26T07:42:53.191Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "K05",
+          "recordedAt": "2026-11-26T07:42:53.191Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "K05",
+        "title": "Thiết bị và nhiều lý do ngừng phục vụ",
+        "role": [
+          "BRANCH_MANAGER_A",
+          "BRANCH_MANAGER_B"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/store-manager/branch-inventory",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-K05.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Máy đầu/cuối, sửa máy vẫn giữ chặn nguyên liệu",
+        "actual": "UI writes, double click guard, F5 and scoped readback",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-K05.json",
+            "sha256": "3411c6f66e3f477e1dc087b32166b57f5034aa0c14ee5743d48e8c595a343979",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-K05.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "K06",
+      "title": "Tiêu hao workshop độc lập doanh số",
+      "acceptanceCondition": "Ghi/lặp/chỉnh total chỉ ghi chênh lệch; workshop/waste/loss tách đúng",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": true,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "K06",
+          "recordedAt": "2026-11-26T07:56:16.503Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "K06",
+          "recordedAt": "2026-11-26T07:56:16.503Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "K06",
+        "title": "Tiêu hao workshop độc lập doanh số",
+        "role": [
+          "TRAINER",
+          "BRANCH_MANAGER"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/trainer/workshops; /store-manager/branch-inventory",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-K06-fresh.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Ghi/lặp/chỉnh total chỉ ghi chênh lệch; workshop/waste/loss tách đúng",
+        "actual": {
+          "amounts": [
+            1020,
+            1020,
+            1070
+          ],
+          "salesUnchanged": true,
+          "report": {
+            "ingredientId": 8,
+            "ingredientCode": "ING-MILK",
+            "unit": "ml",
+            "openingStock": 650,
+            "received": 1000,
+            "closingStock": 1070,
+            "actualUsed": 580,
+            "theoreticalUsed": 320,
+            "loss": 10,
+            "variancePct": 3.12,
+            "flagged": false,
+            "openingCountedOn": "2026-11-23",
+            "closingCountedOn": "2026-11-27",
+            "workshopUsed": 150,
+            "declaredWaste": 100,
+            "transferIn": 0,
+            "transferOut": 0
+          }
+        },
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-K06-fresh.json",
+            "sha256": "010aa6ad1e2e9f11e5a3fc8fb1ac0acddce19720fba1881b1949e70c47d223a4",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-K06-fresh.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "W01",
+      "title": "Biên soạn/duyệt và tổ chức workshop nhiều vai trò",
+      "acceptanceCondition": "PRODUCT hai requirement; return/revise/publish UI; roster hai learner trước phân/nhận trainer; thông tin lịch persisted",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": true,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "BLOCKED_DATA",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W01-authoring",
+          "recordedAt": "2026-11-26T07:50:56.928Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W01-roster",
+          "recordedAt": "2026-11-26T08:01:19.752Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W01",
+          "recordedAt": "2026-11-26T08:13:22.431Z"
+        }
+      ],
+      "aliases": [
+        "W01-authoring",
+        "W01-roster"
+      ],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W01-authoring",
+          "recordedAt": "2026-11-26T07:50:56.928Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W01-roster",
+          "recordedAt": "2026-11-26T08:01:19.752Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W01",
+          "recordedAt": "2026-11-26T08:13:22.431Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "W01",
+        "title": "Biên soạn/duyệt và tổ chức workshop nhiều vai trò",
+        "role": [
+          "TRAINER",
+          "RD_MANAGER"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/trainer/courses; /rd-manager/courses/:id",
+        "data": {
+          "courseId": 5,
+          "versionId": 5,
+          "sessions": [
+            15,
+            16
+          ],
+          "qualifiedTrainers": 0
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "PRODUCT hai requirement; return/revise/publish UI; roster hai learner trước phân/nhận trainer; thông tin lịch persisted",
+        "actual": "Actual UI author/return/revise/approve and two-learner roster on main course passed, but this same newly authored course has0 qualified trainers. Qualified source13 delivery is a separate fixture and is not used to complete this end-to-end case.",
+        "persistence": "Published main course and roster retained after F5; trainer assignment/acceptance not completed on that course",
+        "result": "BLOCKED_DATA",
+        "blocker": "Missing approved first-trainer qualification input/procedure for the actual newly authored mandatory-workshop course; no certificate seeded or workshop gate bypassed.",
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-W01-authoring.json",
+            "sha256": "85ecb639137e0b018a21184e13467b984fe5ea67a802f37901e4dfd2e31063cf",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-W01-authoring.json"
+          },
+          {
+            "file": "evidence/sweep52-20261127/case-W01-roster.json",
+            "sha256": "3856bdeb06473478618531c42d8dd95fdfc507803076847ea921f923b6909d60",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-W01-roster.json"
+          },
+          {
+            "file": "evidence/sweep52-20261127/case-P10-second-branch.json",
+            "sha256": "c6c728a24020172a6e0c87c8e9cd18959b1d8fb1c27865ed604317a52d3c9de9",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-P10-second-branch.json"
+          }
+        ],
+        "historicalEvidenceCount": 3
+      }
+    },
+    {
+      "id": "W02",
+      "title": "Bàn giao trainer và xung đột lịch/sức chứa/phạm vi",
+      "acceptanceCondition": "Decline/reassign giữ roster; sai cert/branch/trùng phòng/trainer; hai context tranh chỗ cuối không vượt capacity",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": true,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W02",
+          "recordedAt": "2026-11-26T08:10:28.071Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W02-missing-certificate",
+          "recordedAt": "2026-11-26T08:01:19.753Z"
+        }
+      ],
+      "aliases": [
+        "W02-missing-certificate"
+      ],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W02",
+          "recordedAt": "2026-11-26T08:10:28.071Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W02-missing-certificate",
+          "recordedAt": "2026-11-26T08:01:19.753Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "W02",
+        "title": "Bàn giao trainer và xung đột lịch/sức chứa/phạm vi",
+        "role": [
+          "BRANCH_MANAGER",
+          "TRAINING_MANAGER",
+          "TRAINER"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/store-manager/workshops; /training-manager/workshops; /trainer/workshops",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-W02.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Decline/reassign giữ roster; sai cert/branch/trùng phòng/trainer; hai context tranh chỗ cuối không vượt capacity",
+        "actual": "204/409 race, final count1, failed form focused; decline/reassign/accept and conflict recovery clicked; foreign session omitted with explanation",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-W02.json",
+            "sha256": "b335a784ddf9441ce526e83283fd609334fc959d886db1410b1e6181890a35e7",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-W02.json"
+          }
+        ],
+        "historicalEvidenceCount": 2
+      }
+    },
+    {
+      "id": "W03",
+      "title": "Học/quiz/thi/video/chứng chỉ PRODUCT không INDUCTION",
+      "acceptanceCondition": "Learner học UI, trainer độc lập upload/phát/chấm, certificate đúng SOP sau login lại; induction0%",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": true,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W03",
+          "recordedAt": "2026-11-26T08:13:33.036Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W03",
+          "recordedAt": "2026-11-26T08:13:33.036Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "W03",
+        "title": "Học/quiz/thi/video/chứng chỉ PRODUCT không INDUCTION",
+        "role": [
+          "TRAINEE",
+          "TRAINER"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/barista/learning; /trainer/assessment; /barista/certificates",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-W03-qualified.json"
+          ]
+        },
+        "steps": [
+          "Actual workshop present/skill failure then improvement in ui-main-retest",
+          "Theory/quiz fixture API explicitly PREP; practical schedule actual UI GAP case",
+          "Native file selection, POST upload, playback keyboard, full checklist/evaluation",
+          "Certificate exact SOP/current cycle F5/fresh login"
+        ],
+        "expected": "Learner học UI, trainer độc lập upload/phát/chấm, certificate đúng SOP sau login lại; induction0%",
+        "actual": "Video uploaded/decoded and evaluated; one VALID certificate",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-W03-qualified.json",
+            "sha256": "f28ded8b8578f8864cfe124888ef03f0285c871178b2a57cceee6e85a082d50f",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-W03-qualified.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "W04",
+      "title": "Học viên vắng tự đề nghị bù và thi",
+      "acceptanceCondition": "Lý do chặn rõ, learner request bù, học/đạt đúng, learner request thi và trainer đặt lịch; chưa tự cấp cert",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": true,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W04",
+          "recordedAt": "2026-11-26T08:13:22.503Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W04",
+          "recordedAt": "2026-11-26T08:13:22.503Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "W04",
+        "title": "Học viên vắng tự đề nghị bù và thi",
+        "role": [
+          "TRAINEE",
+          "TRAINER",
+          "BRANCH_MANAGER",
+          "TRAINING_MANAGER"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/barista/learning; /store-manager/workshops; /trainer/assessment",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-W05c.json",
+            "evidence/sweep52-20261127/case-W04-qualified.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Lý do chặn rõ, learner request bù, học/đạt đúng, learner request thi và trainer đặt lịch; chưa tự cấp cert",
+        "actual": "All handoffs clicked, request and appointment persist after F5",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-W05c.json",
+            "sha256": "1e6a54aa0a7b8a17dd49e70ae85a7d2eb34c7dcd37ebe70cb7c1cb2ee51217da",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-W05c.json"
+          },
+          {
+            "file": "evidence/sweep52-20261127/case-W04-qualified.json",
+            "sha256": "73890f1cb77d225d4e76599b3be5f161cea37f355e732a5e2a65a46b76baa038",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-W04-qualified.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "W05a",
+      "title": "Có mặt chưa đạt kỹ năng và luyện lại",
+      "acceptanceCondition": "Thao tác thật phía staff và learner, gate/blocker đúng sau F5",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": true,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W05a",
+          "recordedAt": "2026-11-26T02:34:49.946Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W05a",
+          "recordedAt": "2026-11-26T02:34:49.946Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "W05a",
+        "title": "Có mặt chưa đạt kỹ năng và luyện lại",
+        "role": [
+          "TRAINER",
+          "TRAINEE"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/trainer/workshops; /barista/learning/10",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-W05a.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Thao tác thật phía staff và learner, gate/blocker đúng sau F5",
+        "actual": "Named Định lượng, trainer booking disabled, corrected mark persisted after reload",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-W05a.json",
+            "sha256": "d0c0acc3b10c7018bc84a0b8bef8f578c1398b8dcfcfa52a5a9d027646109075",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-W05a.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "W05b",
+      "title": "Chờ điểm danh không thành vắng",
+      "acceptanceCondition": "Thao tác thật phía staff và learner, gate/blocker đúng sau F5",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": true,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W05b",
+          "recordedAt": "2026-11-26T02:34:56.856Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W05b",
+          "recordedAt": "2026-11-26T02:34:56.856Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "W05b",
+        "title": "Chờ điểm danh không thành vắng",
+        "role": [
+          "TRAINER",
+          "TRAINEE"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/trainer/workshops; /barista/workshops",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-W05b.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Thao tác thật phía staff và learner, gate/blocker đúng sau F5",
+        "actual": "Pending heading, no ABSENT write; PRESENT persisted after F5",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-W05b.json",
+            "sha256": "e27d7360d9426c22d281544adc724ffb2bf76512c5889ff8c2f6c48e7af06aa5",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-W05b.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "W05c",
+      "title": "Nghỉ phép vẫn cần học bù",
+      "acceptanceCondition": "Thao tác thật phía staff và learner, gate/blocker đúng sau F5",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": true,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W05c",
+          "recordedAt": "2026-11-26T02:44:30.189Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W05c",
+          "recordedAt": "2026-11-26T02:44:30.189Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "W05c",
+        "title": "Nghỉ phép vẫn cần học bù",
+        "role": [
+          "TRAINEE",
+          "TRAINER",
+          "BRANCH_MANAGER",
+          "TRAINING_MANAGER"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/barista/learning; /store-manager/workshops; /trainer/assessment",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-W05c.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Thao tác thật phía staff và learner, gate/blocker đúng sau F5",
+        "actual": "All handoffs clicked, request and appointment persist after F5",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-W05c.json",
+            "sha256": "1e6a54aa0a7b8a17dd49e70ae85a7d2eb34c7dcd37ebe70cb7c1cb2ee51217da",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-W05c.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "W05d",
+      "title": "Hủy do máy không ghi learner vắng",
+      "acceptanceCondition": "Thao tác thật phía staff và learner, gate/blocker đúng sau F5",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": true,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W05d",
+          "recordedAt": "2026-11-26T02:44:59.343Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W05d",
+          "recordedAt": "2026-11-26T02:44:59.343Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "W05d",
+        "title": "Hủy do máy không ghi learner vắng",
+        "role": [
+          "BRANCH_MANAGER",
+          "TRAINEE"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/store-manager/branch-inventory; /store-manager/workshops; /barista/workshops",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-W05d.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Thao tác thật phía staff và learner, gate/blocker đúng sau F5",
+        "actual": "Breakdown and cancellation clicked; cancelled state and no-absence guidance persisted after F5",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-W05d.json",
+            "sha256": "735e4e24e0308b5117edeb4cd745b1eeca921237e0273a610022b42d7d20204f",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-W05d.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "W05e",
+      "title": "Bù sai skill/SOP không thay requirement",
+      "acceptanceCondition": "Thao tác thật phía staff và learner, gate/blocker đúng sau F5",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": true,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W05e",
+          "recordedAt": "2026-11-26T02:44:50.192Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W05e-SOP",
+          "recordedAt": "2026-11-26T08:17:13.061Z"
+        }
+      ],
+      "aliases": [
+        "W05e-SOP"
+      ],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W05e",
+          "recordedAt": "2026-11-26T02:44:50.192Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W05e-SOP",
+          "recordedAt": "2026-11-26T08:17:13.061Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "W05e",
+        "title": "Bù sai skill/SOP không thay requirement",
+        "role": [
+          "BRANCH_MANAGER",
+          "TRAINING_MANAGER",
+          "TRAINER",
+          "TRAINEE"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/store-manager/workshops; /trainer/workshops; /barista/learning",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-W05e.json",
+            "evidence/sweep52-20261127/case-W05e-SOP.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Thao tác thật phía staff và learner, gate/blocker đúng sau F5",
+        "actual": "Wrong skill completed via UI but named missing requirement remained; correct roster/mark opened button after reload",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-W05e.json",
+            "sha256": "2d788a002f042456becea57a7ee6603f998660425fe46541e98a69d3566e40ce",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-W05e.json"
+          },
+          {
+            "file": "evidence/sweep52-20261127/case-W05e-SOP.json",
+            "sha256": "9ea442f2e66d71f0e3241a15b76a5c113578e91bc38dcf65196aee832ee1cc0a",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-W05e-SOP.json"
+          }
+        ],
+        "historicalEvidenceCount": 2
+      }
+    },
+    {
+      "id": "W06",
+      "title": "Tương thích dữ liệu pre024",
+      "acceptanceCondition": "Có provenance schema23; học tiếp/certificate cũ/batch kho giữ nguyên sau upgrade UI",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": true,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W06",
+          "recordedAt": "2026-11-26T08:10:49.506Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W06",
+          "recordedAt": "2026-11-26T08:10:49.506Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "W06",
+        "title": "Tương thích dữ liệu pre024",
+        "role": [
+          "See scoped actor evidence"
+        ],
+        "runtimeBuild": "Latest coverage-runtime-build API5121/FE5181; original pre023 fixture retained; current-build UI compatibility retest.",
+        "route": "See evidence",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/legacy-legacy-ui-evidence.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Có provenance schema23; học tiếp/certificate cũ/batch kho giữ nguyên sau upgrade UI",
+        "actual": "Actual UI steps and persisted API/DB readback recorded in attached files.",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/legacy-legacy-ui-evidence.json",
+            "sha256": "c5d3193af80e1f0342601e0aa925e9c2b8d674a99de7376d3cbf8b12941a5875",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\legacy\\legacy-ui-evidence.json"
+          },
+          {
+            "file": "evidence/sweep52-20261127/case-W06.json",
+            "sha256": "77672e8591c18d48c505b095a51f6dac4b61ddbaf49b9e25c6fc7cc0dcfa2b61",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-W06.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "P10",
+      "title": "Pilot trình diễn thực10phút đến ROLLOUT và nhánh thứ hai",
+      "acceptanceCondition": "Config/role/gate đúng; draft không trừ thời gian; server10phút, F5/tab, chặn sớm/sửa, evaluation có nghĩa, decision race một kết quả và hai nhánh LIVE",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": true,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [],
+      "aliases": [],
+      "reason": "No sufficient principal-flow UI evidence in the current inventory. Menu/URL/test counts are not acceptance evidence.",
+      "latestApplicableEvidence": [],
+      "evidenceAfter": [
+        {
+          "file": "pilot10-20261126.json",
+          "caseId": "P10"
+        }
+      ],
+      "reasonAfter": "Real uninterrupted browser run, server timestamps and audit readback; see new pilot evidence.",
+      "freshSweep": {
+        "id": "P10",
+        "title": "Pilot trình diễn thực10phút đến ROLLOUT và nhánh thứ hai",
+        "role": [
+          "RD_MANAGER"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/rd-manager/pilots",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/three-pilot-results.json",
+            "evidence/sweep52-20261127/case-P10-second-branch.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Config/role/gate đúng; draft không trừ thời gian; server10phút, F5/tab, chặn sớm/sửa, evaluation có nghĩa, decision race một kết quả và hai nhánh LIVE",
+        "actual": "Three actual ten-minute pilots, own certificates earned through UI; actual sales, UI decisions, F5/new identity, repeat409/audit/other-branch scope",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/three-pilot-results.json",
+            "sha256": "532fe157ef040aead5600c00306c3be50468d7a41d6a5326960867b43676d4f3",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\three-pilot-results.json"
+          },
+          {
+            "file": "evidence/sweep52-20261127/case-P10-second-branch.json",
+            "sha256": "c6c728a24020172a6e0c87c8e9cd18959b1d8fb1c27865ed604317a52d3c9de9",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-P10-second-branch.json"
+          }
+        ],
+        "historicalEvidenceCount": 0
+      }
+    },
+    {
+      "id": "A01",
+      "title": "Đăng nhập/phạm vi menu và logout đủ tám role",
+      "acceptanceCondition": "Form login tám role, deep link/F5 và logout chặn protected access",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-ADMIN",
+          "recordedAt": "2026-11-26T08:03:35.905Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-RD_SPECIALIST",
+          "recordedAt": "2026-11-26T08:03:47.564Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-RD_MANAGER",
+          "recordedAt": "2026-11-26T08:04:12.829Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-TRAINER",
+          "recordedAt": "2026-11-26T08:04:31.575Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-TRAINEE",
+          "recordedAt": "2026-11-26T08:04:42.259Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-BRANCH_MANAGER",
+          "recordedAt": "2026-11-26T08:04:56.548Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-QUALITY_AUDITOR",
+          "recordedAt": "2026-11-26T08:05:11.229Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-TRAINING_MANAGER",
+          "recordedAt": "2026-11-26T08:05:26.679Z"
+        }
+      ],
+      "aliases": [
+        "REG-ADMIN",
+        "REG-RD_SPECIALIST",
+        "REG-RD_MANAGER",
+        "REG-TRAINER",
+        "REG-TRAINEE",
+        "REG-BRANCH_MANAGER",
+        "REG-QUALITY_AUDITOR",
+        "REG-TRAINING_MANAGER"
+      ],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-ADMIN",
+          "recordedAt": "2026-11-26T08:03:35.905Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-RD_SPECIALIST",
+          "recordedAt": "2026-11-26T08:03:47.564Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-RD_MANAGER",
+          "recordedAt": "2026-11-26T08:04:12.829Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-TRAINER",
+          "recordedAt": "2026-11-26T08:04:31.575Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-TRAINEE",
+          "recordedAt": "2026-11-26T08:04:42.259Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-BRANCH_MANAGER",
+          "recordedAt": "2026-11-26T08:04:56.548Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-QUALITY_AUDITOR",
+          "recordedAt": "2026-11-26T08:05:11.229Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-TRAINING_MANAGER",
+          "recordedAt": "2026-11-26T08:05:26.679Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "A01",
+        "title": "Đăng nhập/phạm vi menu và logout đủ tám role",
+        "role": "ADMIN",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/admin/*",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-REG-ADMIN.json",
+            "evidence/sweep52-20261127/case-REG-RD_SPECIALIST.json",
+            "evidence/sweep52-20261127/case-REG-RD_MANAGER.json",
+            "evidence/sweep52-20261127/case-REG-TRAINER.json",
+            "evidence/sweep52-20261127/case-REG-TRAINING_MANAGER.json",
+            "evidence/sweep52-20261127/case-REG-BRANCH_MANAGER.json",
+            "evidence/sweep52-20261127/case-REG-TRAINEE.json",
+            "evidence/sweep52-20261127/case-REG-QUALITY_AUDITOR.json",
+            "evidence/sweep52-20261127/case-A01-natural-expiry.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Form login tám role, deep link/F5 và logout chặn protected access",
+        "actual": "Every sidebar route opened, primary heading visible; logout and protected redirect verified",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-REG-ADMIN.json",
+            "sha256": "664eeab2ea650dc8c891ec3806b8fe364321840e420c0b5f811979c485e98868",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-REG-ADMIN.json"
+          },
+          {
+            "file": "evidence/sweep52-20261127/case-REG-RD_SPECIALIST.json",
+            "sha256": "353eba82deb0011e46cd7f9bf54914692cd65acc900c2a33c08c13797a40f12d",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-REG-RD_SPECIALIST.json"
+          },
+          {
+            "file": "evidence/sweep52-20261127/case-REG-RD_MANAGER.json",
+            "sha256": "1a92366e165b35dbe1c3331b95fdb59036857b5c76769d9a2a01d366726d250b",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-REG-RD_MANAGER.json"
+          },
+          {
+            "file": "evidence/sweep52-20261127/case-REG-TRAINER.json",
+            "sha256": "f78559913b7c3b29154cd6fb6a1fada274c1e0a2aa6f4613a8934c6fa53c26ee",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-REG-TRAINER.json"
+          },
+          {
+            "file": "evidence/sweep52-20261127/case-REG-TRAINING_MANAGER.json",
+            "sha256": "9b0441d692283d2a0d7a91800d0e77ccdf45dbbfb657cd79cd229d461cb49e12",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-REG-TRAINING_MANAGER.json"
+          },
+          {
+            "file": "evidence/sweep52-20261127/case-REG-BRANCH_MANAGER.json",
+            "sha256": "009d01bcff9610d44b2ef44e1685a15df28725ed160d422835237c07fe67bc2b",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-REG-BRANCH_MANAGER.json"
+          },
+          {
+            "file": "evidence/sweep52-20261127/case-REG-TRAINEE.json",
+            "sha256": "c7145170371a648ceeb7b10fe40c04a6a707b6aaae14d6eb15cd1db19d28a532",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-REG-TRAINEE.json"
+          },
+          {
+            "file": "evidence/sweep52-20261127/case-REG-QUALITY_AUDITOR.json",
+            "sha256": "db74a1978d7ea3da73aa76e0619517dc1633d2508bdcf8b56622a5adb4668b3e",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-REG-QUALITY_AUDITOR.json"
+          },
+          {
+            "file": "evidence/sweep52-20261127/case-A01-natural-expiry.json",
+            "sha256": "493039db4e9c38388e155958819d43b09a119fb0f76bd27163ec7658693d35ff",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-A01-natural-expiry.json"
+          }
+        ],
+        "historicalEvidenceCount": 8
+      }
+    },
+    {
+      "id": "A02",
+      "title": "Đổi identity không rò dữ liệu và không tự chấm",
+      "acceptanceCondition": "Cùng browser đổi user không lộ cert/participant; API self-grade403 bổ sung",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-IDENTITY-SELF-DENIAL",
+          "recordedAt": "2026-11-26T08:23:38.842Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-IDENTITY-SELF-DENIAL",
+          "recordedAt": "2026-11-26T08:23:38.842Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "A02",
+        "title": "Đổi identity không rò dữ liệu và không tự chấm",
+        "role": "Two TRAINEEs one browser",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/barista/certificates; /barista/workshops",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-A02-current.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Cùng browser đổi user không lộ cert/participant; API self-grade403 bổ sung",
+        "actual": "Logout/login clears old certificate and participant; F5 retains second identity",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-A02-current.json",
+            "sha256": "5fbd58580f2794f5e9241d3f96dac773bd26050da3d87a2960afccb234dc81bb",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-A02-current.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "R01",
+      "title": "SOP thủ công đến phát hành",
+      "acceptanceCondition": "Tạo recipe/version, validate/reject/revise/review/release immutable UI",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-SOP",
+          "recordedAt": "2026-11-26T08:21:26.780Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-SOP",
+          "recordedAt": "2026-11-26T08:21:26.780Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "R01",
+        "title": "SOP thủ công đến phát hành",
+        "role": [
+          "RD_SPECIALIST",
+          "RD_MANAGER"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/rd-specialist/recipes; /rd-specialist/versions; /rd-manager/versions",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-REG-SOP.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Tạo recipe/version, validate/reject/revise/review/release immutable UI",
+        "actual": "Recipe, version, every step, validation, reject/revise/review/release clicked; F5 removes edit action",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-REG-SOP.json",
+            "sha256": "2ca367babc6031b8a1f18e6b64cf56dbeb0e2aa514194d45e91aa0c6034a2e87",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-REG-SOP.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "T01",
+      "title": "Bulk assignment nhiều trang/mixed/dedup",
+      "acceptanceCondition": "Giữ chọn qua page/search/refetch; mixed outcomes/giao lặp không duplicate",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-BULK",
+          "recordedAt": "2026-11-26T08:22:26.986Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-BULK",
+          "recordedAt": "2026-11-26T08:22:26.986Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "T01",
+        "title": "Bulk assignment nhiều trang/mixed/dedup",
+        "role": "TRAINING_MANAGER",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/training-manager/assignments",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-REG-BULK.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Giữ chọn qua page/search/refetch; mixed outcomes/giao lặp không duplicate",
+        "actual": "Native confirmation accepted after selected-count review; mixed1/2 then0/3; readback one row/person after F5",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-REG-BULK.json",
+            "sha256": "b59e57152bbf7c8a5ffa36b3776f1db4254a227fbf825072695f8b063bd7ef3e",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-REG-BULK.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "T02",
+      "title": "Quiz khóa và reset cycle",
+      "acceptanceCondition": "Lần3 UI khóa; TM reset UI và learner mở học cycle mới",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-RESET",
+          "recordedAt": "2026-11-26T08:23:53.086Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-RESET",
+          "recordedAt": "2026-11-26T08:23:53.086Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "T02",
+        "title": "Quiz khóa và reset cycle",
+        "role": [
+          "TRAINEE",
+          "TRAINING_MANAGER"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/barista/learning/:id/quiz; /training-manager/assignments",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-REG-RESET.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Lần3 UI khóa; TM reset UI và learner mở học cycle mới",
+        "actual": "LOCKED guidance after F5, native reset result ASSIGNED0, first new-cycle lesson accepted",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-REG-RESET.json",
+            "sha256": "dad189162d8c70f2aedc5cc5dc8e69a58f6d608fe9eface212f9f6522396311c",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-REG-RESET.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "T03",
+      "title": "Video bài giảng đúng mục đích",
+      "acceptanceCondition": "Lưu URL/duyệt/phát UI; playback không tự hoàn thành bài; tách evidence thi",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-LECTURE-VIDEO",
+          "recordedAt": "2026-11-26T08:39:26.087Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-LECTURE-VIDEO",
+          "recordedAt": "2026-11-26T08:39:26.087Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "T03",
+        "title": "Video bài giảng đúng mục đích",
+        "role": [
+          "TRAINER",
+          "RD_MANAGER",
+          "TRAINEE"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/trainer/courses/:id; /barista/learning/:id",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-REG-LECTURE-VIDEO.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Lưu URL/duyệt/phát UI; playback không tự hoàn thành bài; tách evidence thi",
+        "actual": "URL saved, approved, reopened and played through keyboard; completion button remains enabled after F5",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-REG-LECTURE-VIDEO.json",
+            "sha256": "b091e2e8eeb6fa510d143114e6c0ffb2acc6dc4201843ed121969b6f4a4dc718",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-REG-LECTURE-VIDEO.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "Q01",
+      "title": "Audit ảnh tùy chọn/corrective/retraining-waiver/close",
+      "acceptanceCondition": "Upload ảnh thật; hai close409; giao nghĩa vụ, miễn có lý do rồi close UI",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-QUALITY",
+          "recordedAt": "2026-11-26T08:17:10.173Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-QUALITY",
+          "recordedAt": "2026-11-26T08:17:10.173Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "Q01",
+        "title": "Audit ảnh tùy chọn/corrective/retraining-waiver/close",
+        "role": "QUALITY_AUDITOR",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/quality-auditor/branch-audits; /quality-auditor/corrective-actions",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-REG-QUALITY.json",
+            "evidence/sweep52-20261127/case-Q01-fresh-cycle.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Upload ảnh thật; hai close409; giao nghĩa vụ, miễn có lý do rồi close UI",
+        "actual": "PNG uploaded/attached/decoded after F5, two409 gate checks with note retained, assigned obligation and separate waiver saved, CLOSED after F5",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-REG-QUALITY.json",
+            "sha256": "b72f848bd6cb4320cf55704b4269871cbdbd1ac158853064620cc12073418368",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-REG-QUALITY.json"
+          },
+          {
+            "file": "evidence/sweep52-20261127/case-Q01-fresh-cycle.json",
+            "sha256": "e4913d05046c1fcfc67467654458dac5a7c016b3d25d44b7c6926eb6fbdc02e0",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-Q01-fresh-cycle.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "Q02",
+      "title": "Hoàn tất nghĩa vụ học lại bằng kỳ thi mới",
+      "acceptanceCondition": "Không dùng waiver; staff hoàn thành cycle/quiz/video/thi mới, nghĩa vụ COMPLETE rồi auditor close",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "PASS_ISOLATED",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "../../e2e-private/retest-20261125-retraining-20261125.json",
+          "result": "PASS_ISOLATED",
+          "sha256": "3ad310121496c9e971455bbd6b5c73d3d39e8e20f35f324a925320b19fbc3d74",
+          "assertions": [
+            "new lessons, quiz, recording and independent evaluation",
+            "old video and early close rejected",
+            "same-version certificate renewal follows existing contract; new enrollment/evaluator attribution persists across login",
+            "action CLOSED refetched after F5"
+          ]
+        }
+      ],
+      "aliases": [],
+      "reason": "Actual earlier browser clicks + real HTTP/owned PostgreSQL, still-applicable flow source; conservative original label retained. Not a provider mock or an adapter test.",
+      "latestApplicableEvidence": [
+        {
+          "file": "../../e2e-private/retest-20261125-retraining-20261125.json",
+          "result": "PASS_ISOLATED",
+          "sha256": "3ad310121496c9e971455bbd6b5c73d3d39e8e20f35f324a925320b19fbc3d74",
+          "assertions": [
+            "new lessons, quiz, recording and independent evaluation",
+            "old video and early close rejected",
+            "same-version certificate renewal follows existing contract; new enrollment/evaluator attribution persists across login",
+            "action CLOSED refetched after F5"
+          ]
+        }
+      ],
+      "freshSweep": {
+        "id": "Q02",
+        "title": "Hoàn tất nghĩa vụ học lại bằng kỳ thi mới",
+        "role": [
+          "QUALITY_AUDITOR",
+          "TRAINEE",
+          "TRAINER"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/quality-auditor/branch-audits; corrective-actions; /barista/learning; /trainer/assessment",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-Q01-fresh-cycle.json"
+          ]
+        },
+        "steps": [
+          "UI audit without optional photo",
+          "Start; old PASSED cannot close",
+          "Assign fresh cycle; repeat creates0; close blocked",
+          "UI all lessons/quiz/request/book/upload/play/evaluate",
+          "Exact new certificate and UI close persisted; old PASSED retained"
+        ],
+        "expected": "Không dùng waiver; staff hoàn thành cycle/quiz/video/thi mới, nghĩa vụ COMPLETE rồi auditor close",
+        "actual": "Actual UI steps and persisted API/DB readback recorded in attached files.",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-Q01-fresh-cycle.json",
+            "sha256": "e4913d05046c1fcfc67467654458dac5a7c016b3d25d44b7c6926eb6fbdc02e0",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-Q01-fresh-cycle.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "L01",
+      "title": "Pilot thường readiness và chặn go-live",
+      "acceptanceCondition": "Tạo/start theo ngày thật, coverage thiếu chặn409; phân biệt LIVE và ROLLOUT",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-PILOT",
+          "recordedAt": "2026-11-26T08:35:53.366Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-PILOT",
+          "recordedAt": "2026-11-26T08:35:53.366Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "L01",
+        "title": "Pilot thường readiness và chặn go-live",
+        "role": [
+          "RD_MANAGER",
+          "BRANCH_MANAGER"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/rd-manager/pilots; /store-manager/launch",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-REG-PILOT.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Tạo/start theo ngày thật, coverage thiếu chặn409; phân biệt LIVE và ROLLOUT",
+        "actual": "Actual form create/start, readiness/evaluation, go-live409 and F5, branch launch/inbox opened",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-REG-PILOT.json",
+            "sha256": "837b9fd03eee55413483941413590f473e8a9f6cb151a51aa3f5abd560e1499a",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-REG-PILOT.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "L02",
+      "title": "Pilot thường kết thúc/ra quyết định theo lịch",
+      "acceptanceCondition": "Natural calendar ENDED and persisted decision/snapshot through UI, F5/repeat409; second-branch normal rollout evidence reported separately, not demanded by this decision case.",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "PASS_ISOLATED",
+      "afterStatus": "BLOCKED_TIME",
+      "evidence": [
+        {
+          "file": "../../e2e-private/retest-20261125-natural-rollout-20261125.json",
+          "result": "PASS_ISOLATED",
+          "sha256": "1a7b0e7312c082756a0470fb2570d06ecb457dcd2bfe9bbdd6e399ff2fbd92bf",
+          "assertions": [
+            "official GET observed natural ENDED",
+            "current actual certification and recorded-period sales evaluation PASS",
+            "UI decision retained after F5",
+            "duplicate decision409"
+          ]
+        }
+      ],
+      "aliases": [],
+      "reason": "Actual earlier browser clicks + real HTTP/owned PostgreSQL, still-applicable flow source; conservative original label retained. Not a provider mock or an adapter test.",
+      "latestApplicableEvidence": [
+        {
+          "file": "../../e2e-private/retest-20261125-natural-rollout-20261125.json",
+          "result": "PASS_ISOLATED",
+          "sha256": "1a7b0e7312c082756a0470fb2570d06ecb457dcd2bfe9bbdd6e399ff2fbd92bf",
+          "assertions": [
+            "official GET observed natural ENDED",
+            "current actual certification and recorded-period sales evaluation PASS",
+            "UI decision retained after F5",
+            "duplicate decision409"
+          ]
+        }
+      ],
+      "freshSweep": {
+        "id": "L02",
+        "title": "Pilot thường kết thúc/ra quyết định theo lịch",
+        "role": "RD_MANAGER",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/rd-manager/pilots/2",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-REG-PILOT-DECISION.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Natural calendar ENDED and persisted decision/snapshot through UI, F5/repeat409; second-branch normal rollout evidence reported separately, not demanded by this decision case.",
+        "actual": "Actual end date 2026-12-03 has not passed; no clock changes and no existing decisions overwritten",
+        "persistence": "Natural period still RUNNING",
+        "result": "BLOCKED_TIME",
+        "blocker": "Pilot2 ends2026-12-03; natural ENDED can be accepted from2026-12-04 00:00 UTC+7 without altering clock/data.",
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-REG-PILOT-DECISION.json",
+            "sha256": "03df8cb3c7f2756767c97d7907fa2eaaf54ddf7bf4bf25769f082aad09fa053f",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-REG-PILOT-DECISION.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "I01",
+      "title": "Impact stale/race/recovery",
+      "acceptanceCondition": "Preview cũ409, analyze/review lại; race200/409 và committed persisted UI",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-IMPACT",
+          "recordedAt": "2026-11-26T08:33:22.954Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "REG-IMPACT",
+          "recordedAt": "2026-11-26T08:33:22.954Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "I01",
+        "title": "Impact stale/race/recovery",
+        "role": "RD_MANAGER in two independent contexts",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/rd-manager/impact",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-REG-IMPACT.json",
+            "evidence/sweep52-20261127/case-I02-cross-ui.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Preview cũ409, analyze/review lại; race200/409 và committed persisted UI",
+        "actual": "All analyze/commit/recover actions clicked; course title reviewed in both contexts, stale and already-applied guidance persisted",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-REG-IMPACT.json",
+            "sha256": "7ebfbbf590b36739197c4b7617615b96bc389b6c665875d12fda899abb02bf04",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-REG-IMPACT.json"
+          },
+          {
+            "file": "evidence/sweep52-20261127/case-I02-cross-ui.json",
+            "sha256": "fa5554ef24ec6ad024b1ed56a2e4e0369982897a73e5c05b9f7a7451c8bf30c3",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-I02-cross-ui.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "N01",
+      "title": "Notification in-app có reference nghiệp vụ",
+      "acceptanceCondition": "Learner request tới đúng staff, mở reference và thực hiện booking/assignment đúng quyền",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "PASS_LIVE_UI",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W03",
+          "recordedAt": "2026-11-26T08:13:33.036Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W04",
+          "recordedAt": "2026-11-26T08:13:22.503Z"
+        }
+      ],
+      "aliases": [],
+      "reason": "Principal actions and persisted readback in cited case.",
+      "latestApplicableEvidence": [
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W03",
+          "recordedAt": "2026-11-26T08:13:33.036Z"
+        },
+        {
+          "file": "branch-workshop-ui-followup-20261126.json",
+          "caseId": "W04",
+          "recordedAt": "2026-11-26T08:13:22.503Z"
+        }
+      ],
+      "freshSweep": {
+        "id": "N01",
+        "title": "Notification in-app có reference nghiệp vụ",
+        "role": [
+          "TRAINEE",
+          "QUALITY_AUDITOR"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/barista/notifications; /quality-auditor/compliance",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-N01-current.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Learner request tới đúng staff, mở reference và thực hiện booking/assignment đúng quyền",
+        "actual": "Own unread notification can be read, reference opens correct role route; actual scoped export contains source course",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-N01-current.json",
+            "sha256": "4c0f69f2a9cbf0f36c52138fcc0e4fc35b1e890c42724155b3523b96a4a4a1f2",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-N01-current.json"
+          }
+        ],
+        "historicalEvidenceCount": 2
+      }
+    },
+    {
+      "id": "N02",
+      "title": "Email delivery",
+      "acceptanceCondition": "Một email thực tới đúng recipient, delivery/config thật; inbox không thay thế",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "DEFERRED_BY_USER",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "N02",
+          "recordedAt": "2026-11-26T15:22:39.692621+00:00",
+          "sourceSha256": "87e5b8320dbd89778f23a4d8692d37f4f8f64cfc8a81529ff376f2ebf3f14798"
+        }
+      ],
+      "aliases": [],
+      "reason": "User explicitly deferred real email and AI in SWEEP52; no provider calls permitted.",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "N02",
+          "recordedAt": "2026-11-26T15:22:39.692621+00:00",
+          "sourceSha256": "87e5b8320dbd89778f23a4d8692d37f4f8f64cfc8a81529ff376f2ebf3f14798"
+        }
+      ],
+      "beforeDeferralStatus": "BLOCKED_ENV",
+      "freshSweep": {
+        "id": "N02",
+        "title": "Email delivery",
+        "role": [
+          "See scoped actor evidence"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "See evidence",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-N02-deferred.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Một email thực tới đúng recipient, delivery/config thật; inbox không thay thế",
+        "actual": "No real email delivery acceptance in this run",
+        "persistence": "No provider acceptance run",
+        "result": "DEFERRED_BY_USER",
+        "blocker": "User explicitly deferred this provider acceptance.",
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-N02-deferred.json",
+            "sha256": "9676c3642c5259fe2280c896a9a8f2878fadea31c58b7a09f5f8358a7e8a6728",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-N02-deferred.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "N03",
+      "title": "Web Push delivery",
+      "acceptanceCondition": "Subscribe đúng identity, real push nhận được và cleanup khi logout",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "N03",
+          "recordedAt": "2026-11-26T15:18:51.073Z",
+          "sourceSha256": "e8f0bf1685de07a9c013f2651e4a14d7cebcad59921d4b052ed4c3e19a0a1d88"
+        }
+      ],
+      "aliases": [],
+      "reason": "Native Chrome subscription201; real provider accepted one synthetic push, service worker getNotifications observed title, Windows10 Action Center UI Automation independently found synthetic title twice; UI logout removed server subscription.",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "N03",
+          "recordedAt": "2026-11-26T15:18:51.073Z",
+          "sourceSha256": "e8f0bf1685de07a9c013f2651e4a14d7cebcad59921d4b052ed4c3e19a0a1d88"
+        }
+      ],
+      "freshSweep": {
+        "id": "N03",
+        "title": "Web Push delivery",
+        "role": "fresh TRAINEE private browser",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/barista/push",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-N03.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Subscribe đúng identity, real push nhận được và cleanup khi logout",
+        "actual": "Actual provider send and browser getNotifications observed synthetic title; actual UI logout cleanup succeeded",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-N03.json",
+            "sha256": "79b09e5181fab06796c7495c14c5b4fdc6199badba6957f85abc936fcdae2a8f",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-N03.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "N04",
+      "title": "AI tạo/sửa SOP",
+      "acceptanceCondition": "Provider thật, schema/validation và giới hạn repair đúng; không dùng Testing fake làm pass",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "DEFERRED_BY_USER",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "N04",
+          "recordedAt": "2026-11-26T15:22:39.692621+00:00",
+          "sourceSha256": "e33019f18527bb79c141e81388b5dad4009ecc69315f4f7aab689bf6dfd9ea99"
+        }
+      ],
+      "aliases": [],
+      "reason": "User explicitly deferred real email and AI in SWEEP52; no provider calls permitted.",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "N04",
+          "recordedAt": "2026-11-26T15:22:39.692621+00:00",
+          "sourceSha256": "e33019f18527bb79c141e81388b5dad4009ecc69315f4f7aab689bf6dfd9ea99"
+        }
+      ],
+      "beforeDeferralStatus": "BLOCKED_ENV",
+      "freshSweep": {
+        "id": "N04",
+        "title": "AI tạo/sửa SOP",
+        "role": [
+          "See scoped actor evidence"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "See evidence",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-N04-deferred.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Provider thật, schema/validation và giới hạn repair đúng; không dùng Testing fake làm pass",
+        "actual": "No AI provider generation/repair acceptance in this run",
+        "persistence": "No provider acceptance run",
+        "result": "DEFERRED_BY_USER",
+        "blocker": "User explicitly deferred this provider acceptance.",
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-N04-deferred.json",
+            "sha256": "8eedbbed0806975a99510c45cb2772cf9316eef5b1bc5f5e8c378e98ec07df6a",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-N04-deferred.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "N05",
+      "title": "Cloudinary upload bài giảng",
+      "acceptanceCondition": "File chooser/upload provider thật, lưu và learner phát; direct local URL không thay thế",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "PASS_ISOLATED",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "../../e2e-private/retest-20261125-provider-hosting-20261125.json",
+          "result": "PASS_ISOLATED",
+          "sha256": "8d1667fef0469ab8083373b7eb4d0f43ef7e0b2fe7e9ff08d2a4e877eb13f1e4",
+          "assertions": [
+            "actual provider400, no automatic retry",
+            "explicit valid retry uploaded actual synthetic MP4",
+            "explicit lesson PUT and new login/F5 retained URL",
+            "actual provider delivery play/pause/seek succeeded"
+          ]
+        }
+      ],
+      "aliases": [],
+      "reason": "Actual earlier browser clicks + real HTTP/owned PostgreSQL, still-applicable flow source; conservative original label retained. Not a provider mock or an adapter test.",
+      "latestApplicableEvidence": [
+        {
+          "file": "../../e2e-private/retest-20261125-provider-hosting-20261125.json",
+          "result": "PASS_ISOLATED",
+          "sha256": "8d1667fef0469ab8083373b7eb4d0f43ef7e0b2fe7e9ff08d2a4e877eb13f1e4",
+          "assertions": [
+            "actual provider400, no automatic retry",
+            "explicit valid retry uploaded actual synthetic MP4",
+            "explicit lesson PUT and new login/F5 retained URL",
+            "actual provider delivery play/pause/seek succeeded"
+          ]
+        }
+      ],
+      "freshSweep": {
+        "id": "N05",
+        "title": "Cloudinary upload bài giảng",
+        "role": "TRAINER",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/trainer/courses/:id?section=content",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-N05-new-ui.json",
+            "evidence/sweep52-20261127/case-N05-learner.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "File chooser/upload provider thật, lưu và learner phát; direct local URL không thay thế",
+        "actual": "Matched, public test preset unchanged; no external auth/cookies leaked",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-N05-new-ui.json",
+            "sha256": "4437bdbdc99f6886c2f289d2ca280bebb8c9c50698f4089a85d0971a830b149f",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-N05-new-ui.json"
+          },
+          {
+            "file": "evidence/sweep52-20261127/case-N05-learner.json",
+            "sha256": "03d3bff5a7f3bc8b4c50515b22722b0492167477b984aed13bbd432eac6f5456",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-N05-learner.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "S01",
+      "title": "POS mất response sau commit",
+      "acceptanceCondition": "Cùng submission retry sau response mất vẫn một nghiệp vụ; offline trước commit không đủ",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "PASS_ISOLATED",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "../../e2e-private/retest-20261125-pos-recovery-20261125.json",
+          "result": "PASS_ISOLATED",
+          "sha256": "3f9a1d5cc45da25a8b4a43a18da970195d3c14ae9a8f9e150d95ae159b8a2c44",
+          "assertions": [
+            "manual correction4 persists after F5",
+            "genuine XLSX bad layout400",
+            "actual XLSX replacement1 and duplicate-row rejection1",
+            "native double-click issues one request",
+            "lost delivery does not automatically replay",
+            "explicit same key/file returns same job replayed",
+            "different file same key409 leaves5cups intact",
+            "explicit UI correction restores3cups without deleting history"
+          ]
+        }
+      ],
+      "aliases": [],
+      "reason": "Actual earlier browser clicks + real HTTP/owned PostgreSQL, still-applicable flow source; conservative original label retained. Not a provider mock or an adapter test.",
+      "latestApplicableEvidence": [
+        {
+          "file": "../../e2e-private/retest-20261125-pos-recovery-20261125.json",
+          "result": "PASS_ISOLATED",
+          "sha256": "3f9a1d5cc45da25a8b4a43a18da970195d3c14ae9a8f9e150d95ae159b8a2c44",
+          "assertions": [
+            "manual correction4 persists after F5",
+            "genuine XLSX bad layout400",
+            "actual XLSX replacement1 and duplicate-row rejection1",
+            "native double-click issues one request",
+            "lost delivery does not automatically replay",
+            "explicit same key/file returns same job replayed",
+            "different file same key409 leaves5cups intact",
+            "explicit UI correction restores3cups without deleting history"
+          ]
+        }
+      ],
+      "freshSweep": {
+        "id": "S01",
+        "title": "POS mất response sau commit",
+        "role": "BRANCH_MANAGER own branchC",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/store-manager/sales",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-S01-real-network.json"
+          ]
+        },
+        "steps": [
+          "UI uploads actual CSV with1 valid1000 invalid rows",
+          "Independent actual API readback proves committed new total before native browser stop cancels pending response body",
+          "UI shows uncertain result, retains file",
+          "Independent actual API readback sees target15 and exactly one cup stock usage",
+          "Restore native network; explicit UI retry keeps key and returns original partial result",
+          "F5 one effective sale15 and unchanged stock entries"
+        ],
+        "expected": "Cùng submission retry sau response mất vẫn một nghiệp vụ; offline trước commit không đủ",
+        "actual": "Actual UI steps and persisted API/DB readback recorded in attached files.",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-S01-real-network.json",
+            "sha256": "12403ce9ab3cd7753998aa85a3833f811eb60eb0cc5de3c49f3392c160856cd8",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-S01-real-network.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "M01",
+      "title": "Quản lý tài khoản",
+      "acceptanceCondition": "Admin tạo/sửa/đổi quyền/vô hiệu hóa và phiên bị thu hồi đúng scope",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "M01",
+          "recordedAt": "2026-11-26T14:15:30.499Z",
+          "sourceSha256": "5d4bd9461111714adb307e2708f32f7560cc0069fbf873c1d3e76591361822df"
+        }
+      ],
+      "aliases": [],
+      "reason": "All admin mutations clicked; old sessions returned to login and new role persisted after F5",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "M01",
+          "recordedAt": "2026-11-26T14:15:30.499Z",
+          "sourceSha256": "5d4bd9461111714adb307e2708f32f7560cc0069fbf873c1d3e76591361822df"
+        }
+      ],
+      "freshSweep": {
+        "id": "M01",
+        "title": "Quản lý tài khoản",
+        "role": [
+          "ADMIN",
+          "fresh TRAINER→TRAINEE"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/admin/users; /trainer/account; /barista/account",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-M01.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Admin tạo/sửa/đổi quyền/vô hiệu hóa và phiên bị thu hồi đúng scope",
+        "actual": "All admin mutations clicked; old sessions returned to login and new role persisted after F5",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-M01.json",
+            "sha256": "571f7cc690a57a325e593a4ec56d4c71b599ad0fe49bba1be6e097987fcbdc3f",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-M01.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "M02",
+      "title": "Quản lý chi nhánh",
+      "acceptanceCondition": "Tạo/sửa/deactivate đúng constraint, picker/refetch và quyền",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "M02",
+          "recordedAt": "2026-11-26T14:14:09.042Z",
+          "sourceSha256": "e68a8e07a485395729e86a585c96ab5046e3ad4ab6b9dbc1c3f11b9c099b9f7c"
+        }
+      ],
+      "aliases": [],
+      "reason": "Form actions, rejected input and readback all matched",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "M02",
+          "recordedAt": "2026-11-26T14:14:09.042Z",
+          "sourceSha256": "e68a8e07a485395729e86a585c96ab5046e3ad4ab6b9dbc1c3f11b9c099b9f7c"
+        }
+      ],
+      "freshSweep": {
+        "id": "M02",
+        "title": "Quản lý chi nhánh",
+        "role": "admin",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/admin/branches",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-M02.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Tạo/sửa/deactivate đúng constraint, picker/refetch và quyền",
+        "actual": "Form actions, rejected input and readback all matched",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-M02.json",
+            "sha256": "49cfb04dd1857fe365302203e252afa0269388d83f955de58ee2a801be657aff",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-M02.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "M03",
+      "title": "Danh mục nguyên liệu",
+      "acceptanceCondition": "Tạo/sửa/inactivate unit/hạn/ngưỡng, tham chiếu SOP giữ đúng",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "M03",
+          "recordedAt": "2026-11-26T14:14:25.550Z",
+          "sourceSha256": "fafef00daaa11a213f04c5d3a694f536f9fe844f1261f40da73c7409e3927cc2"
+        }
+      ],
+      "aliases": [],
+      "reason": "Form actions, rejected input and readback all matched",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "M03",
+          "recordedAt": "2026-11-26T14:14:25.550Z",
+          "sourceSha256": "fafef00daaa11a213f04c5d3a694f536f9fe844f1261f40da73c7409e3927cc2"
+        }
+      ],
+      "freshSweep": {
+        "id": "M03",
+        "title": "Danh mục nguyên liệu",
+        "role": "admin",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/admin/ingredients",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-M03.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Tạo/sửa/inactivate unit/hạn/ngưỡng, tham chiếu SOP giữ đúng",
+        "actual": "Form actions, rejected input and readback all matched",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-M03.json",
+            "sha256": "78ccbb5a52b858157b48a8fc067533229da2a3ac1bacb5055749e426347c918c",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-M03.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "M04",
+      "title": "Danh mục loại thiết bị",
+      "acceptanceCondition": "Tạo/sửa/inactivate class/ngưỡng; không gộp với quản lý tài sản K05",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "M04",
+          "recordedAt": "2026-11-26T14:14:38.363Z",
+          "sourceSha256": "f52733f731e16f36db2591c017c7fe92ee80086a3219458f104a405c6c7144c4"
+        }
+      ],
+      "aliases": [],
+      "reason": "Form actions, rejected input and readback all matched",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "M04",
+          "recordedAt": "2026-11-26T14:14:38.363Z",
+          "sourceSha256": "f52733f731e16f36db2591c017c7fe92ee80086a3219458f104a405c6c7144c4"
+        }
+      ],
+      "freshSweep": {
+        "id": "M04",
+        "title": "Danh mục loại thiết bị",
+        "role": "admin",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/admin/equipment",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-M04.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Tạo/sửa/inactivate class/ngưỡng; không gộp với quản lý tài sản K05",
+        "actual": "Form actions, rejected input and readback all matched",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-M04.json",
+            "sha256": "20017a7b5eb00bd5bf22a5d4c22204a2b4381fbbd8c6d2a99389daf152f955d1",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-M04.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "M05",
+      "title": "Quản lý danh mục",
+      "acceptanceCondition": "Tạo/sửa/inactivate category đúng kind và tham chiếu",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "M05",
+          "recordedAt": "2026-11-26T14:14:47.812Z",
+          "sourceSha256": "a9a6231773d582562aab4b3d1448936ae217b00449bc02896e199ca0c9ff3868"
+        }
+      ],
+      "aliases": [],
+      "reason": "Form actions, rejected input and readback all matched",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "M05",
+          "recordedAt": "2026-11-26T14:14:47.812Z",
+          "sourceSha256": "a9a6231773d582562aab4b3d1448936ae217b00449bc02896e199ca0c9ff3868"
+        }
+      ],
+      "freshSweep": {
+        "id": "M05",
+        "title": "Quản lý danh mục",
+        "role": "admin",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/admin/categories",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-M05.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Tạo/sửa/inactivate category đúng kind và tham chiếu",
+        "actual": "Form actions, rejected input and readback all matched",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-M05.json",
+            "sha256": "855930f64f3725ec685060c30921b3ae35a8560a47bdadb7480ad61dee4fd583",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-M05.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "M06",
+      "title": "Quản lý sản phẩm",
+      "acceptanceCondition": "Tạo/sửa/inactivate product và phân loại, persisted",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "M06",
+          "recordedAt": "2026-11-26T14:14:56.525Z",
+          "sourceSha256": "9e502ebb4ea673384b83a2667afa5535feb009e5e1719ca7f6f34cf766ac8887"
+        }
+      ],
+      "aliases": [],
+      "reason": "Form actions, rejected input and readback all matched",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "M06",
+          "recordedAt": "2026-11-26T14:14:56.525Z",
+          "sourceSha256": "9e502ebb4ea673384b83a2667afa5535feb009e5e1719ca7f6f34cf766ac8887"
+        }
+      ],
+      "freshSweep": {
+        "id": "M06",
+        "title": "Quản lý sản phẩm",
+        "role": "rdspec",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/rd-specialist/products",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-M06.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Tạo/sửa/inactivate product và phân loại, persisted",
+        "actual": "Form actions, rejected input and readback all matched",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-M06.json",
+            "sha256": "a8ded6ea2c50641a35bd9a52cc3d3c1d50d2a1b6cb55a0aa4da8e2bb4763625e",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-M06.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "M07",
+      "title": "Cấu hình công ty",
+      "acceptanceCondition": "Đổi setting hợp lệ/không hợp lệ và readback đúng quyền",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "M07",
+          "recordedAt": "2026-11-26T14:21:07.786Z",
+          "sourceSha256": "83abcfc095911684b5ec66f2600cf609f3ad54d7e2d692291a4cf9705d38b47d"
+        }
+      ],
+      "aliases": [],
+      "reason": "Both save and restore clicked; readback matched",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "M07",
+          "recordedAt": "2026-11-26T14:21:07.786Z",
+          "sourceSha256": "83abcfc095911684b5ec66f2600cf609f3ad54d7e2d692291a4cf9705d38b47d"
+        }
+      ],
+      "freshSweep": {
+        "id": "M07",
+        "title": "Cấu hình công ty",
+        "role": "ADMIN",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/admin/settings",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-M07.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Đổi setting hợp lệ/không hợp lệ và readback đúng quyền",
+        "actual": "Both save and restore clicked; readback matched",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-M07.json",
+            "sha256": "f4aa51f2db669eec6b3373df8096eb06e8b70b17b8c294dd3e23ff550b94c79b",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-M07.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "T04",
+      "title": "Quy định đào tạo",
+      "acceptanceCondition": "Tạo/sửa quy định, prerequisite/deadline/retake áp đúng cycle",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "T04",
+          "recordedAt": "2026-11-26T14:53:31.062Z",
+          "sourceSha256": "f5e8132ea9679145d5da7bd5a28ab04e3f9fc486584c89b5770cc412628a0203"
+        }
+      ],
+      "aliases": [],
+      "reason": "All principal policy/assignment actions clicked and snapshot shown after F5",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "T04",
+          "recordedAt": "2026-11-26T14:53:31.062Z",
+          "sourceSha256": "f5e8132ea9679145d5da7bd5a28ab04e3f9fc486584c89b5770cc412628a0203"
+        }
+      ],
+      "freshSweep": {
+        "id": "T04",
+        "title": "Quy định đào tạo",
+        "role": [
+          "TRAINING_MANAGER",
+          "fresh TRAINER learner"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/training-manager/regulations; assignments; /trainer/learning",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-T04.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Tạo/sửa quy định, prerequisite/deadline/retake áp đúng cycle",
+        "actual": "All principal policy/assignment actions clicked and snapshot shown after F5",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-T04.json",
+            "sha256": "ea503c6634f036b9f2ab3f64419adecfc0021a1965d9e2b9eba0825c372d9682",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-T04.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "T05",
+      "title": "Ngân hàng câu hỏi",
+      "acceptanceCondition": "Create/edit/deactivate và dùng đúng question type trong quiz",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "T05",
+          "recordedAt": "2026-11-26T14:56:48.563Z",
+          "sourceSha256": "8a1430ae9109de6fcc3154dab2fd05bb8f1be2874f9bf4aaff767dfa3630f3bc"
+        }
+      ],
+      "aliases": [],
+      "reason": "All principal mutations clicked; copied quiz persisted after F5 and bank404",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "T05",
+          "recordedAt": "2026-11-26T14:56:48.563Z",
+          "sourceSha256": "8a1430ae9109de6fcc3154dab2fd05bb8f1be2874f9bf4aaff767dfa3630f3bc"
+        }
+      ],
+      "freshSweep": {
+        "id": "T05",
+        "title": "Ngân hàng câu hỏi",
+        "role": "TRAINER",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/trainer/question-bank; /trainer/courses/:id",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-T05.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Create/edit/deactivate và dùng đúng question type trong quiz",
+        "actual": "All principal mutations clicked; copied quiz persisted after F5 and bank404",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-T05.json",
+            "sha256": "f7d51f729cd4ca760bc49bbfc2ea036509bd3299e3df33fa8b5f1005ed3d836c",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-T05.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "T06",
+      "title": "Lifecycle lớp đào tạo cũ",
+      "acceptanceCondition": "Lập lớp/session/roster, nhận dạy/mở/điểm danh/đóng hoặc hủy đúng gate",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "T06",
+          "recordedAt": "2026-11-26T14:53:16.315Z",
+          "sourceSha256": "3ae833dd95640c5a104c9251e708a2bb80cb1aa405994fc3348477591e7edbb5"
+        }
+      ],
+      "aliases": [],
+      "reason": "All principal actions via UI; F5/readbacks retained attendance and enrollment not passed; wrongrole403",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "T06",
+          "recordedAt": "2026-11-26T14:53:16.315Z",
+          "sourceSha256": "3ae833dd95640c5a104c9251e708a2bb80cb1aa405994fc3348477591e7edbb5"
+        }
+      ],
+      "freshSweep": {
+        "id": "T06",
+        "title": "Lifecycle lớp đào tạo cũ",
+        "role": "TRAINER",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/trainer/classes",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-T06.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Lập lớp/session/roster, nhận dạy/mở/điểm danh/đóng hoặc hủy đúng gate",
+        "actual": "All principal actions via UI; F5/readbacks retained attendance and enrollment not passed; wrongrole403",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-T06.json",
+            "sha256": "d6bf1d999579f5d664220a21957579ac51b686b12267aa0631bc4704003cba59",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-T06.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "T07",
+      "title": "Lộ trình/giao nhiều khóa",
+      "acceptanceCondition": "Đúng identity/branch, prerequisite và mixed outcomes nhiều course",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "T07",
+          "recordedAt": "2026-11-26T14:54:46.691Z",
+          "sourceSha256": "4d2d16eece37a6eb1e0e402aa5720987d73de9e00775e1fa662ea1850399a40e"
+        }
+      ],
+      "aliases": [],
+      "reason": "UI assigned two or more new enrollments, repeat0, learner F5 and foreignbranch403",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "T07",
+          "recordedAt": "2026-11-26T14:54:46.691Z",
+          "sourceSha256": "4d2d16eece37a6eb1e0e402aa5720987d73de9e00775e1fa662ea1850399a40e"
+        }
+      ],
+      "freshSweep": {
+        "id": "T07",
+        "title": "Lộ trình/giao nhiều khóa",
+        "role": [
+          "TRAINING_MANAGER",
+          "fresh TRAINEE"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/training-manager/learning-path; /barista/learning-path",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-T07.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Đúng identity/branch, prerequisite và mixed outcomes nhiều course",
+        "actual": "UI assigned two or more new enrollments, repeat0, learner F5 and foreignbranch403",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-T07.json",
+            "sha256": "e3f8feab6ea8edde06e5cd5d5c7bded1a484daa838c43aa5ccb77d7f320bc017",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-T07.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "R02",
+      "title": "Feedback/trace SOP",
+      "acceptanceCondition": "Gửi feedback đúng SOP/người đọc và truy vết liên quan",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "R02",
+          "recordedAt": "2026-11-26T14:47:59.902Z",
+          "sourceSha256": "3ac3174dffff06bff5400c9e73f256075d36f007391635b1ac638bbfe8d622d4"
+        }
+      ],
+      "aliases": [],
+      "reason": "Actual forms, review actions, F5 and exact relation readback; wrongrole403/crossbranch404",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "R02",
+          "recordedAt": "2026-11-26T14:47:59.902Z",
+          "sourceSha256": "3ac3174dffff06bff5400c9e73f256075d36f007391635b1ac638bbfe8d622d4"
+        }
+      ],
+      "freshSweep": {
+        "id": "R02",
+        "title": "Feedback/trace SOP",
+        "role": [
+          "TRAINEE",
+          "BRANCH_MANAGER",
+          "RD_SPECIALIST"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/barista/feedback; /store-manager/feedback; /rd-specialist/feedback",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-R02.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Gửi feedback đúng SOP/người đọc và truy vết liên quan",
+        "actual": "Actual forms, review actions, F5 and exact relation readback; wrongrole403/crossbranch404",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-R02.json",
+            "sha256": "a975bcd3a9065406ca9af6fd61e510e6a7254f2f397c1babd028566d3c9ae3ab",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-R02.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "R03",
+      "title": "Biến thể SOP",
+      "acceptanceCondition": "Author/validate/release variant và định lượng riêng; không suy từ read serving",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "R03",
+          "recordedAt": "2026-11-26T15:17:08.903Z",
+          "sourceSha256": "7f62e4e153e70d1931a20a0fd0c601fb1fb056d1bdccd781716c45978db6113f"
+        }
+      ],
+      "aliases": [],
+      "reason": "Variant L persisted and exact served quantity verified",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "R03",
+          "recordedAt": "2026-11-26T15:17:08.903Z",
+          "sourceSha256": "7f62e4e153e70d1931a20a0fd0c601fb1fb056d1bdccd781716c45978db6113f"
+        }
+      ],
+      "freshSweep": {
+        "id": "R03",
+        "title": "Biến thể SOP",
+        "role": [
+          "RD_SPECIALIST",
+          "RD_MANAGER"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/rd-specialist/versions; /rd-manager/versions",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-R03.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Author/validate/release variant và định lượng riêng; không suy từ read serving",
+        "actual": "Variant L persisted and exact served quantity verified",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-R03.json",
+            "sha256": "210e89a85721f5eee4190f1be29520af3915baa17c94aae4e3d442316b7f85a4",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-R03.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "D01",
+      "title": "Audit log/trace tra cứu",
+      "acceptanceCondition": "Query filters/entity trace đúng scope; nhật ký không chỉnh được",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "D01",
+          "recordedAt": "2026-11-26T14:48:26.889Z",
+          "sourceSha256": "5d551ce3a28acf7a4ce57c861a43cc93acec139e67c1879300aa7d6bd5b322ea"
+        }
+      ],
+      "aliases": [],
+      "reason": "Exact entity/action rows and trace read via UI, filters reapplied after F5, wrong role URL/API denied",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "D01",
+          "recordedAt": "2026-11-26T14:48:26.889Z",
+          "sourceSha256": "5d551ce3a28acf7a4ce57c861a43cc93acec139e67c1879300aa7d6bd5b322ea"
+        }
+      ],
+      "freshSweep": {
+        "id": "D01",
+        "title": "Audit log/trace tra cứu",
+        "role": "RD_MANAGER",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/rd-manager/audit-log; trace",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-D01.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Query filters/entity trace đúng scope; nhật ký không chỉnh được",
+        "actual": "Exact entity/action rows and trace read via UI, filters reapplied after F5, wrong role URL/API denied",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-D01.json",
+            "sha256": "7c892391ab54f6b6f3d2d9ecc2ad78262339f22738a77df0e36aa36a7dc669a6",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-D01.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "D02",
+      "title": "Báo cáo tuân thủ",
+      "acceptanceCondition": "Filter branch/period đúng số audit/corrective, cross-branch authorization",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "D02",
+          "recordedAt": "2026-11-26T14:48:35.048Z",
+          "sourceSha256": "4c8681ff6c56d4aba43b30441233fe83afffb5be0411b7f376984d8683636af3"
+        }
+      ],
+      "aliases": [],
+      "reason": "Summary numeric values and each branch UI row checked; corrective linked; F5 and crossbranch404",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "D02",
+          "recordedAt": "2026-11-26T14:48:35.048Z",
+          "sourceSha256": "4c8681ff6c56d4aba43b30441233fe83afffb5be0411b7f376984d8683636af3"
+        }
+      ],
+      "freshSweep": {
+        "id": "D02",
+        "title": "Báo cáo tuân thủ",
+        "role": "QUALITY_AUDITOR",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/quality-auditor/quality-summary; branch-audits; corrective-actions",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-D02.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Filter branch/period đúng số audit/corrective, cross-branch authorization",
+        "actual": "Summary numeric values and each branch UI row checked; corrective linked; F5 and crossbranch404",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-D02.json",
+            "sha256": "34cf3190a9296fc173a1af3862d48b1e416f1ae57ccc80d9aac1cc1e1e904685",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-D02.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "D03",
+      "title": "Báo cáo đào tạo/hiệu quả",
+      "acceptanceCondition": "Course/branch/period lọc đúng assignment/completion/cert; heading không đủ",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "D03",
+          "recordedAt": "2026-11-26T14:48:40.994Z",
+          "sourceSha256": "a6f14baf185ed6401c87b0ab7aa1b996c357c42b5f149c8df6a059d4353b0d70"
+        }
+      ],
+      "aliases": [],
+      "reason": "Filtered reports and exact counts checked through row details; F5 and role403",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "D03",
+          "recordedAt": "2026-11-26T14:48:40.994Z",
+          "sourceSha256": "a6f14baf185ed6401c87b0ab7aa1b996c357c42b5f149c8df6a059d4353b0d70"
+        }
+      ],
+      "freshSweep": {
+        "id": "D03",
+        "title": "Báo cáo đào tạo/hiệu quả",
+        "role": "RD_MANAGER",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/rd-manager/training-progress; course-effectiveness; branch-performance",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-D03.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Course/branch/period lọc đúng assignment/completion/cert; heading không đủ",
+        "actual": "Filtered reports and exact counts checked through row details; F5 and role403",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-D03.json",
+            "sha256": "4e4ae8ed320a647ae5aa3b31c8c69ea3806c371528c2198eeaa032d23c34b4c6",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-D03.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "D04",
+      "title": "Phân tích doanh số",
+      "acceptanceCondition": "Group/filter thời kỳ/nhánh/control đúng số, F5; tách báo cáo kho K03",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "D04",
+          "recordedAt": "2026-11-26T14:48:45.927Z",
+          "sourceSha256": "2f4fec48c30cdbbee7e9f25833d803ec9536d0bc8f44a8ca2b9678f3bc046385"
+        }
+      ],
+      "aliases": [],
+      "reason": "All three UI groupings, branch/period/control and F5 empty window verified",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "D04",
+          "recordedAt": "2026-11-26T14:48:45.927Z",
+          "sourceSha256": "2f4fec48c30cdbbee7e9f25833d803ec9536d0bc8f44a8ca2b9678f3bc046385"
+        }
+      ],
+      "freshSweep": {
+        "id": "D04",
+        "title": "Phân tích doanh số",
+        "role": "RD_MANAGER",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/rd-manager/sales-analytics",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-D04.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Group/filter thời kỳ/nhánh/control đúng số, F5; tách báo cáo kho K03",
+        "actual": "All three UI groupings, branch/period/control and F5 empty window verified",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-D04.json",
+            "sha256": "8f7424af0dd2d8bea99400157e062977b20c577f847369b6f76fb8189331d419",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-D04.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "A03",
+      "title": "Tài khoản/đổi mật khẩu",
+      "acceptanceCondition": "Đổi profile/password, validation và xử lý phiên sau thay đổi",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "NOT_RUN",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "A03",
+          "recordedAt": "2026-11-26T14:34:02.297Z",
+          "sourceSha256": "9b959267513ca271bde9ee8bfd1f3efe9541d0e08fc7a850703c4f4c3bb3722f"
+        }
+      ],
+      "aliases": [],
+      "reason": "All assertions passed, F5/new login own identity only",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "A03",
+          "recordedAt": "2026-11-26T14:34:02.297Z",
+          "sourceSha256": "9b959267513ca271bde9ee8bfd1f3efe9541d0e08fc7a850703c4f4c3bb3722f"
+        }
+      ],
+      "freshSweep": {
+        "id": "A03",
+        "title": "Tài khoản/đổi mật khẩu",
+        "role": "fresh TRAINEE",
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/barista/account",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/case-A03.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Đổi profile/password, validation và xử lý phiên sau thay đổi",
+        "actual": "All assertions passed, F5/new login own identity only",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-A03.json",
+            "sha256": "b8161049ba8f0da41aafb17ed9840dd55f0fb1ea104c107fa9326d51dd9bfc24",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-A03.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "L03",
+      "title": "Quyết định REVISE và tác động riêng trên đồ thị pilot",
+      "acceptanceCondition": "Pilot riêng đủ hạn; REVISE persisted, lịch sử/launch đúng phạm vi và không ghi đè quyết định pilot khác",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "BLOCKED_TIME",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "L03",
+          "recordedAt": "2026-11-26T14:20:23.762Z",
+          "sourceSha256": "923ec6289c6d9d1b0650561bcf0684adedc86b76370ff55d34db4b71d0b89440"
+        }
+      ],
+      "aliases": [],
+      "reason": "UI branch state and persisted decision verified",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "L03",
+          "recordedAt": "2026-11-26T14:20:23.762Z",
+          "sourceSha256": "923ec6289c6d9d1b0650561bcf0684adedc86b76370ff55d34db4b71d0b89440"
+        }
+      ],
+      "freshSweep": {
+        "id": "L03",
+        "title": "Quyết định REVISE và tác động riêng trên đồ thị pilot",
+        "role": [
+          "RD_MANAGER"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/rd-manager/pilots",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/repeat-revise-results.json"
+          ]
+        },
+        "steps": [
+          "Actual form login and scoped UI actions described in evidence; official API prerequisites/readback disclosed there",
+          "Persistence verified through F5/reopen or fresh login as recorded"
+        ],
+        "expected": "Pilot riêng đủ hạn; REVISE persisted, lịch sử/launch đúng phạm vi và không ghi đè quyết định pilot khác",
+        "actual": "One independent repeated REVISE pilot with explicit pilot-specific join of existing LIVE version; natural ten-minute end; UI decision/F5/repeat409/audit; branch launch history unchanged",
+        "persistence": "F5/reopen/new-login/readback in attached fresh evidence; no storage/Redux writes",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/repeat-revise-results.json",
+            "sha256": "847af8c7d318e549f4b8336cf6f604136a275ac5281235b07b0ebb39c1584acb",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\repeat-revise-results.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    },
+    {
+      "id": "L04",
+      "title": "Quyết định DISCONTINUE và withdrawal riêng",
+      "acceptanceCondition": "Pilot riêng đủ hạn; DISCONTINUE persisted, chỉ withdrawal launch đúng version/cohort, lịch sử giữ",
+      "requiredEvidence": "REAL_UI_HTTP_ISOLATED_DB; LIVE_UI or actual isolated UI/HTTP accepted, adapter-only does not qualify",
+      "mainDemo": false,
+      "beforeStatus": "BLOCKED_TIME",
+      "afterStatus": "PASS_LIVE_UI",
+      "evidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "L04",
+          "recordedAt": "2026-11-26T14:32:20.853Z",
+          "sourceSha256": "d1e3ca4388feb14b5dea51a8049b28420ad0b5598a91876d7e1105e29aaa65ec"
+        }
+      ],
+      "aliases": [],
+      "reason": "B WITHDRAWN, A LIVE, protected launch/decision snapshots identical",
+      "latestApplicableEvidence": [
+        {
+          "file": "inventory54-completion-results-20261126.json",
+          "caseId": "L04",
+          "recordedAt": "2026-11-26T14:32:20.853Z",
+          "sourceSha256": "d1e3ca4388feb14b5dea51a8049b28420ad0b5598a91876d7e1105e29aaa65ec"
+        }
+      ],
+      "freshSweep": {
+        "id": "L04",
+        "title": "Quyết định DISCONTINUE và withdrawal riêng",
+        "role": [
+          "TRAINEE",
+          "TRAINER",
+          "RD_MANAGER two contexts",
+          "BRANCH_MANAGER A/B"
+        ],
+        "runtimeBuild": "runtime-final.json + source/assembly hashes, verified FE5180→API5120; W06 separate owned pre023→26 DB/API5121/FE5181",
+        "route": "/rd-manager/pilots",
+        "data": {
+          "resourceReadbackFiles": [
+            "evidence/sweep52-20261127/three-pilot-results.json"
+          ]
+        },
+        "steps": [
+          "Both same SOP A/B LIVE before dedicated B-cohort demo",
+          "UI demo starts/joins LIVE and B actual sales2",
+          "Natural ten-minute deadline, F5 evaluation",
+          "Two independent UI dialogs race DISCONTINUE200/409; loser sees reason then F5",
+          "B WITHDRAWN, same-version outside-cohort A exact DTO unchanged/LIVE; one DECIDE audit"
+        ],
+        "expected": "Pilot riêng đủ hạn; DISCONTINUE persisted, chỉ withdrawal launch đúng version/cohort, lịch sử giữ",
+        "actual": "Both A/B same version initially LIVE; actual10min B-cohort DISCONTINUE two-UI race200/409; A exact DTO unchanged/LIVE, B WITHDRAWN; one DECIDE audit",
+        "persistence": "Both independent UI sessions F5 remove decision button; both branch managers F5 retain exact expected launch states",
+        "result": "PASS_LIVE_UI",
+        "blocker": null,
+        "evidence": [
+          {
+            "file": "evidence/sweep52-20261127/case-L04-same-version-ui.json",
+            "sha256": "24c28f470b046786ccc6874f13352289ad73762b4305e50985d754ab601624a1",
+            "artifactSource": "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\case-L04-same-version-ui.json"
+          }
+        ],
+        "historicalEvidenceCount": 1
+      }
+    }
+  ],
+  "previousReportBefore": {
+    "main": {
+      "numerator": 16,
+      "denominator": 17,
+      "percentage": 94.12,
+      "statuses": {
+        "PASS_LIVE_UI": 16,
+        "NOT_RUN": 1
+      }
+    },
+    "inventory": {
+      "numerator": 30,
+      "denominator": 54,
+      "percentage": 55.56,
+      "statuses": {
+        "PASS_LIVE_UI": 26,
+        "NOT_RUN": 22,
+        "PASS_ISOLATED": 4,
+        "BLOCKED_TIME": 2
+      }
+    }
+  },
+  "completionRun": "INVENTORY54_20261126T140635Z",
+  "completionEvidence": "inventory54-completion-results-20261126.json",
+  "currentScope": {
+    "runId": "SWEEP52_20261126T154057Z",
+    "deferred": [
+      "N02",
+      "N04"
+    ],
+    "denominator": 52,
+    "newRunPassed": 50,
+    "newRunPercentage": 96.15,
+    "historicalBaselinePassed": 52,
+    "note": "Fresh50/52; W01 same authored graph has0 qualified trainers; qualified source13 is separate evidence, not a substitute. L02 has not ended naturally. N02/N04 deferred. Historical17/17 and52/54 retained separately."
+  },
+  "historyBeforeSweep52": {
+    "recordedAt": "2026-11-26T15:22:39.692621+00:00",
+    "after": {
+      "main": {
+        "numerator": 17,
+        "denominator": 17,
+        "percentage": 100.0,
+        "statuses": {
+          "PASS_LIVE_UI": 17
+        }
+      },
+      "inventory": {
+        "numerator": 52,
+        "denominator": 54,
+        "percentage": 96.3,
+        "statuses": {
+          "PASS_LIVE_UI": 48,
+          "PASS_ISOLATED": 4,
+          "DEFERRED_BY_USER": 2
+        }
+      }
+    },
+    "cases": [
+      {
+        "id": "K01",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "K01",
+            "recordedAt": "2026-11-26T02:48:24.737Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "K01",
+            "recordedAt": "2026-11-26T02:48:24.737Z"
+          }
+        ]
+      },
+      {
+        "id": "K02",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "K02",
+            "recordedAt": "2026-11-26T07:43:03.953Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "K02",
+            "recordedAt": "2026-11-26T07:43:03.953Z"
+          }
+        ]
+      },
+      {
+        "id": "K03",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "K03",
+            "recordedAt": "2026-11-26T07:53:57.547Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "K03",
+            "recordedAt": "2026-11-26T07:53:57.547Z"
+          }
+        ]
+      },
+      {
+        "id": "K04",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "K04",
+            "recordedAt": "2026-11-26T07:42:53.189Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "K04",
+            "recordedAt": "2026-11-26T07:42:53.189Z"
+          }
+        ]
+      },
+      {
+        "id": "K05",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "K05",
+            "recordedAt": "2026-11-26T07:42:53.191Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "K05",
+            "recordedAt": "2026-11-26T07:42:53.191Z"
+          }
+        ]
+      },
+      {
+        "id": "K06",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "K06",
+            "recordedAt": "2026-11-26T07:56:16.503Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "K06",
+            "recordedAt": "2026-11-26T07:56:16.503Z"
+          }
+        ]
+      },
+      {
+        "id": "W01",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W01-authoring",
+            "recordedAt": "2026-11-26T07:50:56.928Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W01-roster",
+            "recordedAt": "2026-11-26T08:01:19.752Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W01",
+            "recordedAt": "2026-11-26T08:13:22.431Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W01-authoring",
+            "recordedAt": "2026-11-26T07:50:56.928Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W01-roster",
+            "recordedAt": "2026-11-26T08:01:19.752Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W01",
+            "recordedAt": "2026-11-26T08:13:22.431Z"
+          }
+        ]
+      },
+      {
+        "id": "W02",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W02",
+            "recordedAt": "2026-11-26T08:10:28.071Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W02-missing-certificate",
+            "recordedAt": "2026-11-26T08:01:19.753Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W02",
+            "recordedAt": "2026-11-26T08:10:28.071Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W02-missing-certificate",
+            "recordedAt": "2026-11-26T08:01:19.753Z"
+          }
+        ]
+      },
+      {
+        "id": "W03",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W03",
+            "recordedAt": "2026-11-26T08:13:33.036Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W03",
+            "recordedAt": "2026-11-26T08:13:33.036Z"
+          }
+        ]
+      },
+      {
+        "id": "W04",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W04",
+            "recordedAt": "2026-11-26T08:13:22.503Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W04",
+            "recordedAt": "2026-11-26T08:13:22.503Z"
+          }
+        ]
+      },
+      {
+        "id": "W05a",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W05a",
+            "recordedAt": "2026-11-26T02:34:49.946Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W05a",
+            "recordedAt": "2026-11-26T02:34:49.946Z"
+          }
+        ]
+      },
+      {
+        "id": "W05b",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W05b",
+            "recordedAt": "2026-11-26T02:34:56.856Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W05b",
+            "recordedAt": "2026-11-26T02:34:56.856Z"
+          }
+        ]
+      },
+      {
+        "id": "W05c",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W05c",
+            "recordedAt": "2026-11-26T02:44:30.189Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W05c",
+            "recordedAt": "2026-11-26T02:44:30.189Z"
+          }
+        ]
+      },
+      {
+        "id": "W05d",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W05d",
+            "recordedAt": "2026-11-26T02:44:59.343Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W05d",
+            "recordedAt": "2026-11-26T02:44:59.343Z"
+          }
+        ]
+      },
+      {
+        "id": "W05e",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W05e",
+            "recordedAt": "2026-11-26T02:44:50.192Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W05e-SOP",
+            "recordedAt": "2026-11-26T08:17:13.061Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W05e",
+            "recordedAt": "2026-11-26T02:44:50.192Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W05e-SOP",
+            "recordedAt": "2026-11-26T08:17:13.061Z"
+          }
+        ]
+      },
+      {
+        "id": "W06",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W06",
+            "recordedAt": "2026-11-26T08:10:49.506Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W06",
+            "recordedAt": "2026-11-26T08:10:49.506Z"
+          }
+        ]
+      },
+      {
+        "id": "P10",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [],
+        "latestApplicableEvidence": [],
+        "evidenceAfter": [
+          {
+            "file": "pilot10-20261126.json",
+            "caseId": "P10"
+          }
+        ],
+        "reasonAfter": "Real uninterrupted browser run, server timestamps and audit readback; see new pilot evidence."
+      },
+      {
+        "id": "A01",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-ADMIN",
+            "recordedAt": "2026-11-26T08:03:35.905Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-RD_SPECIALIST",
+            "recordedAt": "2026-11-26T08:03:47.564Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-RD_MANAGER",
+            "recordedAt": "2026-11-26T08:04:12.829Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-TRAINER",
+            "recordedAt": "2026-11-26T08:04:31.575Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-TRAINEE",
+            "recordedAt": "2026-11-26T08:04:42.259Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-BRANCH_MANAGER",
+            "recordedAt": "2026-11-26T08:04:56.548Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-QUALITY_AUDITOR",
+            "recordedAt": "2026-11-26T08:05:11.229Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-TRAINING_MANAGER",
+            "recordedAt": "2026-11-26T08:05:26.679Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-ADMIN",
+            "recordedAt": "2026-11-26T08:03:35.905Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-RD_SPECIALIST",
+            "recordedAt": "2026-11-26T08:03:47.564Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-RD_MANAGER",
+            "recordedAt": "2026-11-26T08:04:12.829Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-TRAINER",
+            "recordedAt": "2026-11-26T08:04:31.575Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-TRAINEE",
+            "recordedAt": "2026-11-26T08:04:42.259Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-BRANCH_MANAGER",
+            "recordedAt": "2026-11-26T08:04:56.548Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-QUALITY_AUDITOR",
+            "recordedAt": "2026-11-26T08:05:11.229Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-TRAINING_MANAGER",
+            "recordedAt": "2026-11-26T08:05:26.679Z"
+          }
+        ]
+      },
+      {
+        "id": "A02",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-IDENTITY-SELF-DENIAL",
+            "recordedAt": "2026-11-26T08:23:38.842Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-IDENTITY-SELF-DENIAL",
+            "recordedAt": "2026-11-26T08:23:38.842Z"
+          }
+        ]
+      },
+      {
+        "id": "R01",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-SOP",
+            "recordedAt": "2026-11-26T08:21:26.780Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-SOP",
+            "recordedAt": "2026-11-26T08:21:26.780Z"
+          }
+        ]
+      },
+      {
+        "id": "T01",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-BULK",
+            "recordedAt": "2026-11-26T08:22:26.986Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-BULK",
+            "recordedAt": "2026-11-26T08:22:26.986Z"
+          }
+        ]
+      },
+      {
+        "id": "T02",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-RESET",
+            "recordedAt": "2026-11-26T08:23:53.086Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-RESET",
+            "recordedAt": "2026-11-26T08:23:53.086Z"
+          }
+        ]
+      },
+      {
+        "id": "T03",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-LECTURE-VIDEO",
+            "recordedAt": "2026-11-26T08:39:26.087Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-LECTURE-VIDEO",
+            "recordedAt": "2026-11-26T08:39:26.087Z"
+          }
+        ]
+      },
+      {
+        "id": "Q01",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-QUALITY",
+            "recordedAt": "2026-11-26T08:17:10.173Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-QUALITY",
+            "recordedAt": "2026-11-26T08:17:10.173Z"
+          }
+        ]
+      },
+      {
+        "id": "Q02",
+        "afterStatus": "PASS_ISOLATED",
+        "evidence": [
+          {
+            "file": "../../e2e-private/retest-20261125-retraining-20261125.json",
+            "result": "PASS_ISOLATED",
+            "sha256": "3ad310121496c9e971455bbd6b5c73d3d39e8e20f35f324a925320b19fbc3d74",
+            "assertions": [
+              "new lessons, quiz, recording and independent evaluation",
+              "old video and early close rejected",
+              "same-version certificate renewal follows existing contract; new enrollment/evaluator attribution persists across login",
+              "action CLOSED refetched after F5"
+            ]
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "../../e2e-private/retest-20261125-retraining-20261125.json",
+            "result": "PASS_ISOLATED",
+            "sha256": "3ad310121496c9e971455bbd6b5c73d3d39e8e20f35f324a925320b19fbc3d74",
+            "assertions": [
+              "new lessons, quiz, recording and independent evaluation",
+              "old video and early close rejected",
+              "same-version certificate renewal follows existing contract; new enrollment/evaluator attribution persists across login",
+              "action CLOSED refetched after F5"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "L01",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-PILOT",
+            "recordedAt": "2026-11-26T08:35:53.366Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-PILOT",
+            "recordedAt": "2026-11-26T08:35:53.366Z"
+          }
+        ]
+      },
+      {
+        "id": "L02",
+        "afterStatus": "PASS_ISOLATED",
+        "evidence": [
+          {
+            "file": "../../e2e-private/retest-20261125-natural-rollout-20261125.json",
+            "result": "PASS_ISOLATED",
+            "sha256": "1a7b0e7312c082756a0470fb2570d06ecb457dcd2bfe9bbdd6e399ff2fbd92bf",
+            "assertions": [
+              "official GET observed natural ENDED",
+              "current actual certification and recorded-period sales evaluation PASS",
+              "UI decision retained after F5",
+              "duplicate decision409"
+            ]
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "../../e2e-private/retest-20261125-natural-rollout-20261125.json",
+            "result": "PASS_ISOLATED",
+            "sha256": "1a7b0e7312c082756a0470fb2570d06ecb457dcd2bfe9bbdd6e399ff2fbd92bf",
+            "assertions": [
+              "official GET observed natural ENDED",
+              "current actual certification and recorded-period sales evaluation PASS",
+              "UI decision retained after F5",
+              "duplicate decision409"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "I01",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-IMPACT",
+            "recordedAt": "2026-11-26T08:33:22.954Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "REG-IMPACT",
+            "recordedAt": "2026-11-26T08:33:22.954Z"
+          }
+        ]
+      },
+      {
+        "id": "N01",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W03",
+            "recordedAt": "2026-11-26T08:13:33.036Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W04",
+            "recordedAt": "2026-11-26T08:13:22.503Z"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W03",
+            "recordedAt": "2026-11-26T08:13:33.036Z"
+          },
+          {
+            "file": "branch-workshop-ui-followup-20261126.json",
+            "caseId": "W04",
+            "recordedAt": "2026-11-26T08:13:22.503Z"
+          }
+        ]
+      },
+      {
+        "id": "N02",
+        "afterStatus": "DEFERRED_BY_USER",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "N02",
+            "recordedAt": "2026-11-26T15:22:39.692621+00:00",
+            "sourceSha256": "87e5b8320dbd89778f23a4d8692d37f4f8f64cfc8a81529ff376f2ebf3f14798"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "N02",
+            "recordedAt": "2026-11-26T15:22:39.692621+00:00",
+            "sourceSha256": "87e5b8320dbd89778f23a4d8692d37f4f8f64cfc8a81529ff376f2ebf3f14798"
+          }
+        ]
+      },
+      {
+        "id": "N03",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "N03",
+            "recordedAt": "2026-11-26T15:18:51.073Z",
+            "sourceSha256": "e8f0bf1685de07a9c013f2651e4a14d7cebcad59921d4b052ed4c3e19a0a1d88"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "N03",
+            "recordedAt": "2026-11-26T15:18:51.073Z",
+            "sourceSha256": "e8f0bf1685de07a9c013f2651e4a14d7cebcad59921d4b052ed4c3e19a0a1d88"
+          }
+        ]
+      },
+      {
+        "id": "N04",
+        "afterStatus": "DEFERRED_BY_USER",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "N04",
+            "recordedAt": "2026-11-26T15:22:39.692621+00:00",
+            "sourceSha256": "e33019f18527bb79c141e81388b5dad4009ecc69315f4f7aab689bf6dfd9ea99"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "N04",
+            "recordedAt": "2026-11-26T15:22:39.692621+00:00",
+            "sourceSha256": "e33019f18527bb79c141e81388b5dad4009ecc69315f4f7aab689bf6dfd9ea99"
+          }
+        ]
+      },
+      {
+        "id": "N05",
+        "afterStatus": "PASS_ISOLATED",
+        "evidence": [
+          {
+            "file": "../../e2e-private/retest-20261125-provider-hosting-20261125.json",
+            "result": "PASS_ISOLATED",
+            "sha256": "8d1667fef0469ab8083373b7eb4d0f43ef7e0b2fe7e9ff08d2a4e877eb13f1e4",
+            "assertions": [
+              "actual provider400, no automatic retry",
+              "explicit valid retry uploaded actual synthetic MP4",
+              "explicit lesson PUT and new login/F5 retained URL",
+              "actual provider delivery play/pause/seek succeeded"
+            ]
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "../../e2e-private/retest-20261125-provider-hosting-20261125.json",
+            "result": "PASS_ISOLATED",
+            "sha256": "8d1667fef0469ab8083373b7eb4d0f43ef7e0b2fe7e9ff08d2a4e877eb13f1e4",
+            "assertions": [
+              "actual provider400, no automatic retry",
+              "explicit valid retry uploaded actual synthetic MP4",
+              "explicit lesson PUT and new login/F5 retained URL",
+              "actual provider delivery play/pause/seek succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S01",
+        "afterStatus": "PASS_ISOLATED",
+        "evidence": [
+          {
+            "file": "../../e2e-private/retest-20261125-pos-recovery-20261125.json",
+            "result": "PASS_ISOLATED",
+            "sha256": "3f9a1d5cc45da25a8b4a43a18da970195d3c14ae9a8f9e150d95ae159b8a2c44",
+            "assertions": [
+              "manual correction4 persists after F5",
+              "genuine XLSX bad layout400",
+              "actual XLSX replacement1 and duplicate-row rejection1",
+              "native double-click issues one request",
+              "lost delivery does not automatically replay",
+              "explicit same key/file returns same job replayed",
+              "different file same key409 leaves5cups intact",
+              "explicit UI correction restores3cups without deleting history"
+            ]
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "../../e2e-private/retest-20261125-pos-recovery-20261125.json",
+            "result": "PASS_ISOLATED",
+            "sha256": "3f9a1d5cc45da25a8b4a43a18da970195d3c14ae9a8f9e150d95ae159b8a2c44",
+            "assertions": [
+              "manual correction4 persists after F5",
+              "genuine XLSX bad layout400",
+              "actual XLSX replacement1 and duplicate-row rejection1",
+              "native double-click issues one request",
+              "lost delivery does not automatically replay",
+              "explicit same key/file returns same job replayed",
+              "different file same key409 leaves5cups intact",
+              "explicit UI correction restores3cups without deleting history"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "M01",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "M01",
+            "recordedAt": "2026-11-26T14:15:30.499Z",
+            "sourceSha256": "5d4bd9461111714adb307e2708f32f7560cc0069fbf873c1d3e76591361822df"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "M01",
+            "recordedAt": "2026-11-26T14:15:30.499Z",
+            "sourceSha256": "5d4bd9461111714adb307e2708f32f7560cc0069fbf873c1d3e76591361822df"
+          }
+        ]
+      },
+      {
+        "id": "M02",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "M02",
+            "recordedAt": "2026-11-26T14:14:09.042Z",
+            "sourceSha256": "e68a8e07a485395729e86a585c96ab5046e3ad4ab6b9dbc1c3f11b9c099b9f7c"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "M02",
+            "recordedAt": "2026-11-26T14:14:09.042Z",
+            "sourceSha256": "e68a8e07a485395729e86a585c96ab5046e3ad4ab6b9dbc1c3f11b9c099b9f7c"
+          }
+        ]
+      },
+      {
+        "id": "M03",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "M03",
+            "recordedAt": "2026-11-26T14:14:25.550Z",
+            "sourceSha256": "fafef00daaa11a213f04c5d3a694f536f9fe844f1261f40da73c7409e3927cc2"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "M03",
+            "recordedAt": "2026-11-26T14:14:25.550Z",
+            "sourceSha256": "fafef00daaa11a213f04c5d3a694f536f9fe844f1261f40da73c7409e3927cc2"
+          }
+        ]
+      },
+      {
+        "id": "M04",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "M04",
+            "recordedAt": "2026-11-26T14:14:38.363Z",
+            "sourceSha256": "f52733f731e16f36db2591c017c7fe92ee80086a3219458f104a405c6c7144c4"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "M04",
+            "recordedAt": "2026-11-26T14:14:38.363Z",
+            "sourceSha256": "f52733f731e16f36db2591c017c7fe92ee80086a3219458f104a405c6c7144c4"
+          }
+        ]
+      },
+      {
+        "id": "M05",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "M05",
+            "recordedAt": "2026-11-26T14:14:47.812Z",
+            "sourceSha256": "a9a6231773d582562aab4b3d1448936ae217b00449bc02896e199ca0c9ff3868"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "M05",
+            "recordedAt": "2026-11-26T14:14:47.812Z",
+            "sourceSha256": "a9a6231773d582562aab4b3d1448936ae217b00449bc02896e199ca0c9ff3868"
+          }
+        ]
+      },
+      {
+        "id": "M06",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "M06",
+            "recordedAt": "2026-11-26T14:14:56.525Z",
+            "sourceSha256": "9e502ebb4ea673384b83a2667afa5535feb009e5e1719ca7f6f34cf766ac8887"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "M06",
+            "recordedAt": "2026-11-26T14:14:56.525Z",
+            "sourceSha256": "9e502ebb4ea673384b83a2667afa5535feb009e5e1719ca7f6f34cf766ac8887"
+          }
+        ]
+      },
+      {
+        "id": "M07",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "M07",
+            "recordedAt": "2026-11-26T14:21:07.786Z",
+            "sourceSha256": "83abcfc095911684b5ec66f2600cf609f3ad54d7e2d692291a4cf9705d38b47d"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "M07",
+            "recordedAt": "2026-11-26T14:21:07.786Z",
+            "sourceSha256": "83abcfc095911684b5ec66f2600cf609f3ad54d7e2d692291a4cf9705d38b47d"
+          }
+        ]
+      },
+      {
+        "id": "T04",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "T04",
+            "recordedAt": "2026-11-26T14:53:31.062Z",
+            "sourceSha256": "f5e8132ea9679145d5da7bd5a28ab04e3f9fc486584c89b5770cc412628a0203"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "T04",
+            "recordedAt": "2026-11-26T14:53:31.062Z",
+            "sourceSha256": "f5e8132ea9679145d5da7bd5a28ab04e3f9fc486584c89b5770cc412628a0203"
+          }
+        ]
+      },
+      {
+        "id": "T05",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "T05",
+            "recordedAt": "2026-11-26T14:56:48.563Z",
+            "sourceSha256": "8a1430ae9109de6fcc3154dab2fd05bb8f1be2874f9bf4aaff767dfa3630f3bc"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "T05",
+            "recordedAt": "2026-11-26T14:56:48.563Z",
+            "sourceSha256": "8a1430ae9109de6fcc3154dab2fd05bb8f1be2874f9bf4aaff767dfa3630f3bc"
+          }
+        ]
+      },
+      {
+        "id": "T06",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "T06",
+            "recordedAt": "2026-11-26T14:53:16.315Z",
+            "sourceSha256": "3ae833dd95640c5a104c9251e708a2bb80cb1aa405994fc3348477591e7edbb5"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "T06",
+            "recordedAt": "2026-11-26T14:53:16.315Z",
+            "sourceSha256": "3ae833dd95640c5a104c9251e708a2bb80cb1aa405994fc3348477591e7edbb5"
+          }
+        ]
+      },
+      {
+        "id": "T07",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "T07",
+            "recordedAt": "2026-11-26T14:54:46.691Z",
+            "sourceSha256": "4d2d16eece37a6eb1e0e402aa5720987d73de9e00775e1fa662ea1850399a40e"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "T07",
+            "recordedAt": "2026-11-26T14:54:46.691Z",
+            "sourceSha256": "4d2d16eece37a6eb1e0e402aa5720987d73de9e00775e1fa662ea1850399a40e"
+          }
+        ]
+      },
+      {
+        "id": "R02",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "R02",
+            "recordedAt": "2026-11-26T14:47:59.902Z",
+            "sourceSha256": "3ac3174dffff06bff5400c9e73f256075d36f007391635b1ac638bbfe8d622d4"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "R02",
+            "recordedAt": "2026-11-26T14:47:59.902Z",
+            "sourceSha256": "3ac3174dffff06bff5400c9e73f256075d36f007391635b1ac638bbfe8d622d4"
+          }
+        ]
+      },
+      {
+        "id": "R03",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "R03",
+            "recordedAt": "2026-11-26T15:17:08.903Z",
+            "sourceSha256": "7f62e4e153e70d1931a20a0fd0c601fb1fb056d1bdccd781716c45978db6113f"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "R03",
+            "recordedAt": "2026-11-26T15:17:08.903Z",
+            "sourceSha256": "7f62e4e153e70d1931a20a0fd0c601fb1fb056d1bdccd781716c45978db6113f"
+          }
+        ]
+      },
+      {
+        "id": "D01",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "D01",
+            "recordedAt": "2026-11-26T14:48:26.889Z",
+            "sourceSha256": "5d551ce3a28acf7a4ce57c861a43cc93acec139e67c1879300aa7d6bd5b322ea"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "D01",
+            "recordedAt": "2026-11-26T14:48:26.889Z",
+            "sourceSha256": "5d551ce3a28acf7a4ce57c861a43cc93acec139e67c1879300aa7d6bd5b322ea"
+          }
+        ]
+      },
+      {
+        "id": "D02",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "D02",
+            "recordedAt": "2026-11-26T14:48:35.048Z",
+            "sourceSha256": "4c8681ff6c56d4aba43b30441233fe83afffb5be0411b7f376984d8683636af3"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "D02",
+            "recordedAt": "2026-11-26T14:48:35.048Z",
+            "sourceSha256": "4c8681ff6c56d4aba43b30441233fe83afffb5be0411b7f376984d8683636af3"
+          }
+        ]
+      },
+      {
+        "id": "D03",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "D03",
+            "recordedAt": "2026-11-26T14:48:40.994Z",
+            "sourceSha256": "a6f14baf185ed6401c87b0ab7aa1b996c357c42b5f149c8df6a059d4353b0d70"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "D03",
+            "recordedAt": "2026-11-26T14:48:40.994Z",
+            "sourceSha256": "a6f14baf185ed6401c87b0ab7aa1b996c357c42b5f149c8df6a059d4353b0d70"
+          }
+        ]
+      },
+      {
+        "id": "D04",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "D04",
+            "recordedAt": "2026-11-26T14:48:45.927Z",
+            "sourceSha256": "2f4fec48c30cdbbee7e9f25833d803ec9536d0bc8f44a8ca2b9678f3bc046385"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "D04",
+            "recordedAt": "2026-11-26T14:48:45.927Z",
+            "sourceSha256": "2f4fec48c30cdbbee7e9f25833d803ec9536d0bc8f44a8ca2b9678f3bc046385"
+          }
+        ]
+      },
+      {
+        "id": "A03",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "A03",
+            "recordedAt": "2026-11-26T14:34:02.297Z",
+            "sourceSha256": "9b959267513ca271bde9ee8bfd1f3efe9541d0e08fc7a850703c4f4c3bb3722f"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "A03",
+            "recordedAt": "2026-11-26T14:34:02.297Z",
+            "sourceSha256": "9b959267513ca271bde9ee8bfd1f3efe9541d0e08fc7a850703c4f4c3bb3722f"
+          }
+        ]
+      },
+      {
+        "id": "L03",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "L03",
+            "recordedAt": "2026-11-26T14:20:23.762Z",
+            "sourceSha256": "923ec6289c6d9d1b0650561bcf0684adedc86b76370ff55d34db4b71d0b89440"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "L03",
+            "recordedAt": "2026-11-26T14:20:23.762Z",
+            "sourceSha256": "923ec6289c6d9d1b0650561bcf0684adedc86b76370ff55d34db4b71d0b89440"
+          }
+        ]
+      },
+      {
+        "id": "L04",
+        "afterStatus": "PASS_LIVE_UI",
+        "evidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "L04",
+            "recordedAt": "2026-11-26T14:32:20.853Z",
+            "sourceSha256": "d1e3ca4388feb14b5dea51a8049b28420ad0b5598a91876d7e1105e29aaa65ec"
+          }
+        ],
+        "latestApplicableEvidence": [
+          {
+            "file": "inventory54-completion-results-20261126.json",
+            "caseId": "L04",
+            "recordedAt": "2026-11-26T14:32:20.853Z",
+            "sourceSha256": "d1e3ca4388feb14b5dea51a8049b28420ad0b5598a91876d7e1105e29aaa65ec"
+          }
+        ]
+      }
+    ]
+  }
+}

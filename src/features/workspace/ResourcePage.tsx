@@ -1,3 +1,5 @@
+import { WorkshopRequirementsPanel } from '@/features/workshops/WorkshopPage'
+import {FeedbackComposer} from './FeedbackComposer'
 import { DetailTabs, Fold } from '@/components/common/DetailLayout'
 import { useState } from 'react'
 import { useNavigate, useParams, useLocation } from 'react-router-dom'
@@ -16,7 +18,7 @@ import { type FormContext } from '@/components/common/ContractForm'
 import { requestFields } from '@/services/backend/formValues'
 import { ResourcePicker } from '@/components/common/ContractForm'
 import { endpoints } from '@/services/backend/schema'
-import { backendApi, canCall, asRecord, useReadQuery, type RecordData } from '@/services/backend/operations'
+import { backendApi, canCall, asRecord, rowsOf, useReadQuery, type RecordData } from '@/services/backend/operations'
 import { resourceByKey, type ActionSpec, type Filter } from './resources'
 import { confinedBranch } from '@/services/backend/learningFlow'
 import { RetrainingPanel } from './RetrainingPanel'
@@ -43,7 +45,7 @@ export function ResourcePage({ resource, initialFilters = {} }: { resource: stri
   const result = useReadQuery(id && spec?.detail && detailAllowed ? { operation: spec.detail, params: { id: Number(id) } } : { operation: spec.list, query: { ...filters, ...(confinedBranch(user) && endpoints[spec.list].query.some(q => q.name === 'branchId') ? { branchId: confinedBranch(user) } : {}), ...(paging ? { page, size, ...(sort ? { sort } : {}) } : {}) } }, { skip: !spec || !user || !canCall(id && spec.detail ? spec.detail : spec.list, user.role) })
   if (!spec || !user) return null
   if (!canCall(id && spec.detail ? spec.detail : spec.list, user.role)) return <Notice>Bạn không có quyền đọc màn hình này.</Notice>
-  const record = id ? asRecord(result.currentData) : selected ?? {}, isDetail = !!id || selected !== null
+  const record = id ? asRecord(result.currentData) : (selected && rowsOf(result.currentData).find(row=>selected[spec.rowKey??'id']!==undefined&&row[spec.rowKey??'id']===selected[spec.rowKey??'id'])) ?? selected ?? {}, isDetail = !!id || selected !== null
   const itemId = record.id ?? record[spec.rowKey ?? 'id']
   const prefix = roleConfig[user.role].prefix
   const summaryFields=['state','status','result','branchName','branchCode','recipeName','recipeCode','versionNo','courseType','dueDate','startDate','endDate','score','progressPercent','totalDurationMin','enrolledCount','trainerName','auditorName','username','role','email','unit','ingredientCode','equipmentCode','productCode']
@@ -67,6 +69,7 @@ export function ResourcePage({ resource, initialFilters = {} }: { resource: stri
     <PageHeader title={heading} description={spec.description} action={<div className="flex gap-2"><Button variant="outline" onClick={() => void result.refetch()} aria-label="Tải lại"><RefreshCw size={16} /></Button>{!isDetail && spec.create && canCall(spec.create, user.role) && <Button onClick={() => setAction({ operation: spec.create!, label: 'Tạo ' + spec.title.toLowerCase() })}><Plus size={16} />Thêm mới</Button>}</div>} />
     {resource === 'courses' && isDetail && record.courseType === 'PRODUCT' && <ProductLearningNotice />}
     {spec.notice && <Notice>{spec.notice}</Notice>}
+    {resource==='feedback'&&!isDetail&&<FeedbackComposer/>}
     {!isDetail && spec.filters?.length ? <FilterBar initial={filters} filters={spec.filters.filter(f => !confinedBranch(user) || f.name !== 'branchId')} onApply={q => { setFilters(q); setPage(1) }} /> : null}
     {result.error && result.currentData !== undefined && <ErrorState error={result.error} retry={() => void result.refetch()} />}
     {result.isFetching && result.currentData !== undefined && <p role="status" className="muted">Đang cập nhật dữ liệu…</p>}
@@ -75,6 +78,7 @@ export function ResourcePage({ resource, initialFilters = {} }: { resource: stri
       <div className="panel record-summary"><DataView domain={spec.key} value={summary} /><Fold title="Thông tin bổ sung"><DataView domain={spec.key} value={extra} /></Fold></div>
       {resource === 'recipes' && <RecipeSections record={record} />}
       {resource === 'courses' && <CourseSections record={record} />}
+      {resource === 'courses' && record.courseType === 'PRODUCT' && <WorkshopRequirementsPanel courseId={Number(record.id)} modules={(Array.isArray(record.modules)?record.modules:[]).map(m=>({id:Number(asRecord(m).id),name:display(asRecord(m).moduleType)}))} editable={user.role === 'TRAINER' && record.state === 'DRAFT' && Number(record.createdBy) === Number(user.id)} />}
       {resource === 'classes' && <ClassSections record={record} />}
       {resource === 'pilots' && <PilotSections record={record} />}
       {resource === 'branch-audits' && <DetailTabs tabs={[
@@ -94,6 +98,6 @@ export function ResourcePage({ resource, initialFilters = {} }: { resource: stri
       {resource === 'recipes' && canCall('Recipes.ImportExisting', user.role) && <Button className="mt-6" variant="outline" onClick={() => setAction({ operation: 'Recipes.ImportExisting', label: 'Nhập công thức hiện có', note: 'Nhập các bước từ tài liệu hiện có. Công thức bắt đầu ở trạng thái nháp và cần kiểm tra, phát hành.' })}>Nhập công thức hiện có</Button>}
       {resource === 'sales' && canCall('Sales.Import', user.role) && <Button className="mt-6" variant="outline" onClick={() => setAction({ operation: 'Sales.Import', label: 'Nhập doanh số POS', note: 'Dùng tệp CSV hoặc XLSX với bốn cột theo thứ tự: mã chi nhánh, mã công thức đồ uống, ngày bán, số ly. Hàng tiêu đề cần giữ đúng mẫu tệp. Dòng hợp lệ có thể thay dữ liệu đã có; dòng bị từ chối được báo riêng.' })}>Nhập CSV / XLSX</Button>}
     </>}
-    {action && <ActionDialog key={action.operation + String(id ?? itemId ?? '') + location.pathname} action={action} record={record} initial={initial} context={{ ...context, creating: !isDetail }} errorAction={action.operation === 'CorrectiveActions.Close' ? <Button type="button" variant="outline" disabled={result.isFetching} onClick={() => void result.refetch()}>Tải lại tiến độ học lại</Button> : assignmentErrorAction} renderResult={action.operation === 'Assignments.Assign' ? data => <AssignmentResultView result={data as import('@/services/backend/contracts').AssignmentResultDto} /> : action.operation === 'Sales.Import' ? data => <PosImportReceipt result={data as import('@/services/backend/contracts').PosImportResultDto}/> : undefined} onClose={() => setAction(null)} onSuccess={data => { if (!id && selected && data && typeof data === 'object' && !Array.isArray(data) && (asRecord(data).id !== undefined || asRecord(data).key !== undefined)) setSelected(asRecord(data)); void result.refetch() }} />}
+    {action && <ActionDialog key={action.operation + String(id ?? itemId ?? '') + location.pathname} action={action} record={record} initial={initial} context={{ ...context, includeDraftVersions: action.operation === 'RecipeFeedback.Address', creating: !isDetail }} errorAction={action.operation === 'CorrectiveActions.Close' ? <Button type="button" variant="outline" disabled={result.isFetching} onClick={() => void result.refetch()}>Tải lại tiến độ học lại</Button> : assignmentErrorAction} renderResult={action.operation === 'Assignments.Assign' ? data => <AssignmentResultView result={data as import('@/services/backend/contracts').AssignmentResultDto} /> : action.operation === 'Sales.Import' ? data => <PosImportReceipt result={data as import('@/services/backend/contracts').PosImportResultDto}/> : undefined} onClose={() => setAction(null)} onSuccess={data => { if (!id && selected && data && typeof data === 'object' && !Array.isArray(data) && (asRecord(data).id !== undefined || asRecord(data).key !== undefined)) setSelected(asRecord(data)); void result.refetch() }} />}
   </>
 }

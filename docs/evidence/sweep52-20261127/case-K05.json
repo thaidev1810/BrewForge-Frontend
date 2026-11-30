@@ -1,0 +1,22 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": [
+    "BRANCH_MANAGER_A",
+    "BRANCH_MANAGER_B"
+  ],
+  "route": "/store-manager/branch-inventory",
+  "expected": "Expiry, transit short receipt, equivalent machines, independent holds and branch scope",
+  "actual": "UI writes, double click guard, F5 and scoped readback",
+  "readback": {
+    "transferId": 2,
+    "source": 400,
+    "received": 550,
+    "short": 50,
+    "expiredLotId": 27,
+    "milkRecipeId": 7,
+    "unrelatedRecipeId": 5,
+    "branchA": true,
+    "branchB": true
+  },
+  "recordedAt": "2026-11-26T15:57:37.977Z"
+}

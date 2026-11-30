@@ -1,0 +1,224 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": [
+    "TRAINEE",
+    "BRANCH_MANAGER",
+    "TRAINING_MANAGER",
+    "TRAINER",
+    "RD_MANAGER"
+  ],
+  "route": "/barista/learning; /store-manager/workshops; /training-manager/workshops; /trainer/workshops; /trainer/assessment; /rd-manager/pilots; /store-manager/branch-inventory",
+  "prerequisites": "Course assignment and stock/assets prepared via official API; principal operations completed via actual UI in ui-rollout-second-branch.log; that attempt stopped at final incorrect readback URL404, corrected to actual branch-inventory serving DTO",
+  "steps": [
+    "Initial go-live409 without exact SOP certificate",
+    "UI all lessons/quiz and two mandatory workshops",
+    "Explicit TM teaching scope grant, assignment/acceptance and separate attendance/skills",
+    "UI practical request/book/upload/play/evaluate earned cert",
+    "UI R&D officially opens branchB on actual ROLLOUT pilot",
+    "Resume F5/new logins verifies exact certificate, two workshop rosters, LIVE and serving"
+  ],
+  "readback": {
+    "certificate": {
+      "id": 17,
+      "userId": 27,
+      "fullName": "SWEEP52_20261126T154057Z BRANCH B",
+      "branchId": 2,
+      "courseId": 4,
+      "courseTitle": "Course 906abac8984f4",
+      "recipeVersionId": 13,
+      "recipeCode": "T5B762576E",
+      "recipeName": "Test drink T5B762576E",
+      "versionNo": 1,
+      "issuedAt": "2026-11-26T20:35:58.283077+00:00",
+      "status": "VALID",
+      "supersededBy": null,
+      "issuedBy": "SYSTEM",
+      "enrollmentId": 183,
+      "assessedById": 5,
+      "assessedByName": "Phạm Lê Nhật Huy"
+    },
+    "gate": {
+      "eligible": true,
+      "items": [
+        {
+          "requirementId": 1,
+          "name": "SWEEP52_20261126T154057Z Vệ sinh và định lượng",
+          "met": true,
+          "message": "Đã tham dự và đạt kỹ năng."
+        },
+        {
+          "requirementId": 2,
+          "name": "SWEEP52_20261126T154057Z Luyện cảm quan",
+          "met": true,
+          "message": "Đã tham dự và đạt kỹ năng."
+        }
+      ]
+    },
+    "workshops": [
+      {
+        "session": {
+          "id": 25,
+          "requirementId": 2,
+          "courseId": 4,
+          "recipeVersionId": 13,
+          "branchId": 2,
+          "startsAt": "2026-11-26T16:16:00+00:00",
+          "endsAt": "2026-11-26T16:46:00+00:00",
+          "timeZone": "Asia/Ho_Chi_Minh",
+          "room": "SWEEP52_20261126T154057Z S52-ROLLOUT-B-mwy0i80f",
+          "address": "Chi nhánh A • Phòng nghiệm thu S52-ROLLOUT-B-mwy0i80f",
+          "capacity": 1,
+          "trainerId": 5,
+          "state": "CONFIRMED",
+          "equipmentClass": null,
+          "assetId": null,
+          "reason": "Nhận buổi nghiệm thu",
+          "createdBy": 11,
+          "updatedAt": "2026-11-26T20:35:48.866113+00:00"
+        },
+        "requirement": {
+          "id": 2,
+          "courseId": 4,
+          "recipeVersionId": 13,
+          "name": "SWEEP52_20261126T154057Z Luyện cảm quan",
+          "skill": "Cảm quan",
+          "durationMinutes": 30,
+          "mandatory": true,
+          "passCriteria": "Đạt mọi kỹ năng trọng yếu",
+          "criticalSkillsJson": "[\"C\\u1EA3m quan\"]",
+          "preparationModuleIdsJson": "[]"
+        },
+        "branchName": "BrewForge Thảo Điền",
+        "trainerName": "Phạm Lê Nhật Huy",
+        "participants": [
+          {
+            "participant": {
+              "cycleStartedAt": "2026-11-26T20:35:09.163552+00:00",
+              "id": 23,
+              "sessionId": 25,
+              "enrollmentId": 183,
+              "attendance": "PRESENT",
+              "skillsJson": "{\"C\\u1EA3m quan\":true}",
+              "reason": "Branch B actual UI workshop pass after explicit teaching scope grant",
+              "confirmedBy": 5,
+              "updatedAt": "2026-11-26T20:35:49.962173+00:00"
+            },
+            "fullName": "SWEEP52_20261126T154057Z BRANCH B",
+            "userId": 27
+          }
+        ],
+        "equipmentWarnings": []
+      },
+      {
+        "session": {
+          "id": 24,
+          "requirementId": 1,
+          "courseId": 4,
+          "recipeVersionId": 13,
+          "branchId": 2,
+          "startsAt": "2026-11-26T17:42:00+00:00",
+          "endsAt": "2026-11-26T18:12:00+00:00",
+          "timeZone": "Asia/Ho_Chi_Minh",
+          "room": "SWEEP52_20261126T154057Z S52-ROLLOUT-B-mwy0i3as",
+          "address": "Chi nhánh A • Phòng nghiệm thu S52-ROLLOUT-B-mwy0i3as",
+          "capacity": 1,
+          "trainerId": 5,
+          "state": "CONFIRMED",
+          "equipmentClass": null,
+          "assetId": null,
+          "reason": "Nhận buổi nghiệm thu",
+          "createdBy": 11,
+          "updatedAt": "2026-11-26T20:35:43.426548+00:00"
+        },
+        "requirement": {
+          "id": 1,
+          "courseId": 4,
+          "recipeVersionId": 13,
+          "name": "SWEEP52_20261126T154057Z Vệ sinh và định lượng",
+          "skill": "Vệ sinh, Định lượng",
+          "durationMinutes": 30,
+          "mandatory": true,
+          "passCriteria": "Đạt mọi kỹ năng trọng yếu",
+          "criticalSkillsJson": "[\"V\\u1EC7 sinh\",\"\\u0110\\u1ECBnh l\\u01B0\\u1EE3ng\"]",
+          "preparationModuleIdsJson": "[]"
+        },
+        "branchName": "BrewForge Thảo Điền",
+        "trainerName": "Phạm Lê Nhật Huy",
+        "participants": [
+          {
+            "participant": {
+              "cycleStartedAt": "2026-11-26T20:35:09.163552+00:00",
+              "id": 22,
+              "sessionId": 24,
+              "enrollmentId": 183,
+              "attendance": "PRESENT",
+              "skillsJson": "{\"V\\u1EC7 sinh\":true,\"\\u0110\\u1ECBnh l\\u01B0\\u1EE3ng\":true}",
+              "reason": "Branch B actual UI workshop pass after explicit teaching scope grant",
+              "confirmedBy": 5,
+              "updatedAt": "2026-11-26T20:35:44.530843+00:00"
+            },
+            "fullName": "SWEEP52_20261126T154057Z BRANCH B",
+            "userId": 27
+          }
+        ],
+        "equipmentWarnings": []
+      }
+    ],
+    "launches": [
+      {
+        "id": 17,
+        "branchId": 1,
+        "branchCode": "B01",
+        "branchName": "BrewForge Nguyễn Huệ",
+        "recipeId": 13,
+        "recipeCode": "T5B762576E",
+        "recipeName": "Test drink T5B762576E",
+        "origin": "NEW",
+        "recipeVersionId": 13,
+        "versionNo": 1,
+        "status": "LIVE",
+        "minCertifiedStaff": 1,
+        "certifiedCount": 2,
+        "coverageMet": true,
+        "shortfall": 0,
+        "liveSince": "2026-11-26T16:09:26.27461+00:00"
+      },
+      {
+        "id": 19,
+        "branchId": 2,
+        "branchCode": "B02",
+        "branchName": "BrewForge Thảo Điền",
+        "recipeId": 13,
+        "recipeCode": "T5B762576E",
+        "recipeName": "Test drink T5B762576E",
+        "origin": "NEW",
+        "recipeVersionId": 13,
+        "versionNo": 1,
+        "status": "LIVE",
+        "minCertifiedStaff": 1,
+        "certifiedCount": 1,
+        "coverageMet": true,
+        "shortfall": 0,
+        "liveSince": "2026-11-26T20:36:01.479805+00:00"
+      },
+      {
+        "id": 20,
+        "branchId": 3,
+        "branchCode": "B03",
+        "branchName": "BrewForge Phú Mỹ Hưng",
+        "recipeId": 13,
+        "recipeCode": "T5B762576E",
+        "recipeName": "Test drink T5B762576E",
+        "origin": "NEW",
+        "recipeVersionId": 13,
+        "versionNo": 1,
+        "status": "PREPARING",
+        "minCertifiedStaff": 1,
+        "certifiedCount": 0,
+        "coverageMet": false,
+        "shortfall": 1,
+        "liveSince": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+/* BrewForge operational palette. Structural rules stay in app/operations.css. */
+.workspace-shell.workspace-shell { background: var(--background); }
+.workspace-shell.workspace-shell .workspace-sidebar,
+.mobile-sidebar-bar { background: #3B2418; color: #F2E8DA; }
+.workspace-shell.workspace-shell .workspace-sidebar { transition: none; }
+.workspace-sidebar .brand,
+.workspace-sidebar .sidebar-footer { color: #F2E8DA; }
+.workspace-sidebar .nav-item { color: #E8D8C5; }
+.workspace-sidebar :is(.nav-group,.sidebar-tagline,.sidebar-footer small) { color: #D2BBA3; }
+.workspace-sidebar .nav-item:hover { background: #533827; }
+.workspace-shell.workspace-shell .nav-item.active { background: var(--primary); color: var(--primary-foreground); border-radius: 10px; font-weight: 600; }
+.workspace-sidebar .sidebar-brand button { color: #F2E8DA; }
+.workspace-sidebar .sidebar-footer { border-color: #765943; }
+.workspace-shell.workspace-shell .workspace-header { background: var(--card); }
+.workspace-shell.workspace-shell :is(.surface,.stat-card,.course-card,.quiz-stage) {
+  background: var(--card); box-shadow: none; border-radius: var(--radius);
+}
+.workspace-shell.workspace-shell .stat-grid>.stat-card:first-child { background: var(--secondary); border-color: var(--border); }
+.workspace-shell .stat-card .stat-chip { background: var(--secondary); color: var(--foreground); }
+.workspace-shell :is(.page-heading,.desk-heading) { border-color: var(--border); }
+.workspace-shell .desk-queue { border-top-color: var(--foreground); }
+.workspace-shell .avatar { background: var(--secondary); color: var(--foreground); }
+.workspace-shell .bf-table-wrap { background: var(--card); max-width: 100%; }
+.workspace-shell .bf-table tbody tr[data-selected=true] { background: var(--selected); box-shadow: inset 3px 0 var(--ring); }
+.workspace-shell :is(.detail-tabs [aria-selected=true],.lesson-catalog button.active) { background: var(--selected); color: var(--selected-foreground); border-color: var(--ring); }
+.workspace-shell .detail-tabs [aria-selected=true] { border-bottom-color: var(--ring); }
+.workspace-shell :is(.tabs a.active,.text-link) { color: var(--foreground); text-underline-offset: 3px; }
+.workspace-shell .tabs a.active { border-color: var(--ring); }
+.workspace-shell :is(.ref-card,.opt,.qnav button) { background: var(--card); }
+.workspace-shell :is(.course-card[aria-pressed=true],.opt:has(input:checked),.qnav button[aria-current=true]) { background: var(--selected); border-color: var(--ring); color: var(--foreground); }
+.workspace-shell :is(.opt:has(input:checked) .opt-key,.syl-item[aria-current=step] .syl-dot) { background: var(--primary); border-color: var(--ring); color: var(--foreground); }
+.workspace-shell :is(.progress,.gate-ico) { background: var(--secondary); }
+.workspace-shell .progress>span { background: var(--ring); }
+.workspace-shell .progress.is-done>span { background: var(--success); }
+.workspace-shell .ref-gate { background: var(--warning-surface); color: var(--warning); }
+.workspace-shell .page-purpose { line-height: 1.7; }
+.workspace-shell :is(.page-action,.action-bar) [data-slot=button] { white-space: normal; text-align: center; }
+.workspace-shell [data-slot=button]:active:not(:disabled),
+.btn-go:active:not(:disabled) { box-shadow: inset 0 0 0 2px var(--ring); }
+.workspace-shell :is(.nav-item,.detail-tabs button,.bf-table tbody tr,.tabs a,.syl-item,.opt,.qnav button) { transition: none; }
+.workspace-shell :is(.page-in,.rise,.fade) { animation: none; }
+.workspace-shell .module-card .m-arrow { opacity: 1; transform: none; }
+.workspace-shell :is(button,a,input,select,textarea):focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.workspace-sidebar :is(button,a):focus-visible { outline-color: #8EC5FF; }
+.btn-go { background: var(--primary); color: var(--primary-foreground); transition: background var(--motion-fast) ease; }
+.btn-go:hover:not(:disabled) { background: #AAD4FF; }
+.login-showcase .serif-i { color: #8EC5FF; }
+.field-ctl:hover { border-color: var(--foreground); }
+.field-ctl:focus { border-color: var(--ring); box-shadow: 0 0 0 3px var(--selected); }
+.field-ctl[aria-invalid=true] { border-color: var(--danger); }
+.workspace-shell .note-error { color: var(--danger); background: var(--danger-surface); }
+.workspace-shell .note-success { color: var(--success); background: var(--success-surface); }
+.workspace-shell .note-warn { color: var(--warning); background: var(--warning-surface); }
+.note-error { color: var(--danger); background: var(--danger-surface); }
+.note-success { color: var(--success); background: var(--success-surface); }
+.badge-warning { background: var(--warning-surface); color: var(--warning); }
+.badge-error { background: var(--danger-surface); color: var(--danger); }
+.workspace-shell .modal-backdrop { background: #24150DB8; }
+.landing-page .btn { min-height: 44px; height: auto; }
+.landing-page .btn-red { --bb: #8EC5FF; --bf: #3B2418; }
+.landing-page .btn-red :is(.btn-l,.btn-a) { color: #3B2418; }
+.landing-page .btn-l { min-height: 44px; }
+.landing-page .nav { mix-blend-mode: normal; color: var(--ink); background: var(--paper); border-bottom: 1px solid var(--line); }
+.landing-page .nav-in { padding-bottom: 12px; }
+.landing-page .nav .btn-red { --bb: #8EC5FF; --bf: #3B2418; }
+.landing-page :is(.nav-logo,.nav.hide .nav-in) { opacity: 1; transform: none; }
+.landing-page section[id] { scroll-margin-top: 100px; }
+@media(min-width:701px) { .landing-page .hero-copy { padding-top: calc(env(safe-area-inset-top,0px) + 108px); } }
+.landing-page :is(.btn,.nav a,.nav button):focus-visible { outline: 3px solid #28659B; outline-offset: 4px; }
+.form-error-summary:focus { outline-color: var(--ring); }
+@media(min-width:768px) and (max-width:1000px) {
+  .workspace-shell.workspace-shell .workspace-header { height: auto; min-height: 76px; flex-wrap: wrap; gap: 12px; }
+}
+@media(max-width:767px) {
+  .mobile-sidebar-bar>button,.drawer-close { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+  .workspace-shell .workspace-header { padding-inline: 16px; }
+  .workspace-shell .user-chip { max-width: 100%; }
+  .workspace-shell .dialog>footer { flex-wrap: wrap; }
+  .workspace-shell .dialog>footer [data-slot=button] { flex: 1 1 auto; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }
+  :is(.spinner,.animate-spin) { animation-duration: .8s !important; animation-iteration-count: infinite !important; }
+}

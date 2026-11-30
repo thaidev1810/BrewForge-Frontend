@@ -1,0 +1,40 @@
+{
+  "id": "A03",
+  "status": "PASS_LIVE_UI",
+  "role": "fresh TRAINEE",
+  "route": "/barista/account",
+  "prepared": "Fresh own identity via admin API; all profile/password principal actions actual UI",
+  "branches": [
+    "wrong current password400 and error focus/draft",
+    "F5 leaves failed profile unchanged",
+    "valid profile persistence",
+    "cannot spoof role/branch/id supplemental API",
+    "password update revokes both sessions",
+    "old password401/new password UI login"
+  ],
+  "expected": "Only own profile, unchanged authority; password revokes every prior session",
+  "actual": "All assertions passed, F5/new login own identity only",
+  "readback": {
+    "userId": 25,
+    "profile": {
+      "id": 25,
+      "username": "i54accountmx0l5f8p",
+      "email": "editedi54accountmx0l5f8p@example.invalid",
+      "fullName": "FULL_UI_20261128-223800 ACCOUNT EDITED",
+      "role": "TRAINEE",
+      "branchId": 1,
+      "status": "ACTIVE",
+      "permissions": [
+        "branches.read",
+        "learning.own",
+        "skills.read"
+      ]
+    },
+    "spoofRole": "TRAINEE",
+    "sessionsRevoked": 2,
+    "oldCredentialRejected": true,
+    "newCredentialLogin": true
+  },
+  "fix": "Added secure own-account API/form; current password required, authority fields never accepted, secret values not audited/serialized",
+  "recordedAt": "2026-11-28T15:49:58.414Z"
+}

@@ -1,0 +1,2491 @@
+{
+  "recordedAt": "2026-11-26T15:22:39.692621+00:00",
+  "runtime": {
+    "runId": "INVENTORY54_20261126T140635Z",
+    "frontend": "http://localhost:5177",
+    "api": "http://localhost:5115",
+    "database": "brewforge_test_e17fae8b4f4d4c56aee66f63e907932a",
+    "schema": 26,
+    "environment": "Testing",
+    "apiExecutable": "D:/capstone/BrewForge-task-artifacts/inventory54-runtime/bin/BranchWorkshopDemo/debug/BranchWorkshopDemo.exe",
+    "apiAssemblySha256": "1285793c3260b2cb7ecc1184549b56ff9f4361ec93f25cfc32dfd65cd475f660",
+    "heads": {
+      "backend": "a19519a53e06ef0fc6fdcdf2f901287474a9a1ea",
+      "frontend": "afcdd9dc7674dc064d42d29b08213a3f50e68648"
+    },
+    "sourceHashes": {
+      "backend\\src\\BrewForge.Application\\Auth\\AuthService.cs": "078cba446e68878d40687f411a0cbf36814f05b64f7900bfcf55f32b34717ad7",
+      "backend\\src\\BrewForge.Application\\Recipes\\RecipeFeedbackService.cs": "801b82bc03f30b2f09a86caeccdbebb562bcfa7f5d82ffc26d3689c727b72852",
+      "frontend\\src\\features\\auth\\OwnAccountForm.tsx": "51e67ea3f8f9c11990b433c3bf9919fa5287ecb89a863d69414297bb5bfb8622",
+      "frontend\\src\\features\\workspace\\FeedbackComposer.tsx": "ba58d908a5c97e73b1cb50d59aa65d8c3c803654dcc2ce4732ade5e7e8aa2421",
+      "frontend\\src\\features\\workspace\\ResourcePage.tsx": "ce0e36653383689b06b6f7eaa378ebd1337b2bbe8ee7dabaa23e312d82f4a740",
+      "frontend\\src\\features\\workspace\\specialPages.tsx": "383c827d161230826e36c3a1378de8789cab0afc48da2ee6de98415a3d79cb08",
+      "frontend\\src\\components\\common\\ContractForm.tsx": "9a26f50308f516ba875a608d9917c2c779a8f4d823216d5f4c9cf477e8eaa809",
+      "frontend\\src\\components\\common\\DataView.tsx": "7171609dd916891b52e258cacbb29b3d1feedad5421de9cd85e478bf26b454f8",
+      "frontend\\src\\services\\backend\\contracts.ts": "edbdbb06b37e0d3b29817cd682bd418e8fed25557976e56086aa57bcef3fd3c8",
+      "frontend\\src\\services\\backend\\schema.ts": "ffde99f2a99253a1498bdbc1505e38c3dd62523d86317acadf0da73a4edd071c"
+    }
+  },
+  "baseline": {
+    "numerator": 31,
+    "denominator": 54,
+    "percentage": 57.41,
+    "mainSubset": 17,
+    "file": "inventory-completion-baseline-20261126.json",
+    "sha256": "a3f2f490a4f2e47b044a79b001dfd2600f2b19d0da504c7f83a46c7ac137c11a"
+  },
+  "cases": [
+    {
+      "id": "A03",
+      "status": "PASS_LIVE_UI",
+      "role": "fresh TRAINEE",
+      "route": "/barista/account",
+      "prepared": "Fresh own identity via admin API; all profile/password principal actions actual UI",
+      "branches": [
+        "wrong current password400 and error focus/draft",
+        "F5 leaves failed profile unchanged",
+        "valid profile persistence",
+        "cannot spoof role/branch/id supplemental API",
+        "password update revokes both sessions",
+        "old password401/new password UI login"
+      ],
+      "expected": "Only own profile, unchanged authority; password revokes every prior session",
+      "actual": "All assertions passed, F5/new login own identity only",
+      "readback": {
+        "userId": 53,
+        "profile": {
+          "id": 53,
+          "username": "i54accountmwxnkr9r",
+          "email": "editedi54accountmwxnkr9r@example.invalid",
+          "fullName": "INVENTORY54_20261126T140635Z ACCOUNT EDITED",
+          "role": "TRAINEE",
+          "branchId": 1,
+          "status": "ACTIVE",
+          "permissions": [
+            "branches.read",
+            "learning.own",
+            "skills.read"
+          ]
+        },
+        "spoofRole": "TRAINEE",
+        "sessionsRevoked": 2,
+        "oldCredentialRejected": true,
+        "newCredentialLogin": true
+      },
+      "fix": "Added secure own-account API/form; current password required, authority fields never accepted, secret values not audited/serialized",
+      "recordedAt": "2026-11-26T14:34:02.297Z",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-A03.json",
+        "sha256": "9b959267513ca271bde9ee8bfd1f3efe9541d0e08fc7a850703c4f4c3bb3722f"
+      },
+      "replay": "cd D:\\capstone\\BrewForge\\frontend; $env:E2E_INVENTORY54='true'; $env:E2E_BASE_URL='http://localhost:5177'; $env:E2E_API_BASE_URL='http://localhost:5115'; npx.cmd playwright test e2e/inventory54-account.spec.ts",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-account-ui.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a"
+    },
+    {
+      "id": "D01",
+      "status": "PASS_LIVE_UI",
+      "role": "RD_MANAGER",
+      "route": "/rd-manager/audit-log; trace",
+      "expected": "Filtered audit mutations and author trace are read-only",
+      "actual": "Exact entity/action rows and trace read via UI, filters reapplied after F5, wrong role URL/API denied",
+      "readback": {
+        "rows": [
+          {
+            "id": 1921,
+            "userId": 1,
+            "username": "admin",
+            "entityType": "Ingredient",
+            "entityId": 20,
+            "action": "UPDATE",
+            "payload": {
+              "id": 20,
+              "name": "INVENTORY54_20261126T140635Z M03 EDITED",
+              "unit": 0,
+              "status": 0,
+              "storageRule": "Kho test riêng",
+              "brewTempMaxC": 95,
+              "brewTempMinC": 80,
+              "ingredientCode": "M03MWXMVJRU",
+              "shelfLifeHours": 144
+            },
+            "createdAt": "2026-11-26T14:14:16.612796+00:00"
+          }
+        ],
+        "reference": {
+          "recipeId": 23,
+          "versionId": 23
+        }
+      },
+      "recordedAt": "2026-11-26T14:48:26.889Z",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-D01.json",
+        "sha256": "5d551ce3a28acf7a4ce57c861a43cc93acec139e67c1879300aa7d6bd5b322ea"
+      },
+      "replay": "cd D:\\capstone\\BrewForge\\frontend; $env:E2E_INVENTORY54='true'; $env:E2E_BASE_URL='http://localhost:5177'; $env:E2E_API_BASE_URL='http://localhost:5115'; npx.cmd playwright test e2e/inventory54-reports.spec.ts",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-module-retest.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a"
+    },
+    {
+      "id": "D02",
+      "status": "PASS_LIVE_UI",
+      "role": "QUALITY_AUDITOR",
+      "route": "/quality-auditor/quality-summary; branch-audits; corrective-actions",
+      "prepared": "Two own immutable audits in branches1/2 through official API, one noncritical failure",
+      "expected": "Audits and corrective totals match actual rows and branch/date filter",
+      "actual": "Summary numeric values and each branch UI row checked; corrective linked; F5 and crossbranch404",
+      "readback": {
+        "created": [
+          {
+            "id": 5,
+            "branchId": 1,
+            "branchCode": "B01",
+            "branchName": "BrewForge Nguyễn Huệ",
+            "recipeVersionId": 25,
+            "recipeId": 25,
+            "recipeCode": "TF10EA0505",
+            "recipeName": "Test drink TF10EA0505",
+            "versionNo": 1,
+            "auditorId": 8,
+            "auditorName": "Đỗ Thị Kim Anh",
+            "auditedAt": "2026-11-26T14:48:29.305348+00:00",
+            "score": 100,
+            "result": "PASSED",
+            "comment": "INVENTORY54 report prerequisite",
+            "items": [
+              {
+                "id": 5,
+                "criterion": "INVENTORY54 branch 1",
+                "expected": "SOP",
+                "actual": "SOP",
+                "passed": true,
+                "critical": false,
+                "comment": null,
+                "evidenceUrl": null
+              }
+            ],
+            "correctiveActionId": null
+          },
+          {
+            "id": 6,
+            "branchId": 2,
+            "branchCode": "B02",
+            "branchName": "BrewForge Thảo Điền",
+            "recipeVersionId": 25,
+            "recipeId": 25,
+            "recipeCode": "TF10EA0505",
+            "recipeName": "Test drink TF10EA0505",
+            "versionNo": 1,
+            "auditorId": 8,
+            "auditorName": "Đỗ Thị Kim Anh",
+            "auditedAt": "2026-11-26T14:48:29.40954+00:00",
+            "score": 0,
+            "result": "FAILED",
+            "comment": "INVENTORY54 report prerequisite",
+            "items": [
+              {
+                "id": 6,
+                "criterion": "INVENTORY54 branch 2",
+                "expected": "SOP",
+                "actual": "Sai lệch",
+                "passed": false,
+                "critical": false,
+                "comment": null,
+                "evidenceUrl": null
+              }
+            ],
+            "correctiveActionId": 4
+          }
+        ],
+        "summary": {
+          "from": "2026-11-26",
+          "to": "2026-11-26",
+          "audits": 6,
+          "passed": 2,
+          "failed": 4,
+          "openCorrectiveActions": 3,
+          "lowestCompliance": {
+            "branchId": 2,
+            "branchCode": "B02",
+            "branchName": "BrewForge Thảo Điền",
+            "audits": 2,
+            "averageScore": 0
+          },
+          "branches": [
+            {
+              "branchId": 2,
+              "branchCode": "B02",
+              "branchName": "BrewForge Thảo Điền",
+              "audits": 2,
+              "averageScore": 0
+            },
+            {
+              "branchId": 1,
+              "branchCode": "B01",
+              "branchName": "BrewForge Nguyễn Huệ",
+              "audits": 4,
+              "averageScore": 50
+            }
+          ]
+        },
+        "corrective": {
+          "id": 4,
+          "branchAuditId": 6,
+          "branchId": 2,
+          "branchCode": "B02",
+          "description": "Deviations: INVENTORY54 branch 2 (expected SOP, actual Sai lệch)",
+          "retrainingRequired": false,
+          "employeeIds": [],
+          "status": "OPEN",
+          "dueDate": "2026-11-27",
+          "createdAt": "2026-11-26T14:48:29.40954+00:00",
+          "closedAt": null,
+          "closedBy": null,
+          "closureNote": null,
+          "obligations": []
+        }
+      },
+      "recordedAt": "2026-11-26T14:48:35.048Z",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-D02.json",
+        "sha256": "4c8681ff6c56d4aba43b30441233fe83afffb5be0411b7f376984d8683636af3"
+      },
+      "replay": "cd D:\\capstone\\BrewForge\\frontend; $env:E2E_INVENTORY54='true'; $env:E2E_BASE_URL='http://localhost:5177'; $env:E2E_API_BASE_URL='http://localhost:5115'; npx.cmd playwright test e2e/inventory54-reports.spec.ts",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-module-retest.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a"
+    },
+    {
+      "id": "D03",
+      "status": "PASS_LIVE_UI",
+      "role": "RD_MANAGER",
+      "route": "/rd-manager/training-progress; course-effectiveness; branch-performance",
+      "prepared": "Read only own completed pilot fixture and its course/certificates",
+      "expected": "Course/branch/date numeric counts match readback",
+      "actual": "Filtered reports and exact counts checked through row details; F5 and role403",
+      "readback": {
+        "progress": [
+          {
+            "branchId": 1,
+            "branchCode": "B01",
+            "courseId": 11,
+            "courseTitle": "Course 1fb8cfd8ed8a4",
+            "recipeVersionId": 19,
+            "assigned": 4,
+            "inProgress": 0,
+            "eligible": 0,
+            "passed": 0,
+            "locked": 0,
+            "overdue": 0,
+            "certifiedValid": 1,
+            "needsRecertification": 0
+          }
+        ],
+        "effectiveness": [
+          {
+            "courseId": 11,
+            "courseTitle": "Course 1fb8cfd8ed8a4",
+            "courseType": "PRODUCT",
+            "state": "PUBLISHED",
+            "recipeVersionId": 19,
+            "enrollments": 4,
+            "passed": 0,
+            "locked": 0,
+            "firstAttempts": 0,
+            "firstAttemptPassRatePct": null,
+            "retakeAttempts": 0,
+            "learnersWhoRetook": 0,
+            "attendanceRatePct": null,
+            "avgDaysToCertification": null,
+            "onTimeCompletionRatePct": null,
+            "modules": [],
+            "cupsSold": 0,
+            "salesByBranch": []
+          }
+        ],
+        "performance": {
+          "from": "2026-11-26",
+          "to": "2026-11-26",
+          "rows": [
+            {
+              "branchId": 1,
+              "branchCode": "B01",
+              "branchName": "BrewForge Nguyễn Huệ",
+              "recipeId": 19,
+              "recipeCode": "TB00C654BD",
+              "recipeName": "Test drink TB00C654BD",
+              "recipeVersionId": 19,
+              "versionNo": 1,
+              "status": "LIVE",
+              "liveSince": "2026-11-26T14:10:10.361853+00:00",
+              "minCertifiedStaff": 1,
+              "certifiedCount": 1,
+              "coverageMet": true,
+              "cupsTotal": 2,
+              "tradingDays": 1,
+              "cupsPerDay": 2,
+              "lastTradingDate": "2026-11-26"
+            }
+          ]
+        }
+      },
+      "recordedAt": "2026-11-26T14:48:40.994Z",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-D03.json",
+        "sha256": "a6f14baf185ed6401c87b0ab7aa1b996c357c42b5f149c8df6a059d4353b0d70"
+      },
+      "replay": "cd D:\\capstone\\BrewForge\\frontend; $env:E2E_INVENTORY54='true'; $env:E2E_BASE_URL='http://localhost:5177'; $env:E2E_API_BASE_URL='http://localhost:5115'; npx.cmd playwright test e2e/inventory54-reports.spec.ts",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-module-retest.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a"
+    },
+    {
+      "id": "D04",
+      "status": "PASS_LIVE_UI",
+      "role": "RD_MANAGER",
+      "route": "/rd-manager/sales-analytics",
+      "prepared": "Read existing own REVISE/DISCONTINUE pilot sales, no new sales",
+      "expected": "Each grouping totals2; control2 ->100%; empty prior window0",
+      "actual": "All three UI groupings, branch/period/control and F5 empty window verified",
+      "readback": {
+        "results": [
+          {
+            "recipeId": 19,
+            "recipeCode": "TB00C654BD",
+            "recipeName": "Test drink TB00C654BD",
+            "recipeVersionId": null,
+            "groupBy": "BRANCH",
+            "from": "2026-11-26",
+            "to": "2026-11-26",
+            "totalCups": 2,
+            "tradingDays": 1,
+            "cupsPerDay": 2,
+            "controlRecipeId": 20,
+            "controlRecipeCode": "TE26516407",
+            "controlCups": 2,
+            "percentOfControl": 100,
+            "groups": [
+              {
+                "key": "1",
+                "branchId": 1,
+                "branchCode": "B01",
+                "from": "2026-11-26",
+                "to": "2026-11-26",
+                "cups": 2,
+                "tradingDays": 1,
+                "cupsPerDay": 2,
+                "changePct": null,
+                "controlCups": 2,
+                "percentOfControl": 100
+              }
+            ]
+          },
+          {
+            "recipeId": 19,
+            "recipeCode": "TB00C654BD",
+            "recipeName": "Test drink TB00C654BD",
+            "recipeVersionId": null,
+            "groupBy": "DAY",
+            "from": "2026-11-26",
+            "to": "2026-11-26",
+            "totalCups": 2,
+            "tradingDays": 1,
+            "cupsPerDay": 2,
+            "controlRecipeId": 20,
+            "controlRecipeCode": "TE26516407",
+            "controlCups": 2,
+            "percentOfControl": 100,
+            "groups": [
+              {
+                "key": "2026-11-26",
+                "branchId": null,
+                "branchCode": null,
+                "from": "2026-11-26",
+                "to": "2026-11-26",
+                "cups": 2,
+                "tradingDays": 1,
+                "cupsPerDay": 2,
+                "changePct": null,
+                "controlCups": 2,
+                "percentOfControl": 100
+              }
+            ]
+          },
+          {
+            "recipeId": 19,
+            "recipeCode": "TB00C654BD",
+            "recipeName": "Test drink TB00C654BD",
+            "recipeVersionId": null,
+            "groupBy": "WEEK",
+            "from": "2026-11-26",
+            "to": "2026-11-26",
+            "totalCups": 2,
+            "tradingDays": 1,
+            "cupsPerDay": 2,
+            "controlRecipeId": 20,
+            "controlRecipeCode": "TE26516407",
+            "controlCups": 2,
+            "percentOfControl": 100,
+            "groups": [
+              {
+                "key": "2026-W48",
+                "branchId": null,
+                "branchCode": null,
+                "from": "2026-11-23",
+                "to": "2026-11-29",
+                "cups": 2,
+                "tradingDays": 1,
+                "cupsPerDay": 2,
+                "changePct": null,
+                "controlCups": 2,
+                "percentOfControl": 100
+              }
+            ]
+          }
+        ],
+        "empty": {
+          "recipeId": 19,
+          "recipeCode": "TB00C654BD",
+          "recipeName": "Test drink TB00C654BD",
+          "recipeVersionId": null,
+          "groupBy": "DAY",
+          "from": "2026-11-25",
+          "to": "2026-11-25",
+          "totalCups": 0,
+          "tradingDays": 0,
+          "cupsPerDay": 0,
+          "controlRecipeId": null,
+          "controlRecipeCode": null,
+          "controlCups": null,
+          "percentOfControl": null,
+          "groups": []
+        }
+      },
+      "recordedAt": "2026-11-26T14:48:45.927Z",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-D04.json",
+        "sha256": "2f4fec48c30cdbbee7e9f25833d803ec9536d0bc8f44a8ca2b9678f3bc046385"
+      },
+      "replay": "cd D:\\capstone\\BrewForge\\frontend; $env:E2E_INVENTORY54='true'; $env:E2E_BASE_URL='http://localhost:5177'; $env:E2E_API_BASE_URL='http://localhost:5115'; npx.cmd playwright test e2e/inventory54-reports.spec.ts",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-module-retest.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a"
+    },
+    {
+      "id": "L03",
+      "status": "PASS_LIVE_UI",
+      "role": [
+        "RD_MANAGER",
+        "BRANCH_MANAGER"
+      ],
+      "route": "/rd-manager/pilots; /store-manager/launch",
+      "prepared": "Fresh independent released SOP/course/cert/materials via fixture helper; no recipe18/pilot4 used",
+      "branches": [
+        "real deadline and evaluation",
+        "UI decision/F5/fresh login",
+        "branch effects and repeat409",
+        "one DECIDE audit"
+      ],
+      "expected": "Keep live launch; decision immutable",
+      "actual": "UI branch state and persisted decision verified",
+      "readback": {
+        "pilot": {
+          "id": 6,
+          "recipeVersionId": 19,
+          "recipeId": 19,
+          "recipeCode": "TB00C654BD",
+          "recipeName": "Test drink TB00C654BD",
+          "versionNo": 1,
+          "name": "INVENTORY54_20261126T140635Z REVISE",
+          "startDate": "2026-11-26",
+          "endDate": "2026-11-26",
+          "minCertifiedStaff": 1,
+          "state": "ENDED",
+          "createdBy": 3,
+          "criteria": [
+            {
+              "type": "ABSOLUTE",
+              "cupsPerDayPerBranch": 2,
+              "controlRecipeId": null,
+              "minPercentOfControl": null,
+              "maxDropSecondHalfPct": null
+            }
+          ],
+          "branches": [
+            {
+              "branchId": 1,
+              "branchCode": "B01",
+              "branchName": "BrewForge Nguyễn Huệ",
+              "readinessState": "LIVE",
+              "wentLiveAt": "2026-11-26T14:10:10.361853+00:00"
+            }
+          ],
+          "decision": {
+            "decision": "REVISE",
+            "decidedBy": 3,
+            "decidedAt": "2026-11-26T14:20:19.435051+00:00",
+            "evaluated": {
+              "to": "2026-11-26",
+              "from": "2026-11-26",
+              "state": "ENDED",
+              "byWeek": [
+                {
+                  "to": "2026-11-26",
+                  "cups": 2,
+                  "from": "2026-11-26",
+                  "week": 1
+                }
+              ],
+              "overall": "PASS",
+              "pilotId": 6,
+              "byBranch": [
+                {
+                  "verdict": "PASS",
+                  "branchId": 1,
+                  "criteria": [
+                    {
+                      "type": "ABSOLUTE",
+                      "actual": 2,
+                      "target": 2,
+                      "verdict": "PASS"
+                    }
+                  ],
+                  "cupsTotal": 2,
+                  "cupsPerDay": 2,
+                  "tradingDays": 1,
+                  "expectedDays": 1,
+                  "coverageComplete": true
+                }
+              ],
+              "criteria": [
+                {
+                  "type": "ABSOLUTE",
+                  "actual": 2,
+                  "target": 2,
+                  "verdict": "PASS"
+                }
+              ],
+              "coverageComplete": true
+            }
+          },
+          "isDemo": true,
+          "demoStartedAt": "2026-11-26T14:10:08.4344+00:00",
+          "demoEndsAt": "2026-11-26T14:20:08.4344+00:00",
+          "serverNow": "2026-11-26T14:20:20.08044+00:00"
+        },
+        "evaluation": {
+          "pilotId": 6,
+          "state": "ENDED",
+          "from": "2026-11-26",
+          "to": "2026-11-26",
+          "coverageComplete": true,
+          "overall": "PASS",
+          "criteria": [
+            {
+              "type": "ABSOLUTE",
+              "target": 2,
+              "actual": 2,
+              "verdict": "PASS"
+            }
+          ],
+          "byBranch": [
+            {
+              "branchId": 1,
+              "expectedDays": 1,
+              "tradingDays": 1,
+              "cupsTotal": 2,
+              "cupsPerDay": 2,
+              "coverageComplete": true,
+              "verdict": "PASS",
+              "criteria": [
+                {
+                  "type": "ABSOLUTE",
+                  "target": 2,
+                  "actual": 2,
+                  "verdict": "PASS"
+                }
+              ]
+            }
+          ],
+          "byWeek": [
+            {
+              "week": 1,
+              "from": "2026-11-26",
+              "to": "2026-11-26",
+              "cups": 2
+            }
+          ]
+        },
+        "launches": [
+          {
+            "id": 18,
+            "branchId": 1,
+            "branchCode": "B01",
+            "branchName": "BrewForge Nguyễn Huệ",
+            "recipeId": 19,
+            "recipeCode": "TB00C654BD",
+            "recipeName": "Test drink TB00C654BD",
+            "origin": "NEW",
+            "recipeVersionId": 19,
+            "versionNo": 1,
+            "status": "LIVE",
+            "minCertifiedStaff": 1,
+            "certifiedCount": 1,
+            "coverageMet": true,
+            "shortfall": 0,
+            "liveSince": "2026-11-26T14:10:10.361853+00:00"
+          }
+        ],
+        "audit": {
+          "items": [
+            {
+              "id": 1985,
+              "userId": 3,
+              "username": "rdmanager",
+              "entityType": "PilotProgram",
+              "entityId": 6,
+              "action": "DECIDE",
+              "payload": {
+                "note": "INVENTORY54_20261126T140635Z independently observed demo decision",
+                "overall": "PASS",
+                "decision": "REVISE",
+                "coverageComplete": true
+              },
+              "createdAt": "2026-11-26T14:20:19.458846+00:00"
+            },
+            {
+              "id": 1978,
+              "userId": 3,
+              "username": "rdmanager",
+              "entityType": "PilotProgram",
+              "entityId": 6,
+              "action": "END",
+              "payload": {
+                "isDemo": true,
+                "endDate": "2026-11-26",
+                "trigger": "server deadline passed",
+                "demoEndsAt": "2026-11-26T14:20:08.4344+00:00"
+              },
+              "createdAt": "2026-11-26T14:20:17.808529+00:00"
+            },
+            {
+              "id": 1851,
+              "userId": 3,
+              "username": "rdmanager",
+              "entityType": "PilotProgram",
+              "entityId": 6,
+              "action": "START",
+              "payload": {
+                "name": "INVENTORY54_20261126T140635Z REVISE",
+                "state": "RUNNING",
+                "isDemo": true,
+                "endDate": "2026-11-26",
+                "branches": [
+                  1
+                ],
+                "criteria": [
+                  {
+                    "type": 0,
+                    "controlRecipeId": null,
+                    "cupsPerDayPerBranch": 2,
+                    "minPercentOfControl": null,
+                    "maxDropSecondHalfPct": null
+                  }
+                ],
+                "startDate": "2026-11-26",
+                "demoEndsAt": "2026-11-26T14:20:08.4344+00:00",
+                "demoStartedAt": "2026-11-26T14:10:08.4344+00:00",
+                "recipeVersionId": 19,
+                "minCertifiedStaff": 1
+              },
+              "createdAt": "2026-11-26T14:10:08.682289+00:00"
+            },
+            {
+              "id": 1847,
+              "userId": 3,
+              "username": "rdmanager",
+              "entityType": "PilotProgram",
+              "entityId": 6,
+              "action": "CREATE",
+              "payload": {
+                "name": "INVENTORY54_20261126T140635Z REVISE",
+                "state": "DRAFT",
+                "isDemo": true,
+                "endDate": "2026-11-26",
+                "branches": [
+                  1
+                ],
+                "criteria": [
+                  {
+                    "type": 0,
+                    "controlRecipeId": null,
+                    "cupsPerDayPerBranch": 2,
+                    "minPercentOfControl": null,
+                    "maxDropSecondHalfPct": null
+                  }
+                ],
+                "startDate": "2026-11-26",
+                "demoEndsAt": null,
+                "demoStartedAt": null,
+                "recipeVersionId": 19,
+                "minCertifiedStaff": 1
+              },
+              "createdAt": "2026-11-26T14:10:06.643699+00:00"
+            }
+          ],
+          "page": 1,
+          "size": 100,
+          "total": 4
+        },
+        "discontinuePrior": [
+          {
+            "id": 19,
+            "branchId": 1,
+            "branchCode": "B01",
+            "branchName": "BrewForge Nguyễn Huệ",
+            "recipeId": 20,
+            "recipeCode": "TE26516407",
+            "recipeName": "Test drink TE26516407",
+            "origin": "NEW",
+            "recipeVersionId": 20,
+            "versionNo": 1,
+            "status": "LIVE",
+            "minCertifiedStaff": 1,
+            "certifiedCount": 1,
+            "coverageMet": true,
+            "shortfall": 0,
+            "liveSince": "2026-11-26T14:10:18.292253+00:00"
+          }
+        ]
+      },
+      "limits": "Demo mode10minutes; no claim of completing calendar pilot1 due03/12.",
+      "recordedAt": "2026-11-26T14:20:23.762Z",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-L03.json",
+        "sha256": "923ec6289c6d9d1b0650561bcf0684adedc86b76370ff55d34db4b71d0b89440"
+      },
+      "replay": "cd D:\\capstone\\BrewForge\\frontend; $env:E2E_INVENTORY54='true'; $env:E2E_BASE_URL='http://localhost:5177'; $env:E2E_API_BASE_URL='http://localhost:5115'; npx.cmd playwright test e2e/inventory54-pilots.spec.ts",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-pilots.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a"
+    },
+    {
+      "id": "L04",
+      "status": "PASS_LIVE_UI",
+      "role": [
+        "RD_MANAGER",
+        "BRANCH_MANAGER B"
+      ],
+      "route": "/rd-manager/pilots; /store-manager/launch",
+      "prepared": "Same-version branchA restored via official separate normal pilot create/start/go-live/cancel prerequisite. Current demo cohort contains only B. No protected recipe18/pilot4 mutation.",
+      "branches": [
+        "initial L04 independent A demo decision retained separately",
+        "new B demo real10minute expiry",
+        "evaluation/decision/F5/new login/repeat409",
+        "same-version noncohort A remains LIVE",
+        "different recipe/protected pilot4 and its launches unchanged",
+        "one DECIDE audit"
+      ],
+      "expected": "Withdraw only matching pilot branch/version and preserve noncohort/history",
+      "actual": "B WITHDRAWN, A LIVE, protected launch/decision snapshots identical",
+      "readback": {
+        "pilot": {
+          "id": 9,
+          "recipeVersionId": 20,
+          "recipeId": 20,
+          "recipeCode": "TE26516407",
+          "recipeName": "Test drink TE26516407",
+          "versionNo": 1,
+          "name": "INVENTORY54_20261126T140635Z DIS SCOPE B",
+          "startDate": "2026-11-26",
+          "endDate": "2026-11-26",
+          "minCertifiedStaff": 1,
+          "state": "ENDED",
+          "createdBy": 3,
+          "criteria": [
+            {
+              "type": "ABSOLUTE",
+              "cupsPerDayPerBranch": 2,
+              "controlRecipeId": null,
+              "minPercentOfControl": null,
+              "maxDropSecondHalfPct": null
+            }
+          ],
+          "branches": [
+            {
+              "branchId": 2,
+              "branchCode": "B02",
+              "branchName": "BrewForge Thảo Điền",
+              "readinessState": "LIVE",
+              "wentLiveAt": "2026-11-26T14:22:14.528789+00:00"
+            }
+          ],
+          "decision": {
+            "decision": "DISCONTINUE",
+            "decidedBy": 3,
+            "decidedAt": "2026-11-26T14:32:16.348557+00:00",
+            "evaluated": {
+              "to": "2026-11-26",
+              "from": "2026-11-26",
+              "state": "ENDED",
+              "byWeek": [
+                {
+                  "to": "2026-11-26",
+                  "cups": 2,
+                  "from": "2026-11-26",
+                  "week": 1
+                }
+              ],
+              "overall": "PASS",
+              "pilotId": 9,
+              "byBranch": [
+                {
+                  "verdict": "PASS",
+                  "branchId": 2,
+                  "criteria": [
+                    {
+                      "type": "ABSOLUTE",
+                      "actual": 2,
+                      "target": 2,
+                      "verdict": "PASS"
+                    }
+                  ],
+                  "cupsTotal": 2,
+                  "cupsPerDay": 2,
+                  "tradingDays": 1,
+                  "expectedDays": 1,
+                  "coverageComplete": true
+                }
+              ],
+              "criteria": [
+                {
+                  "type": "ABSOLUTE",
+                  "actual": 2,
+                  "target": 2,
+                  "verdict": "PASS"
+                }
+              ],
+              "coverageComplete": true
+            }
+          },
+          "isDemo": true,
+          "demoStartedAt": "2026-11-26T14:22:14.141516+00:00",
+          "demoEndsAt": "2026-11-26T14:32:14.141516+00:00",
+          "serverNow": "2026-11-26T14:32:17.020788+00:00"
+        },
+        "evaluation": {
+          "pilotId": 9,
+          "state": "ENDED",
+          "from": "2026-11-26",
+          "to": "2026-11-26",
+          "coverageComplete": true,
+          "overall": "PASS",
+          "criteria": [
+            {
+              "type": "ABSOLUTE",
+              "target": 2,
+              "actual": 2,
+              "verdict": "PASS"
+            }
+          ],
+          "byBranch": [
+            {
+              "branchId": 2,
+              "expectedDays": 1,
+              "tradingDays": 1,
+              "cupsTotal": 2,
+              "cupsPerDay": 2,
+              "coverageComplete": true,
+              "verdict": "PASS",
+              "criteria": [
+                {
+                  "type": "ABSOLUTE",
+                  "target": 2,
+                  "actual": 2,
+                  "verdict": "PASS"
+                }
+              ]
+            }
+          ],
+          "byWeek": [
+            {
+              "week": 1,
+              "from": "2026-11-26",
+              "to": "2026-11-26",
+              "cups": 2
+            }
+          ]
+        },
+        "launches": [
+          {
+            "id": 19,
+            "branchId": 1,
+            "branchCode": "B01",
+            "branchName": "BrewForge Nguyễn Huệ",
+            "recipeId": 20,
+            "recipeCode": "TE26516407",
+            "recipeName": "Test drink TE26516407",
+            "origin": "NEW",
+            "recipeVersionId": 20,
+            "versionNo": 1,
+            "status": "LIVE",
+            "minCertifiedStaff": 1,
+            "certifiedCount": 1,
+            "coverageMet": true,
+            "shortfall": 0,
+            "liveSince": "2026-11-26T14:22:10.238095+00:00"
+          },
+          {
+            "id": 26,
+            "branchId": 2,
+            "branchCode": "B02",
+            "branchName": "BrewForge Thảo Điền",
+            "recipeId": 20,
+            "recipeCode": "TE26516407",
+            "recipeName": "Test drink TE26516407",
+            "origin": "NEW",
+            "recipeVersionId": 20,
+            "versionNo": 1,
+            "status": "WITHDRAWN",
+            "minCertifiedStaff": 1,
+            "certifiedCount": 1,
+            "coverageMet": true,
+            "shortfall": 0,
+            "liveSince": "2026-11-26T14:22:14.528789+00:00"
+          }
+        ],
+        "audit": {
+          "items": [
+            {
+              "id": 2092,
+              "userId": 3,
+              "username": "rdmanager",
+              "entityType": "PilotProgram",
+              "entityId": 9,
+              "action": "DECIDE",
+              "payload": {
+                "note": "INVENTORY54_20261126T140635Z only matching branch/version",
+                "overall": "PASS",
+                "decision": "DISCONTINUE",
+                "coverageComplete": true
+              },
+              "createdAt": "2026-11-26T14:32:16.367896+00:00"
+            },
+            {
+              "id": 2086,
+              "userId": 3,
+              "username": "rdmanager",
+              "entityType": "PilotProgram",
+              "entityId": 9,
+              "action": "END",
+              "payload": {
+                "isDemo": true,
+                "endDate": "2026-11-26",
+                "trigger": "server deadline passed",
+                "demoEndsAt": "2026-11-26T14:32:14.141516+00:00"
+              },
+              "createdAt": "2026-11-26T14:32:15.432493+00:00"
+            },
+            {
+              "id": 2034,
+              "userId": 3,
+              "username": "rdmanager",
+              "entityType": "PilotProgram",
+              "entityId": 9,
+              "action": "START",
+              "payload": {
+                "name": "INVENTORY54_20261126T140635Z DIS SCOPE B",
+                "state": "RUNNING",
+                "isDemo": true,
+                "endDate": "2026-11-26",
+                "branches": [
+                  2
+                ],
+                "criteria": [
+                  {
+                    "type": 0,
+                    "controlRecipeId": null,
+                    "cupsPerDayPerBranch": 2,
+                    "minPercentOfControl": null,
+                    "maxDropSecondHalfPct": null
+                  }
+                ],
+                "startDate": "2026-11-26",
+                "demoEndsAt": "2026-11-26T14:32:14.141516+00:00",
+                "demoStartedAt": "2026-11-26T14:22:14.141516+00:00",
+                "recipeVersionId": 20,
+                "minCertifiedStaff": 1
+              },
+              "createdAt": "2026-11-26T14:22:14.158011+00:00"
+            },
+            {
+              "id": 2030,
+              "userId": 3,
+              "username": "rdmanager",
+              "entityType": "PilotProgram",
+              "entityId": 9,
+              "action": "CREATE",
+              "payload": {
+                "name": "INVENTORY54_20261126T140635Z DIS SCOPE B",
+                "state": "DRAFT",
+                "isDemo": true,
+                "endDate": "2026-11-26",
+                "branches": [
+                  2
+                ],
+                "criteria": [
+                  {
+                    "type": 0,
+                    "controlRecipeId": null,
+                    "cupsPerDayPerBranch": 2,
+                    "minPercentOfControl": null,
+                    "maxDropSecondHalfPct": null
+                  }
+                ],
+                "startDate": "2026-11-26",
+                "demoEndsAt": null,
+                "demoStartedAt": null,
+                "recipeVersionId": 20,
+                "minCertifiedStaff": 1
+              },
+              "createdAt": "2026-11-26T14:22:12.588939+00:00"
+            }
+          ],
+          "page": 1,
+          "size": 100,
+          "total": 4
+        },
+        "protectedUnchanged": true
+      },
+      "limits": "Demo mode, not the normal calendar fixture due03/12.",
+      "recordedAt": "2026-11-26T14:32:20.853Z",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-L04.json",
+        "sha256": "d1e3ca4388feb14b5dea51a8049b28420ad0b5598a91876d7e1105e29aaa65ec"
+      },
+      "replay": "cd D:\\capstone\\BrewForge\\frontend; $env:E2E_INVENTORY54='true'; $env:E2E_BASE_URL='http://localhost:5177'; $env:E2E_API_BASE_URL='http://localhost:5115'; npx.cmd playwright test e2e/inventory54-discontinue-scope.spec.ts",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-discontinue-scope.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a"
+    },
+    {
+      "id": "M01",
+      "status": "PASS_LIVE_UI",
+      "role": [
+        "ADMIN",
+        "fresh TRAINER→TRAINEE"
+      ],
+      "route": "/admin/users; /trainer/account; /barista/account",
+      "prepared": "No prerequisite mutations",
+      "branches": [
+        "create plus invalid input",
+        "edit/name/role/branch",
+        "old session revoked and new identity correct",
+        "direct forbidden URL",
+        "deactivate and login401"
+      ],
+      "expected": "Own test identity only; role/branch/deactivation revoke stale sessions",
+      "actual": "All admin mutations clicked; old sessions returned to login and new role persisted after F5",
+      "readback": {
+        "userId": 51,
+        "roleAfterEdit": {
+          "id": 51,
+          "username": "i54mwxmx0y7",
+          "email": "i54mwxmx0y7@example.invalid",
+          "fullName": "INVENTORY54_20261126T140635Z M01 EDITED",
+          "role": "TRAINEE",
+          "branchId": 2,
+          "status": "ACTIVE",
+          "createdAt": "2026-11-26T14:15:23.079856+00:00"
+        },
+        "deactivated": true
+      },
+      "recordedAt": "2026-11-26T14:15:30.499Z",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-M01.json",
+        "sha256": "5d4bd9461111714adb307e2708f32f7560cc0069fbf873c1d3e76591361822df"
+      },
+      "replay": "cd D:\\capstone\\BrewForge\\frontend; $env:E2E_INVENTORY54='true'; $env:E2E_BASE_URL='http://localhost:5177'; $env:E2E_API_BASE_URL='http://localhost:5115'; npx.cmd playwright test e2e/inventory54-admin.spec.ts",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-admin.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a"
+    },
+    {
+      "id": "M02",
+      "status": "PASS_LIVE_UI",
+      "role": "admin",
+      "route": "/admin/branches",
+      "prepared": "No business prerequisites",
+      "branches": [
+        "create/view/edit/deactivate through actual UI",
+        "invalid input blocks and preserves draft",
+        "F5 and GET persistence",
+        "wrong role URL and API403"
+      ],
+      "expected": "Own entity lifecycle and immutable reference identifiers retained",
+      "actual": "Form actions, rejected input and readback all matched",
+      "readback": {
+        "createdId": 5,
+        "edited": {
+          "id": 5,
+          "branchCode": "M02MWXMVAQS",
+          "name": "INVENTORY54_20261126T140635Z M02 EDITED",
+          "address": "Địa chỉ tổng hợp",
+          "status": "ACTIVE"
+        },
+        "persisted": {
+          "id": 5,
+          "branchCode": "M02MWXMVAQS",
+          "name": "INVENTORY54_20261126T140635Z M02 EDITED",
+          "address": "Địa chỉ tổng hợp",
+          "status": "CLOSED"
+        }
+      },
+      "recordedAt": "2026-11-26T14:14:09.042Z",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-M02.json",
+        "sha256": "e68a8e07a485395729e86a585c96ab5046e3ad4ab6b9dbc1c3f11b9c099b9f7c"
+      },
+      "replay": "cd D:\\capstone\\BrewForge\\frontend; $env:E2E_INVENTORY54='true'; $env:E2E_BASE_URL='http://localhost:5177'; $env:E2E_API_BASE_URL='http://localhost:5115'; npx.cmd playwright test e2e/inventory54-catalog.spec.ts",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-catalog-retest.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a"
+    },
+    {
+      "id": "M03",
+      "status": "PASS_LIVE_UI",
+      "role": "admin",
+      "route": "/admin/ingredients",
+      "prepared": "Own draft SOP reference created by API after UI catalogue creation",
+      "branches": [
+        "create/view/edit/deactivate through actual UI",
+        "invalid input blocks and preserves draft",
+        "F5 and GET persistence",
+        "wrong role URL and API403",
+        "SOP reference retained after soft deactivation"
+      ],
+      "expected": "Own entity lifecycle and immutable reference identifiers retained",
+      "actual": "Form actions, rejected input and readback all matched",
+      "readback": {
+        "createdId": 20,
+        "edited": {
+          "id": 20,
+          "ingredientCode": "M03MWXMVJRU",
+          "name": "INVENTORY54_20261126T140635Z M03 EDITED",
+          "unit": "g",
+          "shelfLifeHours": 144,
+          "storageRule": "Kho test riêng",
+          "status": "ACTIVE",
+          "brewTempMinC": 80,
+          "brewTempMaxC": 95
+        },
+        "persisted": {
+          "id": 20,
+          "ingredientCode": "M03MWXMVJRU",
+          "name": "INVENTORY54_20261126T140635Z M03 EDITED",
+          "unit": "g",
+          "shelfLifeHours": 144,
+          "storageRule": "Kho test riêng",
+          "status": "INACTIVE",
+          "brewTempMinC": 80,
+          "brewTempMaxC": 95
+        },
+        "reference": {
+          "recipeId": 23,
+          "versionId": 23
+        }
+      },
+      "recordedAt": "2026-11-26T14:14:25.550Z",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-M03.json",
+        "sha256": "fafef00daaa11a213f04c5d3a694f536f9fe844f1261f40da73c7409e3927cc2"
+      },
+      "replay": "cd D:\\capstone\\BrewForge\\frontend; $env:E2E_INVENTORY54='true'; $env:E2E_BASE_URL='http://localhost:5177'; $env:E2E_API_BASE_URL='http://localhost:5115'; npx.cmd playwright test e2e/inventory54-catalog.spec.ts",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-catalog-retest.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a"
+    },
+    {
+      "id": "M04",
+      "status": "PASS_LIVE_UI",
+      "role": "admin",
+      "route": "/admin/equipment",
+      "prepared": "Own draft SOP reference created by API after UI catalogue creation",
+      "branches": [
+        "create/view/edit/deactivate through actual UI",
+        "invalid input blocks and preserves draft",
+        "F5 and GET persistence",
+        "wrong role URL and API403",
+        "SOP reference retained after soft deactivation"
+      ],
+      "expected": "Own entity lifecycle and immutable reference identifiers retained",
+      "actual": "Form actions, rejected input and readback all matched",
+      "readback": {
+        "createdId": 13,
+        "edited": {
+          "id": 13,
+          "equipmentCode": "M04MWXMVVPM",
+          "equipmentClass": "M04MWXMVVPM",
+          "minThreshold": 1,
+          "maxThreshold": 25,
+          "dosingUnit": "g",
+          "status": "ACTIVE"
+        },
+        "persisted": {
+          "id": 13,
+          "equipmentCode": "M04MWXMVVPM",
+          "equipmentClass": "M04MWXMVVPM",
+          "minThreshold": 1,
+          "maxThreshold": 25,
+          "dosingUnit": "g",
+          "status": "INACTIVE"
+        },
+        "reference": {
+          "recipeId": 24,
+          "versionId": 24
+        }
+      },
+      "recordedAt": "2026-11-26T14:14:38.363Z",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-M04.json",
+        "sha256": "f52733f731e16f36db2591c017c7fe92ee80086a3219458f104a405c6c7144c4"
+      },
+      "replay": "cd D:\\capstone\\BrewForge\\frontend; $env:E2E_INVENTORY54='true'; $env:E2E_BASE_URL='http://localhost:5177'; $env:E2E_API_BASE_URL='http://localhost:5115'; npx.cmd playwright test e2e/inventory54-catalog.spec.ts",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-catalog-retest.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a"
+    },
+    {
+      "id": "M05",
+      "status": "PASS_LIVE_UI",
+      "role": "admin",
+      "route": "/admin/categories",
+      "prepared": "No business prerequisites",
+      "branches": [
+        "create/view/edit/deactivate through actual UI",
+        "invalid input blocks and preserves draft",
+        "F5 and GET persistence",
+        "wrong role URL and API403"
+      ],
+      "expected": "Own entity lifecycle and immutable reference identifiers retained",
+      "actual": "Form actions, rejected input and readback all matched",
+      "readback": {
+        "createdId": 48,
+        "edited": {
+          "id": 48,
+          "kind": "DRINK",
+          "code": "M05MWXMW5F3",
+          "name": "INVENTORY54_20261126T140635Z M05 EDITED",
+          "status": "ACTIVE"
+        },
+        "persisted": {
+          "id": 48,
+          "kind": "DRINK",
+          "code": "M05MWXMW5F3",
+          "name": "INVENTORY54_20261126T140635Z M05 EDITED",
+          "status": "INACTIVE"
+        }
+      },
+      "recordedAt": "2026-11-26T14:14:47.812Z",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-M05.json",
+        "sha256": "a9a6231773d582562aab4b3d1448936ae217b00449bc02896e199ca0c9ff3868"
+      },
+      "replay": "cd D:\\capstone\\BrewForge\\frontend; $env:E2E_INVENTORY54='true'; $env:E2E_BASE_URL='http://localhost:5177'; $env:E2E_API_BASE_URL='http://localhost:5115'; npx.cmd playwright test e2e/inventory54-catalog.spec.ts",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-catalog-retest.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a"
+    },
+    {
+      "id": "M06",
+      "status": "PASS_LIVE_UI",
+      "role": "rdspec",
+      "route": "/rd-specialist/products",
+      "prepared": "Own active category created by API; no ready recipe referenced",
+      "branches": [
+        "create/view/edit/deactivate through actual UI",
+        "invalid input blocks and preserves draft",
+        "F5 and GET persistence",
+        "wrong role URL and API403"
+      ],
+      "expected": "Own entity lifecycle and immutable reference identifiers retained",
+      "actual": "Form actions, rejected input and readback all matched",
+      "readback": {
+        "createdId": 2,
+        "edited": {
+          "id": 2,
+          "productCode": "M06MWXMWCSR",
+          "name": "INVENTORY54_20261126T140635Z M06 EDITED",
+          "categoryId": 49,
+          "categoryName": "INVENTORY54_20261126T140635Z PRODUCT CATEGORY",
+          "recipeId": null,
+          "recipeCode": null,
+          "currentVersionId": null,
+          "currentVersionNo": null,
+          "description": "Sản phẩm tổng hợp độc lập",
+          "imageUrl": null,
+          "status": "ACTIVE"
+        },
+        "persisted": {
+          "id": 2,
+          "productCode": "M06MWXMWCSR",
+          "name": "INVENTORY54_20261126T140635Z M06 EDITED",
+          "categoryId": 49,
+          "categoryName": "INVENTORY54_20261126T140635Z PRODUCT CATEGORY",
+          "recipeId": null,
+          "recipeCode": null,
+          "currentVersionId": null,
+          "currentVersionNo": null,
+          "description": "Sản phẩm tổng hợp độc lập",
+          "imageUrl": null,
+          "status": "INACTIVE"
+        }
+      },
+      "recordedAt": "2026-11-26T14:14:56.525Z",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-M06.json",
+        "sha256": "9e502ebb4ea673384b83a2667afa5535feb009e5e1719ca7f6f34cf766ac8887"
+      },
+      "replay": "cd D:\\capstone\\BrewForge\\frontend; $env:E2E_INVENTORY54='true'; $env:E2E_BASE_URL='http://localhost:5177'; $env:E2E_API_BASE_URL='http://localhost:5115'; npx.cmd playwright test e2e/inventory54-catalog.spec.ts",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-catalog-retest.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a"
+    },
+    {
+      "id": "M07",
+      "status": "PASS_LIVE_UI",
+      "role": "ADMIN",
+      "route": "/admin/settings",
+      "prepared": "Read original public company-name setting; no secret/config keys",
+      "branches": [
+        "blank rejected with draft retained",
+        "valid edit and F5",
+        "wrong role403",
+        "restore original through UI"
+      ],
+      "expected": "Settings edits persist under correct role and original demo setting restored",
+      "actual": "Both save and restore clicked; readback matched",
+      "readback": {
+        "key": "company.name",
+        "restored": true
+      },
+      "recordedAt": "2026-11-26T14:21:07.786Z",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-M07.json",
+        "sha256": "83abcfc095911684b5ec66f2600cf609f3ad54d7e2d692291a4cf9705d38b47d"
+      },
+      "replay": "cd D:\\capstone\\BrewForge\\frontend; $env:E2E_INVENTORY54='true'; $env:E2E_BASE_URL='http://localhost:5177'; $env:E2E_API_BASE_URL='http://localhost:5115'; npx.cmd playwright test e2e/inventory54-admin.spec.ts",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-settings-question-final.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a"
+    },
+    {
+      "id": "N02",
+      "status": "BLOCKED_ENV",
+      "role": "provider test",
+      "route": "email channel",
+      "expected": "Actual provider evidence at required level",
+      "actual": "No Email Host/From configured and no confirmed current test inbox; no SMTP send attempted",
+      "readback": {
+        "externalRequests": 0
+      },
+      "resume": "Operator-owned recipient plus permitted SMTP Host/From/auth configuration; max2 emails, confirm inbox receipt separately",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-N02.json",
+        "sha256": "87e5b8320dbd89778f23a4d8692d37f4f8f64cfc8a81529ff376f2ebf3f14798"
+      },
+      "replay": "cd D:/capstone/BrewForge; python frontend/scripts/inventory54-provider-preflight.py (presence only, no sends); resume actual isolated real-adapter flow only after configuration and recipient approval.",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a",
+      "additionalEvidence": [
+        {
+          "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-provider-preflight.json",
+          "sha256": "c2f75676965209b494b20e0a3c8627a510d6f3cd2a47b2a9934aa21a9469d88e"
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "status": "PASS_LIVE_UI",
+      "role": "fresh TRAINEE private browser",
+      "route": "/barista/push",
+      "prepared": "Installed Chrome with newly allocated owned persistent test profile (not Chromium incognito); genuine permission and PushManager UI registration; configured permitted VAPID and real WebPushSender.",
+      "expected": "Real subscription, provider acceptance, service-worker notification displayed, logout removes browser/server subscription",
+      "actual": "Native Chrome subscription201; real provider accepted one synthetic push, service worker getNotifications observed title, Windows10 Action Center UI Automation independently found synthetic title twice; UI logout removed server subscription.",
+      "readback": {
+        "userId": 66,
+        "registered": true,
+        "providerAccepted": true,
+        "displayed": true,
+        "remainingSubscriptions": 0,
+        "windowsActionCenterSyntheticTitleMatches": 2,
+        "windowsEvidence": "N03-windows-center.json",
+        "syntheticSends": 1,
+        "nativeBrowserSubscriptionRemoved": true
+      },
+      "resume": "Provide a test browser/profile whose native push service can register; do not substitute in-app notices or mocked push APIs",
+      "recordedAt": "2026-11-26T15:18:51.073Z",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-N03.json",
+        "sha256": "e8f0bf1685de07a9c013f2651e4a14d7cebcad59921d4b052ed4c3e19a0a1d88"
+      },
+      "replay": "Set E2E_INVENTORY54=true, E2E_PUSH_CHROME=true, FE5177/API5115; npx.cmd playwright test e2e/inventory54-push.spec.ts --grep 'N03 actual private-browser'. At new N03-ready-to-send.json, run own CLI resume send-owned-push prepare-only owned-real-push push-user=<fresh-id>. Sender result must match current userId. See documented two-terminal command.",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-push-chrome.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a",
+      "limits": "Chromium incognito AbortError retained in N03-chromium-blocker.json. No endpoint/keys/tokens serialized. Windows Action Center read-only title match, no screenshot. Browser notification display and Windows OS evidence distinguished from provider acceptance.",
+      "cleanupCheckedAt": "2026-11-26T15:20:42.377Z",
+      "additionalEvidence": [
+        {
+          "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\N03-chromium-blocker.json",
+          "sha256": "e4aa7ce5e12d120caf9c6211ed91866e3807a176773d2d28365c136413562f00"
+        },
+        {
+          "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\N03-send-result.json",
+          "sha256": "f01342264ff956bc6fd3873080cf5144a98175642994dec5c704d19966d631bb"
+        },
+        {
+          "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\N03-windows-center.json",
+          "sha256": "374ed38aed2eef3c6bac9d5620839598df88f8b90801debe648dafa3f3d57ebf"
+        }
+      ]
+    },
+    {
+      "id": "N04",
+      "status": "BLOCKED_ENV",
+      "role": "provider test",
+      "route": "/rd-specialist/recipes",
+      "expected": "Actual provider evidence at required level",
+      "actual": "No Llm ApiKey/Model in supported BE local secrets/config; Testing runtime uses fake model, no real request attempted",
+      "readback": {
+        "externalRequests": 0
+      },
+      "resume": "Configured permitted Llm ApiKey/Model/base URL and isolated real-provider runtime; max3 initial provider requests",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-N04.json",
+        "sha256": "e33019f18527bb79c141e81388b5dad4009ecc69315f4f7aab689bf6dfd9ea99"
+      },
+      "replay": "cd D:/capstone/BrewForge; python frontend/scripts/inventory54-provider-preflight.py (presence only, no sends); resume actual isolated real-adapter flow only after configuration and recipient approval.",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a",
+      "additionalEvidence": [
+        {
+          "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-provider-preflight.json",
+          "sha256": "c2f75676965209b494b20e0a3c8627a510d6f3cd2a47b2a9934aa21a9469d88e"
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "status": "PASS_LIVE_UI",
+      "role": [
+        "TRAINEE",
+        "BRANCH_MANAGER",
+        "RD_SPECIALIST"
+      ],
+      "route": "/barista/feedback; /store-manager/feedback; /rd-specialist/feedback",
+      "prepared": "Own historical certified and currently live version; later draft version via API solely prerequisite for address",
+      "expected": "Both sources resolve exact SOP/author, accept/reject/address and crossbranch scope",
+      "actual": "Actual forms, review actions, F5 and exact relation readback; wrongrole403/crossbranch404",
+      "readback": {
+        "submitted": {
+          "id": 1,
+          "recipeId": 25,
+          "recipeCode": "TF10EA0505",
+          "recipeName": "Test drink TF10EA0505",
+          "recipeVersionId": 25,
+          "versionNo": 1,
+          "recipeStepId": null,
+          "stepOrder": null,
+          "branchId": 1,
+          "branchCode": "B01",
+          "source": "STAFF",
+          "category": "PREPARATION_NOTE",
+          "content": "INVENTORY54_20261126T140635Z STAFF FEEDBACK",
+          "rating": null,
+          "submittedBy": 12,
+          "submittedByName": "Bùi Anh Khoa",
+          "createdAt": "2026-11-26T14:47:51.327681+00:00",
+          "state": "NEW",
+          "reviewedBy": null,
+          "reviewedAt": null,
+          "reviewNote": null,
+          "addressedInVersionId": null,
+          "addressedInVersionNo": null
+        },
+        "customer": {
+          "id": 2,
+          "recipeId": 25,
+          "recipeCode": "TF10EA0505",
+          "recipeName": "Test drink TF10EA0505",
+          "recipeVersionId": 25,
+          "versionNo": 1,
+          "recipeStepId": null,
+          "stepOrder": null,
+          "branchId": 1,
+          "branchCode": "B01",
+          "source": "CUSTOMER",
+          "category": "TASTE",
+          "content": "INVENTORY54_20261126T140635Z CUSTOMER FEEDBACK",
+          "rating": 4,
+          "submittedBy": 10,
+          "submittedByName": "Huỳnh Gia Bảo",
+          "createdAt": "2026-11-26T14:47:54.425479+00:00",
+          "state": "NEW",
+          "reviewedBy": null,
+          "reviewedAt": null,
+          "reviewNote": null,
+          "addressedInVersionId": null,
+          "addressedInVersionNo": null
+        },
+        "laterVersionId": 34,
+        "addressed": {
+          "id": 1,
+          "recipeId": 25,
+          "recipeCode": "TF10EA0505",
+          "recipeName": "Test drink TF10EA0505",
+          "recipeVersionId": 25,
+          "versionNo": 1,
+          "recipeStepId": null,
+          "stepOrder": null,
+          "branchId": 1,
+          "branchCode": "B01",
+          "source": "STAFF",
+          "category": "PREPARATION_NOTE",
+          "content": "INVENTORY54_20261126T140635Z STAFF FEEDBACK",
+          "rating": null,
+          "submittedBy": 12,
+          "submittedByName": "Bùi Anh Khoa",
+          "createdAt": "2026-11-26T14:47:51.327681+00:00",
+          "state": "ADDRESSED",
+          "reviewedBy": 2,
+          "reviewedAt": "2026-11-26T14:47:56.03425+00:00",
+          "reviewNote": "Will refine SOP",
+          "addressedInVersionId": 34,
+          "addressedInVersionNo": 2
+        }
+      },
+      "recordedAt": "2026-11-26T14:47:59.902Z",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-R02.json",
+        "sha256": "3ac3174dffff06bff5400c9e73f256075d36f007391635b1ac638bbfe8d622d4"
+      },
+      "replay": "cd D:\\capstone\\BrewForge\\frontend; $env:E2E_INVENTORY54='true'; $env:E2E_BASE_URL='http://localhost:5177'; $env:E2E_API_BASE_URL='http://localhost:5115'; npx.cmd playwright test e2e/inventory54-path-feedback.spec.ts",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-module-retest.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a"
+    },
+    {
+      "id": "R03",
+      "status": "PASS_LIVE_UI",
+      "role": [
+        "RD_SPECIALIST",
+        "RD_MANAGER"
+      ],
+      "route": "/rd-specialist/versions; /rd-manager/versions",
+      "prepared": "Own base recipe/draft cloned from a valid SOP through official API, no protected recipe18 used",
+      "branches": [
+        "actual variant form + scale0 rejection/draft",
+        "scale and ingredient override saved/F5",
+        "validate/review/release through UI",
+        "immutable editor absent and API409",
+        "every served step/ingredient exact: override×0.5, default×1.2",
+        "wrong role403"
+      ],
+      "expected": "Independent variant scaling and immutable released SOP",
+      "actual": "Variant L persisted and exact served quantity verified",
+      "readback": {
+        "recipeId": 37,
+        "versionId": 42,
+        "served": {
+          "versionId": 42,
+          "versionNo": 1,
+          "variantCode": "L",
+          "variantName": "INVENTORY54_20261126T140635Z SIZE L",
+          "scale": 1.2,
+          "steps": [
+            {
+              "stepId": 126,
+              "stepOrder": 1,
+              "actionText": "Brew the oolong",
+              "equipmentClass": "TEA_BREWER",
+              "techniqueGate": "Water at 90 C",
+              "durationSeconds": 480,
+              "temperatureC": null,
+              "pressureBar": null,
+              "ingredients": [
+                {
+                  "ingredientId": 1,
+                  "ingredientCode": "ING-OOLONG",
+                  "ingredientName": "Oolong tea leaf",
+                  "quantity": 21.6,
+                  "baseQuantity": 18,
+                  "unit": "g"
+                },
+                {
+                  "ingredientId": 7,
+                  "ingredientCode": "ING-WATER",
+                  "ingredientName": "Filtered water",
+                  "quantity": 150,
+                  "baseQuantity": 300,
+                  "unit": "ml"
+                }
+              ]
+            },
+            {
+              "stepId": 127,
+              "stepOrder": 2,
+              "actionText": "Add the milk base",
+              "equipmentClass": null,
+              "techniqueGate": "Pour down the side",
+              "durationSeconds": 20,
+              "temperatureC": null,
+              "pressureBar": null,
+              "ingredients": [
+                {
+                  "ingredientId": 9,
+                  "ingredientCode": "ING-MILKBASE",
+                  "ingredientName": "Milk tea base",
+                  "quantity": 144,
+                  "baseQuantity": 120,
+                  "unit": "ml"
+                }
+              ]
+            },
+            {
+              "stepId": 128,
+              "stepOrder": 3,
+              "actionText": "Garnish with peach",
+              "equipmentClass": null,
+              "techniqueGate": null,
+              "durationSeconds": 15,
+              "temperatureC": null,
+              "pressureBar": null,
+              "ingredients": [
+                {
+                  "ingredientId": 15,
+                  "ingredientCode": "ING-PEACH",
+                  "ingredientName": "Canned peach slice",
+                  "quantity": 2.4,
+                  "baseQuantity": 2,
+                  "unit": "pcs"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "fix": "Exposed existing ReplaceVariants API in the SOP editor under existing permission/mutability gate",
+      "recordedAt": "2026-11-26T15:17:08.903Z",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-R03.json",
+        "sha256": "7f62e4e153e70d1931a20a0fd0c601fb1fb056d1bdccd781716c45978db6113f"
+      },
+      "replay": "cd D:\\capstone\\BrewForge\\frontend; $env:E2E_INVENTORY54='true'; $env:E2E_BASE_URL='http://localhost:5177'; $env:E2E_API_BASE_URL='http://localhost:5115'; npx.cmd playwright test e2e/inventory54-variants.spec.ts",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-variants-all-retest.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a"
+    },
+    {
+      "id": "T04",
+      "status": "PASS_LIVE_UI",
+      "role": [
+        "TRAINING_MANAGER",
+        "fresh TRAINER learner"
+      ],
+      "route": "/training-manager/regulations; assignments; /trainer/learning",
+      "prepared": "Own two released SOP versions and RECERTIFICATION course through official API; fresh TRAINER. No mandatory role, so no change to automatic paths of demo users.",
+      "branches": [
+        "invalid dueDays rejected",
+        "create future/edit current rule UI",
+        "INDUCTION prerequisite blocks named assignment UI409/draft",
+        "remove prerequisite before any recert enrollment",
+        "UI assignment default dueDays3 and retakes4",
+        "in-flight rule change409, snapshot remains4",
+        "wrong role403"
+      ],
+      "expected": "Prerequisite, deadline and retake rules apply to new cycle without retroactive rewrite",
+      "actual": "All principal policy/assignment actions clicked and snapshot shown after F5",
+      "readback": {
+        "recipeId": 35,
+        "courseId": 25,
+        "regulationId": 7,
+        "enrollment": {
+          "id": 215,
+          "courseId": 25,
+          "courseTitle": "INVENTORY54_20261126T140635Z RECERTIFICATION mwxo9gor",
+          "courseType": "RECERTIFICATION",
+          "recipeVersionId": 40,
+          "trainingClassId": null,
+          "userId": 61,
+          "dueDate": "2026-11-29",
+          "progressPercent": 0,
+          "state": "ASSIGNED",
+          "enrolledAt": "2026-11-26T14:53:26.653488+00:00",
+          "completedAt": null,
+          "overdue": false
+        },
+        "gate": {
+          "eligible": false,
+          "missingModules": [
+            {
+              "courseModuleId": 169,
+              "moduleType": "PRODUCT_OVERVIEW"
+            },
+            {
+              "courseModuleId": 170,
+              "moduleType": "INGREDIENTS"
+            },
+            {
+              "courseModuleId": 171,
+              "moduleType": "EQUIPMENT"
+            },
+            {
+              "courseModuleId": 172,
+              "moduleType": "SOP"
+            },
+            {
+              "courseModuleId": 173,
+              "moduleType": "TECHNIQUE"
+            },
+            {
+              "courseModuleId": 174,
+              "moduleType": "COMMON_MISTAKES"
+            },
+            {
+              "courseModuleId": 175,
+              "moduleType": "EXCEPTION_HANDLING"
+            }
+          ],
+          "attendancePct": 100,
+          "minAttendancePct": 75,
+          "attendanceStillReachable": true,
+          "retakesLeft": 4,
+          "regulationId": 7,
+          "state": "ASSIGNED"
+        }
+      },
+      "recordedAt": "2026-11-26T14:53:31.062Z",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-T04.json",
+        "sha256": "f5e8132ea9679145d5da7bd5a28ab04e3f9fc486584c89b5770cc412628a0203"
+      },
+      "replay": "cd D:\\capstone\\BrewForge\\frontend; $env:E2E_INVENTORY54='true'; $env:E2E_BASE_URL='http://localhost:5177'; $env:E2E_API_BASE_URL='http://localhost:5115'; npx.cmd playwright test e2e/inventory54-regulations.spec.ts",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-training-retest.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a"
+    },
+    {
+      "id": "T05",
+      "status": "PASS_LIVE_UI",
+      "role": "TRAINER",
+      "route": "/trainer/question-bank; /trainer/courses/:id",
+      "prepared": "Separate DRAFT EQUIPMENT course via API",
+      "branches": [
+        "create with invalid answer blocked",
+        "edit/F5",
+        "copy correct type into module quiz UI",
+        "delete bank while copied quiz remains",
+        "wrong role403",
+        "TRUE_FALSE correct TRUE copied/F5/deleted",
+        "MULTIPLE_CHOICE A+C authored; single-answer quiz copy rejected409 and no question inserted; deleted"
+      ],
+      "expected": "Question validation and independent copied quiz survive bank deletion",
+      "actual": "All principal mutations clicked; copied quiz persisted after F5 and bank404",
+      "readback": {
+        "bankId": 3,
+        "courseId": 17,
+        "copied": {
+          "id": 94,
+          "courseModuleId": 117,
+          "moduleType": "TECHNIQUE",
+          "questionText": "INVENTORY54_20261126T140635Z QUESTION EDITED",
+          "options": [
+            {
+              "key": "A",
+              "text": "Theo SOP"
+            },
+            {
+              "key": "B",
+              "text": "Bỏ qua SOP"
+            }
+          ],
+          "correctOption": "A"
+        },
+        "questions": [
+          {
+            "id": 94,
+            "courseModuleId": 117,
+            "moduleType": "TECHNIQUE",
+            "questionText": "INVENTORY54_20261126T140635Z QUESTION EDITED",
+            "options": [
+              {
+                "key": "A",
+                "text": "Theo SOP"
+              },
+              {
+                "key": "B",
+                "text": "Bỏ qua SOP"
+              }
+            ],
+            "correctOption": "A"
+          }
+        ]
+      },
+      "recordedAt": "2026-11-26T14:56:48.563Z",
+      "supplemental": {
+        "courseId": 27,
+        "results": [
+          {
+            "item": {
+              "id": 7,
+              "questionType": "TRUE_FALSE",
+              "questionText": "INVENTORY54_20261126T140635Z TRUE_FALSE",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "key": "FALSE",
+                  "text": "False"
+                }
+              ],
+              "correctOptions": [
+                "TRUE"
+              ],
+              "courseId": 27,
+              "moduleType": "TECHNIQUE",
+              "createdBy": 5,
+              "createdAt": "2026-11-26T14:56:38.853748+00:00"
+            },
+            "copied": {
+              "id": 139,
+              "courseModuleId": 187,
+              "moduleType": "TECHNIQUE",
+              "questionText": "INVENTORY54_20261126T140635Z TRUE_FALSE",
+              "options": [
+                {
+                  "key": "TRUE",
+                  "text": "True"
+                },
+                {
+                  "key": "FALSE",
+                  "text": "False"
+                }
+              ],
+              "correctOption": "TRUE"
+            }
+          },
+          {
+            "item": {
+              "id": 8,
+              "questionType": "MULTIPLE_CHOICE",
+              "questionText": "INVENTORY54_20261126T140635Z MULTIPLE_CHOICE",
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Lựa chọn 0"
+                },
+                {
+                  "key": "B",
+                  "text": "Lựa chọn 1"
+                },
+                {
+                  "key": "C",
+                  "text": "Lựa chọn 2"
+                }
+              ],
+              "correctOptions": [
+                "A",
+                "C"
+              ],
+              "courseId": 27,
+              "moduleType": "TECHNIQUE",
+              "createdBy": 5,
+              "createdAt": "2026-11-26T14:56:46.554688+00:00"
+            },
+            "copied": {
+              "blockedAsDesigned": true
+            }
+          }
+        ]
+      },
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-T05.json",
+        "sha256": "8a1430ae9109de6fcc3154dab2fd05bb8f1be2874f9bf4aaff767dfa3630f3bc"
+      },
+      "replay": "cd D:\\capstone\\BrewForge\\frontend; $env:E2E_INVENTORY54='true'; $env:E2E_BASE_URL='http://localhost:5177'; $env:E2E_API_BASE_URL='http://localhost:5115'; npx.cmd playwright test e2e/inventory54-question-types.spec.ts",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-final-regression.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a"
+    },
+    {
+      "id": "T06",
+      "status": "PASS_LIVE_UI",
+      "role": "TRAINER",
+      "route": "/trainer/classes",
+      "prepared": "Own published Equipment course and fresh learner through API",
+      "expected": "Class/session edits, opening named enrollment, attendance and close/cancel without granting certificate",
+      "actual": "All principal actions via UI; F5/readbacks retained attendance and enrollment not passed; wrongrole403",
+      "readback": {
+        "class": {
+          "id": 2,
+          "courseId": 23,
+          "branchId": 1,
+          "name": "INVENTORY54_20261126T140635Z CLASS EDITED",
+          "startDate": "2026-11-26",
+          "endDate": "2026-11-26",
+          "openedBy": 5,
+          "state": "CLOSED",
+          "enrolledCount": 1,
+          "sessions": [
+            {
+              "id": 2,
+              "trainingClassId": 2,
+              "sessionNo": 1,
+              "scheduledDate": "2026-11-26",
+              "startTime": "09:00",
+              "durationMinutes": 45,
+              "location": "INVENTORY54 ROOM",
+              "trainerId": 5,
+              "moduleIds": [
+                155
+              ]
+            }
+          ]
+        },
+        "cancelled": {
+          "id": 3,
+          "courseId": 23,
+          "branchId": 1,
+          "name": "INVENTORY54_20261126T140635Z CANCEL CLASS",
+          "startDate": "2026-11-26",
+          "endDate": "2026-11-26",
+          "openedBy": 5,
+          "state": "CANCELLED",
+          "enrolledCount": 0,
+          "sessions": []
+        },
+        "attendance": {
+          "sessionId": 2,
+          "trainingClassId": 2,
+          "classState": "CLOSED",
+          "entries": [
+            {
+              "enrollmentId": 214,
+              "userId": 60,
+              "fullName": "INVENTORY54_20261126T140635Z CLASS LEARNER",
+              "status": "PRESENT",
+              "note": "INVENTORY54_20261126T140635Z attended",
+              "recordedAt": "2026-11-26T14:53:09.244035+00:00",
+              "attendanceStillReachable": true
+            }
+          ]
+        },
+        "enrollment": {
+          "id": 214,
+          "courseId": 23,
+          "courseTitle": "INVENTORY54_20261126T140635Z EQUIPMENT mwxo97us",
+          "courseType": "EQUIPMENT",
+          "recipeVersionId": null,
+          "trainingClassId": 2,
+          "userId": 60,
+          "dueDate": "2026-12-10",
+          "progressPercent": 0,
+          "state": "ASSIGNED",
+          "enrolledAt": "2026-11-26T14:53:08.279085+00:00",
+          "completedAt": null,
+          "overdue": false
+        },
+        "userId": 60
+      },
+      "recordedAt": "2026-11-26T14:53:16.315Z",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-T06.json",
+        "sha256": "3ae833dd95640c5a104c9251e708a2bb80cb1aa405994fc3348477591e7edbb5"
+      },
+      "replay": "cd D:\\capstone\\BrewForge\\frontend; $env:E2E_INVENTORY54='true'; $env:E2E_BASE_URL='http://localhost:5177'; $env:E2E_API_BASE_URL='http://localhost:5115'; npx.cmd playwright test e2e/inventory54-classes.spec.ts",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-classes-final.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a"
+    },
+    {
+      "id": "T07",
+      "status": "PASS_LIVE_UI",
+      "role": [
+        "TRAINING_MANAGER",
+        "fresh TRAINEE"
+      ],
+      "route": "/training-manager/learning-path; /barista/learning-path",
+      "prepared": "Fresh branchA learner before launching two independent PRODUCT courses via API normal pilots cancelled after go-live",
+      "expected": "Multi-course batch assigns only open missing courses, dedup and scope enforced",
+      "actual": "UI assigned two or more new enrollments, repeat0, learner F5 and foreignbranch403",
+      "readback": {
+        "userId": 62,
+        "before": {
+          "userId": 62,
+          "username": "i54pathmwxobfqk",
+          "fullName": "INVENTORY54_20261126T140635Z PATH",
+          "role": "TRAINEE",
+          "branchId": 1,
+          "stages": [
+            {
+              "courseType": "INDUCTION",
+              "prerequisiteType": null,
+              "blocked": false,
+              "regulationId": 1,
+              "dueDays": 7,
+              "courses": [
+                {
+                  "courseId": 1,
+                  "title": "Welcome to the chain",
+                  "recipeVersionId": null,
+                  "status": "ENROLLED",
+                  "enrollmentId": 216,
+                  "enrollmentState": "ASSIGNED",
+                  "dueDate": "2026-12-03",
+                  "certificateId": null
+                }
+              ]
+            },
+            {
+              "courseType": "PRODUCT",
+              "prerequisiteType": null,
+              "blocked": false,
+              "regulationId": 2,
+              "dueDays": 14,
+              "courses": [
+                {
+                  "courseId": 2,
+                  "title": "Cà phê sữa đá",
+                  "recipeVersionId": 7,
+                  "status": "ENROLLED",
+                  "enrollmentId": 217,
+                  "enrollmentState": "ASSIGNED",
+                  "dueDate": "2026-12-10",
+                  "certificateId": null
+                },
+                {
+                  "courseId": 3,
+                  "title": "Course 05778d79ad1b4",
+                  "recipeVersionId": 12,
+                  "status": "ENROLLED",
+                  "enrollmentId": 218,
+                  "enrollmentState": "ASSIGNED",
+                  "dueDate": "2026-12-10",
+                  "certificateId": null
+                },
+                {
+                  "courseId": 5,
+                  "title": "UI_ACCEPTANCE_mwwxvhbq PRODUCT UI",
+                  "recipeVersionId": 5,
+                  "status": "ENROLLED",
+                  "enrollmentId": 219,
+                  "enrollmentState": "ASSIGNED",
+                  "dueDate": "2026-12-10",
+                  "certificateId": null
+                },
+                {
+                  "courseId": 8,
+                  "title": "Course 6bfc3421772b4",
+                  "recipeVersionId": 16,
+                  "status": "ENROLLED",
+                  "enrollmentId": 220,
+                  "enrollmentState": "ASSIGNED",
+                  "dueDate": "2026-12-10",
+                  "certificateId": null
+                },
+                {
+                  "courseId": 9,
+                  "title": "Course f7c5d84bbb654",
+                  "recipeVersionId": 17,
+                  "status": "ENROLLED",
+                  "enrollmentId": 221,
+                  "enrollmentState": "ASSIGNED",
+                  "dueDate": "2026-12-10",
+                  "certificateId": null
+                },
+                {
+                  "courseId": 11,
+                  "title": "Course 1fb8cfd8ed8a4",
+                  "recipeVersionId": 19,
+                  "status": "ENROLLED",
+                  "enrollmentId": 222,
+                  "enrollmentState": "ASSIGNED",
+                  "dueDate": "2026-12-10",
+                  "certificateId": null
+                },
+                {
+                  "courseId": 12,
+                  "title": "Course dbfe21bf697f4",
+                  "recipeVersionId": 20,
+                  "status": "ENROLLED",
+                  "enrollmentId": 223,
+                  "enrollmentState": "ASSIGNED",
+                  "dueDate": "2026-12-10",
+                  "certificateId": null
+                },
+                {
+                  "courseId": 15,
+                  "title": "Course d7fe0657d2454",
+                  "recipeVersionId": 25,
+                  "status": "AVAILABLE",
+                  "enrollmentId": null,
+                  "enrollmentState": null,
+                  "dueDate": null,
+                  "certificateId": null
+                },
+                {
+                  "courseId": 20,
+                  "title": "Course e4c462a4bc8e4",
+                  "recipeVersionId": 32,
+                  "status": "AVAILABLE",
+                  "enrollmentId": null,
+                  "enrollmentState": null,
+                  "dueDate": null,
+                  "certificateId": null
+                }
+              ]
+            }
+          ]
+        },
+        "assigned": {
+          "path": {
+            "userId": 62,
+            "username": "i54pathmwxobfqk",
+            "fullName": "INVENTORY54_20261126T140635Z PATH",
+            "role": "TRAINEE",
+            "branchId": 1,
+            "stages": [
+              {
+                "courseType": "INDUCTION",
+                "prerequisiteType": null,
+                "blocked": false,
+                "regulationId": 1,
+                "dueDays": 7,
+                "courses": [
+                  {
+                    "courseId": 1,
+                    "title": "Welcome to the chain",
+                    "recipeVersionId": null,
+                    "status": "ENROLLED",
+                    "enrollmentId": 216,
+                    "enrollmentState": "ASSIGNED",
+                    "dueDate": "2026-12-03",
+                    "certificateId": null
+                  }
+                ]
+              },
+              {
+                "courseType": "PRODUCT",
+                "prerequisiteType": null,
+                "blocked": false,
+                "regulationId": 2,
+                "dueDays": 14,
+                "courses": [
+                  {
+                    "courseId": 2,
+                    "title": "Cà phê sữa đá",
+                    "recipeVersionId": 7,
+                    "status": "ENROLLED",
+                    "enrollmentId": 217,
+                    "enrollmentState": "ASSIGNED",
+                    "dueDate": "2026-12-10",
+                    "certificateId": null
+                  },
+                  {
+                    "courseId": 3,
+                    "title": "Course 05778d79ad1b4",
+                    "recipeVersionId": 12,
+                    "status": "ENROLLED",
+                    "enrollmentId": 218,
+                    "enrollmentState": "ASSIGNED",
+                    "dueDate": "2026-12-10",
+                    "certificateId": null
+                  },
+                  {
+                    "courseId": 5,
+                    "title": "UI_ACCEPTANCE_mwwxvhbq PRODUCT UI",
+                    "recipeVersionId": 5,
+                    "status": "ENROLLED",
+                    "enrollmentId": 219,
+                    "enrollmentState": "ASSIGNED",
+                    "dueDate": "2026-12-10",
+                    "certificateId": null
+                  },
+                  {
+                    "courseId": 8,
+                    "title": "Course 6bfc3421772b4",
+                    "recipeVersionId": 16,
+                    "status": "ENROLLED",
+                    "enrollmentId": 220,
+                    "enrollmentState": "ASSIGNED",
+                    "dueDate": "2026-12-10",
+                    "certificateId": null
+                  },
+                  {
+                    "courseId": 9,
+                    "title": "Course f7c5d84bbb654",
+                    "recipeVersionId": 17,
+                    "status": "ENROLLED",
+                    "enrollmentId": 221,
+                    "enrollmentState": "ASSIGNED",
+                    "dueDate": "2026-12-10",
+                    "certificateId": null
+                  },
+                  {
+                    "courseId": 11,
+                    "title": "Course 1fb8cfd8ed8a4",
+                    "recipeVersionId": 19,
+                    "status": "ENROLLED",
+                    "enrollmentId": 222,
+                    "enrollmentState": "ASSIGNED",
+                    "dueDate": "2026-12-10",
+                    "certificateId": null
+                  },
+                  {
+                    "courseId": 12,
+                    "title": "Course dbfe21bf697f4",
+                    "recipeVersionId": 20,
+                    "status": "ENROLLED",
+                    "enrollmentId": 223,
+                    "enrollmentState": "ASSIGNED",
+                    "dueDate": "2026-12-10",
+                    "certificateId": null
+                  },
+                  {
+                    "courseId": 15,
+                    "title": "Course d7fe0657d2454",
+                    "recipeVersionId": 25,
+                    "status": "ENROLLED",
+                    "enrollmentId": 224,
+                    "enrollmentState": "ASSIGNED",
+                    "dueDate": "2026-12-10",
+                    "certificateId": null
+                  },
+                  {
+                    "courseId": 20,
+                    "title": "Course e4c462a4bc8e4",
+                    "recipeVersionId": 32,
+                    "status": "ENROLLED",
+                    "enrollmentId": 225,
+                    "enrollmentState": "ASSIGNED",
+                    "dueDate": "2026-12-10",
+                    "certificateId": null
+                  }
+                ]
+              }
+            ]
+          },
+          "enrollmentIds": [
+            224,
+            225
+          ]
+        },
+        "repeat": {
+          "path": {
+            "userId": 62,
+            "username": "i54pathmwxobfqk",
+            "fullName": "INVENTORY54_20261126T140635Z PATH",
+            "role": "TRAINEE",
+            "branchId": 1,
+            "stages": [
+              {
+                "courseType": "INDUCTION",
+                "prerequisiteType": null,
+                "blocked": false,
+                "regulationId": 1,
+                "dueDays": 7,
+                "courses": [
+                  {
+                    "courseId": 1,
+                    "title": "Welcome to the chain",
+                    "recipeVersionId": null,
+                    "status": "ENROLLED",
+                    "enrollmentId": 216,
+                    "enrollmentState": "ASSIGNED",
+                    "dueDate": "2026-12-03",
+                    "certificateId": null
+                  }
+                ]
+              },
+              {
+                "courseType": "PRODUCT",
+                "prerequisiteType": null,
+                "blocked": false,
+                "regulationId": 2,
+                "dueDays": 14,
+                "courses": [
+                  {
+                    "courseId": 2,
+                    "title": "Cà phê sữa đá",
+                    "recipeVersionId": 7,
+                    "status": "ENROLLED",
+                    "enrollmentId": 217,
+                    "enrollmentState": "ASSIGNED",
+                    "dueDate": "2026-12-10",
+                    "certificateId": null
+                  },
+                  {
+                    "courseId": 3,
+                    "title": "Course 05778d79ad1b4",
+                    "recipeVersionId": 12,
+                    "status": "ENROLLED",
+                    "enrollmentId": 218,
+                    "enrollmentState": "ASSIGNED",
+                    "dueDate": "2026-12-10",
+                    "certificateId": null
+                  },
+                  {
+                    "courseId": 5,
+                    "title": "UI_ACCEPTANCE_mwwxvhbq PRODUCT UI",
+                    "recipeVersionId": 5,
+                    "status": "ENROLLED",
+                    "enrollmentId": 219,
+                    "enrollmentState": "ASSIGNED",
+                    "dueDate": "2026-12-10",
+                    "certificateId": null
+                  },
+                  {
+                    "courseId": 8,
+                    "title": "Course 6bfc3421772b4",
+                    "recipeVersionId": 16,
+                    "status": "ENROLLED",
+                    "enrollmentId": 220,
+                    "enrollmentState": "ASSIGNED",
+                    "dueDate": "2026-12-10",
+                    "certificateId": null
+                  },
+                  {
+                    "courseId": 9,
+                    "title": "Course f7c5d84bbb654",
+                    "recipeVersionId": 17,
+                    "status": "ENROLLED",
+                    "enrollmentId": 221,
+                    "enrollmentState": "ASSIGNED",
+                    "dueDate": "2026-12-10",
+                    "certificateId": null
+                  },
+                  {
+                    "courseId": 11,
+                    "title": "Course 1fb8cfd8ed8a4",
+                    "recipeVersionId": 19,
+                    "status": "ENROLLED",
+                    "enrollmentId": 222,
+                    "enrollmentState": "ASSIGNED",
+                    "dueDate": "2026-12-10",
+                    "certificateId": null
+                  },
+                  {
+                    "courseId": 12,
+                    "title": "Course dbfe21bf697f4",
+                    "recipeVersionId": 20,
+                    "status": "ENROLLED",
+                    "enrollmentId": 223,
+                    "enrollmentState": "ASSIGNED",
+                    "dueDate": "2026-12-10",
+                    "certificateId": null
+                  },
+                  {
+                    "courseId": 15,
+                    "title": "Course d7fe0657d2454",
+                    "recipeVersionId": 25,
+                    "status": "ENROLLED",
+                    "enrollmentId": 224,
+                    "enrollmentState": "ASSIGNED",
+                    "dueDate": "2026-12-10",
+                    "certificateId": null
+                  },
+                  {
+                    "courseId": 20,
+                    "title": "Course e4c462a4bc8e4",
+                    "recipeVersionId": 32,
+                    "status": "ENROLLED",
+                    "enrollmentId": 225,
+                    "enrollmentState": "ASSIGNED",
+                    "dueDate": "2026-12-10",
+                    "certificateId": null
+                  }
+                ]
+              }
+            ]
+          },
+          "enrollmentIds": []
+        }
+      },
+      "recordedAt": "2026-11-26T14:54:46.691Z",
+      "sourceEvidence": {
+        "file": "D:\\capstone\\BrewForge-task-artifacts\\inventory-completion-20261126\\case-T07.json",
+        "sha256": "4d2d16eece37a6eb1e0e402aa5720987d73de9e00775e1fa662ea1850399a40e"
+      },
+      "replay": "cd D:\\capstone\\BrewForge\\frontend; $env:E2E_INVENTORY54='true'; $env:E2E_BASE_URL='http://localhost:5177'; $env:E2E_API_BASE_URL='http://localhost:5115'; npx.cmd playwright test e2e/inventory54-path-feedback.spec.ts",
+      "log": "D:\\capstone\\BrewForge-task-artifacts\\inventory54-path-question-final.log",
+      "runtime": "FE5177 → API5115; Testing/schema26; owned UUID e17fae8b4f4d4c56aee66f63e907932a"
+    }
+  ],
+  "regressions": [
+    {
+      "result": "PASS",
+      "scope": "Fresh manual branchB sale and correction plus actual receipt/replenish; does not replace original depletion proof",
+      "recipeId": 19,
+      "saleId": 9,
+      "before": 34848,
+      "base": 34884,
+      "dose": 18,
+      "after": 34948,
+      "protectedPresenterUnchanged": true
+    },
+    {
+      "result": "PASS",
+      "scope": "Read-only navigation, identity/scope, F5 certificate retention after shared UI changes; original workshop/quiz/video/evaluation principal mutations inherited, no new full replay claimed",
+      "courseId": 5,
+      "enrollmentId": 30,
+      "certificateId": 12
+    },
+    {
+      "result": "PASS",
+      "principalUI": "Lessons/quiz, trainer acceptance and skills, learner request, schedule, real MP4 upload/playback/evaluation, certificate F5 and fresh login",
+      "prerequisiteAPI": "Fresh learner, assigned course5, own sessions and roster and trainer assignment. No protected recipe18/pilot4 mutation.",
+      "learner": {
+        "username": "i54flowmwxoz4xc",
+        "userId": 65,
+        "enrollmentId": 249
+      },
+      "sessions": [
+        26,
+        27
+      ],
+      "certificate": {
+        "id": 27,
+        "userId": 65,
+        "fullName": "INVENTORY54_20261126T140635Z FLOW",
+        "branchId": 1,
+        "courseId": 5,
+        "courseTitle": "UI_ACCEPTANCE_mwwxvhbq PRODUCT UI",
+        "recipeVersionId": 5,
+        "recipeCode": "R05",
+        "recipeName": "Espresso",
+        "versionNo": 1,
+        "issuedAt": "2026-11-26T15:13:30.531025+00:00",
+        "status": "VALID",
+        "supersededBy": null,
+        "issuedBy": "SYSTEM",
+        "enrollmentId": 249,
+        "assessedById": 5,
+        "assessedByName": "Phạm Lê Nhật Huy"
+      },
+      "videoId": 2
+    }
+  ],
+  "validation": {
+    "apiFull": {
+      "passed": 625,
+      "total": 625,
+      "log": "D:/capstone/BrewForge-task-artifacts/inventory54-backend-tests.log"
+    },
+    "domain": {
+      "passed": 485,
+      "total": 485,
+      "sameLog": true
+    },
+    "newComposerChoices": {
+      "passed": 1,
+      "total": 1,
+      "log": "D:/capstone/BrewForge-task-artifacts/inventory54-choices-tests.log"
+    },
+    "frontendChecks": 100,
+    "frontendLogs": [
+      "inventory54-typecheck-release.log",
+      "inventory54-lint-release.log",
+      "inventory54-e2e-types-release.log",
+      "inventory54-frontend-tests.log",
+      "inventory54-build.log"
+    ],
+    "pushCleanup": {
+      "passed": 1,
+      "total": 1,
+      "log": "D:/capstone/BrewForge-task-artifacts/inventory54-push-cleanup.log"
+    }
+  }
+}

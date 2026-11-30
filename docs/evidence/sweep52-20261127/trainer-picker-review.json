@@ -1,0 +1,15 @@
+{
+  "id": "UX52-TRAINER-PICKER",
+  "result": "PASS_LIVE_UI",
+  "role": "TRAINING_MANAGER",
+  "route": "/training-manager/workshops",
+  "actual": "Uncertified option disabled and explained, empty assignment blocked, search finds qualified trainer on separate source, BE still409 on attempted uncertified assignment",
+  "relatedPolicy": {
+    "id": "EDGE52-FIRST-TRAINER",
+    "result": "BLOCKED_DATA",
+    "courseId": 5,
+    "versionId": 5,
+    "eligibleTrainers": 0,
+    "issue": "First trainer for a new SOP with mandatory workshops has no documented qualification/bootstrap path. No certificate/role rule changed."
+  }
+}

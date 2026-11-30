@@ -1,0 +1,45 @@
+{
+  "id": "K02",
+  "status": "PASS_LIVE_UI",
+  "role": "BRANCH_MANAGER",
+  "route": "/store-manager/sales",
+  "expected": "Same-key offline retry preserves file, partial row rejection; explicit new submissions replace total12/9/11 without duplicate effective usage",
+  "actual": "Real files selected and submitted; same retry key, new dialogs have new keys; final single daily sale11 and original balance after F5",
+  "readback": {
+    "balance": 1020,
+    "sale": {
+      "id": 2,
+      "branchId": 3,
+      "branchCode": "B03",
+      "recipeId": 12,
+      "recipeCode": "T9BB07ADA0",
+      "recipeName": "Test drink T9BB07ADA0",
+      "recipeVersionId": 12,
+      "versionNo": 1,
+      "tradingDate": "2026-11-26",
+      "cupsSold": 11,
+      "source": "POS_IMPORT",
+      "recordedBy": 55,
+      "recordedAt": "2026-11-26T16:21:29.464228+00:00"
+    },
+    "partial": {
+      "jobId": "4860ba4f04a3",
+      "fileName": "partial-retry.csv",
+      "accepted": 1,
+      "rejected": 1,
+      "replaced": 1,
+      "errors": [
+        {
+          "row": 3,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_DRINK"
+        }
+      ],
+      "importedAt": "2026-11-26T16:21:27.934431+00:00",
+      "replayed": false
+    },
+    "requestCount": 6
+  },
+  "limits": "No response interception used. Offline retry failed before commit; response lost after commit not claimed for this run.",
+  "recordedAt": "2026-11-26T16:21:32.040Z"
+}

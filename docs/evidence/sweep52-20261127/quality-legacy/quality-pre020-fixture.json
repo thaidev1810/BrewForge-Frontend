@@ -1,0 +1,24 @@
+{
+  "database": "brewforge_test_bda508420b8c4bc79f66142299ca3eb2",
+  "api": "http://localhost:5121/api/v1",
+  "frontend": "http://localhost:5181",
+  "preScripts": 19,
+  "schema": 26,
+  "actualAppliedBeforeStartup": 19,
+  "phase": "pre020 historical rows created; upgrade pending",
+  "storage": "C:\\Users\\Admin\\AppData\\Local\\Temp\\brewforge-test-videos-1d60d3d438794796b545f2f63617ae02",
+  "quality": {
+    "closedAuditId": 2,
+    "closedActionId": 1,
+    "openAuditId": 3,
+    "openActionId": 2,
+    "auditorId": 8,
+    "employeeId": 12,
+    "branchId": 1,
+    "auditedVersionId": 1,
+    "pre020ObligationTableAbsent": true,
+    "createdBeforeMigration": 20,
+    "ledgerBootstrap": "022 ledger and023 notification metadata DDL for current DataSeeder; ordered business schema001-019, retraining_obligation absent",
+    "provenance": "Owned pre020 fixture resumed after seeder notification metadata and audit SOP NOTNULL setup errors; rows created atomically before actual020 upgrade, no legacy flag manually set, not a production snapshot."
+  }
+}

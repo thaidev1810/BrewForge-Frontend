@@ -1,0 +1,46 @@
+{
+  "id": "M03",
+  "status": "PASS_LIVE_UI",
+  "role": "admin",
+  "route": "/admin/ingredients",
+  "prepared": "Own draft SOP reference created by API after UI catalogue creation",
+  "branches": [
+    "create/view/edit/deactivate through actual UI",
+    "invalid input blocks and preserves draft",
+    "F5 and GET persistence",
+    "wrong role URL and API403",
+    "SOP reference retained after soft deactivation"
+  ],
+  "expected": "Own entity lifecycle and immutable reference identifiers retained",
+  "actual": "Form actions, rejected input and readback all matched",
+  "readback": {
+    "createdId": 19,
+    "edited": {
+      "id": 19,
+      "ingredientCode": "M03MX0L7LBP",
+      "name": "FULL_UI_20261128-223800 M03 EDITED",
+      "unit": "g",
+      "shelfLifeHours": 144,
+      "storageRule": "Kho test riêng",
+      "status": "ACTIVE",
+      "brewTempMinC": 80,
+      "brewTempMaxC": 95
+    },
+    "persisted": {
+      "id": 19,
+      "ingredientCode": "M03MX0L7LBP",
+      "name": "FULL_UI_20261128-223800 M03 EDITED",
+      "unit": "g",
+      "shelfLifeHours": 144,
+      "storageRule": "Kho test riêng",
+      "status": "INACTIVE",
+      "brewTempMinC": 80,
+      "brewTempMaxC": 95
+    },
+    "reference": {
+      "recipeId": 15,
+      "versionId": 15
+    }
+  },
+  "recordedAt": "2026-11-28T15:51:06.237Z"
+}

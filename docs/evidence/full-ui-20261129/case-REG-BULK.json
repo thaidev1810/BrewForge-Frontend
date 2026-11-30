@@ -1,0 +1,37 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": "TRAINING_MANAGER",
+  "route": "/training-manager/assignments",
+  "prepared": "23 active users via official API; auto-path already enrolls them on published course. Existing W05a predates main course and supplies fresh-assignment outcome.",
+  "expected": "Page1/page2/search retain three choices; mixed one new/two existing, repeat has three existing and no duplicate rows",
+  "actual": "Native confirmation accepted after selected-count review; mixed1/2 then0/3; readback one row/person after F5",
+  "readback": {
+    "first": {
+      "courseId": 5,
+      "enrollmentIds": [
+        158
+      ],
+      "alreadyEnrolled": [
+        56,
+        34
+      ],
+      "skipped": []
+    },
+    "duplicate": {
+      "courseId": 5,
+      "enrollmentIds": [],
+      "alreadyEnrolled": [
+        56,
+        34,
+        16
+      ],
+      "skipped": []
+    },
+    "selected": [
+      34,
+      56,
+      16
+    ]
+  },
+  "recordedAt": "2026-11-28T16:02:55.156Z"
+}

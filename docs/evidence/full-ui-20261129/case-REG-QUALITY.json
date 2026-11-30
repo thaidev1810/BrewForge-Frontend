@@ -1,0 +1,76 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": "QUALITY_AUDITOR",
+  "route": "/quality-auditor/branch-audits; /quality-auditor/corrective-actions",
+  "prepared": "One fresh employee via official API only; audit, image, start, assignment, waiver and close clicked",
+  "expected": "Real audit image retained; close blocked before and after assigning unfinished retraining; reasoned waiver permits close",
+  "actual": "PNG uploaded/attached/decoded after F5, two409 gate checks with note retained, assigned obligation and separate waiver saved, CLOSED after F5",
+  "readback": {
+    "audit": {
+      "id": 1,
+      "branchId": 1,
+      "branchCode": "B01",
+      "branchName": "BrewForge Nguyễn Huệ",
+      "recipeVersionId": 5,
+      "recipeId": 5,
+      "recipeCode": "R05",
+      "recipeName": "Espresso",
+      "versionNo": 1,
+      "auditorId": 8,
+      "auditorName": "Đỗ Thị Kim Anh",
+      "auditedAt": "2026-11-28T16:02:32.291219+00:00",
+      "score": 0,
+      "result": "FAILED",
+      "comment": null,
+      "items": [
+        {
+          "id": 1,
+          "criterion": "FULL_UI_20261128-223800 quan sát tổng hợp",
+          "expected": "Dụng cụ sạch và thao tác đúng SOP",
+          "actual": "Sai lệch tổng hợp dùng cho kiểm thử",
+          "passed": false,
+          "critical": true,
+          "comment": null,
+          "evidenceUrl": "/api/v1/branch-audits/evidence/2026/11/1848f28b687d4b0fa9379928e475658a.png"
+        }
+      ],
+      "correctiveActionId": 1
+    },
+    "action": {
+      "id": 1,
+      "branchAuditId": 1,
+      "branchId": 1,
+      "branchCode": "B01",
+      "description": "Deviations: FULL_UI_20261128-223800 quan sát tổng hợp (expected Dụng cụ sạch và thao tác đúng SOP, actual Sai lệch tổng hợp dùng cho kiểm thử)",
+      "retrainingRequired": true,
+      "employeeIds": [
+        33
+      ],
+      "status": "CLOSED",
+      "dueDate": "2026-12-12",
+      "createdAt": "2026-11-28T16:02:32.291219+00:00",
+      "closedAt": "2026-11-28T16:02:40.846855+00:00",
+      "closedBy": 8,
+      "closureNote": "Đã xử lý sai lệch; miễn học lại có lý do đã lưu riêng",
+      "obligations": [
+        {
+          "id": 1,
+          "employeeId": 33,
+          "status": "EXEMPTED",
+          "courseId": 5,
+          "recipeVersionId": 5,
+          "enrollmentId": 65,
+          "enrollmentState": "ASSIGNED",
+          "assignedAt": "2026-11-28T16:02:36.746258+00:00",
+          "completed": true,
+          "legacy": false,
+          "exemptReason": "Miễn nghĩa vụ tổng hợp để kiểm thử; không áp dụng nhân viên thật",
+          "exemptedBy": 8,
+          "exemptedAt": "2026-11-28T16:02:39.155255+00:00"
+        }
+      ]
+    }
+  },
+  "limits": "Tests reasoned waiver completion, not a fresh retraining exam/certificate for this employee.",
+  "recordedAt": "2026-11-28T16:02:41.379Z"
+}

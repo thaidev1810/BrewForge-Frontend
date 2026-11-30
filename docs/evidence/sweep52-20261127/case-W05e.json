@@ -1,0 +1,39 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": [
+    "BRANCH_MANAGER",
+    "TRAINING_MANAGER",
+    "TRAINER",
+    "TRAINEE"
+  ],
+  "route": "/store-manager/workshops; /trainer/workshops; /barista/learning",
+  "data": {
+    "username": "umwxq2svuw05e",
+    "userId": 20,
+    "enrollmentId": 26,
+    "sessionId": 9,
+    "otherSessionId": 10
+  },
+  "wrong": 12,
+  "correct": 13,
+  "expected": "Other skill on same SOP cannot satisfy missing requirement; correct makeup opens exam request",
+  "actual": "Wrong skill completed via UI but named missing requirement remained; correct roster/mark opened button after reload",
+  "readback": {
+    "eligible": true,
+    "items": [
+      {
+        "requirementId": 1,
+        "name": "SWEEP52_20261126T154057Z Vệ sinh và định lượng",
+        "met": true,
+        "message": "Đã tham dự và đạt kỹ năng."
+      },
+      {
+        "requirementId": 2,
+        "name": "SWEEP52_20261126T154057Z Luyện cảm quan",
+        "met": true,
+        "message": "Đã tham dự và đạt kỹ năng."
+      }
+    ]
+  },
+  "recordedAt": "2026-11-26T15:46:47.764Z"
+}

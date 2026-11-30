@@ -1,3 +1,4 @@
+import {OwnAccountForm} from '@/features/auth/OwnAccountForm'
 import { DetailTabs, Fold } from '@/components/common/DetailLayout'
 import { display } from '@/components/common/presentation'
 import { confinedBranch } from '@/services/backend/learningFlow'
@@ -31,6 +32,7 @@ export function VersionPage() {
   const mutable = !version.isImmutable && ['DRAFT', 'REJECTED'].includes(String(version.state))
   const candidates: ActionSpec[] = [
     { operation: 'RecipeVersions.Update', label: 'Sửa các bước', gate: () => mutable },
+    { operation: 'RecipeVersions.ReplaceVariants', label: 'Biến thể & định lượng', gate: () => mutable },
     { operation: 'RecipeVersions.GenerateDraft', label: 'Tạo bản nháp AI', gate: () => mutable, note: 'Mô tả ý tưởng đồ uống. AI chỉ tạo bản nháp; nội dung vẫn cần kiểm tra và phát hành.' },
     { operation: 'RecipeVersions.Repair', label: 'Sửa vi phạm', gate: () => mutable },
     { operation: 'RecipeVersions.Validate', label: 'Chạy kiểm tra' },
@@ -40,7 +42,7 @@ export function VersionPage() {
     { operation: 'RecipeVersions.Rollback', label: 'Tạo bản mới từ SOP này', gate: r => ['RELEASED', 'SUPERSEDED'].includes(String(r.state)), note: 'Rollback tạo bản nháp mới, không khôi phục tại chỗ. Một quản lý khác phải phát hành nếu bản mới đạt kiểm tra.' },
   ]
   const steps = Array.isArray(version.steps) ? version.steps as RecordData[] : []
-  const initial = action?.operation === 'RecipeVersions.Update' ? requestFields('RecipeContentRequest', version) : action?.operation === 'RecipeVersions.Repair' ? { mode: 'MANUAL', patch: requestFields('RecipeContentRequest', version) } : action?.operation === 'RecipeVersions.Review' ? { decisions: steps.map(s => ({ stepId: s.id, action: 'ACCEPT', editedText: null })) } : undefined
+  const initial = action?.operation === 'RecipeVersions.ReplaceVariants' ? requestFields('VariantsRequest',version) : action?.operation === 'RecipeVersions.Update' ? requestFields('RecipeContentRequest', version) : action?.operation === 'RecipeVersions.Repair' ? { mode: 'MANUAL', patch: requestFields('RecipeContentRequest', version) } : action?.operation === 'RecipeVersions.Review' ? { decisions: steps.map(s => ({ stepId: s.id, action: 'ACCEPT', editedText: null })) } : undefined
   if (!user) return null
   return <><Link className="text-link" to={`${roleConfig[user.role].prefix}/recipes/${version.recipeId ?? ''}`}>← Công thức & lịch sử</Link><PageHeader title={`SOP · Phiên bản ${version.versionNo ?? ''}`} description="Nội dung chuẩn, định lượng và phụ thuộc giữa các bước." />{query.isFetching && !query.data ? <LoadingState /> : query.error ? <ErrorState error={query.error} retry={() => void query.refetch()} /> : <><div className="action-bar">{candidates.filter(a => canCall(a.operation, user.role) && (!a.gate || a.gate(version, Number(user.id)))).map(a => <Button key={a.operation} variant={a.operation === 'RecipeVersions.Release' ? 'default' : 'outline'} onClick={() => setAction(a)}>{a.label}</Button>)}</div>{version.createdBy === Number(user.id) && user.role === 'RD_MANAGER' && version.state === 'VALIDATED' && <Notice>Bạn là tác giả hiện tại của phiên bản này; quản lý R&D khác phải phát hành.</Notice>}{version.state === 'DRAFT' && user.role === 'RD_MANAGER' && <Notice>Bản nháp cần chuyên viên R&D hoàn thiện và gửi lại trước khi quản lý duyệt.</Notice>}<section className="panel"><DataView value={{versionNo:version.versionNo,state:version.state,stepCount:steps.length}}/></section><DetailTabs tabs={[
 {key:'steps',title:'Các bước thực hiện',content:<section className="panel">{steps.map(step=><Fold key={String(step.id)} id={'step-'+step.id} title={String(step.stepOrder)+'. '+String(step.actionText??'Bước SOP')}><DataView value={step}/></Fold>)}</section>},
@@ -103,7 +105,7 @@ export function SalesAnalyticsPage() {
 }
 export function AccountPage() {
   const query = useReadQuery({ operation: 'Auth.Me' })
-  return <><PageHeader title="Tài khoản của tôi" description="Xem thông tin tài khoản và phạm vi công việc của bạn." />{query.isFetching ? <LoadingState /> : query.error ? <ErrorState error={query.error} /> : <section className="panel"><DataView value={query.data} /></section>}<Notice>Đổi thông tin tài khoản hoặc mật khẩu thông qua quản trị viên. Phiên được giữ qua tải lại trang trong cùng tab và xác thực lại trước khi mở dữ liệu.</Notice></>
+  return <><PageHeader title="Tài khoản của tôi" description="Xem thông tin tài khoản và phạm vi công việc của bạn." />{query.isFetching ? <LoadingState /> : query.error ? <ErrorState error={query.error} /> : <section className="panel"><DataView value={query.data} /></section>}{query.data&&<OwnAccountForm profile={asRecord(query.data)}/>}</>
 }
 export function PushPage() {
   const config = useReadQuery({ operation: 'Notifications.PushConfig' }), mine = useReadQuery({ operation: 'Notifications.Mine' }), [mutate, mutation] = useExecuteMutation(), dispatch = useAppDispatch()
@@ -121,11 +123,11 @@ export function PushPage() {
       const subscription = await registration.pushManager.getSubscription() ?? await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: publicKey })
       const json = subscription.toJSON(), body: PushSubscriptionRequest = { endpoint: subscription.endpoint, keys: { p256dh: json.keys?.p256dh ?? null, auth: json.keys?.auth ?? null } }
       await mutate({ operation: 'Notifications.Subscribe', body }).unwrap(); setMessage('Đã đăng ký trình duyệt với máy chủ.')
-    } catch (e) { setError(normalizeApiError(e)) } finally { setBusy(false) }
+    } catch (e) { setError(e instanceof DOMException ? 'Trình duyệt không đăng ký được dịch vụ push: '+e.name+' · '+e.message.replace(/https?:\/\/\S+/g,'<đường dẫn đã ẩn>') : normalizeApiError(e)) } finally { setBusy(false) }
   }
   async function unsubscribe(endpoint: string) {
     setError(null); setMessage('')
     try { await mutate({ operation: 'Notifications.Unsubscribe', query: { endpoint } }).unwrap(); const reg = await navigator.serviceWorker?.getRegistration(); const sub = await reg?.pushManager.getSubscription(); if (sub?.endpoint === endpoint) await sub.unsubscribe(); setMessage('Đã bỏ đăng ký trình duyệt.'); dispatch(backendApi.util.invalidateTags(['Workspace'])) } catch (e) { setError(normalizeApiError(e)) }
   }
-  return <><PageHeader title="Thông báo trình duyệt" description="Nhận thông báo học tập và thay đổi tiêu chuẩn qua Web Push." /><Notice>Xem lịch sử và số chưa đọc tại Hộp thông báo. Trang này quản lý đăng ký Web Push trên trình duyệt.</Notice>{config.isFetching ? <LoadingState /> : config.error ? <ErrorState error={config.error} /> : <section className="panel"><p>{settings?.enabled ? 'Máy chủ đã bật Web Push.' : 'Máy chủ chưa cấu hình Web Push.'}</p><Button className="mt-4" disabled={busy || !settings?.enabled} onClick={() => void subscribe()}>{busy ? 'Đang đăng ký…' : 'Bật thông báo trên trình duyệt này'}</Button></section>}{mine.isFetching ? <LoadingState /> : mine.error ? <ErrorState error={mine.error} /> : <section className="panel mt-6"><h2>Trình duyệt đã đăng ký</h2>{rowsOf(mine.data).map(r => <div className="version-row" key={String(r.id)}><p className="break-all text-sm">{String(r.endpoint)}</p><Button variant="outline" disabled={mutation.isLoading} onClick={() => void unsubscribe(String(r.endpoint))}>Bỏ đăng ký</Button></div>)}</section>}{error !== null && <ErrorState error={error} />}{message && <p className="success-box" role="status">{message}</p>}</>
+  return <><PageHeader title="Thông báo trình duyệt" description="Nhận thông báo học tập và thay đổi tiêu chuẩn qua Web Push." /><Notice>Xem lịch sử và số chưa đọc tại Hộp thông báo. Trang này quản lý đăng ký Web Push trên trình duyệt.</Notice>{config.isFetching ? <LoadingState /> : config.error ? <ErrorState error={config.error} /> : <section className="panel"><p>{settings?.enabled ? 'Máy chủ đã bật Web Push.' : 'Máy chủ chưa cấu hình Web Push.'}</p><Button className="mt-4" disabled={busy || !settings?.enabled} onClick={() => void subscribe()}>{busy ? 'Đang đăng ký…' : 'Bật thông báo trên trình duyệt này'}</Button></section>}{mine.isFetching ? <LoadingState /> : mine.error ? <ErrorState error={mine.error} /> : <section className="panel mt-6"><h2>Trình duyệt đã đăng ký</h2>{rowsOf(mine.data).map(r => <div className="version-row" key={String(r.id)}><p className="break-all text-sm">{String(r.endpoint)}</p><Button variant="outline" disabled={mutation.isLoading} onClick={() => void unsubscribe(String(r.endpoint))}>Bỏ đăng ký</Button></div>)}</section>}{error !== null && (typeof error==='string'?<p className="error-box" role="alert">{error}</p>:<ErrorState error={error}/>)}{message && <p className="success-box" role="status">{message}</p>}</>
 }

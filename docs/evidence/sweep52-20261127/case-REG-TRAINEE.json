@@ -1,0 +1,102 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": "TRAINEE",
+  "route": "/barista/*",
+  "expected": "Role menu reaches its own UI, deep links and reload; logout revokes access",
+  "actual": "Every sidebar route opened, primary heading visible; logout and protected redirect verified",
+  "readback": [
+    {
+      "route": "/barista/dashboard",
+      "label": "Tổng quan",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/barista/learning-path",
+      "label": "Lộ trình học",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/barista/learning",
+      "label": "Khóa học của tôi",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/barista/certificates",
+      "label": "Chứng chỉ của tôi",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/barista/skills",
+      "label": "Hộ chiếu kỹ năng",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/barista/workshops",
+      "label": "Workshop thực hành",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/barista/feedback",
+      "label": "Phản hồi SOP",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/barista/branches",
+      "label": "Chi nhánh",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/barista/products",
+      "label": "Sản phẩm",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/barista/categories",
+      "label": "Danh mục",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/barista/notifications",
+      "label": "Hộp thông báo",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/barista/account",
+      "label": "Tài khoản",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/barista/push",
+      "label": "Thông báo trình duyệt",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    }
+  ],
+  "limits": "Read coverage does not prove CRUD, external delivery or every filter. Mutation scenarios are reported separately.",
+  "recordedAt": "2026-11-26T15:49:57.702Z"
+}

@@ -1,0 +1,5049 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": "BRANCH_MANAGER own branchC",
+  "route": "/store-manager/sales",
+  "prerequisites": "Existing actual UI branchC recorded business date; before total and stock read from current committed data. Native Chromium per-URL network rate, service-worker forwarding bypass, browser offline/stop only; no response/route interception or auth/app state changes",
+  "steps": [
+    "UI uploads actual CSV with1 valid1000 invalid rows",
+    "Independent actual API readback proves committed new total before native browser stop cancels pending response body",
+    "UI shows uncertain result, retains file",
+    "Independent actual API readback sees target total and exactly one cup stock usage",
+    "Restore native network; explicit UI retry keeps key and returns original partial result",
+    "F5 one effective target daily sale and unchanged stock entries"
+  ],
+  "readback": {
+    "initialTotal": 1,
+    "target": 2,
+    "initialBalance": 2820,
+    "committedBalance": 2640,
+    "finalBalance": 2640,
+    "keyRetained": true,
+    "retried": {
+      "jobId": "ebe720ef3859",
+      "fileName": "real-lost-response.csv",
+      "accepted": 1,
+      "rejected": 1000,
+      "replaced": 1,
+      "errors": [
+        {
+          "row": 3,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_0"
+        },
+        {
+          "row": 4,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_1"
+        },
+        {
+          "row": 5,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_2"
+        },
+        {
+          "row": 6,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_3"
+        },
+        {
+          "row": 7,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_4"
+        },
+        {
+          "row": 8,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_5"
+        },
+        {
+          "row": 9,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_6"
+        },
+        {
+          "row": 10,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_7"
+        },
+        {
+          "row": 11,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_8"
+        },
+        {
+          "row": 12,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_9"
+        },
+        {
+          "row": 13,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_10"
+        },
+        {
+          "row": 14,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_11"
+        },
+        {
+          "row": 15,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_12"
+        },
+        {
+          "row": 16,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_13"
+        },
+        {
+          "row": 17,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_14"
+        },
+        {
+          "row": 18,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_15"
+        },
+        {
+          "row": 19,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_16"
+        },
+        {
+          "row": 20,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_17"
+        },
+        {
+          "row": 21,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_18"
+        },
+        {
+          "row": 22,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_19"
+        },
+        {
+          "row": 23,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_20"
+        },
+        {
+          "row": 24,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_21"
+        },
+        {
+          "row": 25,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_22"
+        },
+        {
+          "row": 26,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_23"
+        },
+        {
+          "row": 27,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_24"
+        },
+        {
+          "row": 28,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_25"
+        },
+        {
+          "row": 29,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_26"
+        },
+        {
+          "row": 30,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_27"
+        },
+        {
+          "row": 31,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_28"
+        },
+        {
+          "row": 32,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_29"
+        },
+        {
+          "row": 33,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_30"
+        },
+        {
+          "row": 34,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_31"
+        },
+        {
+          "row": 35,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_32"
+        },
+        {
+          "row": 36,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_33"
+        },
+        {
+          "row": 37,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_34"
+        },
+        {
+          "row": 38,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_35"
+        },
+        {
+          "row": 39,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_36"
+        },
+        {
+          "row": 40,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_37"
+        },
+        {
+          "row": 41,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_38"
+        },
+        {
+          "row": 42,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_39"
+        },
+        {
+          "row": 43,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_40"
+        },
+        {
+          "row": 44,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_41"
+        },
+        {
+          "row": 45,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_42"
+        },
+        {
+          "row": 46,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_43"
+        },
+        {
+          "row": 47,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_44"
+        },
+        {
+          "row": 48,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_45"
+        },
+        {
+          "row": 49,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_46"
+        },
+        {
+          "row": 50,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_47"
+        },
+        {
+          "row": 51,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_48"
+        },
+        {
+          "row": 52,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_49"
+        },
+        {
+          "row": 53,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_50"
+        },
+        {
+          "row": 54,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_51"
+        },
+        {
+          "row": 55,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_52"
+        },
+        {
+          "row": 56,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_53"
+        },
+        {
+          "row": 57,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_54"
+        },
+        {
+          "row": 58,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_55"
+        },
+        {
+          "row": 59,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_56"
+        },
+        {
+          "row": 60,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_57"
+        },
+        {
+          "row": 61,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_58"
+        },
+        {
+          "row": 62,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_59"
+        },
+        {
+          "row": 63,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_60"
+        },
+        {
+          "row": 64,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_61"
+        },
+        {
+          "row": 65,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_62"
+        },
+        {
+          "row": 66,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_63"
+        },
+        {
+          "row": 67,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_64"
+        },
+        {
+          "row": 68,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_65"
+        },
+        {
+          "row": 69,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_66"
+        },
+        {
+          "row": 70,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_67"
+        },
+        {
+          "row": 71,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_68"
+        },
+        {
+          "row": 72,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_69"
+        },
+        {
+          "row": 73,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_70"
+        },
+        {
+          "row": 74,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_71"
+        },
+        {
+          "row": 75,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_72"
+        },
+        {
+          "row": 76,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_73"
+        },
+        {
+          "row": 77,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_74"
+        },
+        {
+          "row": 78,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_75"
+        },
+        {
+          "row": 79,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_76"
+        },
+        {
+          "row": 80,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_77"
+        },
+        {
+          "row": 81,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_78"
+        },
+        {
+          "row": 82,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_79"
+        },
+        {
+          "row": 83,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_80"
+        },
+        {
+          "row": 84,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_81"
+        },
+        {
+          "row": 85,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_82"
+        },
+        {
+          "row": 86,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_83"
+        },
+        {
+          "row": 87,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_84"
+        },
+        {
+          "row": 88,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_85"
+        },
+        {
+          "row": 89,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_86"
+        },
+        {
+          "row": 90,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_87"
+        },
+        {
+          "row": 91,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_88"
+        },
+        {
+          "row": 92,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_89"
+        },
+        {
+          "row": 93,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_90"
+        },
+        {
+          "row": 94,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_91"
+        },
+        {
+          "row": 95,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_92"
+        },
+        {
+          "row": 96,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_93"
+        },
+        {
+          "row": 97,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_94"
+        },
+        {
+          "row": 98,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_95"
+        },
+        {
+          "row": 99,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_96"
+        },
+        {
+          "row": 100,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_97"
+        },
+        {
+          "row": 101,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_98"
+        },
+        {
+          "row": 102,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_99"
+        },
+        {
+          "row": 103,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_100"
+        },
+        {
+          "row": 104,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_101"
+        },
+        {
+          "row": 105,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_102"
+        },
+        {
+          "row": 106,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_103"
+        },
+        {
+          "row": 107,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_104"
+        },
+        {
+          "row": 108,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_105"
+        },
+        {
+          "row": 109,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_106"
+        },
+        {
+          "row": 110,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_107"
+        },
+        {
+          "row": 111,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_108"
+        },
+        {
+          "row": 112,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_109"
+        },
+        {
+          "row": 113,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_110"
+        },
+        {
+          "row": 114,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_111"
+        },
+        {
+          "row": 115,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_112"
+        },
+        {
+          "row": 116,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_113"
+        },
+        {
+          "row": 117,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_114"
+        },
+        {
+          "row": 118,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_115"
+        },
+        {
+          "row": 119,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_116"
+        },
+        {
+          "row": 120,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_117"
+        },
+        {
+          "row": 121,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_118"
+        },
+        {
+          "row": 122,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_119"
+        },
+        {
+          "row": 123,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_120"
+        },
+        {
+          "row": 124,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_121"
+        },
+        {
+          "row": 125,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_122"
+        },
+        {
+          "row": 126,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_123"
+        },
+        {
+          "row": 127,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_124"
+        },
+        {
+          "row": 128,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_125"
+        },
+        {
+          "row": 129,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_126"
+        },
+        {
+          "row": 130,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_127"
+        },
+        {
+          "row": 131,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_128"
+        },
+        {
+          "row": 132,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_129"
+        },
+        {
+          "row": 133,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_130"
+        },
+        {
+          "row": 134,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_131"
+        },
+        {
+          "row": 135,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_132"
+        },
+        {
+          "row": 136,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_133"
+        },
+        {
+          "row": 137,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_134"
+        },
+        {
+          "row": 138,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_135"
+        },
+        {
+          "row": 139,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_136"
+        },
+        {
+          "row": 140,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_137"
+        },
+        {
+          "row": 141,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_138"
+        },
+        {
+          "row": 142,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_139"
+        },
+        {
+          "row": 143,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_140"
+        },
+        {
+          "row": 144,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_141"
+        },
+        {
+          "row": 145,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_142"
+        },
+        {
+          "row": 146,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_143"
+        },
+        {
+          "row": 147,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_144"
+        },
+        {
+          "row": 148,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_145"
+        },
+        {
+          "row": 149,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_146"
+        },
+        {
+          "row": 150,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_147"
+        },
+        {
+          "row": 151,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_148"
+        },
+        {
+          "row": 152,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_149"
+        },
+        {
+          "row": 153,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_150"
+        },
+        {
+          "row": 154,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_151"
+        },
+        {
+          "row": 155,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_152"
+        },
+        {
+          "row": 156,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_153"
+        },
+        {
+          "row": 157,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_154"
+        },
+        {
+          "row": 158,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_155"
+        },
+        {
+          "row": 159,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_156"
+        },
+        {
+          "row": 160,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_157"
+        },
+        {
+          "row": 161,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_158"
+        },
+        {
+          "row": 162,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_159"
+        },
+        {
+          "row": 163,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_160"
+        },
+        {
+          "row": 164,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_161"
+        },
+        {
+          "row": 165,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_162"
+        },
+        {
+          "row": 166,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_163"
+        },
+        {
+          "row": 167,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_164"
+        },
+        {
+          "row": 168,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_165"
+        },
+        {
+          "row": 169,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_166"
+        },
+        {
+          "row": 170,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_167"
+        },
+        {
+          "row": 171,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_168"
+        },
+        {
+          "row": 172,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_169"
+        },
+        {
+          "row": 173,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_170"
+        },
+        {
+          "row": 174,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_171"
+        },
+        {
+          "row": 175,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_172"
+        },
+        {
+          "row": 176,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_173"
+        },
+        {
+          "row": 177,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_174"
+        },
+        {
+          "row": 178,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_175"
+        },
+        {
+          "row": 179,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_176"
+        },
+        {
+          "row": 180,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_177"
+        },
+        {
+          "row": 181,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_178"
+        },
+        {
+          "row": 182,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_179"
+        },
+        {
+          "row": 183,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_180"
+        },
+        {
+          "row": 184,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_181"
+        },
+        {
+          "row": 185,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_182"
+        },
+        {
+          "row": 186,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_183"
+        },
+        {
+          "row": 187,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_184"
+        },
+        {
+          "row": 188,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_185"
+        },
+        {
+          "row": 189,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_186"
+        },
+        {
+          "row": 190,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_187"
+        },
+        {
+          "row": 191,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_188"
+        },
+        {
+          "row": 192,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_189"
+        },
+        {
+          "row": 193,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_190"
+        },
+        {
+          "row": 194,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_191"
+        },
+        {
+          "row": 195,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_192"
+        },
+        {
+          "row": 196,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_193"
+        },
+        {
+          "row": 197,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_194"
+        },
+        {
+          "row": 198,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_195"
+        },
+        {
+          "row": 199,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_196"
+        },
+        {
+          "row": 200,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_197"
+        },
+        {
+          "row": 201,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_198"
+        },
+        {
+          "row": 202,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_199"
+        },
+        {
+          "row": 203,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_200"
+        },
+        {
+          "row": 204,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_201"
+        },
+        {
+          "row": 205,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_202"
+        },
+        {
+          "row": 206,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_203"
+        },
+        {
+          "row": 207,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_204"
+        },
+        {
+          "row": 208,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_205"
+        },
+        {
+          "row": 209,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_206"
+        },
+        {
+          "row": 210,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_207"
+        },
+        {
+          "row": 211,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_208"
+        },
+        {
+          "row": 212,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_209"
+        },
+        {
+          "row": 213,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_210"
+        },
+        {
+          "row": 214,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_211"
+        },
+        {
+          "row": 215,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_212"
+        },
+        {
+          "row": 216,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_213"
+        },
+        {
+          "row": 217,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_214"
+        },
+        {
+          "row": 218,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_215"
+        },
+        {
+          "row": 219,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_216"
+        },
+        {
+          "row": 220,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_217"
+        },
+        {
+          "row": 221,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_218"
+        },
+        {
+          "row": 222,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_219"
+        },
+        {
+          "row": 223,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_220"
+        },
+        {
+          "row": 224,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_221"
+        },
+        {
+          "row": 225,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_222"
+        },
+        {
+          "row": 226,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_223"
+        },
+        {
+          "row": 227,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_224"
+        },
+        {
+          "row": 228,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_225"
+        },
+        {
+          "row": 229,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_226"
+        },
+        {
+          "row": 230,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_227"
+        },
+        {
+          "row": 231,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_228"
+        },
+        {
+          "row": 232,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_229"
+        },
+        {
+          "row": 233,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_230"
+        },
+        {
+          "row": 234,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_231"
+        },
+        {
+          "row": 235,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_232"
+        },
+        {
+          "row": 236,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_233"
+        },
+        {
+          "row": 237,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_234"
+        },
+        {
+          "row": 238,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_235"
+        },
+        {
+          "row": 239,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_236"
+        },
+        {
+          "row": 240,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_237"
+        },
+        {
+          "row": 241,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_238"
+        },
+        {
+          "row": 242,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_239"
+        },
+        {
+          "row": 243,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_240"
+        },
+        {
+          "row": 244,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_241"
+        },
+        {
+          "row": 245,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_242"
+        },
+        {
+          "row": 246,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_243"
+        },
+        {
+          "row": 247,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_244"
+        },
+        {
+          "row": 248,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_245"
+        },
+        {
+          "row": 249,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_246"
+        },
+        {
+          "row": 250,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_247"
+        },
+        {
+          "row": 251,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_248"
+        },
+        {
+          "row": 252,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_249"
+        },
+        {
+          "row": 253,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_250"
+        },
+        {
+          "row": 254,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_251"
+        },
+        {
+          "row": 255,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_252"
+        },
+        {
+          "row": 256,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_253"
+        },
+        {
+          "row": 257,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_254"
+        },
+        {
+          "row": 258,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_255"
+        },
+        {
+          "row": 259,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_256"
+        },
+        {
+          "row": 260,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_257"
+        },
+        {
+          "row": 261,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_258"
+        },
+        {
+          "row": 262,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_259"
+        },
+        {
+          "row": 263,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_260"
+        },
+        {
+          "row": 264,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_261"
+        },
+        {
+          "row": 265,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_262"
+        },
+        {
+          "row": 266,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_263"
+        },
+        {
+          "row": 267,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_264"
+        },
+        {
+          "row": 268,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_265"
+        },
+        {
+          "row": 269,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_266"
+        },
+        {
+          "row": 270,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_267"
+        },
+        {
+          "row": 271,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_268"
+        },
+        {
+          "row": 272,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_269"
+        },
+        {
+          "row": 273,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_270"
+        },
+        {
+          "row": 274,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_271"
+        },
+        {
+          "row": 275,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_272"
+        },
+        {
+          "row": 276,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_273"
+        },
+        {
+          "row": 277,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_274"
+        },
+        {
+          "row": 278,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_275"
+        },
+        {
+          "row": 279,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_276"
+        },
+        {
+          "row": 280,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_277"
+        },
+        {
+          "row": 281,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_278"
+        },
+        {
+          "row": 282,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_279"
+        },
+        {
+          "row": 283,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_280"
+        },
+        {
+          "row": 284,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_281"
+        },
+        {
+          "row": 285,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_282"
+        },
+        {
+          "row": 286,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_283"
+        },
+        {
+          "row": 287,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_284"
+        },
+        {
+          "row": 288,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_285"
+        },
+        {
+          "row": 289,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_286"
+        },
+        {
+          "row": 290,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_287"
+        },
+        {
+          "row": 291,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_288"
+        },
+        {
+          "row": 292,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_289"
+        },
+        {
+          "row": 293,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_290"
+        },
+        {
+          "row": 294,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_291"
+        },
+        {
+          "row": 295,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_292"
+        },
+        {
+          "row": 296,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_293"
+        },
+        {
+          "row": 297,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_294"
+        },
+        {
+          "row": 298,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_295"
+        },
+        {
+          "row": 299,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_296"
+        },
+        {
+          "row": 300,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_297"
+        },
+        {
+          "row": 301,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_298"
+        },
+        {
+          "row": 302,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_299"
+        },
+        {
+          "row": 303,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_300"
+        },
+        {
+          "row": 304,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_301"
+        },
+        {
+          "row": 305,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_302"
+        },
+        {
+          "row": 306,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_303"
+        },
+        {
+          "row": 307,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_304"
+        },
+        {
+          "row": 308,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_305"
+        },
+        {
+          "row": 309,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_306"
+        },
+        {
+          "row": 310,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_307"
+        },
+        {
+          "row": 311,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_308"
+        },
+        {
+          "row": 312,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_309"
+        },
+        {
+          "row": 313,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_310"
+        },
+        {
+          "row": 314,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_311"
+        },
+        {
+          "row": 315,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_312"
+        },
+        {
+          "row": 316,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_313"
+        },
+        {
+          "row": 317,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_314"
+        },
+        {
+          "row": 318,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_315"
+        },
+        {
+          "row": 319,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_316"
+        },
+        {
+          "row": 320,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_317"
+        },
+        {
+          "row": 321,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_318"
+        },
+        {
+          "row": 322,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_319"
+        },
+        {
+          "row": 323,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_320"
+        },
+        {
+          "row": 324,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_321"
+        },
+        {
+          "row": 325,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_322"
+        },
+        {
+          "row": 326,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_323"
+        },
+        {
+          "row": 327,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_324"
+        },
+        {
+          "row": 328,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_325"
+        },
+        {
+          "row": 329,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_326"
+        },
+        {
+          "row": 330,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_327"
+        },
+        {
+          "row": 331,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_328"
+        },
+        {
+          "row": 332,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_329"
+        },
+        {
+          "row": 333,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_330"
+        },
+        {
+          "row": 334,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_331"
+        },
+        {
+          "row": 335,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_332"
+        },
+        {
+          "row": 336,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_333"
+        },
+        {
+          "row": 337,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_334"
+        },
+        {
+          "row": 338,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_335"
+        },
+        {
+          "row": 339,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_336"
+        },
+        {
+          "row": 340,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_337"
+        },
+        {
+          "row": 341,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_338"
+        },
+        {
+          "row": 342,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_339"
+        },
+        {
+          "row": 343,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_340"
+        },
+        {
+          "row": 344,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_341"
+        },
+        {
+          "row": 345,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_342"
+        },
+        {
+          "row": 346,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_343"
+        },
+        {
+          "row": 347,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_344"
+        },
+        {
+          "row": 348,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_345"
+        },
+        {
+          "row": 349,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_346"
+        },
+        {
+          "row": 350,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_347"
+        },
+        {
+          "row": 351,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_348"
+        },
+        {
+          "row": 352,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_349"
+        },
+        {
+          "row": 353,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_350"
+        },
+        {
+          "row": 354,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_351"
+        },
+        {
+          "row": 355,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_352"
+        },
+        {
+          "row": 356,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_353"
+        },
+        {
+          "row": 357,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_354"
+        },
+        {
+          "row": 358,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_355"
+        },
+        {
+          "row": 359,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_356"
+        },
+        {
+          "row": 360,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_357"
+        },
+        {
+          "row": 361,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_358"
+        },
+        {
+          "row": 362,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_359"
+        },
+        {
+          "row": 363,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_360"
+        },
+        {
+          "row": 364,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_361"
+        },
+        {
+          "row": 365,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_362"
+        },
+        {
+          "row": 366,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_363"
+        },
+        {
+          "row": 367,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_364"
+        },
+        {
+          "row": 368,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_365"
+        },
+        {
+          "row": 369,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_366"
+        },
+        {
+          "row": 370,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_367"
+        },
+        {
+          "row": 371,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_368"
+        },
+        {
+          "row": 372,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_369"
+        },
+        {
+          "row": 373,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_370"
+        },
+        {
+          "row": 374,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_371"
+        },
+        {
+          "row": 375,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_372"
+        },
+        {
+          "row": 376,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_373"
+        },
+        {
+          "row": 377,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_374"
+        },
+        {
+          "row": 378,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_375"
+        },
+        {
+          "row": 379,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_376"
+        },
+        {
+          "row": 380,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_377"
+        },
+        {
+          "row": 381,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_378"
+        },
+        {
+          "row": 382,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_379"
+        },
+        {
+          "row": 383,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_380"
+        },
+        {
+          "row": 384,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_381"
+        },
+        {
+          "row": 385,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_382"
+        },
+        {
+          "row": 386,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_383"
+        },
+        {
+          "row": 387,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_384"
+        },
+        {
+          "row": 388,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_385"
+        },
+        {
+          "row": 389,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_386"
+        },
+        {
+          "row": 390,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_387"
+        },
+        {
+          "row": 391,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_388"
+        },
+        {
+          "row": 392,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_389"
+        },
+        {
+          "row": 393,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_390"
+        },
+        {
+          "row": 394,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_391"
+        },
+        {
+          "row": 395,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_392"
+        },
+        {
+          "row": 396,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_393"
+        },
+        {
+          "row": 397,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_394"
+        },
+        {
+          "row": 398,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_395"
+        },
+        {
+          "row": 399,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_396"
+        },
+        {
+          "row": 400,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_397"
+        },
+        {
+          "row": 401,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_398"
+        },
+        {
+          "row": 402,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_399"
+        },
+        {
+          "row": 403,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_400"
+        },
+        {
+          "row": 404,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_401"
+        },
+        {
+          "row": 405,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_402"
+        },
+        {
+          "row": 406,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_403"
+        },
+        {
+          "row": 407,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_404"
+        },
+        {
+          "row": 408,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_405"
+        },
+        {
+          "row": 409,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_406"
+        },
+        {
+          "row": 410,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_407"
+        },
+        {
+          "row": 411,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_408"
+        },
+        {
+          "row": 412,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_409"
+        },
+        {
+          "row": 413,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_410"
+        },
+        {
+          "row": 414,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_411"
+        },
+        {
+          "row": 415,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_412"
+        },
+        {
+          "row": 416,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_413"
+        },
+        {
+          "row": 417,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_414"
+        },
+        {
+          "row": 418,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_415"
+        },
+        {
+          "row": 419,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_416"
+        },
+        {
+          "row": 420,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_417"
+        },
+        {
+          "row": 421,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_418"
+        },
+        {
+          "row": 422,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_419"
+        },
+        {
+          "row": 423,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_420"
+        },
+        {
+          "row": 424,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_421"
+        },
+        {
+          "row": 425,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_422"
+        },
+        {
+          "row": 426,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_423"
+        },
+        {
+          "row": 427,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_424"
+        },
+        {
+          "row": 428,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_425"
+        },
+        {
+          "row": 429,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_426"
+        },
+        {
+          "row": 430,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_427"
+        },
+        {
+          "row": 431,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_428"
+        },
+        {
+          "row": 432,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_429"
+        },
+        {
+          "row": 433,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_430"
+        },
+        {
+          "row": 434,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_431"
+        },
+        {
+          "row": 435,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_432"
+        },
+        {
+          "row": 436,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_433"
+        },
+        {
+          "row": 437,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_434"
+        },
+        {
+          "row": 438,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_435"
+        },
+        {
+          "row": 439,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_436"
+        },
+        {
+          "row": 440,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_437"
+        },
+        {
+          "row": 441,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_438"
+        },
+        {
+          "row": 442,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_439"
+        },
+        {
+          "row": 443,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_440"
+        },
+        {
+          "row": 444,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_441"
+        },
+        {
+          "row": 445,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_442"
+        },
+        {
+          "row": 446,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_443"
+        },
+        {
+          "row": 447,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_444"
+        },
+        {
+          "row": 448,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_445"
+        },
+        {
+          "row": 449,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_446"
+        },
+        {
+          "row": 450,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_447"
+        },
+        {
+          "row": 451,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_448"
+        },
+        {
+          "row": 452,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_449"
+        },
+        {
+          "row": 453,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_450"
+        },
+        {
+          "row": 454,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_451"
+        },
+        {
+          "row": 455,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_452"
+        },
+        {
+          "row": 456,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_453"
+        },
+        {
+          "row": 457,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_454"
+        },
+        {
+          "row": 458,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_455"
+        },
+        {
+          "row": 459,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_456"
+        },
+        {
+          "row": 460,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_457"
+        },
+        {
+          "row": 461,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_458"
+        },
+        {
+          "row": 462,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_459"
+        },
+        {
+          "row": 463,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_460"
+        },
+        {
+          "row": 464,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_461"
+        },
+        {
+          "row": 465,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_462"
+        },
+        {
+          "row": 466,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_463"
+        },
+        {
+          "row": 467,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_464"
+        },
+        {
+          "row": 468,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_465"
+        },
+        {
+          "row": 469,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_466"
+        },
+        {
+          "row": 470,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_467"
+        },
+        {
+          "row": 471,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_468"
+        },
+        {
+          "row": 472,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_469"
+        },
+        {
+          "row": 473,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_470"
+        },
+        {
+          "row": 474,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_471"
+        },
+        {
+          "row": 475,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_472"
+        },
+        {
+          "row": 476,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_473"
+        },
+        {
+          "row": 477,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_474"
+        },
+        {
+          "row": 478,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_475"
+        },
+        {
+          "row": 479,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_476"
+        },
+        {
+          "row": 480,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_477"
+        },
+        {
+          "row": 481,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_478"
+        },
+        {
+          "row": 482,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_479"
+        },
+        {
+          "row": 483,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_480"
+        },
+        {
+          "row": 484,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_481"
+        },
+        {
+          "row": 485,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_482"
+        },
+        {
+          "row": 486,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_483"
+        },
+        {
+          "row": 487,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_484"
+        },
+        {
+          "row": 488,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_485"
+        },
+        {
+          "row": 489,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_486"
+        },
+        {
+          "row": 490,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_487"
+        },
+        {
+          "row": 491,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_488"
+        },
+        {
+          "row": 492,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_489"
+        },
+        {
+          "row": 493,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_490"
+        },
+        {
+          "row": 494,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_491"
+        },
+        {
+          "row": 495,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_492"
+        },
+        {
+          "row": 496,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_493"
+        },
+        {
+          "row": 497,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_494"
+        },
+        {
+          "row": 498,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_495"
+        },
+        {
+          "row": 499,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_496"
+        },
+        {
+          "row": 500,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_497"
+        },
+        {
+          "row": 501,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_498"
+        },
+        {
+          "row": 502,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_499"
+        },
+        {
+          "row": 503,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_500"
+        },
+        {
+          "row": 504,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_501"
+        },
+        {
+          "row": 505,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_502"
+        },
+        {
+          "row": 506,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_503"
+        },
+        {
+          "row": 507,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_504"
+        },
+        {
+          "row": 508,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_505"
+        },
+        {
+          "row": 509,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_506"
+        },
+        {
+          "row": 510,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_507"
+        },
+        {
+          "row": 511,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_508"
+        },
+        {
+          "row": 512,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_509"
+        },
+        {
+          "row": 513,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_510"
+        },
+        {
+          "row": 514,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_511"
+        },
+        {
+          "row": 515,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_512"
+        },
+        {
+          "row": 516,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_513"
+        },
+        {
+          "row": 517,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_514"
+        },
+        {
+          "row": 518,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_515"
+        },
+        {
+          "row": 519,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_516"
+        },
+        {
+          "row": 520,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_517"
+        },
+        {
+          "row": 521,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_518"
+        },
+        {
+          "row": 522,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_519"
+        },
+        {
+          "row": 523,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_520"
+        },
+        {
+          "row": 524,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_521"
+        },
+        {
+          "row": 525,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_522"
+        },
+        {
+          "row": 526,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_523"
+        },
+        {
+          "row": 527,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_524"
+        },
+        {
+          "row": 528,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_525"
+        },
+        {
+          "row": 529,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_526"
+        },
+        {
+          "row": 530,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_527"
+        },
+        {
+          "row": 531,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_528"
+        },
+        {
+          "row": 532,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_529"
+        },
+        {
+          "row": 533,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_530"
+        },
+        {
+          "row": 534,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_531"
+        },
+        {
+          "row": 535,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_532"
+        },
+        {
+          "row": 536,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_533"
+        },
+        {
+          "row": 537,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_534"
+        },
+        {
+          "row": 538,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_535"
+        },
+        {
+          "row": 539,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_536"
+        },
+        {
+          "row": 540,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_537"
+        },
+        {
+          "row": 541,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_538"
+        },
+        {
+          "row": 542,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_539"
+        },
+        {
+          "row": 543,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_540"
+        },
+        {
+          "row": 544,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_541"
+        },
+        {
+          "row": 545,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_542"
+        },
+        {
+          "row": 546,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_543"
+        },
+        {
+          "row": 547,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_544"
+        },
+        {
+          "row": 548,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_545"
+        },
+        {
+          "row": 549,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_546"
+        },
+        {
+          "row": 550,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_547"
+        },
+        {
+          "row": 551,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_548"
+        },
+        {
+          "row": 552,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_549"
+        },
+        {
+          "row": 553,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_550"
+        },
+        {
+          "row": 554,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_551"
+        },
+        {
+          "row": 555,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_552"
+        },
+        {
+          "row": 556,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_553"
+        },
+        {
+          "row": 557,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_554"
+        },
+        {
+          "row": 558,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_555"
+        },
+        {
+          "row": 559,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_556"
+        },
+        {
+          "row": 560,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_557"
+        },
+        {
+          "row": 561,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_558"
+        },
+        {
+          "row": 562,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_559"
+        },
+        {
+          "row": 563,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_560"
+        },
+        {
+          "row": 564,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_561"
+        },
+        {
+          "row": 565,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_562"
+        },
+        {
+          "row": 566,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_563"
+        },
+        {
+          "row": 567,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_564"
+        },
+        {
+          "row": 568,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_565"
+        },
+        {
+          "row": 569,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_566"
+        },
+        {
+          "row": 570,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_567"
+        },
+        {
+          "row": 571,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_568"
+        },
+        {
+          "row": 572,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_569"
+        },
+        {
+          "row": 573,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_570"
+        },
+        {
+          "row": 574,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_571"
+        },
+        {
+          "row": 575,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_572"
+        },
+        {
+          "row": 576,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_573"
+        },
+        {
+          "row": 577,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_574"
+        },
+        {
+          "row": 578,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_575"
+        },
+        {
+          "row": 579,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_576"
+        },
+        {
+          "row": 580,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_577"
+        },
+        {
+          "row": 581,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_578"
+        },
+        {
+          "row": 582,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_579"
+        },
+        {
+          "row": 583,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_580"
+        },
+        {
+          "row": 584,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_581"
+        },
+        {
+          "row": 585,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_582"
+        },
+        {
+          "row": 586,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_583"
+        },
+        {
+          "row": 587,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_584"
+        },
+        {
+          "row": 588,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_585"
+        },
+        {
+          "row": 589,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_586"
+        },
+        {
+          "row": 590,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_587"
+        },
+        {
+          "row": 591,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_588"
+        },
+        {
+          "row": 592,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_589"
+        },
+        {
+          "row": 593,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_590"
+        },
+        {
+          "row": 594,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_591"
+        },
+        {
+          "row": 595,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_592"
+        },
+        {
+          "row": 596,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_593"
+        },
+        {
+          "row": 597,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_594"
+        },
+        {
+          "row": 598,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_595"
+        },
+        {
+          "row": 599,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_596"
+        },
+        {
+          "row": 600,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_597"
+        },
+        {
+          "row": 601,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_598"
+        },
+        {
+          "row": 602,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_599"
+        },
+        {
+          "row": 603,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_600"
+        },
+        {
+          "row": 604,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_601"
+        },
+        {
+          "row": 605,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_602"
+        },
+        {
+          "row": 606,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_603"
+        },
+        {
+          "row": 607,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_604"
+        },
+        {
+          "row": 608,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_605"
+        },
+        {
+          "row": 609,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_606"
+        },
+        {
+          "row": 610,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_607"
+        },
+        {
+          "row": 611,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_608"
+        },
+        {
+          "row": 612,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_609"
+        },
+        {
+          "row": 613,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_610"
+        },
+        {
+          "row": 614,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_611"
+        },
+        {
+          "row": 615,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_612"
+        },
+        {
+          "row": 616,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_613"
+        },
+        {
+          "row": 617,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_614"
+        },
+        {
+          "row": 618,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_615"
+        },
+        {
+          "row": 619,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_616"
+        },
+        {
+          "row": 620,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_617"
+        },
+        {
+          "row": 621,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_618"
+        },
+        {
+          "row": 622,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_619"
+        },
+        {
+          "row": 623,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_620"
+        },
+        {
+          "row": 624,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_621"
+        },
+        {
+          "row": 625,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_622"
+        },
+        {
+          "row": 626,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_623"
+        },
+        {
+          "row": 627,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_624"
+        },
+        {
+          "row": 628,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_625"
+        },
+        {
+          "row": 629,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_626"
+        },
+        {
+          "row": 630,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_627"
+        },
+        {
+          "row": 631,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_628"
+        },
+        {
+          "row": 632,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_629"
+        },
+        {
+          "row": 633,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_630"
+        },
+        {
+          "row": 634,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_631"
+        },
+        {
+          "row": 635,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_632"
+        },
+        {
+          "row": 636,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_633"
+        },
+        {
+          "row": 637,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_634"
+        },
+        {
+          "row": 638,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_635"
+        },
+        {
+          "row": 639,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_636"
+        },
+        {
+          "row": 640,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_637"
+        },
+        {
+          "row": 641,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_638"
+        },
+        {
+          "row": 642,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_639"
+        },
+        {
+          "row": 643,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_640"
+        },
+        {
+          "row": 644,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_641"
+        },
+        {
+          "row": 645,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_642"
+        },
+        {
+          "row": 646,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_643"
+        },
+        {
+          "row": 647,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_644"
+        },
+        {
+          "row": 648,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_645"
+        },
+        {
+          "row": 649,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_646"
+        },
+        {
+          "row": 650,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_647"
+        },
+        {
+          "row": 651,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_648"
+        },
+        {
+          "row": 652,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_649"
+        },
+        {
+          "row": 653,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_650"
+        },
+        {
+          "row": 654,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_651"
+        },
+        {
+          "row": 655,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_652"
+        },
+        {
+          "row": 656,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_653"
+        },
+        {
+          "row": 657,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_654"
+        },
+        {
+          "row": 658,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_655"
+        },
+        {
+          "row": 659,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_656"
+        },
+        {
+          "row": 660,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_657"
+        },
+        {
+          "row": 661,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_658"
+        },
+        {
+          "row": 662,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_659"
+        },
+        {
+          "row": 663,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_660"
+        },
+        {
+          "row": 664,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_661"
+        },
+        {
+          "row": 665,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_662"
+        },
+        {
+          "row": 666,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_663"
+        },
+        {
+          "row": 667,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_664"
+        },
+        {
+          "row": 668,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_665"
+        },
+        {
+          "row": 669,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_666"
+        },
+        {
+          "row": 670,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_667"
+        },
+        {
+          "row": 671,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_668"
+        },
+        {
+          "row": 672,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_669"
+        },
+        {
+          "row": 673,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_670"
+        },
+        {
+          "row": 674,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_671"
+        },
+        {
+          "row": 675,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_672"
+        },
+        {
+          "row": 676,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_673"
+        },
+        {
+          "row": 677,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_674"
+        },
+        {
+          "row": 678,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_675"
+        },
+        {
+          "row": 679,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_676"
+        },
+        {
+          "row": 680,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_677"
+        },
+        {
+          "row": 681,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_678"
+        },
+        {
+          "row": 682,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_679"
+        },
+        {
+          "row": 683,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_680"
+        },
+        {
+          "row": 684,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_681"
+        },
+        {
+          "row": 685,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_682"
+        },
+        {
+          "row": 686,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_683"
+        },
+        {
+          "row": 687,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_684"
+        },
+        {
+          "row": 688,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_685"
+        },
+        {
+          "row": 689,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_686"
+        },
+        {
+          "row": 690,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_687"
+        },
+        {
+          "row": 691,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_688"
+        },
+        {
+          "row": 692,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_689"
+        },
+        {
+          "row": 693,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_690"
+        },
+        {
+          "row": 694,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_691"
+        },
+        {
+          "row": 695,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_692"
+        },
+        {
+          "row": 696,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_693"
+        },
+        {
+          "row": 697,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_694"
+        },
+        {
+          "row": 698,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_695"
+        },
+        {
+          "row": 699,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_696"
+        },
+        {
+          "row": 700,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_697"
+        },
+        {
+          "row": 701,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_698"
+        },
+        {
+          "row": 702,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_699"
+        },
+        {
+          "row": 703,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_700"
+        },
+        {
+          "row": 704,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_701"
+        },
+        {
+          "row": 705,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_702"
+        },
+        {
+          "row": 706,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_703"
+        },
+        {
+          "row": 707,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_704"
+        },
+        {
+          "row": 708,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_705"
+        },
+        {
+          "row": 709,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_706"
+        },
+        {
+          "row": 710,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_707"
+        },
+        {
+          "row": 711,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_708"
+        },
+        {
+          "row": 712,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_709"
+        },
+        {
+          "row": 713,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_710"
+        },
+        {
+          "row": 714,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_711"
+        },
+        {
+          "row": 715,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_712"
+        },
+        {
+          "row": 716,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_713"
+        },
+        {
+          "row": 717,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_714"
+        },
+        {
+          "row": 718,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_715"
+        },
+        {
+          "row": 719,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_716"
+        },
+        {
+          "row": 720,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_717"
+        },
+        {
+          "row": 721,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_718"
+        },
+        {
+          "row": 722,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_719"
+        },
+        {
+          "row": 723,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_720"
+        },
+        {
+          "row": 724,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_721"
+        },
+        {
+          "row": 725,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_722"
+        },
+        {
+          "row": 726,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_723"
+        },
+        {
+          "row": 727,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_724"
+        },
+        {
+          "row": 728,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_725"
+        },
+        {
+          "row": 729,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_726"
+        },
+        {
+          "row": 730,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_727"
+        },
+        {
+          "row": 731,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_728"
+        },
+        {
+          "row": 732,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_729"
+        },
+        {
+          "row": 733,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_730"
+        },
+        {
+          "row": 734,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_731"
+        },
+        {
+          "row": 735,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_732"
+        },
+        {
+          "row": 736,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_733"
+        },
+        {
+          "row": 737,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_734"
+        },
+        {
+          "row": 738,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_735"
+        },
+        {
+          "row": 739,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_736"
+        },
+        {
+          "row": 740,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_737"
+        },
+        {
+          "row": 741,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_738"
+        },
+        {
+          "row": 742,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_739"
+        },
+        {
+          "row": 743,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_740"
+        },
+        {
+          "row": 744,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_741"
+        },
+        {
+          "row": 745,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_742"
+        },
+        {
+          "row": 746,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_743"
+        },
+        {
+          "row": 747,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_744"
+        },
+        {
+          "row": 748,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_745"
+        },
+        {
+          "row": 749,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_746"
+        },
+        {
+          "row": 750,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_747"
+        },
+        {
+          "row": 751,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_748"
+        },
+        {
+          "row": 752,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_749"
+        },
+        {
+          "row": 753,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_750"
+        },
+        {
+          "row": 754,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_751"
+        },
+        {
+          "row": 755,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_752"
+        },
+        {
+          "row": 756,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_753"
+        },
+        {
+          "row": 757,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_754"
+        },
+        {
+          "row": 758,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_755"
+        },
+        {
+          "row": 759,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_756"
+        },
+        {
+          "row": 760,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_757"
+        },
+        {
+          "row": 761,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_758"
+        },
+        {
+          "row": 762,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_759"
+        },
+        {
+          "row": 763,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_760"
+        },
+        {
+          "row": 764,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_761"
+        },
+        {
+          "row": 765,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_762"
+        },
+        {
+          "row": 766,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_763"
+        },
+        {
+          "row": 767,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_764"
+        },
+        {
+          "row": 768,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_765"
+        },
+        {
+          "row": 769,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_766"
+        },
+        {
+          "row": 770,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_767"
+        },
+        {
+          "row": 771,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_768"
+        },
+        {
+          "row": 772,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_769"
+        },
+        {
+          "row": 773,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_770"
+        },
+        {
+          "row": 774,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_771"
+        },
+        {
+          "row": 775,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_772"
+        },
+        {
+          "row": 776,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_773"
+        },
+        {
+          "row": 777,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_774"
+        },
+        {
+          "row": 778,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_775"
+        },
+        {
+          "row": 779,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_776"
+        },
+        {
+          "row": 780,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_777"
+        },
+        {
+          "row": 781,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_778"
+        },
+        {
+          "row": 782,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_779"
+        },
+        {
+          "row": 783,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_780"
+        },
+        {
+          "row": 784,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_781"
+        },
+        {
+          "row": 785,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_782"
+        },
+        {
+          "row": 786,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_783"
+        },
+        {
+          "row": 787,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_784"
+        },
+        {
+          "row": 788,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_785"
+        },
+        {
+          "row": 789,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_786"
+        },
+        {
+          "row": 790,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_787"
+        },
+        {
+          "row": 791,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_788"
+        },
+        {
+          "row": 792,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_789"
+        },
+        {
+          "row": 793,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_790"
+        },
+        {
+          "row": 794,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_791"
+        },
+        {
+          "row": 795,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_792"
+        },
+        {
+          "row": 796,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_793"
+        },
+        {
+          "row": 797,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_794"
+        },
+        {
+          "row": 798,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_795"
+        },
+        {
+          "row": 799,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_796"
+        },
+        {
+          "row": 800,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_797"
+        },
+        {
+          "row": 801,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_798"
+        },
+        {
+          "row": 802,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_799"
+        },
+        {
+          "row": 803,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_800"
+        },
+        {
+          "row": 804,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_801"
+        },
+        {
+          "row": 805,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_802"
+        },
+        {
+          "row": 806,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_803"
+        },
+        {
+          "row": 807,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_804"
+        },
+        {
+          "row": 808,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_805"
+        },
+        {
+          "row": 809,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_806"
+        },
+        {
+          "row": 810,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_807"
+        },
+        {
+          "row": 811,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_808"
+        },
+        {
+          "row": 812,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_809"
+        },
+        {
+          "row": 813,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_810"
+        },
+        {
+          "row": 814,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_811"
+        },
+        {
+          "row": 815,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_812"
+        },
+        {
+          "row": 816,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_813"
+        },
+        {
+          "row": 817,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_814"
+        },
+        {
+          "row": 818,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_815"
+        },
+        {
+          "row": 819,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_816"
+        },
+        {
+          "row": 820,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_817"
+        },
+        {
+          "row": 821,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_818"
+        },
+        {
+          "row": 822,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_819"
+        },
+        {
+          "row": 823,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_820"
+        },
+        {
+          "row": 824,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_821"
+        },
+        {
+          "row": 825,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_822"
+        },
+        {
+          "row": 826,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_823"
+        },
+        {
+          "row": 827,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_824"
+        },
+        {
+          "row": 828,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_825"
+        },
+        {
+          "row": 829,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_826"
+        },
+        {
+          "row": 830,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_827"
+        },
+        {
+          "row": 831,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_828"
+        },
+        {
+          "row": 832,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_829"
+        },
+        {
+          "row": 833,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_830"
+        },
+        {
+          "row": 834,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_831"
+        },
+        {
+          "row": 835,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_832"
+        },
+        {
+          "row": 836,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_833"
+        },
+        {
+          "row": 837,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_834"
+        },
+        {
+          "row": 838,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_835"
+        },
+        {
+          "row": 839,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_836"
+        },
+        {
+          "row": 840,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_837"
+        },
+        {
+          "row": 841,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_838"
+        },
+        {
+          "row": 842,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_839"
+        },
+        {
+          "row": 843,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_840"
+        },
+        {
+          "row": 844,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_841"
+        },
+        {
+          "row": 845,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_842"
+        },
+        {
+          "row": 846,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_843"
+        },
+        {
+          "row": 847,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_844"
+        },
+        {
+          "row": 848,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_845"
+        },
+        {
+          "row": 849,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_846"
+        },
+        {
+          "row": 850,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_847"
+        },
+        {
+          "row": 851,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_848"
+        },
+        {
+          "row": 852,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_849"
+        },
+        {
+          "row": 853,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_850"
+        },
+        {
+          "row": 854,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_851"
+        },
+        {
+          "row": 855,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_852"
+        },
+        {
+          "row": 856,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_853"
+        },
+        {
+          "row": 857,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_854"
+        },
+        {
+          "row": 858,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_855"
+        },
+        {
+          "row": 859,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_856"
+        },
+        {
+          "row": 860,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_857"
+        },
+        {
+          "row": 861,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_858"
+        },
+        {
+          "row": 862,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_859"
+        },
+        {
+          "row": 863,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_860"
+        },
+        {
+          "row": 864,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_861"
+        },
+        {
+          "row": 865,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_862"
+        },
+        {
+          "row": 866,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_863"
+        },
+        {
+          "row": 867,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_864"
+        },
+        {
+          "row": 868,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_865"
+        },
+        {
+          "row": 869,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_866"
+        },
+        {
+          "row": 870,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_867"
+        },
+        {
+          "row": 871,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_868"
+        },
+        {
+          "row": 872,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_869"
+        },
+        {
+          "row": 873,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_870"
+        },
+        {
+          "row": 874,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_871"
+        },
+        {
+          "row": 875,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_872"
+        },
+        {
+          "row": 876,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_873"
+        },
+        {
+          "row": 877,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_874"
+        },
+        {
+          "row": 878,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_875"
+        },
+        {
+          "row": 879,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_876"
+        },
+        {
+          "row": 880,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_877"
+        },
+        {
+          "row": 881,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_878"
+        },
+        {
+          "row": 882,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_879"
+        },
+        {
+          "row": 883,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_880"
+        },
+        {
+          "row": 884,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_881"
+        },
+        {
+          "row": 885,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_882"
+        },
+        {
+          "row": 886,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_883"
+        },
+        {
+          "row": 887,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_884"
+        },
+        {
+          "row": 888,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_885"
+        },
+        {
+          "row": 889,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_886"
+        },
+        {
+          "row": 890,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_887"
+        },
+        {
+          "row": 891,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_888"
+        },
+        {
+          "row": 892,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_889"
+        },
+        {
+          "row": 893,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_890"
+        },
+        {
+          "row": 894,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_891"
+        },
+        {
+          "row": 895,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_892"
+        },
+        {
+          "row": 896,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_893"
+        },
+        {
+          "row": 897,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_894"
+        },
+        {
+          "row": 898,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_895"
+        },
+        {
+          "row": 899,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_896"
+        },
+        {
+          "row": 900,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_897"
+        },
+        {
+          "row": 901,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_898"
+        },
+        {
+          "row": 902,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_899"
+        },
+        {
+          "row": 903,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_900"
+        },
+        {
+          "row": 904,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_901"
+        },
+        {
+          "row": 905,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_902"
+        },
+        {
+          "row": 906,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_903"
+        },
+        {
+          "row": 907,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_904"
+        },
+        {
+          "row": 908,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_905"
+        },
+        {
+          "row": 909,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_906"
+        },
+        {
+          "row": 910,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_907"
+        },
+        {
+          "row": 911,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_908"
+        },
+        {
+          "row": 912,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_909"
+        },
+        {
+          "row": 913,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_910"
+        },
+        {
+          "row": 914,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_911"
+        },
+        {
+          "row": 915,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_912"
+        },
+        {
+          "row": 916,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_913"
+        },
+        {
+          "row": 917,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_914"
+        },
+        {
+          "row": 918,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_915"
+        },
+        {
+          "row": 919,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_916"
+        },
+        {
+          "row": 920,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_917"
+        },
+        {
+          "row": 921,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_918"
+        },
+        {
+          "row": 922,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_919"
+        },
+        {
+          "row": 923,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_920"
+        },
+        {
+          "row": 924,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_921"
+        },
+        {
+          "row": 925,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_922"
+        },
+        {
+          "row": 926,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_923"
+        },
+        {
+          "row": 927,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_924"
+        },
+        {
+          "row": 928,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_925"
+        },
+        {
+          "row": 929,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_926"
+        },
+        {
+          "row": 930,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_927"
+        },
+        {
+          "row": 931,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_928"
+        },
+        {
+          "row": 932,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_929"
+        },
+        {
+          "row": 933,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_930"
+        },
+        {
+          "row": 934,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_931"
+        },
+        {
+          "row": 935,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_932"
+        },
+        {
+          "row": 936,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_933"
+        },
+        {
+          "row": 937,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_934"
+        },
+        {
+          "row": 938,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_935"
+        },
+        {
+          "row": 939,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_936"
+        },
+        {
+          "row": 940,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_937"
+        },
+        {
+          "row": 941,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_938"
+        },
+        {
+          "row": 942,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_939"
+        },
+        {
+          "row": 943,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_940"
+        },
+        {
+          "row": 944,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_941"
+        },
+        {
+          "row": 945,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_942"
+        },
+        {
+          "row": 946,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_943"
+        },
+        {
+          "row": 947,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_944"
+        },
+        {
+          "row": 948,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_945"
+        },
+        {
+          "row": 949,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_946"
+        },
+        {
+          "row": 950,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_947"
+        },
+        {
+          "row": 951,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_948"
+        },
+        {
+          "row": 952,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_949"
+        },
+        {
+          "row": 953,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_950"
+        },
+        {
+          "row": 954,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_951"
+        },
+        {
+          "row": 955,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_952"
+        },
+        {
+          "row": 956,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_953"
+        },
+        {
+          "row": 957,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_954"
+        },
+        {
+          "row": 958,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_955"
+        },
+        {
+          "row": 959,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_956"
+        },
+        {
+          "row": 960,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_957"
+        },
+        {
+          "row": 961,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_958"
+        },
+        {
+          "row": 962,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_959"
+        },
+        {
+          "row": 963,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_960"
+        },
+        {
+          "row": 964,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_961"
+        },
+        {
+          "row": 965,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_962"
+        },
+        {
+          "row": 966,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_963"
+        },
+        {
+          "row": 967,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_964"
+        },
+        {
+          "row": 968,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_965"
+        },
+        {
+          "row": 969,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_966"
+        },
+        {
+          "row": 970,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_967"
+        },
+        {
+          "row": 971,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_968"
+        },
+        {
+          "row": 972,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_969"
+        },
+        {
+          "row": 973,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_970"
+        },
+        {
+          "row": 974,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_971"
+        },
+        {
+          "row": 975,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_972"
+        },
+        {
+          "row": 976,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_973"
+        },
+        {
+          "row": 977,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_974"
+        },
+        {
+          "row": 978,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_975"
+        },
+        {
+          "row": 979,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_976"
+        },
+        {
+          "row": 980,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_977"
+        },
+        {
+          "row": 981,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_978"
+        },
+        {
+          "row": 982,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_979"
+        },
+        {
+          "row": 983,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_980"
+        },
+        {
+          "row": 984,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_981"
+        },
+        {
+          "row": 985,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_982"
+        },
+        {
+          "row": 986,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_983"
+        },
+        {
+          "row": 987,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_984"
+        },
+        {
+          "row": 988,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_985"
+        },
+        {
+          "row": 989,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_986"
+        },
+        {
+          "row": 990,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_987"
+        },
+        {
+          "row": 991,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_988"
+        },
+        {
+          "row": 992,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_989"
+        },
+        {
+          "row": 993,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_990"
+        },
+        {
+          "row": 994,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_991"
+        },
+        {
+          "row": 995,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_992"
+        },
+        {
+          "row": 996,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_993"
+        },
+        {
+          "row": 997,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_994"
+        },
+        {
+          "row": 998,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_995"
+        },
+        {
+          "row": 999,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_996"
+        },
+        {
+          "row": 1000,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_997"
+        },
+        {
+          "row": 1001,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_998"
+        },
+        {
+          "row": 1002,
+          "code": "MSG-E21",
+          "message": "Unknown drink code NO_SUCH_S52_999"
+        }
+      ],
+      "importedAt": "2026-11-29T09:54:13.785536+00:00",
+      "replayed": true
+    },
+    "sale": {
+      "id": 7,
+      "branchId": 3,
+      "branchCode": "B03",
+      "recipeId": 12,
+      "recipeCode": "T38EBAB341",
+      "recipeName": "Test drink T38EBAB341",
+      "recipeVersionId": 12,
+      "versionNo": 1,
+      "tradingDate": "2026-11-29",
+      "cupsSold": 2,
+      "source": "POS_IMPORT",
+      "recordedBy": 24,
+      "recordedAt": "2026-11-29T09:54:13.785536+00:00"
+    },
+    "entriesUnchanged": true
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "D01",
+  "status": "PASS_LIVE_UI",
+  "role": "RD_MANAGER",
+  "route": "/rd-manager/audit-log; trace",
+  "expected": "Filtered audit mutations and author trace are read-only",
+  "actual": "Exact entity/action rows and trace read via UI, filters reapplied after F5, wrong role URL/API denied",
+  "readback": {
+    "rows": [
+      {
+        "id": 856,
+        "userId": 1,
+        "username": "admin",
+        "entityType": "Ingredient",
+        "entityId": 19,
+        "action": "UPDATE",
+        "payload": {
+          "id": 19,
+          "name": "FULL_UI_20261128-223800 M03 EDITED",
+          "unit": 0,
+          "status": 0,
+          "storageRule": "Kho test riêng",
+          "brewTempMaxC": 95,
+          "brewTempMinC": 80,
+          "ingredientCode": "M03MX0L7LBP",
+          "shelfLifeHours": 144
+        },
+        "createdAt": "2026-11-28T15:50:58.230849+00:00"
+      }
+    ],
+    "reference": {
+      "recipeId": 15,
+      "versionId": 15
+    }
+  },
+  "recordedAt": "2026-11-29T09:46:41.028Z"
+}

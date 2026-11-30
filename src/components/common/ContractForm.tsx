@@ -18,7 +18,7 @@ import { clearDependentPeople } from '@/services/backend/lookupRules'
 import { issueMessage } from '@/services/errorPresentation'
 import { LessonVideoUpload } from './LessonVideoUpload'
 export interface Choice { value: string | number; label: string }
-export interface FormContext { courseId?: number; recipeId?: number; branchId?: number; enrollmentId?: number; choices?: Record<string, Choice[]>; readOnly?: string[]; creating?: boolean; retrainingCourseIds?: number[]; peopleRoles?: string[]; lessonVideoUpload?: boolean; mediaBusy?: boolean; onMediaBusy?: (busy: boolean, key?: string) => void }
+export interface FormContext { includeDraftVersions?: boolean; courseId?: number; recipeId?: number; branchId?: number; enrollmentId?: number; choices?: Record<string, Choice[]>; readOnly?: string[]; creating?: boolean; retrainingCourseIds?: number[]; peopleRoles?: string[]; lessonVideoUpload?: boolean; mediaBusy?: boolean; onMediaBusy?: (busy: boolean, key?: string) => void }
 import { fieldsFor, formDefaults, type SchemaField } from '@/services/backend/formValues'
 function IdPicker({ field, value, onChange, context, multiple = false, root }: { field: string; value: unknown; onChange: (v: unknown) => void; context: FormContext; multiple?: boolean; root: RecordData }) {
   if (['employeeIds', 'traineeIds', 'userId', 'trainerId'].includes(field) && !context.choices?.[field]) {
@@ -42,7 +42,7 @@ function GenericIdPicker({ field, value, onChange, context, multiple = false, ro
   if (['recipeVersionId', 'copyFromVersionId'].includes(field) && recipe) call = { operation: 'Recipes.ListVersions', params: { id: recipe } }
   const data = useReadQuery(call ?? { operation: 'Branches.List' }, { skip: !call || !canCall(call.operation, user?.role) || !!context.choices?.[field] })
   const recipes = useReadQuery({ operation: 'Recipes.List', query: { q: search, page, size: 100 } }, { skip: !['recipeVersionId', 'copyFromVersionId'].includes(field) || !canCall('Recipes.List', user?.role) || !!context.choices?.[field] || !!context.recipeId })
-  let choices = context.choices?.[field] ?? rowsOf(data.data).filter(r => field !== 'recipeVersionId' || r.state === 'RELEASED').map(r => ({ value: Number(r.id ?? r.userId ?? r.recipeId), label: [r.name ?? r.fullName ?? r.title ?? r.equipmentClass ?? r.actionText ?? r.moduleType ?? (r.versionNo ? `v${r.versionNo}` : undefined), r.recipeCode ?? r.branchCode, r.state].filter(Boolean).map(display).join(' · ') }))
+  let choices = context.choices?.[field] ?? rowsOf(data.data).filter(r => field !== 'recipeVersionId' || context.includeDraftVersions || r.state === 'RELEASED').map(r => ({ value: Number(r.id ?? r.userId ?? r.recipeId), label: [r.name ?? r.fullName ?? r.title ?? r.equipmentClass ?? r.actionText ?? r.moduleType ?? (r.versionNo ? `v${r.versionNo}` : undefined), r.recipeCode ?? r.branchCode, r.state].filter(Boolean).map(display).join(' · ') }))
   if (['branchId', 'branchIds'].includes(field) && confinedBranch(user)) choices = [{ value: confinedBranch(user)!, label: 'Chi nhánh của bạn #' + confinedBranch(user) }]
   if (value !== null && value !== undefined && value !== '' && !multiple && !choices.some(c => String(c.value) === String(value))) choices = [{ value: String(value), label: `Tham chiếu hiện tại #${value}` }, ...choices]
   const selection = multiple ? (Array.isArray(value) ? value.map(String) : []) : String(value ?? '')
@@ -69,6 +69,7 @@ function StringArray({ value, onChange, field }: { value: unknown; onChange: (v:
   return <div className="space-y-2">{values.map((item, i) => <div className="flex gap-2" key={i}><Input value={String(item)} aria-label={`${label(field)} ${i + 1}`} onChange={e => onChange(values.map((v, n) => n === i ? e.target.value : v))} /><Button type="button" variant="outline" aria-label="Bỏ mục" onClick={() => onChange(values.filter((_, n) => n !== i))}><Trash2 size={14} /></Button></div>)}<Button type="button" variant="outline" onClick={() => onChange([...values, ''])}><Plus size={14} />Thêm mục</Button></div>
 }
 function FieldControl({ field, schema, value, onChange, context, root, path, issues }: { field: SchemaField; schema: string; value: unknown; onChange: (v: unknown) => void; context: FormContext; root: RecordData; path: string; issues: FieldIssue[] }) {
+  if(field.name==='demoTenMinutes')return <select id={path} value={String(value===true)} onChange={e=>onChange(e.target.value==='true')}><option value="false">Pilot thông thường · theo ngày</option><option value="true">Pilot trình diễn · 10 phút</option></select>
   const type = field.type.replace(/\?$/, ''), array = type.match(/^IReadOnlyList<(.+)>$/)
   const fieldIssues = issues.filter(issue => issue.field === path)
   const accessibility = {
@@ -82,6 +83,11 @@ function FieldControl({ field, schema, value, onChange, context, root, path, iss
   if (schema === 'QuizQuestionRequest' && field.name === 'correctOption') {
     const keys = [...new Set((Array.isArray(root.options) ? root.options : []).map(o => String(asRecord(o).key ?? '').trim()).filter(Boolean))]
     return <select {...accessibility} id={path} value={String(value ?? '')} onChange={e => onChange(e.target.value || null)}><option value="">Chọn đáp án đúng…</option>{keys.map(k => <option key={k} value={k}>{k}</option>)}</select>
+  }
+  if (schema === 'QuestionBankRequest' && field.name === 'correctOptions') {
+    const keys=root.questionType==='TRUE_FALSE'?['TRUE','FALSE']:[...new Set((Array.isArray(root.options)?root.options:[]).map(o=>String(asRecord(o).key??'').trim()).filter(Boolean))]
+    const selected=Array.isArray(value)?value:[],multiple=root.questionType==='MULTIPLE_CHOICE'
+    return <div className="grid gap-2">{!keys.length&&<p>Thêm mã lựa chọn trước khi chọn đáp án đúng.</p>}{keys.map(key=><label key={key} className="flex items-center gap-2"><input type={multiple?'checkbox':'radio'} name={path} aria-label={'Chọn đáp án '+key} checked={selected.includes(key)} onChange={e=>onChange(multiple?(e.target.checked?[...selected,key]:selected.filter(k=>k!==key)):[key])}/>{key==='TRUE'?'Đúng':key==='FALSE'?'Sai':key}</label>)}</div>
   }
   if (type === 'RoleName' && schema.includes('UserRequest')) return <RolePicker value={value} onChange={onChange} path={path} />
   if (field.name === 'evidenceUrl') return <EvidenceInput value={value} onChange={onChange} onBusy={context.onMediaBusy} />
@@ -112,14 +118,18 @@ function EquipmentIdPicker({ value, onChange }: { value: unknown; onChange: (v: 
   return <IdPicker field="equipmentId" value={value} onChange={onChange} context={{}} root={{}} />
 }
 export function ContractFields({ schema, value, onChange, context = {}, root = value, prefix = '', issues = [] }: { schema: string; value: RecordData; onChange: (v: RecordData) => void; context?: FormContext; root?: RecordData; prefix?: string; issues?: FieldIssue[] }) {
+  const role=useAppSelector(s=>s.auth.user?.role)
+  const capability=useReadQuery({operation:'Pilots.Capabilities'},{skip:schema!=='PilotRequest'||!canCall('Pilots.Capabilities',role)})
   let fields = fieldsFor(schema)
+  if(schema==='PilotRequest'&&!asRecord(capability.currentData).demoTenMinutes)fields=fields.filter(f=>f.name!=='demoTenMinutes')
   if (schema === 'RepairRequest' && value.mode !== 'MANUAL') fields = fields.filter(f => f.name !== 'patch')
-  if (schema === 'StepIngredientRequest') fields = fields.filter(f => f.name !== 'ingredientCode')
+  if (['StepIngredientRequest','VariantIngredientRequest'].includes(schema)) fields = fields.filter(f => f.name !== 'ingredientCode')
+  if (schema === 'RecipeFeedbackRequest') fields=fields.filter(f=>value.source==='CUSTOMER'?!['recipeVersionId','recipeStepId'].includes(f.name):f.name!=='rating')
   if (schema === 'StepDependencyRequest') fields = fields.filter(f => f.name !== 'stepId')
   if (schema === 'QuestionBankRequest' && value.questionType === 'TRUE_FALSE') fields = fields.filter(f => f.name !== 'options')
   if (schema === 'StepDecisionRequest' && value.action !== 'EDIT') fields = fields.filter(f => f.name !== 'editedText')
   if (schema === 'PilotCriterionRequest') fields = fields.filter(f => f.name === 'type' || value.type === 'ABSOLUTE' && f.name === 'cupsPerDayPerBranch' || value.type === 'RELATIVE' && ['controlRecipeId', 'minPercentOfControl'].includes(f.name) || value.type === 'RETENTION' && f.name === 'maxDropSecondHalfPct')
-  return <>{(schema === 'CreateCourseRequest' && value.courseType === 'PRODUCT' || schema === 'AssignmentRequest') && <ProductLearningNotice />}<div className="form-grid">{fields.map(field => { const path = prefix + field.name, arrayOrRecord = field.type.startsWith('IReadOnlyList') || field.type.replace(/\?$/, '') in schemas
+  return <>{schema==='PilotRequest'&&value.demoTenMinutes===true&&<p className="field-help">10 phút bắt đầu khi server nhận Bắt đầu. Chọn ABSOLUTE cho tổng ly/ngày trên món và chi nhánh demo riêng, số đầu kỳ0; ngày chạy sẽ lấy theo server lúc bắt đầu, không phải khoảng giao dịch10phút.</p>}{(schema === 'CreateCourseRequest' && value.courseType === 'PRODUCT' || schema === 'AssignmentRequest') && <ProductLearningNotice />}<div className="form-grid">{fields.map(field => { const path = prefix + field.name, arrayOrRecord = field.type.startsWith('IReadOnlyList') || field.type.replace(/\?$/, '') in schemas
     return <div key={path} data-field={path} role="group" aria-labelledby={path+'-label'} aria-invalid={issues.some(issue=>issue.field===path)||undefined} className={arrayOrRecord || ['content', 'description', 'actionText', 'comment'].includes(field.name) ? 'form-field span-full' : 'form-field'}><label id={path+'-label'} htmlFor={path}>{label(field.name)}{requiredField(schema, field.name, context.creating) && <span aria-label="bắt buộc"> *</span>}</label><FieldControl field={field} schema={schema} value={value[field.name]} onChange={v => { const next = changeQuestionField(schema, clearDependentPeople(value, field.name, v), field.name, v); if (schema === 'PilotCriterionRequest' && field.name === 'type') Object.assign(next, { cupsPerDayPerBranch: null, controlRecipeId: null, minPercentOfControl: null, maxDropSecondHalfPct: null }); if (schema.includes('UserRequest') && field.name === 'role' && !['TRAINEE', 'BRANCH_MANAGER', 'TRAINER'].includes(String(v))) next.branchId = null; if (schema === 'AssignmentRequest' && field.name === 'allTrainees') next.employeeIds = []; onChange(next) }} context={context} root={root} path={path} issues={issues} />{issues.filter(i => i.field === path).map((i, n) => <p id={path+'-error-'+n} role="alert" className="field-error" key={n}>{issueMessage(i.issue, path)}</p>)}</div>
   })}</div></>
 }

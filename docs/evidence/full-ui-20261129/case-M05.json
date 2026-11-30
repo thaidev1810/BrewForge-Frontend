@@ -1,0 +1,33 @@
+{
+  "id": "M05",
+  "status": "PASS_LIVE_UI",
+  "role": "admin",
+  "route": "/admin/categories",
+  "prepared": "No business prerequisites",
+  "branches": [
+    "create/view/edit/deactivate through actual UI",
+    "invalid input blocks and preserves draft",
+    "F5 and GET persistence",
+    "wrong role URL and API403"
+  ],
+  "expected": "Own entity lifecycle and immutable reference identifiers retained",
+  "actual": "Form actions, rejected input and readback all matched",
+  "readback": {
+    "createdId": 16,
+    "edited": {
+      "id": 16,
+      "kind": "DRINK",
+      "code": "M05MX0L8CZV",
+      "name": "FULL_UI_20261128-223800 M05 EDITED",
+      "status": "ACTIVE"
+    },
+    "persisted": {
+      "id": 16,
+      "kind": "DRINK",
+      "code": "M05MX0L8CZV",
+      "name": "FULL_UI_20261128-223800 M05 EDITED",
+      "status": "INACTIVE"
+    }
+  },
+  "recordedAt": "2026-11-28T15:51:39.884Z"
+}

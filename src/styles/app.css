@@ -1,6 +1,6 @@
-/* BrewForge workspace — "espresso" dark theme.
-   Bento cards on a warm near-black page, cream ink, pastel coffee accents (latte, butter, mint).
-   Everything is scoped to class names so it never leaks into the landing page. */
+/* Shared workspace layout and interactive components.
+   Semantic tokens and brand.css provide the brown, cream and baby blue presentation.
+   Workspace class names keep these components isolated from the landing page. */
 
 @layer components {
 @keyframes bf-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
@@ -27,22 +27,6 @@
 
 /* ---------- shell ---------- */
 .app-shell {
-  /* Status colours used by page code (green-700, amber-100 …) re-tuned for a dark page. */
-  --color-green-50: rgba(168, 216, 166, .08); --color-green-100: rgba(168, 216, 166, .14); --color-green-200: rgba(168, 216, 166, .24); --color-green-300: rgba(168, 216, 166, .34);
-  --color-green-600: #a8d8a6; --color-green-700: #a8d8a6; --color-green-800: #bfe3bd; --color-green-900: #d3ecd2; --color-green-950: #e3f3e2;
-  --color-emerald-50: rgba(168, 216, 166, .08); --color-emerald-100: rgba(168, 216, 166, .14); --color-emerald-200: rgba(168, 216, 166, .24); --color-emerald-300: rgba(168, 216, 166, .34);
-  --color-emerald-500: #a8d8a6; --color-emerald-600: #a8d8a6; --color-emerald-700: #a8d8a6; --color-emerald-800: #bfe3bd; --color-emerald-900: #d3ecd2; --color-emerald-950: #e3f3e2;
-  --color-amber-50: rgba(242, 213, 142, .08); --color-amber-100: rgba(242, 213, 142, .14); --color-amber-200: rgba(242, 213, 142, .24); --color-amber-300: rgba(242, 213, 142, .34);
-  --color-amber-600: #f2d58e; --color-amber-700: #f2d58e; --color-amber-800: #f5dfa8; --color-amber-900: #f8e8c2; --color-amber-950: #fbf1dc;
-  --color-rose-50: rgba(240, 144, 122, .08); --color-rose-100: rgba(240, 144, 122, .14); --color-rose-200: rgba(240, 144, 122, .24); --color-rose-300: rgba(240, 144, 122, .34);
-  --color-rose-700: #f0907a; --color-rose-800: #f4ab9a; --color-rose-900: #f7c4b8; --color-rose-950: #fadbd3;
-  --color-red-50: rgba(240, 144, 122, .08); --color-red-100: rgba(240, 144, 122, .14); --color-red-300: rgba(240, 144, 122, .34);
-  --color-red-600: #f0907a; --color-red-700: #f0907a; --color-red-800: #f4ab9a; --color-red-900: #f7c4b8;
-  --color-sky-50: rgba(169, 200, 232, .08); --color-sky-100: rgba(169, 200, 232, .14); --color-sky-300: rgba(169, 200, 232, .34); --color-sky-700: #a9c8e8; --color-sky-800: #c0d7ee;
-  --color-blue-600: #a9c8e8; --color-blue-700: #a9c8e8;
-  --color-slate-100: rgba(244, 235, 225, .08); --color-slate-800: #e4d8cc;
-  --color-white: #f4ebe1;
-
   position: relative; min-height: 100vh; color: var(--foreground);
   background:
     radial-gradient(900px 520px at 12% -10%, rgba(216, 180, 143, .10), transparent 60%),
@@ -120,8 +104,8 @@
 /* ---------- status pills: dark text on pastel, like the template's "+2.4%" ---------- */
 .badge { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .6rem; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
 .badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .7; }
-.badge-neutral { background: rgba(244, 235, 225, .09); color: #d9ccc0; }
-.badge-success { background: var(--mint); color: #13261a; }
+.badge-neutral { background: rgba(244, 235, 225, .09); color: var(--foreground); }
+.badge-success { background: var(--success-surface); color: var(--mint); }
 .badge-warning { background: var(--butter); color: #2e2208; }
 .badge-error { background: var(--coral); color: #2d0f08; }
 
@@ -134,7 +118,7 @@
 .spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(244, 235, 225, .15); border-top-color: var(--latte); animation: bf-spin .7s linear infinite; }
 
 /* ---------- forms ---------- */
-.field-label { display: block; margin-bottom: .45rem; font-size: 13px; font-weight: 500; color: #d9ccc0; }
+.field-label { display: block; margin-bottom: .45rem; font-size: 13px; font-weight: 500; color: var(--foreground); }
 .app-shell input[type="checkbox"], .app-shell input[type="radio"] { accent-color: #d8b48f; width: 16px; height: 16px; }
 .app-shell input[type="range"] { accent-color: #d8b48f; }
 .app-shell select:not([multiple]) {
@@ -142,7 +126,7 @@
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a3928a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");
   background-repeat: no-repeat; background-position: right .85rem center;
 }
-.app-shell select option { background: #1f1712; color: #f4ebe1; }
+.app-shell select option { background: var(--card); color: var(--foreground); }
 .app-shell input[type="file"] { max-width: 100%; min-width: 0; font-size: 13px; color: var(--muted-foreground); }
 .app-shell input[type="file"]::file-selector-button {
   margin-right: .75rem; height: 36px; padding: 0 1rem; border-radius: 999px; border: 1px solid var(--input);
@@ -185,7 +169,7 @@
 .syl-item:hover { color: var(--foreground); }
 .syl-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 31px; height: 31px; flex: none; border-radius: 50%;
   background: var(--card); border: 1px solid var(--input); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
-.syl-item.is-done .syl-dot { background: var(--mint); border-color: var(--mint); color: #13261a; }
+.syl-item.is-done .syl-dot { background: var(--success-surface); border-color: var(--mint); color: var(--mint); }
 .syl-item[aria-current="step"] { color: var(--foreground); font-weight: 600; }
 .syl-item[aria-current="step"] .syl-dot { background: var(--latte); border-color: var(--latte); color: var(--ink-fg); box-shadow: 0 0 0 4px rgba(216, 180, 143, .14); }
 
@@ -195,17 +179,17 @@
 .lesson:first-of-type { border-top: 0; padding-top: .4rem; }
 .lesson-no { font-size: 12px; font-weight: 500; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
 .lesson-title { margin-top: .3rem; font-size: 19px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; }
-.lesson-body { margin-top: .75rem; font-size: 15.5px; line-height: 1.75; color: #d9ccc0; white-space: pre-wrap; }
+.lesson-body { margin-top: .75rem; font-size: 15.5px; line-height: 1.75; color: var(--foreground); white-space: pre-wrap; }
 
 .ref-card { margin-top: 1rem; border-radius: 16px; border: 1px solid var(--border); background: rgba(0, 0, 0, .2); padding: 1rem 1.1rem; font-size: 14px; }
 .ref-label { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted-foreground); }
 .ref-value { margin-top: .15rem; font-weight: 600; }
-.ref-gate { margin-top: .75rem; display: flex; gap: .6rem; padding: .7rem .85rem; border-radius: 12px; background: rgba(242, 213, 142, .10); color: #f5dfa8; font-size: 13.5px; line-height: 1.45; }
+.ref-gate { margin-top: .75rem; display: flex; gap: .6rem; padding: .7rem .85rem; border-radius: 12px; background: rgba(242, 213, 142, .10); color: var(--warning); font-size: 13.5px; line-height: 1.45; }
 .chip { display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .65rem; border-radius: 999px; background: rgba(244, 235, 225, .06); border: 1px solid var(--border); font-size: 12.5px; }
 
 .gate { display: flex; align-items: flex-start; gap: .7rem; padding: .95rem 1rem; border-radius: 16px; border: 1px solid var(--border); background: var(--card); }
 .gate-ico { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 50%; background: rgba(244, 235, 225, .08); color: var(--muted-foreground); }
-.gate.is-ok .gate-ico { background: var(--mint); color: #13261a; }
+.gate.is-ok .gate-ico { background: var(--success-surface); color: var(--mint); }
 .gate.is-bad .gate-ico { background: rgba(240, 144, 122, .18); color: var(--coral); }
 
 /* ---------- quiz ---------- */
@@ -237,7 +221,7 @@
 }
 }
 
-/* Integrated operational records share the espresso palette and rounded surfaces. */
+/* Integrated operational records share semantic tokens and rounded surfaces. */
 .workspace-shell.workspace-shell .workspace-sidebar { background: var(--card); border-right: 1px solid var(--border); }
 .workspace-shell.workspace-shell .workspace-header { background: var(--background); }
 .workspace-shell.workspace-shell :is(.panel,.table-wrap,.dialog,.filter-bar,.detail-fold,.lesson-catalog,.state-panel) { background: var(--card); color: var(--foreground); border-color: var(--border); border-radius: var(--radius); }
@@ -247,8 +231,8 @@
 .workspace-shell.workspace-shell :is(select,textarea,input[type=file]) { background: var(--card); color: var(--foreground); }
 .workspace-shell.workspace-shell .text-link { color: var(--latte); }
 .workspace-shell.workspace-shell .notice-box { background: var(--secondary); color: var(--foreground); }
-.workspace-shell.workspace-shell .success-box { background: #1e3020; color: var(--mint); border-color: var(--mint); }
-.workspace-shell.workspace-shell .error-box { background: #36201b; color: var(--coral); border-color: var(--coral); }
+.workspace-shell.workspace-shell .success-box { background: var(--success-surface); color: var(--mint); border-color: var(--mint); }
+.workspace-shell.workspace-shell .error-box { background: var(--danger-surface); color: var(--coral); border-color: var(--coral); }
 .workspace-shell.workspace-shell .nav-item { border-radius: 999px; }
 .workspace-shell.workspace-shell .nav-item.active { background: var(--latte); color: var(--ink-fg); box-shadow: none; }
 .workspace-shell.workspace-shell .brand { letter-spacing: -.02em; }

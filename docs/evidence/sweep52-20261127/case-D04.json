@@ -1,0 +1,124 @@
+{
+  "id": "D04",
+  "status": "PASS_LIVE_UI",
+  "role": "RD_MANAGER",
+  "route": "/rd-manager/sales-analytics",
+  "prepared": "Read existing own REVISE/DISCONTINUE pilot sales, no new sales",
+  "expected": "Each grouping totals2; control2 ->100%; empty prior window0",
+  "actual": "All three UI groupings, branch/period/control and F5 empty window verified",
+  "readback": {
+    "results": [
+      {
+        "recipeId": 13,
+        "recipeCode": "T5B762576E",
+        "recipeName": "Test drink T5B762576E",
+        "recipeVersionId": null,
+        "groupBy": "BRANCH",
+        "from": "2026-11-26",
+        "to": "2026-11-26",
+        "totalCups": 2,
+        "tradingDays": 1,
+        "cupsPerDay": 2,
+        "controlRecipeId": 19,
+        "controlRecipeCode": "R54MWXR2FNR",
+        "controlCups": 2,
+        "percentOfControl": 100,
+        "groups": [
+          {
+            "key": "1",
+            "branchId": 1,
+            "branchCode": "B01",
+            "from": "2026-11-26",
+            "to": "2026-11-26",
+            "cups": 2,
+            "tradingDays": 1,
+            "cupsPerDay": 2,
+            "changePct": null,
+            "controlCups": 2,
+            "percentOfControl": 100
+          }
+        ]
+      },
+      {
+        "recipeId": 13,
+        "recipeCode": "T5B762576E",
+        "recipeName": "Test drink T5B762576E",
+        "recipeVersionId": null,
+        "groupBy": "DAY",
+        "from": "2026-11-26",
+        "to": "2026-11-26",
+        "totalCups": 2,
+        "tradingDays": 1,
+        "cupsPerDay": 2,
+        "controlRecipeId": 19,
+        "controlRecipeCode": "R54MWXR2FNR",
+        "controlCups": 2,
+        "percentOfControl": 100,
+        "groups": [
+          {
+            "key": "2026-11-26",
+            "branchId": null,
+            "branchCode": null,
+            "from": "2026-11-26",
+            "to": "2026-11-26",
+            "cups": 2,
+            "tradingDays": 1,
+            "cupsPerDay": 2,
+            "changePct": null,
+            "controlCups": 2,
+            "percentOfControl": 100
+          }
+        ]
+      },
+      {
+        "recipeId": 13,
+        "recipeCode": "T5B762576E",
+        "recipeName": "Test drink T5B762576E",
+        "recipeVersionId": null,
+        "groupBy": "WEEK",
+        "from": "2026-11-26",
+        "to": "2026-11-26",
+        "totalCups": 2,
+        "tradingDays": 1,
+        "cupsPerDay": 2,
+        "controlRecipeId": 19,
+        "controlRecipeCode": "R54MWXR2FNR",
+        "controlCups": 2,
+        "percentOfControl": 100,
+        "groups": [
+          {
+            "key": "2026-W48",
+            "branchId": null,
+            "branchCode": null,
+            "from": "2026-11-23",
+            "to": "2026-11-29",
+            "cups": 2,
+            "tradingDays": 1,
+            "cupsPerDay": 2,
+            "changePct": null,
+            "controlCups": 2,
+            "percentOfControl": 100
+          }
+        ]
+      }
+    ],
+    "empty": {
+      "recipeId": 13,
+      "recipeCode": "T5B762576E",
+      "recipeName": "Test drink T5B762576E",
+      "recipeVersionId": null,
+      "groupBy": "DAY",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "totalCups": 0,
+      "tradingDays": 0,
+      "cupsPerDay": 0,
+      "controlRecipeId": null,
+      "controlRecipeCode": null,
+      "controlCups": null,
+      "percentOfControl": null,
+      "groups": []
+    }
+  },
+  "recordedAt": "2026-11-26T20:19:15.944Z"
+}

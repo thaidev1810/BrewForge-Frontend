@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -16,7 +16,7 @@ const schema = z.object({
 
 type LoginForm = z.infer<typeof schema>
 
-/** Scenes cycled on the showcase panel: [seed, palette, caption]. Seeds follow the shader: 0 latte, 1 beans, 2 espresso, 3 cream, 4 iced. */
+/** Coffee illustration: [seed, palette, caption]. */
 const SHOWCASE: [number, string, string][] = [
   [10, 'crema', 'Rosetta · Released v2'],
   [2, 'caramel', 'Espresso · 18g in, 36g out'],
@@ -34,8 +34,6 @@ export function LoginPage() {
   const dispatch = useAppDispatch()
   const { loading, error } = useAppSelector((state) => state.auth)
   const [showPassword, setShowPassword] = useState(false)
-  const [scene, setScene] = useState(0)
-  const [fading, setFading] = useState(false)
   const {
     register,
     handleSubmit,
@@ -45,30 +43,14 @@ export function LoginPage() {
     defaultValues: { username: '', password: '' },
   })
 
-  // Every few seconds the showcase panel pours into the next coffee scene.
-  useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let swap: ReturnType<typeof setTimeout>
-    const id = setInterval(() => {
-      setFading(true)
-      swap = setTimeout(() => {
-        setScene((value) => (value + 1) % SHOWCASE.length)
-        setFading(false)
-      }, 500)
-    }, 8000)
-    return () => {
-      clearInterval(id)
-      clearTimeout(swap)
-    }
-  }, [])
-
-  const [seed, palette, caption] = SHOWCASE[scene]
+  // Keep the sign-in task still; the illustration does not auto-rotate.
+  const [seed, palette, caption] = SHOWCASE[0]
 
   return (
     <main className="grid min-h-screen bg-background lg:grid-cols-[minmax(0,1.12fr)_minmax(460px,.88fr)]">
       {/* Showcase */}
-      <section className="grain relative hidden overflow-hidden bg-[#120b09] text-[#f6efe7] lg:block">
-        <div className={`absolute inset-x-0 top-0 h-[78%] [mask-image:linear-gradient(to_bottom,#000_72%,transparent)] transition-opacity duration-500 ${fading ? 'opacity-0' : 'opacity-100'}`} aria-hidden="true">
+      <section className="login-showcase grain relative hidden overflow-hidden bg-[#120b09] text-[#f6efe7] lg:block">
+        <div className="absolute inset-x-0 top-0 h-[78%] [mask-image:linear-gradient(to_bottom,#000_72%,transparent)]" aria-hidden="true">
           <CoffeeCanvas seed={seed} palette={palette} zoom={1.9} quality={0.75} />
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,11,9,.6)_0%,rgba(18,11,9,0)_20%,rgba(18,11,9,0)_40%,rgba(18,11,9,.88)_68%,#120b09_86%)]" aria-hidden="true" />
@@ -176,7 +158,7 @@ export function LoginPage() {
                 />
                 <button
                   type="button"
-                  className="absolute right-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-muted-foreground transition hover:bg-accent hover:text-foreground"
+                  className="absolute right-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted-foreground transition hover:bg-accent hover:text-foreground"
                   aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                   aria-pressed={showPassword}
                   onClick={() => setShowPassword((value) => !value)}

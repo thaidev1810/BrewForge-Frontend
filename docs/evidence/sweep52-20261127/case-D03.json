@@ -1,0 +1,142 @@
+{
+  "id": "D03",
+  "status": "PASS_LIVE_UI",
+  "role": "RD_MANAGER",
+  "route": "/rd-manager/training-progress; course-effectiveness; branch-performance",
+  "prepared": "Read only own completed pilot fixture and its course/certificates",
+  "expected": "Course/branch/date numeric counts match readback",
+  "actual": "Filtered reports and exact counts checked through row details; F5 and role403",
+  "readback": {
+    "progress": [
+      {
+        "branchId": 1,
+        "branchCode": "B01",
+        "courseId": 4,
+        "courseTitle": "Course 906abac8984f4",
+        "recipeVersionId": 13,
+        "assigned": 3,
+        "inProgress": 1,
+        "eligible": 4,
+        "passed": 1,
+        "locked": 0,
+        "overdue": 0,
+        "certifiedValid": 1,
+        "needsRecertification": 0
+      }
+    ],
+    "effectiveness": [
+      {
+        "courseId": 4,
+        "courseTitle": "Course 906abac8984f4",
+        "courseType": "PRODUCT",
+        "state": "PUBLISHED",
+        "recipeVersionId": 13,
+        "enrollments": 9,
+        "passed": 1,
+        "locked": 0,
+        "firstAttempts": 6,
+        "firstAttemptPassRatePct": 83.3,
+        "retakeAttempts": 2,
+        "learnersWhoRetook": 1,
+        "attendanceRatePct": null,
+        "avgDaysToCertification": 0,
+        "onTimeCompletionRatePct": 100,
+        "modules": [
+          {
+            "courseModuleId": 22,
+            "moduleType": "PRODUCT_OVERVIEW",
+            "firstAttempts": 6,
+            "passed": 5,
+            "passRatePct": 83.3,
+            "highlighted": false
+          },
+          {
+            "courseModuleId": 23,
+            "moduleType": "INGREDIENTS",
+            "firstAttempts": 6,
+            "passed": 5,
+            "passRatePct": 83.3,
+            "highlighted": false
+          },
+          {
+            "courseModuleId": 24,
+            "moduleType": "EQUIPMENT",
+            "firstAttempts": 6,
+            "passed": 5,
+            "passRatePct": 83.3,
+            "highlighted": false
+          },
+          {
+            "courseModuleId": 25,
+            "moduleType": "SOP",
+            "firstAttempts": 6,
+            "passed": 5,
+            "passRatePct": 83.3,
+            "highlighted": false
+          },
+          {
+            "courseModuleId": 26,
+            "moduleType": "TECHNIQUE",
+            "firstAttempts": 6,
+            "passed": 5,
+            "passRatePct": 83.3,
+            "highlighted": false
+          },
+          {
+            "courseModuleId": 27,
+            "moduleType": "COMMON_MISTAKES",
+            "firstAttempts": 6,
+            "passed": 5,
+            "passRatePct": 83.3,
+            "highlighted": false
+          },
+          {
+            "courseModuleId": 28,
+            "moduleType": "EXCEPTION_HANDLING",
+            "firstAttempts": 6,
+            "passed": 5,
+            "passRatePct": 83.3,
+            "highlighted": false
+          }
+        ],
+        "cupsSold": 2,
+        "salesByBranch": [
+          {
+            "branchId": 1,
+            "branchCode": "B01",
+            "certifiedStaff": 1,
+            "cups": 2,
+            "tradingDays": 1,
+            "cupsPerDay": 2
+          }
+        ]
+      }
+    ],
+    "performance": {
+      "from": "2026-11-26",
+      "to": "2026-11-26",
+      "rows": [
+        {
+          "branchId": 1,
+          "branchCode": "B01",
+          "branchName": "BrewForge Nguyễn Huệ",
+          "recipeId": 13,
+          "recipeCode": "T5B762576E",
+          "recipeName": "Test drink T5B762576E",
+          "recipeVersionId": 13,
+          "versionNo": 1,
+          "status": "LIVE",
+          "liveSince": "2026-11-26T16:09:26.27461+00:00",
+          "minCertifiedStaff": 1,
+          "certifiedCount": 1,
+          "coverageMet": true,
+          "cupsTotal": 2,
+          "tradingDays": 1,
+          "cupsPerDay": 2,
+          "lastTradingDate": "2026-11-26"
+        }
+      ]
+    }
+  },
+  "recordedAt": "2026-11-26T20:19:08.861Z"
+}

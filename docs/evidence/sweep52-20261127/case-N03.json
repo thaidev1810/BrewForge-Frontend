@@ -1,0 +1,19 @@
+{
+  "id": "N03",
+  "status": "PASS_LIVE_UI",
+  "role": "fresh TRAINEE private browser",
+  "route": "/barista/push",
+  "expected": "Real subscription, provider acceptance, service-worker notification displayed, logout removes browser/server subscription",
+  "actual": "Actual provider send and browser getNotifications observed synthetic title; actual UI logout cleanup succeeded",
+  "readback": {
+    "userId": 59,
+    "registered": true,
+    "providerAccepted": true,
+    "displayed": true,
+    "remainingSubscriptions": 0,
+    "nativeBrowserSubscriptionRemoved": true
+  },
+  "limits": "No in-app row used as delivery proof; no subscription URL, endpoint keys or payload credential serialized.",
+  "recordedAt": "2026-11-26T20:27:16.603Z",
+  "cleanupCheckedAt": "2026-11-26T20:30:47.730Z"
+}

@@ -1,3 +1,6 @@
+import { WorkshopPage } from '@/features/workshops/WorkshopPage'
+import { TrainerQualificationPage } from '@/features/workshops/TrainerQualificationPage'
+import { InventoryPage } from '@/features/inventory/InventoryPage'
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { NotFound, RouteError, LoginPage, LandingPage } from '@/components/common/RoutePages'
 import { ROLES } from '@/features/auth/authTypes'
@@ -15,6 +18,9 @@ export const router = createBrowserRouter([{ errorElement: <RouteError />, child
   { path: '/', element: <LandingPage /> },
   { element: <PublicRoute />, children: [{ path: '/login', element: <LoginPage /> }] },
   { element: <ProtectedRoute />, children: ROLES.map(role => ({ path: roleConfig[role].prefix, element: <RoleBasedRoute allowedRoles={[role]} />, children: [{ element: <DashboardLayout />, children: [
+    ...(['BRANCH_MANAGER','ADMIN','RD_MANAGER','TRAINING_MANAGER'].includes(role) ? [{ path: 'branch-inventory', element: <InventoryPage /> }] : []),
+    ...(['BRANCH_MANAGER','TRAINING_MANAGER','TRAINER','TRAINEE'].includes(role) ? [{ path: 'workshops', element: <WorkshopPage /> }] : []),
+    ...(['TRAINING_MANAGER','RD_MANAGER','RD_SPECIALIST','TRAINER'].includes(role) ? [{ path: 'trainer-qualifications', element: <TrainerQualificationPage /> }] : []),
     { index: true, element: <Navigate to="dashboard" replace /> }, { path: 'dashboard', element: <RoleDashboard role={role} /> },
     ...resources.filter(r => canCall(r.list, role)).flatMap(r => [
       { path: r.key, element: <ResourcePage key={r.key} resource={r.key} /> },
