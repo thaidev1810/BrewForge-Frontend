@@ -25,6 +25,7 @@ import {
   ComplianceAndTracePage,
   TrainerCoursesPage,
   QuestionBankPage,
+  MediaLibraryPage,
   TrainingClassesPage,
   TrainerAssignmentsPage,
   PracticalAssessmentsPage,
@@ -84,6 +85,7 @@ const rolePages: Record<Role, RouteObject[]> = {
   ],
   TRAINER: [
     { path: 'courses', element: <TrainerCoursesPage /> },
+    { path: 'media', element: <MediaLibraryPage /> },
     { path: 'question-bank', element: <QuestionBankPage /> },
     { path: 'classes', element: <TrainingClassesPage /> },
     { path: 'assignments', element: <TrainerAssignmentsPage /> },

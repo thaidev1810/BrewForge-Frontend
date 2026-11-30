@@ -30,6 +30,7 @@ import {
   Users,
   Wrench,
   type LucideIcon,
+  Images,
 } from 'lucide-react'
 import type { Role } from '@/features/auth/authTypes'
 
@@ -107,6 +108,7 @@ export const roleConfig: Record<Role, RoleConfig> = {
     nav: [
       dashboard('/trainer'),
       { to: '/trainer/courses', label: 'Courses & Quiz', icon: BookOpen },
+      { to: '/trainer/media', label: 'Media Library', icon: Images },
       { to: '/trainer/question-bank', label: 'Question Bank', icon: HelpCircle },
       { to: '/trainer/classes', label: 'Classes & Attendance', icon: CalendarCheck },
       { to: '/trainer/assignments', label: 'Needs & Assignments', icon: GraduationCap },

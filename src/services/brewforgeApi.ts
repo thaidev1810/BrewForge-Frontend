@@ -4,6 +4,7 @@ import type {
   AiModelInfoDto,
   ModelServerStatusDto,
   LessonMediaDto,
+  MediaLibraryDto,
   UploadedMediaDto,
   TrendOverviewDto,
   TrendDraftResultDto,
@@ -322,6 +323,8 @@ export const brewforgeApi = {
         })
       ).data
     },
+    mediaLibrary: async (params: { courseId?: number; kind?: string; sourcePage?: number; q?: string; page?: number; size?: number }) =>
+      (await apiClient.get<MediaLibraryDto>('/lesson-media', { params })).data,
     attachLessonMedia: async (lessonId: number, body: { url: string; fileName?: string; caption?: string | null; sortOrder?: number }) =>
       (await apiClient.post<LessonMediaDto>(`/lessons/${lessonId}/media`, body)).data,
     editLessonMedia: async (mediaId: number, body: { caption?: string | null; sortOrder?: number }) =>

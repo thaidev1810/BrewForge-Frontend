@@ -1839,3 +1839,32 @@ export interface LoadSnapshotDto {
   managedMemoryMb: number
   processorCount: number
 }
+
+export interface MediaLibraryItemDto {
+  id: number
+  lessonId: number
+  lessonTitle: string
+  courseId: number
+  courseTitle: string
+  moduleType: string
+  url: string
+  fileName: string
+  contentType: string
+  kind: 'IMAGE' | 'DOCUMENT'
+  sizeBytes: number
+  caption: string | null
+  sourcePage: number | null
+  sortOrder: number
+  createdAt: string
+}
+
+export interface MediaLibraryDto {
+  items: MediaLibraryItemDto[]
+  page: number
+  size: number
+  total: number
+  courses: { courseId: number; courseTitle: string; files: number }[]
+  sourcePages: number[]
+  images: number
+  documents: number
+}

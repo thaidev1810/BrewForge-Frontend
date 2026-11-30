@@ -9,7 +9,7 @@ import type { LessonMediaDto } from '@/types/backend'
 const sizeText = (bytes: number) => (bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`)
 
 /** A full-screen viewer for the images of a lesson, with arrows and Escape. */
-function Lightbox({ images, start, onClose }: { images: LessonMediaDto[]; start: number; onClose: () => void }) {
+export function Lightbox({ images, start, onClose }: { images: Pick<LessonMediaDto, 'url' | 'caption' | 'fileName'>[]; start: number; onClose: () => void }) {
   const [index, setIndex] = useState(start)
   const image = images[index]
   useEffect(() => {

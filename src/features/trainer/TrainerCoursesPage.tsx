@@ -2,6 +2,7 @@ import { LessonMediaGallery, LessonMediaManager } from '@/components/common/Less
 import { InlineOrDrawer } from '@/components/common/Drawer'
 import { useCallback, useEffect, useState } from 'react'
 import { CheckCircle2 } from 'lucide-react'
+import { useSearchParams } from 'react-router-dom'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Panel } from '@/components/common/Panel'
 import { Button } from '@/components/ui/button'
@@ -116,6 +117,16 @@ export function TrainerCoursesPage() {
     setSelectedId(course.id)
     void loadDetail(course.id)
   }
+
+  // /trainer/courses?course=12 opens that course (the media library links here).
+  const [searchParams] = useSearchParams()
+  const linkedCourse = Number(searchParams.get('course'))
+  useEffect(() => {
+    if (Number.isInteger(linkedCourse) && linkedCourse > 0) {
+      setSelectedId(linkedCourse)
+      void loadDetail(linkedCourse)
+    }
+  }, [linkedCourse, loadDetail])
 
   const handleCreateCourse = () => {
     void action.run(

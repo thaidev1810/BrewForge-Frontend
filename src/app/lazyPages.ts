@@ -44,6 +44,7 @@ export const ComplianceAndTracePage = lazyWithReload(() => import('@/features/rd
 
 // TRAINER
 export const TrainerCoursesPage = lazyWithReload(() => import('@/features/trainer/TrainerCoursesPage').then((m) => ({ default: m.TrainerCoursesPage })))
+export const MediaLibraryPage = lazyWithReload(() => import('@/features/trainer/MediaLibraryPage').then((m) => ({ default: m.MediaLibraryPage })))
 export const QuestionBankPage = lazyWithReload(() => import('@/features/trainer/TrainerCoursesPage').then((m) => ({ default: m.QuestionBankPage })))
 export const TrainingClassesPage = lazyWithReload(() => import('@/features/trainer/TrainerOperationalPages').then((m) => ({ default: m.TrainingClassesPage })))
 export const TrainerAssignmentsPage = lazyWithReload(() => import('@/features/trainer/TrainerOperationalPages').then((m) => ({ default: m.TrainerAssignmentsPage })))
