@@ -46,10 +46,10 @@
   --color-brand: #d8b48f;
   --color-gold: #e09238;
   --color-crema: #efe3d6;
-  --font-sans: "Plus Jakarta Sans", "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "JetBrains Mono", "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, Menlo, Consolas, monospace;
-  --font-display: "Plus Jakarta Sans", "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Fraunces", Georgia, Cambria, serif;
+  --font-display: "JetBrains Mono", "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "JetBrains Mono", "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
   --color-caramel: #C68B59;
   --color-warm-white: #FAF8F5;
   --color-background: var(--background);

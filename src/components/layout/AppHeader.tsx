@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { Bell, LogOut, Shield, X } from 'lucide-react'
+import { Bell, Globe, LogOut, Shield, X } from 'lucide-react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
+import { useLang } from '@/i18n/LanguageContext'
 import { isDemoMode } from '@/constants/config'
 import { dashboardPath, roleConfig } from '@/constants/roles'
 import { login, signOut } from '@/features/auth/authSlice'
@@ -29,6 +30,7 @@ const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(-2).m
 
 export function AppHeader() {
   const { user, loading, error } = useAppSelector((state) => state.auth)
+  const { lang, setLang } = useLang()
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -198,6 +200,33 @@ export function AppHeader() {
         </p>
 
         <div className="ml-auto flex shrink-0 items-center gap-2">
+          {/* Global Language Switcher: VN / EN */}
+          <div
+            className="inline-flex h-10 items-center rounded-full border border-border bg-card p-1 text-[11px] font-semibold"
+            role="group"
+            aria-label="Language switcher"
+          >
+            <Globe className="ml-1.5 mr-1 size-3.5 text-muted-foreground" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={() => setLang('vi')}
+              className={`rounded-full px-2.5 py-1 transition ${
+                lang === 'vi' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              VN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              className={`rounded-full px-2.5 py-1 transition ${
+                lang === 'en' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              EN
+            </button>
+          </div>
+
           {isDemoMode ? (
             <>
               <span className="hidden 2xl:inline-flex"><StatusBadge variant="warning">Mock mode</StatusBadge></span>

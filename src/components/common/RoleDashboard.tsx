@@ -37,6 +37,7 @@ import {
 } from 'recharts'
 import { Link } from 'react-router-dom'
 import { useAppSelector } from '@/app/hooks'
+import { useLang } from '@/i18n/LanguageContext'
 import { isDemoMode, isMockServicesMode } from '@/constants/config'
 import { roleConfig } from '@/constants/roles'
 import type { Role } from '@/features/auth/authTypes'
@@ -45,6 +46,7 @@ import { normalizeApiError } from '@/services/apiError'
 import { type StatCardProps } from './StatCard'
 import { CountUp, LiveClock, Marquee, RevealWords, Spotlight } from './dashboardMotion'
 import { StatusBadge } from './StatusBadge'
+import { cleanCourseTitle } from '@/features/trainee/learnerFormat'
 import { TRACK_DEFINITIONS, classifyCourseTrack } from '@/features/trainee/trainingTracks'
 
 type ChartPoint = { label: string; primary: number; secondary?: number; color?: string }
@@ -67,52 +69,69 @@ interface DashboardBundle {
   secondaryCta?: { label: string; to: string }
 }
 
-const ROLE_SUBHEADING: Record<Role, { badge: string; titleVi: string; subtitleVi: string }> = {
+const ROLE_SUBHEADING: Record<Role, { badge: string; titleVi: string; titleEn: string; subtitleVi: string; subtitleEn: string }> = {
   ADMIN: {
     badge: 'SYSTEM GOVERNANCE · HEAD OFFICE',
     titleVi: 'Trung Tâm Quản Trị Hệ Thống & Danh Mục Chuẩn',
+    titleEn: 'System Governance & Master Standards Center',
     subtitleVi: 'Giám sát toàn bộ chi nhánh, nhân sự 8 vai trò, danh mục nguyên liệu Phê La & định mức thiết bị chuẩn BR-10.',
+    subtitleEn: 'Oversee all branches, 8-role accounts, master ingredient catalog (BR-11), and equipment bounds (BR-10).',
   },
   RD_SPECIALIST: {
     badge: 'R&D CRAFT STUDIO · FORMULATION',
     titleVi: 'Xưởng Nghiên Cứu Công Thức & Chuẩn Hóa SOP',
+    titleEn: 'Recipe R&D & SOP Formulation Studio',
     subtitleVi: 'Thiết kế công thức đồ uống, kiểm định định lượng tự động và mô phỏng cảm quan Sensory Lab trước khi trình duyệt.',
+    subtitleEn: 'Author structured drink formulas, run automated dosing validators, and simulate sensory physics before review.',
   },
   RD_MANAGER: {
     badge: 'R&D RELEASE & QUALITY GOVERNANCE',
     titleVi: 'Điều Hành Ban Hành Công Thức & Thử Nghiệm Pilot',
+    titleEn: 'Recipe Release, Pilots & Chain Analytics',
     subtitleVi: 'Phê duyệt phiên bản công thức chuẩn, điều phối triển khai chuỗi chi nhánh và theo dõi hiệu quả kinh doanh.',
+    subtitleEn: 'Review and release locked SOP versions, coordinate controlled branch pilots, and monitor chain sales.',
   },
   TRAINER: {
     badge: 'BARISTA ACADEMY · TRAINING STUDIO',
     titleVi: 'Điều Phối Đào Tạo, Sát Hạch Thực Hành & Cấp Chứng Chỉ',
+    titleEn: 'Barista Academy, Practical Grading & Certification',
     subtitleVi: 'Biên soạn giáo trình 7 học phần, đề tự luận tình huống quầy bar, chấm thi thực hành và phát hành chứng chỉ theo khóa.',
+    subtitleEn: 'Author 7-module curricula and rubric essay drills, grade video practicals, and issue domain certificates.',
   },
   TRAINING_MANAGER: {
     badge: 'LEARNING GOVERNANCE & COMPLIANCE',
     titleVi: 'Quản Trị Chất Lượng Đào Tạo & Phê Duyệt Giáo Trình',
+    titleEn: 'Training Governance & Course Approval',
     subtitleVi: 'Kiểm soát quy chuẩn đào tạo toàn chuỗi, phê duyệt khóa học mới và theo dõi chỉ số hoàn thành nhân sự.',
+    subtitleEn: 'Govern training regulations, approve courses for publication, and track effectiveness across branches.',
   },
   QUALITY_AUDITOR: {
     badge: 'QA AUDIT & COMPLIANCE ASSURANCE',
     titleVi: 'Trung Tâm Kiểm Toán Chất Lượng & Hành Động Khắc Phục',
+    titleEn: 'Quality Audit & Corrective Action Center',
     subtitleVi: 'Đánh giá tuân thủ SOP tại từng chi nhánh, kiểm soát HSD BR-11 và giám sát đóng các lỗi Corrective Actions.',
+    subtitleEn: 'Score branches against released SOPs, enforce BR-11 shelf-life compliance, and track Corrective Actions.',
   },
   BRANCH_MANAGER: {
     badge: 'STORE OPERATIONS & READINESS',
     titleVi: 'Vận Hành Chi Nhánh, Năng Lực Đội Ngũ & Doanh Số',
+    titleEn: 'Branch Operations, Staff Readiness & Sales',
     subtitleVi: 'Theo dõi độ sẵn sàng tay nghề Barista cho từng món trên menu, quản lý ra mắt sản phẩm mới và tối ưu biên lợi nhuận.',
+    subtitleEn: 'Monitor barista skill coverage for every menu item, manage LIVE drink launches, and track daily sales.',
   },
   TRAINEE: {
     badge: 'BARISTA LEARNING & MASTERY PASSPORT',
     titleVi: 'Lộ Trình Chinh Phục Tay Nghề & Chứng Chỉ Chuyên Ngành',
+    titleEn: 'Barista Learning Path & Mastery Passport',
     subtitleVi: 'Học SOP trực quan, luyện tập tự luận xử lý tình huống quầy bar và tích lũy chứng chỉ theo Khóa Trà, Cà Phê, Đá Xay & QA.',
+    subtitleEn: 'Study interactive SOPs, practice counter essay scenarios, and earn Tea, Coffee, Matcha & QA track certificates.',
   },
 }
 
 export function RoleDashboard({ role }: { role: Role }) {
   const config = roleConfig[role]
   const roleCopy = ROLE_SUBHEADING[role]
+  const { lang, t } = useLang()
   const user = useAppSelector((state) => state.auth.user)
 
   const [bundle, setBundle] = useState<DashboardBundle | null>(null)
@@ -548,7 +567,7 @@ export function RoleDashboard({ role }: { role: Role }) {
         feedTitle: 'Khóa Học Ưu Tiên Tiếp Tục',
         feedItems: (activeEnrollments.length > 0 ? activeEnrollments : enrollments).slice(0, 5).map((en) => ({
           id: String(en.id),
-          title: en.courseTitle,
+          title: cleanCourseTitle(en.courseTitle),
           subtitle: `Tiến độ: ${en.progressPercent}% · ${TRACK_DEFINITIONS[classifyCourseTrack(en.courseTitle, null, en.courseType)].shortLabel}`,
           badge: `${en.progressPercent}%`,
           tone: en.progressPercent >= 100 ? 'success' : en.overdue ? 'danger' : 'warning',
@@ -577,17 +596,28 @@ export function RoleDashboard({ role }: { role: Role }) {
 
   const quickLinks = config.nav.filter((item) => !item.to.endsWith('/dashboard'))
   const hour = new Date().getHours()
-  const greeting = hour < 12 ? 'Chào buổi sáng' : hour < 18 ? 'Chào buổi chiều' : 'Chào buổi tối'
+  const greeting =
+    lang === 'vi'
+      ? hour < 12
+        ? 'Chào buổi sáng'
+        : hour < 18
+          ? 'Chào buổi chiều'
+          : 'Chào buổi tối'
+      : hour < 12
+        ? 'Good morning'
+        : hour < 18
+          ? 'Good afternoon'
+          : 'Good evening'
   const firstName = user?.name?.split(/\s+/).filter(Boolean).slice(-1)[0] ?? ''
   const todayLabel = useMemo(
     () =>
-      new Date().toLocaleDateString('vi-VN', {
+      new Date().toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'en-GB', {
         weekday: 'long',
         day: '2-digit',
         month: '2-digit',
         year: 'numeric',
       }),
-    [],
+    [lang],
   )
 
   return (
@@ -616,7 +646,7 @@ export function RoleDashboard({ role }: { role: Role }) {
               )}
             </h1>
             <p className="hero-lede mt-5 max-w-2xl">
-              <span className="text-foreground">{roleCopy.titleVi}.</span> {roleCopy.subtitleVi}
+              <span className="text-foreground">{t(roleCopy.titleVi, roleCopy.titleEn)}.</span> {t(roleCopy.subtitleVi, roleCopy.subtitleEn)}
             </p>
 
             {bundle && (

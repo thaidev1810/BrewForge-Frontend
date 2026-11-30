@@ -28,6 +28,7 @@ import { PageHeader } from '@/components/common/PageHeader'
 import { Button } from '@/components/ui/button'
 import { ErrorBox, Loading, StateBadge, SuccessBox, TextArea, useAction } from '@/components/common/Kit'
 import { useAppSelector } from '@/app/hooks'
+import { useLang } from '@/i18n/LanguageContext'
 import { useAsyncLoad } from '@/hooks/useAsyncLoad'
 import { CertificateBadgeCard, CertificatePreviewModal } from '@/components/common/CertificateBadgeCard'
 import { LessonReferenceView } from '@/components/common/LessonReferenceView'
@@ -36,7 +37,7 @@ import { normalizeApiError } from '@/services/apiError'
 import { AuthenticatedVideo } from '@/components/common/AuthenticatedMedia'
 import { cn } from '@/utils/cn'
 import { ProgressBar, ScoreRing } from './learnerUi'
-import { courseTypeLabel, fmtDay, fmtDayTime, moduleLabel, splitTitle } from './learnerFormat'
+import { cleanCourseTitle, courseTypeLabel, fmtDay, fmtDayTime, moduleLabel, splitTitle } from './learnerFormat'
 import {
   TRACK_DEFINITIONS,
   TRACK_LIST,
@@ -555,33 +556,35 @@ function InteractiveBaristaWorkbench({ courseTitle }: { courseTitle: string }) {
 // ------------------------------------------------------------------ Trainee Learning
 
 function CourseCard({ enrollment, selected, onSelect }: { enrollment: EnrollmentDto; selected: boolean; onSelect: () => void }) {
+  const { t } = useLang()
   const trackKey = classifyCourseTrack(enrollment.courseTitle, null, enrollment.courseType)
   const track = TRACK_DEFINITIONS[trackKey]
+  const displayName = cleanCourseTitle(enrollment.courseTitle)
 
   return (
     <button type="button" className="course-card" aria-pressed={selected} onClick={onSelect}>
       <div className="flex items-center justify-between gap-2">
-        <span
-          className="rounded-full px-2 py-0.5 font-mono text-[10px] font-bold text-white"
-          style={{ backgroundColor: track.accentColor }}
-        >
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/60 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground">
+          <span className="size-1.5 rounded-full" style={{ backgroundColor: track.accentColor }} />
           {track.shortLabel}
         </span>
         <StateBadge value={enrollment.state} />
       </div>
-      <p className="line-clamp-2 min-h-[2.6em] text-[16px] font-semibold leading-snug tracking-[-0.01em]">
-        {splitTitle(enrollment.courseTitle).name}
+      <p className="line-clamp-2 min-h-[2.6em] text-[15px] font-semibold leading-snug tracking-[-0.01em] text-foreground">
+        {displayName}
       </p>
       <div>
-        <div className="mb-1.5 flex items-baseline justify-between text-[13px]">
-          <span className="text-muted-foreground">Tiến độ học phần</span>
+        <div className="mb-1.5 flex items-baseline justify-between text-[12.5px]">
+          <span className="text-muted-foreground">{t('Tiến độ học phần', 'Module progress')}</span>
           <span className="font-semibold tabular-nums">{enrollment.progressPercent}%</span>
         </div>
-        <ProgressBar value={enrollment.progressPercent} label={`${enrollment.courseTitle} progress`} />
+        <ProgressBar value={enrollment.progressPercent} label={`${displayName} progress`} />
       </div>
-      <p className={cn('flex items-center gap-1.5 text-[13px]', enrollment.overdue ? 'font-semibold text-destructive' : 'text-muted-foreground')}>
+      <p className={cn('flex items-center gap-1.5 text-[12.5px]', enrollment.overdue ? 'font-semibold text-destructive' : 'text-muted-foreground')}>
         <CalendarDays className="size-3.5" aria-hidden="true" />
-        {enrollment.overdue ? `Quá hạn từ ${fmtDay(enrollment.dueDate)}` : `Hạn hoàn thành: ${fmtDay(enrollment.dueDate)}`}
+        {enrollment.overdue
+          ? `${t('Quá hạn từ', 'Overdue since')} ${fmtDay(enrollment.dueDate)}`
+          : `${t('Hạn hoàn thành:', 'Due:')} ${fmtDay(enrollment.dueDate)}`}
       </p>
     </button>
   )
@@ -603,6 +606,7 @@ function Gate({ ok, title, detail }: { ok: boolean | null; title: string; detail
 
 export function TraineeLearningPage() {
   const navigate = useNavigate()
+  const { t } = useLang()
   const enrollmentsLoader = useCallback(() => brewforgeApi.enrollments.mine(), [])
   const enrollments = useAsyncLoad(enrollmentsLoader, [] as EnrollmentDto[])
 
@@ -695,29 +699,32 @@ export function TraineeLearningPage() {
   return (
     <>
       <PageHeader
-        title="Không Gian Học Tập & Luyện Tay Nghề (Barista Learning Studio)"
-        description="Học theo từng Khóa chuyên đề (Trà, Cà phê, Đá xay/Matcha, Kỹ năng Thiết bị), thực hành bảng quy đổi định lượng, luyện làm bài Tự luận xử lý tình huống và thi lấy chứng chỉ."
+        title={t('Phòng Học & Luyện Tay Nghề', 'Barista Learning Studio')}
+        description={t(
+          'Học theo từng Khóa chuyên đề, thực hành bảng quy đổi định lượng, luyện làm bài Tự luận xử lý tình huống và thi lấy chứng chỉ.',
+          'Study by domain track, practice dosing & technique simulators, complete counter essay drills, and earn your certificates.',
+        )}
       />
       <ErrorBox error={action.error ?? enrollments.error ?? detailError} />
       <SuccessBox message={action.message} />
       <Loading show={enrollments.loading} />
 
-      {/* Track Filter Bar */}
+      {/* Track Filter Bar — Calm monochrome-espresso pill bar */}
       <div className="mb-6 flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-card p-3">
         <span className="mr-1 flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
-          <Layers className="size-3.5 text-brand" /> Lọc theo Khóa chuyên đề:
+          <Layers className="size-3.5 text-brand" /> {t('Lọc theo khóa:', 'Filter by track:')}
         </span>
         <button
           type="button"
           onClick={() => setTrackFilter('ALL')}
           className={cn(
-            'rounded-lg px-3 py-1.5 text-xs font-semibold transition',
+            'rounded-full px-3.5 py-1.5 text-xs font-semibold transition',
             trackFilter === 'ALL'
-              ? 'bg-brand text-[#17110d]'
+              ? 'bg-primary text-primary-foreground'
               : 'border border-border bg-background/60 text-muted-foreground hover:text-foreground',
           )}
         >
-          Tất cả khóa học ({enrollments.data.length})
+          {t('Tất cả', 'All')} ({enrollments.data.length})
         </button>
         {TRACK_LIST.map((tr) => {
           const count = enrollments.data.filter(
@@ -729,13 +736,16 @@ export function TraineeLearningPage() {
               type="button"
               onClick={() => setTrackFilter(tr.key)}
               className={cn(
-                'rounded-lg px-3 py-1.5 text-xs font-semibold transition',
+                'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition',
                 trackFilter === tr.key
-                  ? 'text-white shadow-xs'
+                  ? 'bg-primary text-primary-foreground'
                   : 'border border-border bg-background/60 text-muted-foreground hover:text-foreground',
               )}
-              style={trackFilter === tr.key ? { backgroundColor: tr.accentColor } : undefined}
             >
+              <span
+                className="size-1.5 rounded-full"
+                style={{ backgroundColor: trackFilter === tr.key ? '#17110d' : tr.accentColor }}
+              />
               {tr.shortLabel} ({count})
             </button>
           )
@@ -744,14 +754,14 @@ export function TraineeLearningPage() {
 
       {!enrollments.loading && enrollments.data.length === 0 && (
         <p className="rounded-xl border border-dashed border-input p-10 text-center text-muted-foreground">
-          Hiện tại bạn chưa được gán khóa học nào.
+          {t('Hiện tại bạn chưa được gán khóa học nào.', 'You are not enrolled in any course right now.')}
         </p>
       )}
 
       {active.length > 0 && (
         <section className="mb-10" aria-labelledby="in-progress">
-          <h2 id="in-progress" className="mb-4 text-[17px] font-semibold">
-            Khóa học đang huấn luyện <span className="text-muted-foreground">· {active.length}</span>
+          <h2 id="in-progress" className="mb-4 text-[16px] font-semibold">
+            {t('Khóa học đang huấn luyện', 'Courses in progress')} <span className="text-muted-foreground">· {active.length}</span>
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {active.map((e) => (
@@ -771,32 +781,30 @@ export function TraineeLearningPage() {
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 {selectedTrack && (
-                  <span
-                    className="rounded-full px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-white"
-                    style={{ backgroundColor: selectedTrack.accentColor }}
-                  >
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/60 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-foreground">
+                    <span className="size-1.5 rounded-full" style={{ backgroundColor: selectedTrack.accentColor }} />
                     {selectedTrack.shortLabel} · {selectedTrack.code}
                   </span>
                 )}
                 <p className="kicker">
-                  {courseTypeLabel(selectedEnrollment.courseType)} · Đã học {doneCount}/{modules.length} học phần
+                  {courseTypeLabel(selectedEnrollment.courseType)} · {t('Đã học', 'Completed')} {doneCount}/{modules.length} {t('học phần', 'modules')}
                 </p>
               </div>
-              <h2 className="mt-1.5 text-[clamp(22px,2.4vw,30px)] font-bold leading-tight tracking-[-0.025em] text-balance">
-                {selectedEnrollment.courseTitle}
+              <h2 className="mt-1.5 text-[clamp(20px,2.2vw,26px)] font-bold leading-tight tracking-[-0.025em] text-balance">
+                {cleanCourseTitle(selectedEnrollment.courseTitle)}
               </h2>
-              <p className="mt-1.5 text-sm text-muted-foreground">
-                Ngày ghi danh: {fmtDay(selectedEnrollment.enrolledAt)} · Hạn hoàn thành: {fmtDay(selectedEnrollment.dueDate)}
+              <p className="mt-1.5 text-xs text-muted-foreground">
+                {t('Ngày ghi danh:', 'Enrolled:')} {fmtDay(selectedEnrollment.enrolledAt)} · {t('Hạn hoàn thành:', 'Due:')} {fmtDay(selectedEnrollment.dueDate)}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {eligibility?.eligible ? (
                 <Button size="default" onClick={() => navigate(`/trainee/quiz/${selectedEnrollment.id}`)}>
-                  Làm bài thi Trắc nghiệm &amp; Tự luận <ArrowRight aria-hidden="true" />
+                  {t('Làm bài thi Trắc nghiệm & Tự luận', 'Start Quiz & Essay Exam')} <ArrowRight aria-hidden="true" />
                 </Button>
               ) : (
                 <Button size="default" variant="outline" disabled>
-                  <Lock aria-hidden="true" /> Mở khóa bài thi sau khi hoàn tất 7 học phần
+                  <Lock aria-hidden="true" /> {t('Mở khóa bài thi sau khi hoàn tất 7 học phần', 'Complete all 7 modules to unlock exam')}
                 </Button>
               )}
             </div>
@@ -1025,8 +1033,8 @@ export function TraineeLearningPage() {
                   >
                     <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--mint)] text-[#13261a]"><Check className="size-4" strokeWidth={3} aria-hidden="true" /></span>
                     <div className="min-w-0 flex-1">
-                      <span className="block truncate text-[15px] font-medium">{e.courseTitle}</span>
-                      <span className="font-mono text-[11px] text-brand">{tr.shortLabel}</span>
+                      <span className="block truncate text-[14.5px] font-medium">{cleanCourseTitle(e.courseTitle)}</span>
+                      <span className="font-mono text-[11px] text-muted-foreground">{tr.shortLabel}</span>
                     </div>
                     <span className="hidden text-[13px] text-muted-foreground sm:inline">{courseTypeLabel(e.courseType)}</span>
                     <span className="hidden text-[13px] tabular-nums text-muted-foreground md:inline">{fmtDay(e.completedAt ?? e.dueDate)}</span>
@@ -1192,6 +1200,7 @@ export function QuizPage() {
 
 export function CertificatesPage() {
   const user = useAppSelector((state) => state.auth.user)
+  const { t } = useLang()
   const certsLoader = useCallback(() => brewforgeApi.certificates.mine(), [])
   const certs = useAsyncLoad(certsLoader, [] as CertificateDto[])
 
@@ -1285,8 +1294,11 @@ export function CertificatesPage() {
   return (
     <>
       <PageHeader
-        title="Hệ Thống Chứng Chỉ Chuyên Ngành & Hồ Sơ Kỹ Năng (Mastery Certificates & Skill Passport)"
-        description="Chứng chỉ được cấp theo từng Khóa chuyên đề (Khóa Trà & Trà Sữa, Khóa Cà Phê & Espresso, Khóa Đá Xay & Matcha, Khóa Kỹ Năng Thiết Bị & Sơ Chế), đánh giá toàn diện Mức độ hiểu biết lý thuyết và Độ tối ưu thao tác SOP."
+        title={t('Chứng Chỉ Chuyên Ngành & Hồ Sơ Kỹ Năng', 'Mastery Certificates & Skill Passport')}
+        description={t(
+          'Chứng chỉ được cấp theo từng Khóa chuyên đề, đánh giá toàn diện Mức độ hiểu biết lý thuyết và Độ tối ưu thao tác SOP.',
+          'Certificates grouped by domain track, measuring Knowledge Comprehension and SOP Optimization scores.',
+        )}
       />
       <ErrorBox error={certs.error ?? skills.error} />
 

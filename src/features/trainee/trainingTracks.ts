@@ -19,12 +19,12 @@ export const TRACK_DEFINITIONS: Record<TrackKey, TrackDefinition> = {
   TEA_MASTERY: {
     key: 'TEA_MASTERY',
     code: 'TRK-TEA-01',
-    shortLabel: 'Khóa Trà & Trà Sữa (Tea Track)',
+    shortLabel: 'Trà & Trà Sữa',
     title: 'Chuyên gia Trà & Trà Sữa Thủ Công (Syphon · French Press · Cold Brew)',
     badgeTitle: 'TEA & STEAMED MILK TEA MASTERY',
     description:
       'Làm chủ kỹ thuật ủ trà Ô Long Đặc Sản (Syphon 5-7 vòng sục 50-60°C, French Press 60-65°C, Nitro Cold Brew iSi & Cold Brew trái cây), kiểm soát bảng quy đổi độ ngọt (120% - 0%) và chống phân tầng kem.',
-    accentColor: '#c84b31',
+    accentColor: '#9c6343',
     coreSkills: [
       'Sục trà Syphon & French Press 5-7 vòng (1 Giữa - 2 Đáy - 1 Giữa - 1 Mặt)',
       'Kiểm soát nhiệt kế 50-60°C (lạnh) & 60-65°C (nóng sục 2 lần)',
@@ -37,12 +37,12 @@ export const TRACK_DEFINITIONS: Record<TrackKey, TrackDefinition> = {
   COFFEE_MASTERY: {
     key: 'COFFEE_MASTERY',
     code: 'TRK-COF-02',
-    shortLabel: 'Khóa Cà Phê & Espresso (Coffee Track)',
+    shortLabel: 'Cà Phê & Espresso',
     title: 'Chuyên gia Cà Phê Phin Đặc Sản & Chiết Xuất Espresso (Coffee Mastery)',
     badgeTitle: 'SPECIALTY COFFEE & ESPRESSO MASTERY',
     description:
       'Làm chủ chiết xuất Espresso 25-30s (tỷ lệ 1:2, crema hạt dẻ mịn), Cà phê Phin truyền thống & Phin giấy Đà Lạt, kỹ thuật đánh sữa Microfoam 60-65°C và phối trộn Bạc Xỉu / Phê Xỉu / Cà phê Bưởi Cam Vàng.',
-    accentColor: '#8b4513',
+    accentColor: '#7d563c',
     coreSkills: [
       'Chiết xuất Espresso 18g → 36ml trong 25-30 giây (áp suất 9 bar)',
       'Kiểm soát cỡ xay (Grind Calibration) & nén tamper phẳng 15-20kg',
@@ -55,12 +55,12 @@ export const TRACK_DEFINITIONS: Record<TrackKey, TrackDefinition> = {
   MATCHA_BLENDED: {
     key: 'MATCHA_BLENDED',
     code: 'TRK-MAT-03',
-    shortLabel: 'Khóa Đá Xay & Matcha (Matcha & Freeze)',
+    shortLabel: 'Đá Xay & Matcha',
     title: 'Chuyên gia Đá Xay HBH & Nghệ Thuật Matcha Kem Mây (Blended & Matcha Craft)',
     badgeTitle: 'MATCHA & BLENDED FREEZE MASTERY',
     description:
       'Làm chủ máy xay công nghiệp Hamilton Beach (HBH) chu trình 2 bước (nhấp PULSE phá đá + xay mịn 20-25s), kỹ thuật đánh tan bột Matcha không vón và rót lớp Kem Mây / Sữa Dừa phân tầng sắc nét.',
-    accentColor: '#2e6f40',
+    accentColor: '#5c7559',
     coreSkills: [
       'Xay máy HBH 2 giai đoạn (PULSE 2-3 nhịp + Xay mịn) không tách nước',
       'Hòa tan cốt Matcha mịn hoàn toàn & tạo cấu trúc đá xay dẻo úp thìa',
@@ -73,12 +73,12 @@ export const TRACK_DEFINITIONS: Record<TrackKey, TrackDefinition> = {
   EQUIPMENT_PREP: {
     key: 'EQUIPMENT_PREP',
     code: 'TRK-OPS-04',
-    shortLabel: 'Khóa Kỹ Năng Thiết Bị, Sơ Chế & QA',
+    shortLabel: 'Thiết Bị & Sơ Chế QA',
     title: 'Chuyên gia Vận Hành Thiết Bị, Sơ Chế Cốt Nền & Kiểm Soát Hao Hụt (Operations & QA)',
     badgeTitle: 'BARISTA OPERATIONS, PREP & QA MASTERY',
     description:
       'Tuân thủ tuyệt đối quy chuẩn BR-10 (giới hạn định lượng thiết bị), BR-11 (kiểm soát hạn sử dụng Trân châu 3-4h, Kem mây/Bọt 24h, Cốt trà 6-12h), kỹ thuật bấm Tare cân điện tử và tối ưu tỷ lệ hao hụt quầy bar.',
-    accentColor: '#b4690e',
+    accentColor: '#8c6f47',
     coreSkills: [
       'Kiểm soát HSD cốt sơ chế theo BR-11 (Trân châu 3-4h, Kem 24h, Trà 6-12h)',
       'Vận hành áp suất vòi hơi >= 1.4 bar, xả nước ngưng & vệ sinh ngay sau sục',
