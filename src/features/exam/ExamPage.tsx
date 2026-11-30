@@ -314,6 +314,25 @@ export function ExamPage() {
               {result.passed ? 'Đạt' : 'Chưa đạt'} · điểm chuẩn {result.passScore}% · lần thi {result.attemptNo}
             </p>
           )}
+          {result && !result.passed && result.perModule.some((m) => m.correct < m.total) && (
+            <div className="mx-auto mt-4 max-w-md rounded-xl border border-amber-500/40 bg-amber-950/35 p-3.5 text-left text-xs text-[var(--butter)]">
+              <p className="font-semibold">
+                Các học phần bạn làm sai đã được đặt lại trạng thái để ôn tập:
+              </p>
+              <ul className="mt-1.5 space-y-0.5 text-foreground/90">
+                {result.perModule
+                  .filter((m) => m.correct < m.total)
+                  .map((m) => (
+                    <li key={m.moduleType}>
+                      • {m.moduleType} ({m.correct}/{m.total} câu đúng)
+                    </li>
+                  ))}
+              </ul>
+              <p className="mt-2 text-muted-foreground">
+                Hãy quay về trang học, xem lại và đánh dấu hoàn thành các học phần trên để mở khóa lượt thi tiếp theo.
+              </p>
+            </div>
+          )}
           {session.note && <p className="note note-warning mx-auto mt-4 max-w-md text-left">{session.note}</p>}
           <p className="mt-4 text-sm text-muted-foreground">Vi phạm ghi nhận: {session.violationCount}/{session.maxViolations}</p>
           {session.events.filter((e) => e.violation).length > 0 && (

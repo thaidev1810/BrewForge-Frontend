@@ -618,6 +618,7 @@ export function TraineeLearningPage() {
   const [activeModuleId, setActiveModuleId] = useState<number | null>(null)
   const [schedules, setSchedules] = useState<PracticalScheduleDto[]>([])
   const [videos, setVideos] = useState<PracticalVideoDto[]>([])
+  const [pastAttempts, setPastAttempts] = useState<QuizAttemptResultDto[]>([])
   const [detailError, setDetailError] = useState<string | null>(null)
   const [checkedLessons, setCheckedLessons] = useState<Record<number, boolean>>({})
 
@@ -627,18 +628,20 @@ export function TraineeLearningPage() {
     setSelectedId(id)
     setDetailError(null)
     try {
-      const [e, mList, elig, sched, vid] = await Promise.all([
+      const [e, mList, elig, sched, vid, att] = await Promise.all([
         brewforgeApi.enrollments.get(id),
         brewforgeApi.enrollments.modules(id),
         brewforgeApi.enrollments.eligibility(id),
         brewforgeApi.practicalSchedules.forEnrollment(id),
         brewforgeApi.enrollments.listPracticalVideos(id),
+        brewforgeApi.enrollments.listQuizAttempts(id).catch(() => [] as QuizAttemptResultDto[]),
       ])
       setSelectedEnrollment(e)
       setModules(mList)
       setEligibility(elig)
       setSchedules(sched)
       setVideos(vid)
+      setPastAttempts(att)
       if (!keepModule) {
         const next = mList.find((m) => !m.completed) ?? mList[0]
         setActiveModuleId(next ? next.module.id : null)
@@ -811,22 +814,92 @@ export function TraineeLearningPage() {
           </header>
 
           {eligibility && (
-            <div className="grid gap-3 border-b border-border bg-background/50 p-6 md:grid-cols-3 md:px-8">
-              <Gate
-                ok={eligibility.missingModules.length === 0}
-                title="Tiến độ 7 Học phần (Modules)"
-                detail={eligibility.missingModules.length === 0 ? 'Đã hoàn thành 100% học phần' : `Còn ${eligibility.missingModules.length} học phần cần hoàn thành`}
-              />
-              <Gate
-                ok={eligibility.attendancePct >= eligibility.minAttendancePct}
-                title="Chuyên cần lớp học (Attendance)"
-                detail={`Đạt ${eligibility.attendancePct}% · tối thiểu ${eligibility.minAttendancePct}%`}
-              />
-              <Gate
-                ok={eligibility.retakesLeft > 0 ? true : selectedEnrollment.state === 'PASSED' ? true : false}
-                title="Lượt thi lý thuyết (Quiz attempts)"
-                detail={`Còn ${eligibility.retakesLeft} lượt thi lại`}
-              />
+            <div className="border-b border-border bg-background/50 p-6 md:px-8 space-y-4">
+              {(() => {
+                const latestAttempt = pastAttempts[pastAttempts.length - 1]
+                const needsModuleReview =
+                  latestAttempt && !latestAttempt.passed && eligibility.missingModules.length > 0
+                if (!needsModuleReview) return null
+                const resetLabels = eligibility.missingModules.map((mm) => {
+                  const found = modules.find((m) => m.module.id === mm.courseModuleId)
+                  const orderStr = found ? two(found.module.moduleOrder) : ''
+                  return `${orderStr ? `${orderStr} ` : ''}${moduleLabel(mm.moduleType)}`
+                })
+                return (
+                  <div
+                    role="alert"
+                    className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-amber-500/40 bg-amber-950/35 p-4 text-xs"
+                  >
+                    <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                      <AlertCircle className="mt-0.5 size-4 shrink-0 text-[var(--butter)]" aria-hidden="true" />
+                      <div>
+                        <p className="font-semibold text-[var(--butter)]">
+                          {t(
+                            `Yêu cầu ôn tập lại ${eligibility.missingModules.length} học phần trước khi mở khóa lượt thi tiếp theo (Lần thi #${latestAttempt.attemptNo}: ${latestAttempt.score}/${latestAttempt.passScore}%)`,
+                            `Review required for ${eligibility.missingModules.length} module(s) before unlocking your next attempt (Attempt #${latestAttempt.attemptNo}: ${latestAttempt.score}/${latestAttempt.passScore}%)`,
+                          )}
+                        </p>
+                        <p className="mt-1 leading-relaxed text-foreground/90">
+                          {t(
+                            `Theo quy chuẩn đào tạo, các học phần bạn trả lời chưa đạt ở lần thi trước đã được đặt lại trạng thái để bạn ôn kỹ lại: `,
+                            `Per training rules, modules with incorrect answers in your last attempt were reset so you can review them: `,
+                          )}
+                          <strong className="text-[var(--butter)]">{resetLabels.join(', ')}</strong>.{' '}
+                          {t(
+                            'Hãy xem lại nội dung và bấm "Đánh dấu hoàn thành học phần" cho các mục này để mở lại phòng thi.',
+                            'Review each reset module and click "Mark module complete" to unlock the exam again.',
+                          )}
+                        </p>
+                      </div>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      type="button"
+                      onClick={() => {
+                        const firstMissing = eligibility.missingModules[0]
+                        if (firstMissing) {
+                          setActiveModuleId(firstMissing.courseModuleId)
+                          document.getElementById('reader')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                        }
+                      }}
+                    >
+                      {t('Đi tới học phần cần ôn', 'Jump to reset module')} <ArrowRight className="ml-1 size-3.5" />
+                    </Button>
+                  </div>
+                )
+              })()}
+
+              <div className="grid gap-3 md:grid-cols-3">
+                <Gate
+                  ok={eligibility.missingModules.length === 0}
+                  title={t('Tiến độ 7 Học phần (Modules)', 'Module Progress (7 Modules)')}
+                  detail={
+                    eligibility.missingModules.length === 0
+                      ? t('Đã hoàn thành 100% học phần', 'All 7 modules completed')
+                      : t(
+                          `Còn ${eligibility.missingModules.length} học phần cần hoàn thành / ôn lại`,
+                          `${eligibility.missingModules.length} module(s) to complete / review`,
+                        )
+                  }
+                />
+                <Gate
+                  ok={eligibility.attendancePct >= eligibility.minAttendancePct}
+                  title={t('Chuyên cần lớp học (Attendance)', 'Class Attendance')}
+                  detail={t(
+                    `Đạt ${eligibility.attendancePct}% · tối thiểu ${eligibility.minAttendancePct}%`,
+                    `${eligibility.attendancePct}% · minimum ${eligibility.minAttendancePct}%`,
+                  )}
+                />
+                <Gate
+                  ok={eligibility.retakesLeft > 0 ? true : selectedEnrollment.state === 'PASSED' ? true : false}
+                  title={t('Lượt thi lý thuyết (Quiz attempts)', 'Quiz Attempts')}
+                  detail={t(
+                    `Còn ${eligibility.retakesLeft} lượt thi lại`,
+                    `${eligibility.retakesLeft} retake(s) remaining`,
+                  )}
+                />
+              </div>
             </div>
           )}
 
@@ -1055,9 +1128,11 @@ export function TraineeLearningPage() {
 export function QuizPage() {
   const { enrollmentId } = useParams()
   const navigate = useNavigate()
+  const { t } = useLang()
   const action = useAction()
 
   const [quizData, setQuizData] = useState<LearnerQuizDto | null>(null)
+  const [eligibility, setEligibility] = useState<EligibilityDto | null>(null)
   const [attemptResult, setAttemptResult] = useState<QuizAttemptResultDto | null>(null)
   const [pastAttempts, setPastAttempts] = useState<QuizAttemptResultDto[]>([])
   const [loadError, setLoadError] = useState<string | null>(null)
@@ -1071,11 +1146,13 @@ export function QuizPage() {
     Promise.all([
       brewforgeApi.enrollments.getQuiz(id),
       brewforgeApi.enrollments.listQuizAttempts(id),
+      brewforgeApi.enrollments.eligibility(id).catch(() => null),
     ])
-      .then(([q, att]) => {
+      .then(([q, att, elig]) => {
         if (active) {
           setQuizData(q)
           setPastAttempts(att)
+          setEligibility(elig)
         }
       })
       .catch((err) => {
@@ -1090,6 +1167,8 @@ export function QuizPage() {
   }, [enrollmentId])
 
   const questions = useMemo(() => quizData?.questions ?? [], [quizData])
+  const missingModules = eligibility?.missingModules ?? []
+  const canStartRetake = eligibility ? eligibility.eligible : true
 
   const retake = () => {
     setAttemptResult(null)
@@ -1130,11 +1209,23 @@ export function QuizPage() {
                   : `Điểm chuẩn cần đạt là ${attemptResult.passScore}%. ${attemptResult.retakesLeft > 0 ? `Bạn còn ${attemptResult.retakesLeft} lượt thi lại.` : 'Đã hết lượt thi lại, vui lòng liên hệ Quản lý đào tạo.'}`}
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-2 md:justify-start">
-                {!attemptResult.passed && attemptResult.retakesLeft > 0 && (
-                  <Button onClick={retake}><RotateCcw aria-hidden="true" /> Thi lại</Button>
+                {!attemptResult.passed && attemptResult.retakesLeft > 0 && canStartRetake && (
+                  <Button onClick={retake}><RotateCcw aria-hidden="true" /> {t('Thi lại ngay', 'Retake now')}</Button>
                 )}
-                <Button variant="outline" onClick={() => navigate('/trainee/learning')}>Quay lại phòng học</Button>
+                <Button variant={canStartRetake ? 'outline' : 'default'} onClick={() => navigate('/trainee/learning')}>
+                  {canStartRetake
+                    ? t('Quay lại phòng học', 'Back to learning')
+                    : t('Quay lại ôn các học phần vừa làm sai', 'Review reset modules first')}
+                </Button>
               </div>
+              {!attemptResult.passed && missingModules.length > 0 && (
+                <p className="mt-3 rounded-lg border border-amber-500/40 bg-amber-950/35 px-3 py-2 text-xs text-[var(--butter)]">
+                  {t(
+                    `Bạn cần ôn và xác nhận lại ${missingModules.length} học phần vừa làm sai (${missingModules.map((m) => moduleLabel(m.moduleType)).join(', ')}) trước khi mở khóa lượt thi tiếp theo.`,
+                    `You must review and re-complete ${missingModules.length} module(s) with wrong answers (${missingModules.map((m) => moduleLabel(m.moduleType)).join(', ')}) before unlocking your next retake.`,
+                  )}
+                </p>
+              )}
             </div>
           </div>
           {attemptResult.perModule.length > 0 && (
@@ -1156,16 +1247,44 @@ export function QuizPage() {
       {quizData && !attemptResult && (
         <section className="exam-launch mb-8" aria-labelledby="exam-launch-title">
           <div>
-            <p className="kicker">Phòng thi trực tiếp · chế độ khóa</p>
-            <h2 id="exam-launch-title" className="display-serif mt-2 text-[28px] font-semibold leading-tight">Bài thi lý thuyết làm trong phòng thi</h2>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
-              {questions.length} câu · điểm đạt {quizData.passScore}% · còn {quizData.retakesLeft} lượt thi lại. Bài thi chạy toàn màn hình, đồng hồ do máy chủ giữ,
-              bài làm được lưu liên tục và người giám sát thấy bạn đang thi. Rời tab, thoát toàn màn hình hay sao chép đều bị ghi lại; 3 lần là bài thi dừng.
-            </p>
+            <p className="kicker">{t('Phòng thi trực tiếp · chế độ khóa', 'Live proctored exam · locked mode')}</p>
+            <h2 id="exam-launch-title" className="display-serif mt-2 text-[26px] font-semibold leading-tight">
+              {t('Bài thi lý thuyết làm trong phòng thi', 'Proctored Theory Examination')}
+            </h2>
+            {missingModules.length > 0 ? (
+              <div className="mt-3 rounded-xl border border-amber-500/40 bg-amber-950/35 p-3.5 text-xs text-[var(--butter)]">
+                <p className="font-semibold">
+                  {t(
+                    `Chưa thể mở phòng thi — cần ôn lại ${missingModules.length} học phần vừa làm sai:`,
+                    `Exam locked — please review ${missingModules.length} reset module(s) first:`,
+                  )}
+                </p>
+                <p className="mt-1 text-foreground/90">
+                  {missingModules.map((m) => moduleLabel(m.moduleType)).join(' · ')}.{' '}
+                  {t(
+                    'Quay lại trang Học tập, xem lại và bấm "Đánh dấu hoàn thành" để mở lại lượt thi.',
+                    'Return to My Learning, review them and click "Mark complete" to unlock your retake.',
+                  )}
+                </p>
+              </div>
+            ) : (
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                {t(
+                  `${questions.length} câu · điểm đạt ${quizData.passScore}% · còn ${quizData.retakesLeft} lượt thi lại. Bài thi chạy toàn màn hình, đồng hồ do máy chủ giữ, bài làm được lưu liên tục và người giám sát thấy bạn đang thi. Rời tab, thoát toàn màn hình hay sao chép đều bị ghi lại; 3 lần là bài thi dừng.`,
+                  `${questions.length} questions · pass mark ${quizData.passScore}% · ${quizData.retakesLeft} retake(s) left. Runs fullscreen with server timer and live proctoring; 3 violations auto-submit the exam.`,
+                )}
+              </p>
+            )}
           </div>
-          <Button size="default" variant="accent" onClick={() => navigate(`/trainee/exam/${enrollmentId}`)}>
-            Vào phòng thi <ArrowRight aria-hidden="true" />
-          </Button>
+          {missingModules.length > 0 ? (
+            <Button size="default" onClick={() => navigate('/trainee/learning')}>
+              <ArrowLeft aria-hidden="true" /> {t('Về phòng học để ôn lại', 'Go review modules')}
+            </Button>
+          ) : (
+            <Button size="default" variant="accent" onClick={() => navigate(`/trainee/exam/${enrollmentId}`)}>
+              {t('Vào phòng thi', 'Enter Exam Room')} <ArrowRight aria-hidden="true" />
+            </Button>
+          )}
         </section>
       )}
 
