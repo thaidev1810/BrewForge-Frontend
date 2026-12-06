@@ -13,6 +13,8 @@ export function fieldContext(path: string): string {
 Object.assign(fieldLabels, { brewTempMinC: 'Nhiệt độ pha tối thiểu (°C)', brewTempMaxC: 'Nhiệt độ pha tối đa (°C)' })
 Object.assign(fieldLabels, { stages:'Các nhóm học', path:'Lộ trình học', blocked:'Còn thiếu tiên quyết', regulationId:'Quy định áp dụng', lastValidationPassed:'Kết quả kiểm tra gần nhất', issue:'Nội dung cần sửa', issuedBy:'Nguồn cấp', mandatoryForRole:'Vai trò bắt buộc học', course:'Khóa học', enrollment:'Lần học', enrollmentId:'Lần học', enrollmentState:'Tình trạng lần học', employeeIds:'Nhân viên', traineeIds:'Học viên', userId:'Nhân viên', staffCoverage:'Độ bao phủ nhân viên', lastUpdatedAt:'Cập nhật gần nhất', lastQuizAttempt:'Bài kiểm tra gần nhất', practicalPassed:'Kết quả thực hành đạt', hasPassedQuiz:'Đã đạt bài kiểm tra', hasActiveCertificate:'Có chứng chỉ còn hiệu lực', trainingClassName:'Tên lớp', requiresRetraining:'Yêu cầu học lại', lessonCount:'Số bài học', lessonsRead:'Bài đã hoàn thành', lessonsTotal:'Tổng số bài', moduleCompleted:'Đã hoàn thành học phần', attemptedAt:'Thời điểm làm bài', minAttendancePct:'Điểm danh tối thiểu (%)', isCurrent:'Hiện hành', currentCycle:'Lần học hiện tại', current:'Hiện tại', history:'Lịch sử', subject:'Nội dung thông báo', readAt:'Đã đọc lúc', read:'Đã đọc', sourceEntityId:'Nguồn tham chiếu', sourceType:'Loại nguồn', recordId:'Bản ghi', resultCount:'Số kết quả', shortfalls:'Phần còn thiếu', totalCount:'Tổng số', summary:'Tóm tắt', missingDays:'Ngày chưa có doanh số', zeroDays:'Ngày ghi nhận 0 ly', requiredCount:'Số lượng cần đạt', actualCount:'Số lượng thực tế', threshold:'Ngưỡng yêu cầu' })
 Object.assign(statusLabels, { SYSTEM:'Hệ thống', SINGLE_CHOICE:'Chọn một đáp án', MULTIPLE_CHOICE:'Chọn nhiều đáp án', TRUE_FALSE:'Đúng hoặc sai', DRINK:'Đồ uống', INGREDIENT:'Nguyên liệu', COFFEE:'Cà phê', TEA:'Trà', OTHER:'Khác', DISCONTINUED:'Ngừng sử dụng', FINISH_TO_START:'Hoàn tất bước trước', REQUIRES_OUTPUT:'Cần kết quả bước trước', ORDERING:'Thứ tự thực hiện', STAFF:'Nhân viên', CUSTOMER:'Khách hàng', PREPARATION_NOTE:'Ghi chú pha chế', COMMON_MISTAKE:'Lỗi thường gặp', TASTE:'Hương vị', ACCEPTED:'Đã chấp nhận', ADDRESSED:'Đã xử lý', EDITED:'Đã chỉnh sửa', UNCHANGED:'Không thay đổi', CHANGED:'Đã thay đổi', ADDED:'Đã thêm', REMOVED:'Đã bỏ', BRANCH:'Chi nhánh', DAY:'Ngày', WEEK:'Tuần', MANUAL:'Nhập trực tiếp', POS_IMPORT:'Nhập từ tệp bán hàng', ABSOLUTE:'Số ly tối thiểu', RELATIVE:'So với đồ uống đối chứng', RETENTION:'Duy trì doanh số', SKIPPED:'Chưa được giao', ALREADY_ENROLLED:'Đã có lần học', PREREQUISITE:'Chưa đạt nhóm tiên quyết' })
+Object.assign(statusLabels, { SUSPENDED: 'Tạm ngưng bán' })
+Object.assign(fieldLabels, { branchConfirmedAt: 'Đã xác nhận sẵn sàng lúc' })
 export function display(value: unknown): string {
   if (value === null || value === undefined || value === '') return '—'
   if (typeof value === 'boolean') return value ? 'Có' : 'Không'
@@ -23,10 +25,24 @@ export function display(value: unknown): string {
   return String(r.fullName ?? r.name ?? r.title ?? r.recipeCode ?? r.branchCode ?? '') || 'Chi tiết'
 }
 
-export function displayField(field:string,value:unknown):string {
- if (field==='readinessState' && value==='READY') return 'Đủ điều kiện mở bán'
- if (field==='readinessState' && value==='NOT_READY') return 'Chưa đủ điều kiện mở bán'
- if (field==='enrollmentState' && value==='ELIGIBLE') return 'Đủ điều kiện dự thi'
- if(typeof value==='string'&&/(At|Date)$/.test(field)&&!Number.isNaN(Date.parse(value)))return new Intl.DateTimeFormat('vi-VN',value.includes('T')?{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}:{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(value))
- return display(value)
+const trainingTimeZone = 'Asia/Ho_Chi_Minh'
+export function displayField(field: string, value: unknown, timeZone = trainingTimeZone): string {
+  if (field === 'readinessState' && value === 'READY') return 'Đủ điều kiện mở bán'
+  if (field === 'readinessState' && value === 'NOT_READY') return 'Chưa đủ điều kiện mở bán'
+  if (field === 'enrollmentState' && value === 'ELIGIBLE') return 'Đủ điều kiện dự thi'
+  if (typeof value === 'string' && /(At|Date|On)$/.test(field) && !Number.isNaN(Date.parse(value))) {
+    const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(value)
+    const instant = value.includes('T')
+    const date = new Date(dateOnly ? `${value}T00:00:00Z` : value)
+    return new Intl.DateTimeFormat('vi-VN', {
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      ...(instant ? { hour: '2-digit', minute: '2-digit', timeZone, timeZoneName: 'shortOffset' as const } : { timeZone: 'UTC' }),
+    }).format(date)
+  }
+  return display(value)
 }
+
+Object.assign(fieldLabels, {
+  policy: 'Chính sách của lần học', assignedOn: 'Ngày giao theo lịch',
+  timeZone: 'Múi giờ áp dụng', dueExclusiveAt: 'Thời điểm bắt đầu quá hạn',
+})

@@ -52,7 +52,7 @@ export function WorkshopUsageForm({ sessionId, send, busy }: { sessionId: number
     if (await send('/' + sessionId + '/usage', { ingredientId: Number(form.ingredientId), quantity: Number(form.quantity), reason: form.reason }, 'put')) setForm({ ingredientId: '', quantity: '', reason: '' })
   }}>
     <h3 className="font-semibold">Xác nhận tổng nguyên liệu thực dùng (không tính doanh số)</h3>
-    <label className="grid gap-1 text-sm font-medium">Nguyên liệu thực dùng<select required className={input} value={form.ingredientId} onChange={event => setForm({ ...form, ingredientId: event.target.value })}>
+    <label className="grid gap-1 text-sm font-medium">Nguyên liệu thực dùng<select aria-label="Nguyên liệu thực dùng" required className={input} value={form.ingredientId} onChange={event => setForm({ ...form, ingredientId: event.target.value })}>
       <option value="">Chọn nguyên liệu</option>{rowsOf(ingredients.currentData).map(i => <option key={String(i.id)} value={String(i.id)}>{String(i.name)} ({String(i.unit)})</option>)}
     </select></label>
     <label className="grid gap-1 text-sm font-medium">Tổng lượng thực dùng theo đơn vị cơ sở<input required type="number" min="0" step="0.001" className={input} value={form.quantity} onChange={event => setForm({ ...form, quantity: event.target.value })} /></label>

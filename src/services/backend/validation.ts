@@ -69,6 +69,9 @@ export function validateRequest(schema: string, body: RecordData, creating = fal
     steps.forEach((step, i) => { if (step.stepOrder !== i + 1) add(`steps[${i}].stepOrder`, 'Các bước liên tục từ 1.'); if (Array.isArray(step.dependsOn) && step.dependsOn.some(d => (d as RecordData).stepOrder === step.stepOrder)) add(`steps[${i}].dependsOn`, 'Bước không phụ thuộc chính nó.') })
   }
   if (schema === 'StepDecisionRequest' && body.action === 'EDIT' && !String(body.editedText ?? '').trim()) add('editedText', 'Nhập nội dung chỉnh sửa.')
+  if (schema === 'StepDecisionRequest' && body.action === 'REJECT' && !String(body.comment ?? '').trim()) add('comment', 'Nhập lý do từ chối.')
+  if (schema === 'StepDecisionRequest' && String(body.comment ?? '').length > 500) add('comment', 'Tối đa 500 ký tự.')
+  if (schema === 'ReviewRequest' && String(body.note ?? '').length > 1000) add('note', 'Tối đa 1000 ký tự.')
   if (schema === 'PracticalScheduleRequest' && (!body.scheduledAt || !Number.isFinite(Date.parse(String(body.scheduledAt))) || Date.parse(String(body.scheduledAt)) <= Date.now())) add('scheduledAt', 'Đặt thời gian hợp lệ trong tương lai.')
   if (schema === 'TrainingRegulationRequest' && body.prerequisiteType && body.prerequisiteType === body.courseType) add('prerequisiteType', 'Loại khóa học không là tiên quyết của chính nó.')
   if (schema === 'QuizQuestionRequest' || schema === 'QuestionBankRequest') {

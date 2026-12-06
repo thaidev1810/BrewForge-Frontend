@@ -40,6 +40,12 @@ export interface AffectedDto {
   liveBranches: Array<AffectedBranchDto>
 }
 
+/** backend/src/BrewForge.Application/Training/TrainingPolicyReconciliationService.cs */
+export interface ApproveTrainingPolicyCorrectionRequest {
+  previewHash: string | null
+  approvalNote: string | null
+}
+
 /** backend/src/BrewForge.Application/Inventory/BranchInventoryService.cs */
 export interface AssetRequest {
   equipmentClass: string
@@ -74,6 +80,7 @@ export interface AssignmentDto {
   stage: AssignmentStage
   isOverdue: boolean
   enrollmentState: EnrollmentState
+  policy: TrainingPolicyDto
 }
 
 /** backend/src/BrewForge.Application/Training/AssignmentService.cs */
@@ -262,6 +269,7 @@ export interface BranchLaunchStatusDto {
   coverageMet: boolean
   shortfall: number
   liveSince: string | null
+  branchConfirmedAt: string | null
 }
 
 /** backend/src/BrewForge.Application/Dashboards/DashboardService.cs */
@@ -527,6 +535,14 @@ export interface CourseModuleDto {
   fieldNotes: Array<FieldNoteDto> | null
 }
 
+/** backend/src/BrewForge.Application/Courses/CourseDtos.cs */
+export interface CourseReturnHistoryDto {
+  id: number
+  returnedBy: number | null
+  returnedAt: string
+  comment: string | null
+}
+
 /** backend/src/BrewForge.Application/Dashboards/DashboardService.cs */
 export interface CourseSalesBranchDto {
   branchId: number
@@ -646,6 +662,7 @@ export interface EnrollmentDto {
   enrolledAt: string
   completedAt: string | null
   overdue: boolean
+  policy: TrainingPolicyDto
 }
 
 /** backend/src/BrewForge.Application/Training/TrainingDtos.cs */
@@ -957,7 +974,7 @@ export interface LaunchDecisionDto {
 export const LaunchDecisionTypeValues = ["ROLLOUT","REVISE","DISCONTINUE"] as const
 export type LaunchDecisionType = typeof LaunchDecisionTypeValues[number]
 
-export const LaunchStatusValues = ["PREPARING","READY","LIVE","WITHDRAWN"] as const
+export const LaunchStatusValues = ["PREPARING","READY","LIVE","SUSPENDED","WITHDRAWN"] as const
 export type LaunchStatus = typeof LaunchStatusValues[number]
 
 /** backend/src/BrewForge.Application/Training/AssessmentService.cs */
@@ -1201,6 +1218,7 @@ export interface PathCourseDto {
   enrollmentState: EnrollmentState | null
   dueDate: string | null
   certificateId: number | null
+  policy: TrainingPolicyDto | null
 }
 
 /** backend/src/BrewForge.Application/Training/LearningPathService.cs */
@@ -1316,6 +1334,28 @@ export interface PilotRequest {
 
 export const PilotStateValues = ["DRAFT","RUNNING","ENDED","CANCELLED"] as const
 export type PilotState = typeof PilotStateValues[number]
+
+/** backend/src/BrewForge.Application/Training/TrainingPolicyReconciliationService.cs */
+export interface PolicyRightsImpact {
+  attemptsUsedThisCycle: number
+  retakesLeftBefore: number
+  retakesLeftAfter: number
+  attendancePercent: number
+  attendanceMinimumBefore: number
+  attendanceMinimumAfter: number
+  attendanceMetBefore: boolean
+  attendanceMetAfter: boolean
+  currentlyEligible: boolean
+  wouldReduceRights: boolean
+}
+
+/** backend/src/BrewForge.Application/Training/TrainingPolicyReconciliationService.cs */
+export interface PolicyRulesView {
+  regulationId: number | null
+  dueDays: number
+  maxRetakes: number
+  minAttendancePct: number
+}
 
 /** backend/src/BrewForge.Application/Sales/PosImportService.cs */
 export interface PosImportResultDto {
@@ -1753,6 +1793,14 @@ export type RecipeOrigin = typeof RecipeOriginValues[number]
 export const RecipeStatusValues = ["ACTIVE","DISCONTINUED"] as const
 export type RecipeStatus = typeof RecipeStatusValues[number]
 
+/** backend/src/BrewForge.Application/Recipes/RecipeReleaseService.cs */
+export interface RecipeStepReviewDto {
+  stepOrder: number
+  stepText: string
+  action: ReviewAction
+  comment: string | null
+}
+
 /** backend/src/BrewForge.Application/Recipes/RecipeDtos.cs */
 export interface RecipeVersionDiffDto {
   recipeId: number
@@ -1780,6 +1828,18 @@ export interface RecipeVersionDto {
   supersededAt: string | null
   steps: Array<StepDto>
   variants: Array<VariantDto>
+}
+
+/** backend/src/BrewForge.Application/Recipes/RecipeReleaseService.cs */
+export interface RecipeVersionReviewDto {
+  id: number
+  recipeVersionId: number
+  reviewerId: number
+  reviewerName: string | null
+  outcome: ReviewOutcome
+  note: string | null
+  reviewedAt: string
+  steps: Array<RecipeStepReviewDto>
 }
 
 /** backend/src/BrewForge.Application/Recipes/RecipeDtos.cs */
@@ -1895,12 +1955,14 @@ export type ReviewOutcome = typeof ReviewOutcomeValues[number]
 /** backend/src/BrewForge.Application/Recipes/RecipeReleaseService.cs */
 export interface ReviewRequest {
   decisions: Array<StepDecisionRequest> | null
+  note: string | null
 }
 
 /** backend/src/BrewForge.Application/Recipes/RecipeReleaseService.cs */
 export interface ReviewResultDto {
   outcome: ReviewOutcome
   version: RecipeVersionDto
+  reviewId: number
 }
 
 /** backend/src/BrewForge.Application/Auth/AuthService.cs */
@@ -2134,6 +2196,7 @@ export interface StepDecisionRequest {
   stepId: number | null
   action: ReviewAction | null
   editedText: string | null
+  comment: string | null
 }
 
 /** backend/src/BrewForge.Application/Recipes/RecipeDtos.cs */
@@ -2524,6 +2587,91 @@ export interface TrainingNeedDto {
   dueDays: number
   prerequisiteType: CourseType | null
   enrollmentState: EnrollmentState | null
+}
+
+/** backend/src/BrewForge.Application/Training/TrainingPolicyReconciliationService.cs */
+export interface TrainingPolicyCorrectionResultDto {
+  enrollmentId: number
+  applied: boolean
+  transitionExceptionRecorded: boolean
+  provenance: string
+  reconciliationStatus: string
+  message: string
+  current: PolicyRulesView
+  reconstructed: PolicyRulesView | null
+  dueDate: string | null
+  rightsImpact: PolicyRightsImpact
+  sourceAuditIds: Array<number>
+}
+
+/** backend/src/BrewForge.Application/Training/TrainingPolicyReconciliationService.cs */
+export interface TrainingPolicyCycleHistoryDto {
+  cycleStartedAt: string | null
+  resetAt: string | null
+  active: boolean
+  snapshotAvailable: boolean
+  calendarTimeZone: string | null
+  provenance: string | null
+  reconciliationStatus: string | null
+  effective: PolicyRulesView | null
+  reconstructed: PolicyRulesView | null
+  exceptionReason: string | null
+  approvedBy: number | null
+  approvedAt: string | null
+  sourceAuditIds: Array<number>
+  message: string
+}
+
+/** backend/src/BrewForge.Application/Training/TrainingPolicyReconciliationService.cs */
+export interface TrainingPolicyCycleHistoryPageDto {
+  items: Array<TrainingPolicyCycleHistoryDto>
+  page: number
+  size: number
+  total: number
+}
+
+/** backend/src/BrewForge.Application/Training/TrainingDtos.cs */
+export interface TrainingPolicyDto {
+  assignedOn: string
+  timeZone: string
+  regulationId: number | null
+  dueDays: number
+  maxRetakes: number
+  minAttendancePct: number
+  dueExclusiveAt: string | null
+  provenance: string
+  reconciliationStatus: string
+  effectiveMaxRetakes: number
+  effectiveMinAttendancePct: number
+  transitionException: TrainingPolicyTransitionDto | null
+}
+
+/** backend/src/BrewForge.Application/Training/TrainingPolicyReconciliationService.cs */
+export interface TrainingPolicyReconciliationPreviewDto {
+  enrollmentId: number
+  evidenceComplete: boolean
+  provenance: string
+  reconciliationStatus: string
+  previewHash: string | null
+  previewedAt: string
+  current: PolicyRulesView
+  reconstructed: PolicyRulesView | null
+  dueDate: string | null
+  sourceAuditIds: Array<number>
+  evidenceGaps: Array<string>
+  rightsImpact: PolicyRightsImpact | null
+}
+
+/** backend/src/BrewForge.Application/Training/TrainingDtos.cs */
+export interface TrainingPolicyTransitionDto {
+  cycleStartedAt: string
+  reconstructedDueDays: number
+  reconstructedMaxRetakes: number
+  reconstructedMinAttendancePct: number
+  reason: string
+  sourceAuditIds: Array<number>
+  approvedBy: number
+  approvedAt: string
 }
 
 /** backend/src/BrewForge.Application/Dashboards/DashboardService.cs */
@@ -2959,6 +3107,7 @@ export interface EndpointContracts {
   'Courses.Submit': { request: never; response: CourseDetailDto; params: {id: number;}; query: Record<string, never> }
   'Courses.Approve': { request: never; response: CourseDetailDto; params: {id: number;}; query: Record<string, never> }
   'Courses.Return': { request: ReturnCourseRequest; response: CourseDetailDto; params: {id: number;}; query: Record<string, never> }
+  'Courses.ReturnHistory': { request: never; response: Array<CourseReturnHistoryDto>; params: {id: number;}; query: Record<string, never> }
   'Courses.Rebuild': { request: never; response: CourseDetailDto; params: {id: number;}; query: Record<string, never> }
   'CourseModules.Update': { request: UpdateModuleRequest; response: CourseModuleDto; params: {id: number;}; query: Record<string, never> }
   'CourseModules.Regenerate': { request: never; response: CourseModuleDto; params: {id: number;}; query: Record<string, never> }
@@ -3004,6 +3153,7 @@ export interface EndpointContracts {
   'Pilots.Evaluation': { request: never; response: PilotEvaluation; params: {id: number;}; query: Record<string, never> }
   'Pilots.Decide': { request: DecisionRequest; response: PilotDto; params: {id: number;}; query: Record<string, never> }
   'BranchLaunchStatus.List': { request: never; response: Array<BranchLaunchStatusDto>; params: Record<string, never>; query: {branchId?: number | null;recipeId?: number | null;status?: string | null;} }
+  'BranchLaunchStatus.ConfirmReadiness': { request: never; response: BranchLaunchStatusDto; params: {id: number;}; query: Record<string, never> }
   'BranchLaunchStatus.Withdraw': { request: never; response: BranchLaunchStatusDto; params: {id: number;}; query: Record<string, never> }
   'BranchAudits.List': { request: never; response: PagedResult<BranchAuditDto>; params: Record<string, never>; query: {page?: number | null;size?: number | null;sort?: string | null;branchId?: number | null;recipeVersionId?: number | null;result?: string | null;from?: string | null;to?: string | null;} }
   'BranchAudits.Summary': { request: never; response: AuditSummaryDto; params: Record<string, never>; query: {from?: string | null;to?: string | null;} }
@@ -3044,6 +3194,7 @@ export interface EndpointContracts {
   'RecipeVersions.Repair': { request: RepairRequest; response: DraftResultDto; params: {id: number;}; query: Record<string, never> }
   'RecipeVersions.Submit': { request: never; response: ValidationResultDto; params: {id: number;}; query: Record<string, never> }
   'RecipeVersions.Review': { request: ReviewRequest; response: ReviewResultDto; params: {id: number;}; query: Record<string, never> }
+  'RecipeVersions.Reviews': { request: never; response: Array<RecipeVersionReviewDto>; params: {id: number;}; query: Record<string, never> }
   'RecipeVersions.Release': { request: never; response: ReleaseResultDto; params: {id: number;}; query: Record<string, never> }
   'RecipeVersions.Rollback': { request: never; response: RecipeVersionDto; params: {id: number;}; query: Record<string, never> }
   'Roles.List': { request: never; response: Array<RoleDto>; params: Record<string, never>; query: Record<string, never> }
@@ -3101,6 +3252,9 @@ export interface EndpointContracts {
   'Enrollments.EvaluatePractical': { request: PracticalEvaluationRequest; response: PracticalEvaluationDto; params: {id: number;}; query: Record<string, never> }
   'Enrollments.Close': { request: never; response: EnrollmentDto; params: {id: number;}; query: Record<string, never> }
   'Enrollments.Reset': { request: never; response: EnrollmentDto; params: {id: number;}; query: Record<string, never> }
+  'TrainingPolicyReconciliation.Preview': { request: never; response: TrainingPolicyReconciliationPreviewDto; params: {id: number;}; query: Record<string, never> }
+  'TrainingPolicyReconciliation.History': { request: never; response: TrainingPolicyCycleHistoryPageDto; params: {id: number;}; query: {page?: number | null;size?: number | null;sort?: string | null;} }
+  'TrainingPolicyReconciliation.Approve': { request: ApproveTrainingPolicyCorrectionRequest; response: TrainingPolicyCorrectionResultDto; params: {id: number;}; query: Record<string, never> }
   'Users.List': { request: never; response: PagedResult<UserDto>; params: Record<string, never>; query: {page?: number | null;size?: number | null;sort?: string | null;q?: string | null;role?: string | null;branchId?: number | null;status?: string | null;} }
   'Users.Get': { request: never; response: UserDto; params: {id: number;}; query: Record<string, never> }
   'Users.Create': { request: CreateUserRequest; response: UserDto; params: Record<string, never>; query: Record<string, never> }

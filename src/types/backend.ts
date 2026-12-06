@@ -647,6 +647,16 @@ export interface AssignmentDto {
   enrollmentState: EnrollmentState
 }
 
+export interface TrainingPolicyDto {
+  assignedOn: string
+  timeZone: string
+  regulationId: number | null
+  dueDays: number
+  maxRetakes: number
+  minAttendancePct: number
+  dueExclusiveAt: string | null
+}
+
 export interface EnrollmentDto {
   id: number
   courseId: number
@@ -661,6 +671,7 @@ export interface EnrollmentDto {
   enrolledAt: string
   completedAt: string | null
   overdue: boolean
+  policy: TrainingPolicyDto
 }
 
 export interface EnrollmentModuleDto {

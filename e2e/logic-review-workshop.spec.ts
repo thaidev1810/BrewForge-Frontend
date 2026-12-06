@@ -17,7 +17,7 @@ test.beforeAll(async ({ request }) => {
   expect(manifest.api).toBe('http://localhost:5121')
   expect(api).toBe(manifest.api + '/api/v1')
   const info = await (await request.get(api + '/system/info')).json()
-  expect(info).toMatchObject({ environment: 'Testing', ready: true, database: { appliedScripts: 27, missing: [], changed: [] } })
+  expect(info).toMatchObject({ environment: 'Testing', ready: true, database: { appliedScripts: 29, missing: [], changed: [] } })
   const saved = dir + '/workshop-fixture.json'
   if (fs.existsSync(saved)) { fixture = JSON.parse(fs.readFileSync(saved, 'utf8')); return }
   // API-only preparation. Business actions under review below use real UI login and clicks.
@@ -134,16 +134,21 @@ test('qualified trainer consumption draft cannot follow another session; replay 
   const actors = new Actors(browser)
   try {
     const page = await actors.page(flow.candidates[0].username)
+    page.setDefaultTimeout(10_000)
+    console.log('USAGE logged in')
     await page.goto('/trainer/workshops?session=' + fixture.sessionIds[0])
     await page.getByLabel('Nguyên liệu thực dùng', { exact: true }).selectOption(String(manifest.water))
     await page.getByLabel('Tổng lượng thực dùng theo đơn vị cơ sở').fill('123')
     await page.getByLabel('Lý do ghi / chỉnh tổng').fill('Draft belongs only to first session')
+    console.log('USAGE first draft filled')
     await page.getByRole('button', { name: 'Xem buổi ' + fixture.sessionIds[1], exact: true }).click()
     await expect(page.getByLabel('Nguyên liệu thực dùng', { exact: true })).toHaveValue('')
     await expect(page.getByLabel('Tổng lượng thực dùng theo đơn vị cơ sở')).toHaveValue('')
     await expect(page.getByLabel('Lý do ghi / chỉnh tổng')).toHaveValue('')
+    console.log('USAGE second session empty')
     await page.goBack()
     await expect(page.getByLabel('Tổng lượng thực dùng theo đơn vị cơ sở')).toHaveValue('')
+    console.log('USAGE Back empty')
     const reference = `workshop:${fixture.sessionIds[0]};ingredient:${manifest.water}`
     const read = async () => await call(request, 'branchmgr', '/branch-inventory') as InventoryView
     const net = (view: InventoryView) => view.entries.filter(e => e.reference === reference).reduce((n, e) => n + e.quantity, 0)
@@ -155,6 +160,7 @@ test('qualified trainer consumption draft cannot follow another session; replay 
       const saved = page.waitForResponse(r => r.url() === `${api}/workshops/${fixture.sessionIds[0]}/usage` && r.request().method() === 'PUT')
       await page.getByRole('button', { name: 'Lưu tổng thực dùng', exact: true }).click()
       expect((await saved).status()).toBe(204)
+      console.log('USAGE saved total ' + total)
       await expect(page.getByLabel('Tổng lượng thực dùng theo đơn vị cơ sở')).toHaveValue('')
       expect(net(await read())).toBe(-total)
     }
@@ -181,6 +187,40 @@ test('learner can retry failed workshop verification from practical schedule pan
     await expect(panel.getByRole('alert')).toHaveCount(0)
     await expect(panel.getByText('Đang kiểm tra workshop.', { exact: true })).toHaveCount(0)
     fs.writeFileSync(dir + '/practical-retry.json', JSON.stringify({ status: 'PASS_LIVE_UI', actualNetworkAbort: true, explicitRetry: true }, null, 2))
+  } finally { await actors.close() }
+})
+
+test('draft and cancelled workshops do not offer actions that the backend rejects', async ({ browser }) => {
+  test.skip(!enabled, 'Owned runtime only')
+  const main = JSON.parse(fs.readFileSync(dir + '/main-flow.json', 'utf8'))
+  const actors = new Actors(browser)
+  try {
+    const bm = await actors.page('branchmgr'), tm = await actors.page('trainingmgr')
+    await bm.goto('/store-manager/workshops')
+    await bm.getByLabel('Khóa PRODUCT', { exact: true }).selectOption(String(main.courseId))
+    await bm.getByLabel('Nội dung workshop', { exact: true }).selectOption(String(main.requirements[0]))
+    await bm.getByLabel('Lưu nháp, chưa gửi phân công', { exact: true }).check()
+    const created = bm.waitForResponse(r => r.url() === api + '/workshops' && r.request().method() === 'POST')
+    await bm.getByRole('button', { name: 'Lưu lịch workshop', exact: true }).click()
+    const response = await created
+    expect(response.status()).toBe(200)
+    const session = await response.json()
+    await tm.goto('/training-manager/workshops?session=' + session.id)
+    await expect(tm.getByRole('heading', { name: 'LOGIC_REVIEW workshop', exact: true }).last()).toBeVisible()
+    await expect(tm.getByRole('button', { name: 'Phân công / đổi giảng viên', exact: true })).toHaveCount(0)
+    await bm.goto('/store-manager/workshops?session=' + session.id)
+    await bm.getByText('Đổi lịch / máy phù hợp hoặc hủy buổi', { exact: true }).click()
+    await bm.getByLabel('Lý do hủy do cửa hàng / máy hỏng', { exact: true }).fill('Hủy nháp test, giữ lịch sử')
+    const cancelled = bm.waitForResponse(r => r.url() === `${api}/workshops/${session.id}/cancel` && r.request().method() === 'POST')
+    await bm.getByRole('button', { name: 'Hủy buổi, giữ lịch sử và danh sách', exact: true }).click()
+    expect((await cancelled).status()).toBe(204)
+    await bm.reload()
+    await expect(bm.getByRole('form', { name: 'Chọn học viên workshop' })).toHaveCount(0)
+    await expect(bm.getByText('Đổi lịch / máy phù hợp hoặc hủy buổi', { exact: true })).toHaveCount(0)
+    await tm.reload()
+    await expect(tm.getByRole('button', { name: 'Phân công / đổi giảng viên', exact: true })).toHaveCount(0)
+    await expect(tm.getByText('Đổi lịch / máy phù hợp hoặc hủy buổi', { exact: true })).toHaveCount(0)
+    fs.writeFileSync(dir + '/cancelled-result.json', JSON.stringify({ status: 'PASS_LIVE_UI', sessionId: session.id, roles: ['BRANCH_MANAGER', 'TRAINING_MANAGER'], draftAssignmentHidden: true, cancelledRosterAssignmentRescheduleHidden: true, F5: true }, null, 2))
   } finally { await actors.close() }
 })
 

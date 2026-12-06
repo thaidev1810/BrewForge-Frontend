@@ -18,6 +18,7 @@ import type { EnrollmentDto, EnrollmentModuleDto, EligibilityDto, LearnerQuizDto
 import { canReadLesson } from '@/services/backend/learningFlow'
 import { PracticalSchedulePanel } from './PracticalSchedulePanel'
 import { ProtectedMedia } from '@/features/workspace/specialPages'
+import { TrainingPolicyNotice } from '@/components/common/TrainingPolicyNotice'
 export function LearningPage() {
   const { id } = useParams(), location = useLocation(), user = useAppSelector(s => s.auth.user), enrollmentId = Number(id)
   const enrollment = useReadQuery({ operation: 'Enrollments.Get', params: { id: enrollmentId } }), modules = useReadQuery({ operation: 'Enrollments.Modules', params: { id: enrollmentId } }), eligibility = useReadQuery({ operation: 'Enrollments.Eligibility', params: { id: enrollmentId } }), attempts = useReadQuery({ operation: 'Enrollments.QuizAttempts', params: { id: enrollmentId } })
@@ -31,6 +32,7 @@ export function LearningPage() {
   return <><Link className="text-link" to={prefix + '/learning'}>← Khóa học của tôi</Link><PageHeader title={e?.courseTitle ?? 'Khóa học'} description="Theo dõi tiến độ, đọc từng bài và hoàn thành khóa học." />{enrollment.isLoading ? <LoadingState /> : enrollment.error && !e ? <ErrorState error={enrollment.error} /> : e && <>
     {e.courseType === 'PRODUCT' && <><ProductLearningNotice /><GatePanel id={enrollmentId}/></>}
     <section className="learning-summary"><div><span className="eyebrow">TIẾN ĐỘ CỦA BẠN</span><h2>{e.progressPercent}% hoàn thành</h2><progress value={e.progressPercent} max={100} /></div><div><span className="muted">Hạn hoàn thành</span><p>{e.dueDate ?? 'Chưa có hạn'} {e.overdue && <StatusLabel value="OVERDUE" domain="enrollment" />}</p><StatusLabel value={e.state} domain="enrollment" /></div></section>
+    <TrainingPolicyNotice policy={e.policy} dueDate={e.dueDate} />
     {!own && <Notice>Đây là đăng ký của người khác. Chỉ người học mới được hoàn thành học phần và làm quiz.</Notice>}
     {e.state === 'LOCKED' && <Notice>Đăng ký đã bị khóa theo điều kiện đào tạo. Xem điểm danh và số lượt thi, liên hệ quản lý đào tạo để được học lại.</Notice>}
     <nav className="tabs" aria-label="Nội dung khóa học"><Link className={!quizTab && !resultTab ? 'active' : ''} to={`${prefix}/learning/${id}${location.search}${location.hash}`}>Học phần</Link><Link className={quizTab ? 'active' : ''} to={`${prefix}/learning/${id}/quiz${location.search}${location.hash}`}>Bài kiểm tra</Link><Link className={resultTab ? 'active' : ''} to={`${prefix}/learning/${id}/results${location.search}${location.hash}`}>Kết quả & thực hành</Link></nav>

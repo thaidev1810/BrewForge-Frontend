@@ -11,7 +11,7 @@ test('K01 fresh branch stock, manual sales and CSV replay share consumption and 
   expect(m.api).toBe('http://localhost:5121')
   expect(api).toBe(m.api + '/api/v1')
   expect(m.database).toMatch(/^brewforge_test_[a-f0-9]{32}$/)
-  expect(await (await request.get(api + '/system/info')).json()).toMatchObject({ ready: true, environment: 'Testing', database: { appliedScripts: 27 } })
+  expect(await (await request.get(api + '/system/info')).json()).toMatchObject({ ready: true, environment: 'Testing', database: { appliedScripts: 29 } })
   const actors = new Actors(browser)
   const section = (page: Page, name: string) => page.locator('section').filter({ has: page.getByRole('heading', { name, exact: true }) })
   const read = async () => await call(request, 'branchmgr', '/branch-inventory') as InventoryView
@@ -59,6 +59,7 @@ test('K01 fresh branch stock, manual sales and CSV replay share consumption and 
     const move = section(page, 'Tiếp quầy, hao hụt và điều chuyển')
     await move.getByLabel('Lô nguồn').selectOption(String(source.lot.id))
     await move.getByLabel('Số lượng theo đơn vị cơ sở của lô').fill('1000')
+    await move.getByLabel('Lý do', { exact: true }).fill('Tiếp quầy qua UI, giữ tổng tồn chi nhánh')
     const moved = page.waitForResponse(r => r.url() === api + '/branch-inventory/lots/' + source.lot.id + '/replenish' && r.request().method() === 'POST')
     await move.getByRole('button', { name: 'Xác nhận biến động' }).click()
     expect((await moved).status()).toBe(200)

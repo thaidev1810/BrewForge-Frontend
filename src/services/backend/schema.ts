@@ -1032,6 +1032,24 @@ export const schemas = {
       "name": "comment"
     }
   ],
+  "CourseReturnHistoryDto": [
+    {
+      "type": "long",
+      "name": "id"
+    },
+    {
+      "type": "long?",
+      "name": "returnedBy"
+    },
+    {
+      "type": "DateTimeOffset",
+      "name": "returnedAt"
+    },
+    {
+      "type": "string?",
+      "name": "comment"
+    }
+  ],
   "TrainerOptionDto": [
     {
       "type": "long",
@@ -1984,6 +2002,10 @@ export const schemas = {
     {
       "type": "DateTimeOffset?",
       "name": "liveSince"
+    },
+    {
+      "type": "DateTimeOffset?",
+      "name": "branchConfirmedAt"
     }
   ],
   "PilotCapabilitiesDto": [
@@ -4100,6 +4122,10 @@ export const schemas = {
     {
       "type": "IReadOnlyList<StepDecisionRequest>?",
       "name": "decisions"
+    },
+    {
+      "type": "string?",
+      "name": "note"
     }
   ],
   "StepDecisionRequest": [
@@ -4114,6 +4140,10 @@ export const schemas = {
     {
       "type": "string?",
       "name": "editedText"
+    },
+    {
+      "type": "string?",
+      "name": "comment"
     }
   ],
   "ReviewResultDto": [
@@ -4124,6 +4154,62 @@ export const schemas = {
     {
       "type": "RecipeVersionDto",
       "name": "version"
+    },
+    {
+      "type": "long",
+      "name": "reviewId"
+    }
+  ],
+  "RecipeVersionReviewDto": [
+    {
+      "type": "long",
+      "name": "id"
+    },
+    {
+      "type": "long",
+      "name": "recipeVersionId"
+    },
+    {
+      "type": "long",
+      "name": "reviewerId"
+    },
+    {
+      "type": "string?",
+      "name": "reviewerName"
+    },
+    {
+      "type": "ReviewOutcome",
+      "name": "outcome"
+    },
+    {
+      "type": "string?",
+      "name": "note"
+    },
+    {
+      "type": "DateTimeOffset",
+      "name": "reviewedAt"
+    },
+    {
+      "type": "IReadOnlyList<RecipeStepReviewDto>",
+      "name": "steps"
+    }
+  ],
+  "RecipeStepReviewDto": [
+    {
+      "type": "int",
+      "name": "stepOrder"
+    },
+    {
+      "type": "string",
+      "name": "stepText"
+    },
+    {
+      "type": "ReviewAction",
+      "name": "action"
+    },
+    {
+      "type": "string?",
+      "name": "comment"
     }
   ],
   "ReleaseResultDto": [
@@ -4814,6 +4900,10 @@ export const schemas = {
     {
       "type": "EnrollmentState",
       "name": "enrollmentState"
+    },
+    {
+      "type": "TrainingPolicyDto",
+      "name": "policy"
     }
   ],
   "PathCourseDto": [
@@ -4848,6 +4938,10 @@ export const schemas = {
     {
       "type": "long?",
       "name": "certificateId"
+    },
+    {
+      "type": "TrainingPolicyDto?",
+      "name": "policy"
     }
   ],
   "PathStageDto": [
@@ -5762,6 +5856,90 @@ export const schemas = {
       "name": "note"
     }
   ],
+  "TrainingPolicyDto": [
+    {
+      "type": "DateOnly",
+      "name": "assignedOn"
+    },
+    {
+      "type": "string",
+      "name": "timeZone"
+    },
+    {
+      "type": "long?",
+      "name": "regulationId"
+    },
+    {
+      "type": "int",
+      "name": "dueDays"
+    },
+    {
+      "type": "int",
+      "name": "maxRetakes"
+    },
+    {
+      "type": "int",
+      "name": "minAttendancePct"
+    },
+    {
+      "type": "DateTimeOffset?",
+      "name": "dueExclusiveAt"
+    },
+    {
+      "type": "string",
+      "name": "provenance"
+    },
+    {
+      "type": "string",
+      "name": "reconciliationStatus"
+    },
+    {
+      "type": "int",
+      "name": "effectiveMaxRetakes"
+    },
+    {
+      "type": "int",
+      "name": "effectiveMinAttendancePct"
+    },
+    {
+      "type": "TrainingPolicyTransitionDto?",
+      "name": "transitionException"
+    }
+  ],
+  "TrainingPolicyTransitionDto": [
+    {
+      "type": "DateTimeOffset",
+      "name": "cycleStartedAt"
+    },
+    {
+      "type": "int",
+      "name": "reconstructedDueDays"
+    },
+    {
+      "type": "int",
+      "name": "reconstructedMaxRetakes"
+    },
+    {
+      "type": "int",
+      "name": "reconstructedMinAttendancePct"
+    },
+    {
+      "type": "string",
+      "name": "reason"
+    },
+    {
+      "type": "IReadOnlyList<long>",
+      "name": "sourceAuditIds"
+    },
+    {
+      "type": "long",
+      "name": "approvedBy"
+    },
+    {
+      "type": "DateTimeOffset",
+      "name": "approvedAt"
+    }
+  ],
   "EnrollmentDto": [
     {
       "type": "long",
@@ -5814,6 +5992,10 @@ export const schemas = {
     {
       "type": "bool",
       "name": "overdue"
+    },
+    {
+      "type": "TrainingPolicyDto",
+      "name": "policy"
     }
   ],
   "EnrollmentModuleDto": [
@@ -5898,6 +6080,248 @@ export const schemas = {
     {
       "type": "EnrollmentState",
       "name": "state"
+    }
+  ],
+  "PolicyRulesView": [
+    {
+      "type": "long?",
+      "name": "regulationId"
+    },
+    {
+      "type": "int",
+      "name": "dueDays"
+    },
+    {
+      "type": "int",
+      "name": "maxRetakes"
+    },
+    {
+      "type": "int",
+      "name": "minAttendancePct"
+    }
+  ],
+  "PolicyRightsImpact": [
+    {
+      "type": "int",
+      "name": "attemptsUsedThisCycle"
+    },
+    {
+      "type": "int",
+      "name": "retakesLeftBefore"
+    },
+    {
+      "type": "int",
+      "name": "retakesLeftAfter"
+    },
+    {
+      "type": "int",
+      "name": "attendancePercent"
+    },
+    {
+      "type": "int",
+      "name": "attendanceMinimumBefore"
+    },
+    {
+      "type": "int",
+      "name": "attendanceMinimumAfter"
+    },
+    {
+      "type": "bool",
+      "name": "attendanceMetBefore"
+    },
+    {
+      "type": "bool",
+      "name": "attendanceMetAfter"
+    },
+    {
+      "type": "bool",
+      "name": "currentlyEligible"
+    },
+    {
+      "type": "bool",
+      "name": "wouldReduceRights"
+    }
+  ],
+  "TrainingPolicyReconciliationPreviewDto": [
+    {
+      "type": "long",
+      "name": "enrollmentId"
+    },
+    {
+      "type": "bool",
+      "name": "evidenceComplete"
+    },
+    {
+      "type": "string",
+      "name": "provenance"
+    },
+    {
+      "type": "string",
+      "name": "reconciliationStatus"
+    },
+    {
+      "type": "string?",
+      "name": "previewHash"
+    },
+    {
+      "type": "DateTimeOffset",
+      "name": "previewedAt"
+    },
+    {
+      "type": "PolicyRulesView",
+      "name": "current"
+    },
+    {
+      "type": "PolicyRulesView?",
+      "name": "reconstructed"
+    },
+    {
+      "type": "DateOnly?",
+      "name": "dueDate"
+    },
+    {
+      "type": "IReadOnlyList<long>",
+      "name": "sourceAuditIds"
+    },
+    {
+      "type": "IReadOnlyList<string>",
+      "name": "evidenceGaps"
+    },
+    {
+      "type": "PolicyRightsImpact?",
+      "name": "rightsImpact"
+    }
+  ],
+  "ApproveTrainingPolicyCorrectionRequest": [
+    {
+      "type": "string?",
+      "name": "previewHash"
+    },
+    {
+      "type": "string?",
+      "name": "approvalNote"
+    }
+  ],
+  "TrainingPolicyCorrectionResultDto": [
+    {
+      "type": "long",
+      "name": "enrollmentId"
+    },
+    {
+      "type": "bool",
+      "name": "applied"
+    },
+    {
+      "type": "bool",
+      "name": "transitionExceptionRecorded"
+    },
+    {
+      "type": "string",
+      "name": "provenance"
+    },
+    {
+      "type": "string",
+      "name": "reconciliationStatus"
+    },
+    {
+      "type": "string",
+      "name": "message"
+    },
+    {
+      "type": "PolicyRulesView",
+      "name": "current"
+    },
+    {
+      "type": "PolicyRulesView?",
+      "name": "reconstructed"
+    },
+    {
+      "type": "DateOnly?",
+      "name": "dueDate"
+    },
+    {
+      "type": "PolicyRightsImpact",
+      "name": "rightsImpact"
+    },
+    {
+      "type": "IReadOnlyList<long>",
+      "name": "sourceAuditIds"
+    }
+  ],
+  "TrainingPolicyCycleHistoryDto": [
+    {
+      "type": "DateTimeOffset?",
+      "name": "cycleStartedAt"
+    },
+    {
+      "type": "DateTimeOffset?",
+      "name": "resetAt"
+    },
+    {
+      "type": "bool",
+      "name": "active"
+    },
+    {
+      "type": "bool",
+      "name": "snapshotAvailable"
+    },
+    {
+      "type": "string?",
+      "name": "calendarTimeZone"
+    },
+    {
+      "type": "string?",
+      "name": "provenance"
+    },
+    {
+      "type": "string?",
+      "name": "reconciliationStatus"
+    },
+    {
+      "type": "PolicyRulesView?",
+      "name": "effective"
+    },
+    {
+      "type": "PolicyRulesView?",
+      "name": "reconstructed"
+    },
+    {
+      "type": "string?",
+      "name": "exceptionReason"
+    },
+    {
+      "type": "long?",
+      "name": "approvedBy"
+    },
+    {
+      "type": "DateTimeOffset?",
+      "name": "approvedAt"
+    },
+    {
+      "type": "IReadOnlyList<long>",
+      "name": "sourceAuditIds"
+    },
+    {
+      "type": "string",
+      "name": "message"
+    }
+  ],
+  "TrainingPolicyCycleHistoryPageDto": [
+    {
+      "type": "IReadOnlyList<TrainingPolicyCycleHistoryDto>",
+      "name": "items"
+    },
+    {
+      "type": "int",
+      "name": "page"
+    },
+    {
+      "type": "int",
+      "name": "size"
+    },
+    {
+      "type": "int",
+      "name": "total"
     }
   ],
   "WorkshopCourseOption": [
@@ -7178,6 +7602,7 @@ export const enumValues = {
     "PREPARING",
     "READY",
     "LIVE",
+    "SUSPENDED",
     "WITHDRAWN"
   ],
   "CriterionType": [
@@ -9224,6 +9649,29 @@ export const endpoints = {
     "idempotency": false,
     "status": 200
   },
+  "Courses.ReturnHistory": {
+    "method": "GET",
+    "path": "/api/v1/courses/{id:long}/return-history",
+    "roles": [
+      "TRAINER",
+      "RD_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/CoursesController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "IReadOnlyList<CourseReturnHistoryDto>",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
   "Courses.Rebuild": {
     "method": "POST",
     "path": "/api/v1/courses/{id:long}/rebuild",
@@ -10233,7 +10681,8 @@ export const endpoints = {
     "method": "POST",
     "path": "/api/v1/pilots/{id:long}/branches/{branchId:long}/go-live",
     "roles": [
-      "RD_MANAGER"
+      "RD_MANAGER",
+      "BRANCH_MANAGER"
     ],
     "source": "backend/src/BrewForge.Api/Controllers/PilotsController.cs",
     "body": null,
@@ -10325,6 +10774,28 @@ export const endpoints = {
     ],
     "params": [],
     "response": "IReadOnlyList<BranchLaunchStatusDto>",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "BranchLaunchStatus.ConfirmReadiness": {
+    "method": "POST",
+    "path": "/api/v1/branch-launch-status/{id:long}/confirm-readiness",
+    "roles": [
+      "BRANCH_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/PilotsController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "BranchLaunchStatusDto",
     "binary": false,
     "upload": false,
     "idempotency": false,
@@ -11377,6 +11848,29 @@ export const endpoints = {
       }
     ],
     "response": "ReviewResultDto",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "RecipeVersions.Reviews": {
+    "method": "GET",
+    "path": "/api/v1/recipe-versions/{id:long}/reviews",
+    "roles": [
+      "RD_SPECIALIST",
+      "RD_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/RecipeVersionsController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "IReadOnlyList<RecipeVersionReviewDto>",
     "binary": false,
     "upload": false,
     "idempotency": false,
@@ -12738,6 +13232,85 @@ export const endpoints = {
       }
     ],
     "response": "EnrollmentDto",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "TrainingPolicyReconciliation.Preview": {
+    "method": "POST",
+    "path": "/api/v1/enrollments/{id:long}/policy-reconciliation/preview",
+    "roles": [
+      "TRAINING_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/TrainingPolicyReconciliationController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "TrainingPolicyReconciliationPreviewDto",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "TrainingPolicyReconciliation.History": {
+    "method": "GET",
+    "path": "/api/v1/enrollments/{id:long}/policy-reconciliation/history",
+    "roles": [
+      "TRAINING_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/TrainingPolicyReconciliationController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [
+      {
+        "name": "page",
+        "type": "int?"
+      },
+      {
+        "name": "size",
+        "type": "int?"
+      },
+      {
+        "name": "sort",
+        "type": "string?"
+      }
+    ],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "TrainingPolicyCycleHistoryPageDto",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "TrainingPolicyReconciliation.Approve": {
+    "method": "POST",
+    "path": "/api/v1/enrollments/{id:long}/policy-reconciliation/approve",
+    "roles": [
+      "TRAINING_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/TrainingPolicyReconciliationController.cs",
+    "body": "ApproveTrainingPolicyCorrectionRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "TrainingPolicyCorrectionResultDto",
     "binary": false,
     "upload": false,
     "idempotency": false,

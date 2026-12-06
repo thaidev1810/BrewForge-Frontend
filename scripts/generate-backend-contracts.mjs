@@ -48,7 +48,7 @@ for (const {file, text} of sources.filter(({file}) => /\/(BranchInventory|Worksh
     records[match[1]] = { source: file, fields }
   }
 }
-if (Object.keys(endpoints).length !== 237) throw new Error('Controller endpoint coverage changed: ' + Object.keys(endpoints).length + '; review before generating')
+if (Object.keys(endpoints).length !== 243) throw new Error('Controller endpoint coverage changed: ' + Object.keys(endpoints).length + '; review before generating')
 const used = new Set(['RoleName', 'ErrorEnvelope', 'ErrorDetail'])
 function collect(t) { if (!t) return; const tokens = t.match(/\b\w+\b/g) ?? []; for (const n of tokens) if ((records[n] || enums[n]) && !used.has(n)) { used.add(n); records[n]?.fields.forEach(f => collect(f.type)) } }
 Object.values(endpoints).forEach(e => { collect(e.body); collect(e.response) })
