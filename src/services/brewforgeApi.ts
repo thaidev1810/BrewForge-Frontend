@@ -2,6 +2,16 @@ import { apiClient } from './apiClient'
 import type { MeProfile } from '@/features/auth/authTypes'
 import type {
   AiModelInfoDto,
+  ModelServerStatusDto,
+  LessonMediaDto,
+  MediaLibraryDto,
+  UploadedMediaDto,
+  TrendOverviewDto,
+  TrendDraftResultDto,
+  ExamSessionDto,
+  LiveExamDto,
+  HealthDto,
+  LoadSnapshotDto,
   AssignmentDto,
   AssignmentRequest,
   AssignmentResultDto,
@@ -303,6 +313,25 @@ export const brewforgeApi = {
       (await apiClient.get<LessonDto[]>(`/course-modules/${moduleId}/lessons`)).data,
     addLesson: async (moduleId: number, body: LessonRequest) =>
       (await apiClient.post<LessonDto>(`/course-modules/${moduleId}/lessons`, body)).data,
+    uploadLessonMedia: async (file: File, onProgress?: (percent: number) => void) => {
+      const form = new FormData()
+      form.append('file', file)
+      return (
+        await apiClient.post<UploadedMediaDto>('/courses/lessons/media', form, {
+          timeout: 120000,
+          onUploadProgress: (e) => onProgress?.(e.total ? Math.round((e.loaded / e.total) * 100) : 0),
+        })
+      ).data
+    },
+    mediaLibrary: async (params: { courseId?: number; kind?: string; sourcePage?: number; q?: string; page?: number; size?: number }) =>
+      (await apiClient.get<MediaLibraryDto>('/lesson-media', { params })).data,
+    attachLessonMedia: async (lessonId: number, body: { url: string; fileName?: string; caption?: string | null; sortOrder?: number }) =>
+      (await apiClient.post<LessonMediaDto>(`/lessons/${lessonId}/media`, body)).data,
+    editLessonMedia: async (mediaId: number, body: { caption?: string | null; sortOrder?: number }) =>
+      (await apiClient.put<LessonMediaDto>(`/lesson-media/${mediaId}`, body)).data,
+    detachLessonMedia: async (mediaId: number) => {
+      await apiClient.delete(`/lesson-media/${mediaId}`)
+    },
     updateLesson: async (lessonId: number, body: LessonRequest) =>
       (await apiClient.put<LessonDto>(`/lessons/${lessonId}`, body)).data,
     deleteLesson: async (lessonId: number) => {
@@ -571,8 +600,33 @@ export const brewforgeApi = {
     },
   },
 
+  trends: {
+    overview: async (params?: { season?: string; date?: string }) =>
+      (await apiClient.get<TrendOverviewDto>('/trends', { params })).data,
+    draft: async (key: string) =>
+      (await apiClient.post<TrendDraftResultDto>(`/trends/suggestions/${encodeURIComponent(key)}/draft`)).data,
+  },
+  exams: {
+    start: async (enrollmentId: number, clientInfo?: string) =>
+      (await apiClient.post<ExamSessionDto>(`/enrollments/${enrollmentId}/exam-sessions`, { clientInfo })).data,
+    history: async (enrollmentId: number) =>
+      (await apiClient.get<ExamSessionDto[]>(`/enrollments/${enrollmentId}/exam-sessions`)).data,
+    get: async (id: number) => (await apiClient.get<ExamSessionDto>(`/exam-sessions/${id}`)).data,
+    saveAnswers: async (id: number, answers: Array<{ questionId: number; selectedOption: string | null }>) =>
+      (await apiClient.put<ExamSessionDto>(`/exam-sessions/${id}/answers`, { answers })).data,
+    event: async (id: number, type: string, detail?: string) =>
+      (await apiClient.post<ExamSessionDto>(`/exam-sessions/${id}/events`, { type, detail })).data,
+    submit: async (id: number, answers: Array<{ questionId: number; selectedOption: string | null }>) =>
+      (await apiClient.post<ExamSessionDto>(`/exam-sessions/${id}/submit`, { answers })).data,
+    live: async () => (await apiClient.get<LiveExamDto[]>('/exam-sessions/live')).data,
+  },
+  system: {
+    health: async () => (await apiClient.get<HealthDto>('/system/health', { validateStatus: (s) => s === 200 || s === 503 })).data,
+    load: async () => (await apiClient.get<LoadSnapshotDto>('/system/load')).data,
+  },
   intelligence: {
     models: async () => (await apiClient.get<AiModelInfoDto[]>('/intelligence/models')).data,
+    modelServer: async () => (await apiClient.get<ModelServerStatusDto>('/intelligence/model-server')).data,
     analyzeSensory: async (body: SensoryAnalyzeRequest) =>
       (await apiClient.post<SensoryProfileDto>('/intelligence/sensory/analyze', body)).data,
     financeOverview: async (params?: { branchId?: number | null; days?: number }) =>
@@ -590,3 +644,4 @@ export const brewforgeApi = {
       (await apiClient.post<FinanceOptimizationResultDto>('/intelligence/finance/optimize', body)).data,
   },
 }
+

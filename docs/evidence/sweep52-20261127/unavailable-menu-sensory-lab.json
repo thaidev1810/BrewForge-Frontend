@@ -1,7 +1,0 @@
-{
-  "role": "ADMIN",
-  "route": "/admin/sensory-lab",
-  "actualLabel": "Phân tích cảm quan (chưa khả dụng)",
-  "result": "PASS_LIVE_UI",
-  "expected": "Menu labels disclose unavailable capability before user opens the route; existing route remains"
-}

@@ -19,20 +19,22 @@ import {
 import { PageHeader } from '@/components/common/PageHeader'
 import { Panel } from '@/components/common/Panel'
 import { Button } from '@/components/ui/button'
-import { DataTable, ErrorBox, Field, Loading, Select } from '@/components/common/Kit'
+import { DataTable, ErrorBox, Field, Loading, Select, StateBadge } from '@/components/common/Kit'
 import { useAsyncLoad } from '@/hooks/useAsyncLoad'
 import { brewforgeApi } from '@/services/brewforgeApi'
 import { normalizeApiError } from '@/services/apiError'
 import type {
-  AiModelInfoDto,
   BranchDto,
   FinanceOptimizationResultDto,
   FinanceOptimizeRequest,
   FinanceOverviewDto,
+  ModelServerStatusDto,
   RecipeDto,
   RecipeUnitEconomicsDto,
   SensoryProfileDto,
 } from '@/types/backend'
+import { ForecastSourcePanel, ModelServerPanel } from './ModelStatus'
+import { FormulaTracker } from './FormulaTracker'
 
 const vndFormatter = new Intl.NumberFormat('vi-VN')
 
@@ -81,8 +83,8 @@ export function FinanceIntelligencePage() {
   const branchesLoader = useCallback(async () => (await brewforgeApi.branches.list({ page: 1, size: 50 })).items, [])
   const branches = useAsyncLoad<BranchDto[]>(branchesLoader, [])
 
-  const modelsLoader = useCallback(() => brewforgeApi.intelligence.models(), [])
-  const models = useAsyncLoad<AiModelInfoDto[]>(modelsLoader, [])
+  const modelServerLoader = useCallback(() => brewforgeApi.intelligence.modelServer(), [])
+  const modelServer = useAsyncLoad<ModelServerStatusDto | null>(modelServerLoader, null)
 
   const econLoader = useCallback(() => brewforgeApi.intelligence.unitEconomics(), [])
   const unitEcon = useAsyncLoad<RecipeUnitEconomicsDto[]>(econLoader, [])
@@ -138,7 +140,9 @@ export function FinanceIntelligencePage() {
 
   const optResult = customOptResult ?? initialOpt.data
   const ov = overview.data
-  const finModel = models.data.find((m) => m.modelId === 'BrewForge-FinOpt-v2.1')
+  const sources = ov?.sources
+  const spoilageFromModel = (sources?.spoilagePairsPredicted ?? 0) > 0
+  const estimated = sources?.historyEstimated ?? false
 
   return (
     <>
@@ -146,7 +150,7 @@ export function FinanceIntelligencePage() {
         title="Finance & Cashflow"
         description="Dòng tiền các chi nhánh, giá vốn theo công thức, dự báo hao hụt nguyên liệu và mô phỏng lợi nhuận."
       />
-      <ErrorBox error={overview.error ?? unitEcon.error ?? models.error ?? initialOpt.error ?? optError} />
+      <ErrorBox error={overview.error ?? unitEcon.error ?? initialOpt.error ?? optError} />
 
       <Panel title="Phạm vi và chu kỳ phân tích">
         <div className="grid gap-3 sm:grid-cols-3">
@@ -175,10 +179,11 @@ export function FinanceIntelligencePage() {
               onClick={() => {
                 overview.reload()
                 unitEcon.reload()
+                modelServer.reload()
                 void runOptimize({ ...optParams, branchId: branchId ? Number(branchId) : null })
               }}
             >
-              Làm mới dữ liệu ML
+              Làm mới dữ liệu
             </Button>
           </div>
         </div>
@@ -188,6 +193,8 @@ export function FinanceIntelligencePage() {
 
       {ov && (
         <>
+          {sources && <ForecastSourcePanel sources={sources} />}
+
           {/* KPI Summary */}
           <div className="mb-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             <KpiBox label={`Doanh thu (${ov.historicalDays}d)`} value={fmtVnd(ov.grossRevenueVnd)} sub={`${ov.totalCupsSold.toLocaleString('vi-VN')} ly bán ra`} />
@@ -195,7 +202,7 @@ export function FinanceIntelligencePage() {
             <KpiBox
               label="Hao hụt nguyên liệu (Waste)"
               value={fmtVnd(ov.spoilageWasteCostVnd)}
-              sub={`Tỷ lệ hủy ${ov.spoilageRatePct}%`}
+              sub={`Tỷ lệ hủy ${ov.spoilageRatePct}% · ${spoilageFromModel ? 'theo model' : 'ước tính'}`}
               accent="text-amber-700"
             />
             <KpiBox
@@ -205,7 +212,7 @@ export function FinanceIntelligencePage() {
               accent="text-emerald-700"
             />
             <KpiBox
-              label="Dòng tiền ròng lịch sử"
+              label={estimated ? 'Dòng tiền ròng (ước tính)' : 'Dòng tiền ròng lịch sử'}
               value={fmtVnd(ov.netCashflowVnd)}
               sub={`Hòa vốn: ${ov.breakEvenDailyCups} ly/ngày`}
               accent={ov.netCashflowVnd >= 0 ? 'text-emerald-700' : 'text-rose-700'}
@@ -213,15 +220,19 @@ export function FinanceIntelligencePage() {
             <KpiBox
               label="Dự báo ròng 30 ngày tới"
               value={fmtVnd(ov.forecast30DayNetCashflowVnd)}
-              sub={`Health: ${ov.cashflowHealthScore}/100 · R²=${ov.modelCashflowR2}`}
+              sub={`Health: ${ov.cashflowHealthScore}/100 · ${sources?.demandForecastFromModel ? 'cầu theo model' : 'cầu theo quy tắc'}`}
               accent="text-primary"
             />
           </div>
 
           {/* Historical + Forecast Chart */}
           <Panel
-            title="Dòng tiền thực tế và dự báo 30 ngày"
-            description="Đường Inflow (doanh thu), Outflow (COGS + hao hụt + vận hành) và Dòng tiền ròng hàng ngày kết hợp dự báo 30 ngày từ BrewForge-FinOpt-v2.1."
+            title={estimated ? 'Dòng tiền ước tính và dự báo 30 ngày' : 'Dòng tiền thực tế và dự báo 30 ngày'}
+            description={`Doanh thu, giá vốn và dòng tiền ròng từng ngày. 30 ngày cuối là dự báo, ${
+              sources?.demandForecastFromModel
+                ? 'nhịp ngày thường và cuối tuần lấy từ model nhu cầu.'
+                : 'tính bằng quy tắc cố định.'
+            }`}
           >
             <div className="h-80 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -261,13 +272,15 @@ export function FinanceIntelligencePage() {
               </ResponsiveContainer>
             </div>
           </Panel>
+
+          {ov.formulas && ov.formulas.length > 0 && <FormulaTracker formulas={ov.formulas} />}
         </>
       )}
 
       {/* Interactive Cashflow What-If Optimizer */}
       <Panel
         title="Mô phỏng và tối ưu dòng tiền, chi phí"
-        description="Điều chỉnh chính sách giá bán, mục tiêu giảm hủy hàng, số mẻ sơ chế theo ngày và tăng trưởng lưu lượng để xem tác động ngay lên dòng tiền 30 ngày tới."
+        description="Điều chỉnh giá bán, mục tiêu giảm hủy hàng, số mẻ sơ chế và lượng khách để xem tác động lên dòng tiền 30 ngày tới. Phần mô phỏng này dùng quy tắc cố định đặt trên dự báo nền, không phải đầu ra của model."
       >
         <div className="grid gap-4 rounded-xl border bg-muted/20 p-4 md:grid-cols-5">
           <SliderControl
@@ -341,7 +354,7 @@ export function FinanceIntelligencePage() {
               <KpiBox
                 label="Co giãn cầu dự báo"
                 value={`${optResult.expectedDemandChangePct >= 0 ? '+' : ''}${optResult.expectedDemandChangePct}%`}
-                sub={`Độ tin cậy R² = ${optResult.confidenceR2}`}
+                sub="Giả định cố định: co giãn giá −1,15"
               />
             </div>
 
@@ -367,7 +380,7 @@ export function FinanceIntelligencePage() {
                       <Area
                         type="monotone"
                         dataKey="optimizedCumulativeVnd"
-                        name="Optimized Lũy Kế (AI)"
+                        name="Optimized Lũy Kế"
                         stroke="#a8d8a6"
                         fill="#a8d8a6"
                         fillOpacity={0.25}
@@ -404,7 +417,7 @@ export function FinanceIntelligencePage() {
                   { header: 'Mã NL', cell: (x) => <span className="font-mono text-xs">{x.ingredientCode}</span> },
                   { header: 'Tên nguyên liệu', cell: (x) => x.ingredientName },
                   { header: 'HSD', cell: (x) => `${x.shelfLifeHours}h` },
-                  { header: 'Rủi ro hủy', cell: (x) => <span className="badge">{x.spoilageRisk}</span> },
+                  { header: 'Rủi ro hủy', cell: (x) => <StateBadge value={x.spoilageRisk} /> },
                   { header: 'Tần suất tối ưu', cell: (x) => x.prepCadence },
                   { header: 'Tiết kiệm ước tính', cell: (x) => <strong className="text-emerald-700">{fmtVnd(x.estimatedMonthlySavingsVnd)}/tháng</strong> },
                 ]}
@@ -432,7 +445,7 @@ export function FinanceIntelligencePage() {
             { header: 'Nhân công', cell: (r) => `${fmtVnd(r.laborCostVnd)} (${r.activePrepSeconds}s)` },
             { header: 'Giá vốn / ly (COGS)', cell: (r) => <strong>{fmtVnd(r.unitCogsVnd)}</strong> },
             { header: 'Giá bán', cell: (r) => fmtVnd(r.currentPriceVnd) },
-            { header: 'Giá tối ưu AI', cell: (r) => <span className="font-semibold text-primary">{fmtVnd(r.optimalPriceVnd)}</span> },
+            { header: 'Giá gợi ý', cell: (r) => <span className="font-semibold text-primary">{fmtVnd(r.optimalPriceVnd)}</span> },
             { header: 'Biên gộp', cell: (r) => `${r.grossMarginPct}%` },
             { header: 'Lợi nhuận 30d', cell: (r) => <strong className="text-emerald-700">{fmtVnd(r.monthlyContributionProfitVnd)}</strong> },
             { header: 'Phân loại', cell: (r) => <QuadrantBadge quadrant={r.menuQuadrant} /> },
@@ -462,7 +475,7 @@ export function FinanceIntelligencePage() {
                 { header: 'Đơn giá', cell: (b) => `${fmtVnd(b.unitCostVnd)} / ${b.unit}` },
                 { header: 'Thành tiền', cell: (b) => <strong>{fmtVnd(b.lineCostVnd)}</strong> },
                 { header: 'HSD', cell: (b) => `${b.shelfLifeHours}h` },
-                { header: 'Rủi ro hao hụt', cell: (b) => <span className="badge">{b.spoilageRisk}</span> },
+                { header: 'Rủi ro hao hụt', cell: (b) => <StateBadge value={b.spoilageRisk} /> },
               ]}
             />
           </div>
@@ -479,47 +492,14 @@ export function FinanceIntelligencePage() {
               { header: 'Chi nhánh', cell: (b) => `${b.branchCode} · ${b.branchName}` },
               { header: 'Sản lượng', cell: (b) => b.totalCupsSold.toLocaleString('vi-VN') },
               { header: 'Doanh thu', cell: (b) => fmtVnd(b.grossRevenueVnd) },
-              { header: 'Hao hụt', cell: (b) => `${b.predictedSpoilagePct}%` },
+              { header: spoilageFromModel ? 'Hao hụt (model)' : 'Hao hụt (ước tính)', cell: (b) => `${b.predictedSpoilagePct}%` },
               { header: 'Ròng (Net)', cell: (b) => <strong className={b.netCashflowVnd >= 0 ? 'text-emerald-700' : 'text-rose-700'}>{fmtVnd(b.netCashflowVnd)}</strong> },
               { header: 'Biên gộp', cell: (b) => `${b.grossMarginPct}%` },
             ]}
           />
         </Panel>
 
-        <Panel
-          title="Thông số mô hình dự báo"
-          description="Trọng số huấn luyện thực tế được sinh từ 3.240 bản ghi vận hành chuỗi F&B và đồng bộ trực tiếp vào Backend."
-        >
-          {finModel && (
-            <div className="space-y-3 text-xs">
-              <div className="rounded-lg border bg-muted/30 p-3">
-                <p><strong>Model ID:</strong> {finModel.modelId} (v{finModel.version})</p>
-                <p><strong>Thuật toán:</strong> {finModel.algorithm}</p>
-                <p><strong>Dữ liệu Train / Test:</strong> {finModel.trainingSamples.toLocaleString('vi-VN')} / {finModel.testSamples.toLocaleString('vi-VN')} mẫu</p>
-                <p className="mt-1 font-mono text-[11px] text-primary">
-                  python3 ml/generate_dataset.py &amp;&amp; python3 ml/train_cost_cashflow_model.py
-                </p>
-              </div>
-              <div className="space-y-2">
-                {finModel.metrics.map((m) => (
-                  <div key={m.headName} className="rounded-lg border p-2.5">
-                    <div className="flex items-center justify-between font-semibold">
-                      <span>{m.headName}</span>
-                      <span className="text-emerald-700">Test R² = {m.testR2} · MAPE = {m.testMapePct}%</span>
-                    </div>
-                    <div className="mt-1.5 flex flex-wrap gap-1.5 text-[11px] text-muted-foreground">
-                      {Object.entries(m.featureImportance).slice(0, 4).map(([feat, imp]) => (
-                        <span key={feat} className="rounded border bg-background px-1.5 py-0.5">
-                          {feat}: {(imp * 100).toFixed(1)}%
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </Panel>
+        <ModelServerPanel status={modelServer.data} loading={modelServer.loading} error={modelServer.error} />
       </div>
     </>
   )
@@ -700,11 +680,11 @@ export function SensoryTwinPage() {
                   key={idx}
                   className={`rounded-lg border p-3 text-xs ${
                     d.severity === 'HIGH'
-                      ? 'border-rose-300 bg-rose-50/70 text-rose-950'
+                      ? 'border-rose-500/40 bg-rose-950/50 text-rose-100'
                       : d.severity === 'MEDIUM'
-                        ? 'border-amber-300 bg-amber-50/70 text-amber-950'
+                        ? 'border-amber-500/40 bg-amber-950/50 text-amber-100'
                         : d.severity === 'OK'
-                          ? 'border-emerald-300 bg-emerald-50/70 text-emerald-950'
+                          ? 'border-emerald-500/40 bg-emerald-950/50 text-emerald-100'
                           : 'bg-muted/40'
                   }`}
                 >

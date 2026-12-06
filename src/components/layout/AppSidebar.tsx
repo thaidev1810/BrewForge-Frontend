@@ -1,36 +1,93 @@
-import { Coffee, Menu, X, LayoutGrid, ChevronDown, PanelLeftClose, PanelLeftOpen, BookOpen, FlaskConical, ShieldCheck, BarChart3, Settings, Store, UserRound, Bell, GraduationCap } from 'lucide-react'
-import { Link, useLocation } from 'react-router-dom'
-import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import { useAppSelector } from '@/app/hooks'
-import { useModalIsolation } from '@/hooks/useModalIsolation'
-import { roleConfig } from '@/constants/roles'
-import { navigationFor, navigationEntryFor } from '@/constants/navigation'
-function read(key: string) { try { return JSON.parse(localStorage.getItem(key) ?? 'null') } catch { return null } }
-function save(key: string, value: unknown) { try { localStorage.setItem(key, JSON.stringify(value)) } catch { /* Optional preferences. */ } }
-export function AppSidebar() {
-  const user = useAppSelector(s => s.auth.user)
-  return user ? <Sidebar key={user.role} role={user.role} name={user.name} /> : null
+import { dashboardPath, roleConfig } from '@/constants/roles'
+import { useLang } from '@/i18n/LanguageContext'
+
+const NAV_VI: Record<string, string> = {
+  Dashboard: 'Tổng quan',
+  'Users & Roles': 'Nhân sự & Phân quyền',
+  Branches: 'Chi nhánh',
+  Categories: 'Danh mục',
+  Ingredients: 'Nguyên liệu',
+  'Equipment Standards': 'Chuẩn thiết bị',
+  'System Settings': 'Cấu hình hệ thống',
+  'Audit Logs': 'Nhật ký hệ thống',
+  'Finance & Cashflow': 'Tài chính & Dòng tiền',
+  'Sensory Lab': 'Phòng Cảm quan',
+  Products: 'Sản phẩm',
+  'Recipes & Versions': 'Công thức & Phiên bản',
+  'Review & Release': 'Duyệt & Ban hành',
+  'Pilots & Launches': 'Pilot & Ra mắt',
+  'Impact Analysis': 'Phân tích Tác động',
+  'Sales & Analytics': 'Doanh số & Phân tích',
+  'Trace & Compliance': 'Truy vết & Tuân thủ',
+  'Courses & Authoring': 'Khóa học & Biên soạn',
+  'Question Bank': 'Ngân hàng Câu hỏi',
+  'Classes & Attendance': 'Lớp học & Điểm danh',
+  'Needs & Assignments': 'Nhu cầu & Gán khóa',
+  'Practical Grading': 'Chấm thi Thực hành',
+  'My Certifications': 'Chứng chỉ của tôi',
+  'Course Approvals': 'Duyệt khóa học',
+  Regulations: 'Quy định đào tạo',
+  Enrollments: 'Quản lý Ghi danh',
+  Effectiveness: 'Hiệu quả đào tạo',
+  'Branch Audits': 'Kiểm toán Chi nhánh',
+  'Corrective Actions': 'Hành động Khắc phục',
+  'Compliance & Trace': 'Tuân thủ & Truy vết',
+  'Team Readiness': 'Sẵn sàng Đội ngũ',
+  'Drink Launches': 'Ra mắt Đồ uống',
+  'Sales & POS': 'Doanh số & POS',
+  'Branch Quality': 'Chất lượng Chi nhánh',
+  'My Learning': 'Phòng học của tôi',
+  'Certificates & Skills': 'Chứng chỉ & Kỹ năng',
 }
-function Sidebar({ role, name }: { role: keyof typeof roleConfig; name: string }) {
-  const [open,setOpen] = useState(false), [collapsed,setCollapsed] = useState(() => read('brewforge.sidebar.'+role) === true)
-  const [closed,setClosed] = useState<string[]>(() => { const value = read('brewforge.groups.'+role); return Array.isArray(value) ? value.filter(v => typeof v === 'string') : [] })
-  const location = useLocation(), aside = useRef<HTMLElement>(null), trigger = useRef<HTMLButtonElement>(null)
-  useModalIsolation(aside, open)
-  const entries = navigationFor(role), groups = [...new Set(entries.map(e => e.group))], prefix = roleConfig[role].prefix
-  const current = navigationEntryFor(role, location.pathname, prefix)
-  useEffect(() => {
-    if (!open) return
-    aside.current?.querySelector<HTMLButtonElement>('.drawer-close')?.focus()
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { setOpen(false); trigger.current?.focus() }
-      if(e.key === 'Tab') { const nodes=[...(aside.current?.querySelectorAll<HTMLElement>('button,a[href]')??[])].filter(n=>n.getClientRects().length); const first=nodes[0],last=nodes.at(-1); if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()} }
-    }
-    document.addEventListener('keydown',handler)
-    const desktop = window.matchMedia('(min-width:768px)')
-    const leaveDrawer = (event: MediaQueryListEvent) => { if (event.matches) setOpen(false) }
-    desktop.addEventListener('change', leaveDrawer)
-    return () => { document.removeEventListener('keydown',handler); desktop.removeEventListener('change', leaveDrawer) }
-  },[open])
-  const icons: Record<string, typeof Coffee> = { 'Tổng quan': LayoutGrid, 'Công thức & sản phẩm': FlaskConical, 'Đào tạo': GraduationCap, 'Vận hành chi nhánh': Store, 'Chất lượng': ShieldCheck, 'Báo cáo': BarChart3, 'Quản trị hệ thống': Settings, 'Cá nhân': UserRound }
-  return <><div className="mobile-sidebar-bar"><span className="brand"><Coffee size={22}/>BrewForge</span><button ref={trigger} aria-label="Mở menu" aria-expanded={open} aria-controls="workspace-navigation" onClick={()=>setOpen(true)}><Menu/></button></div>{open&&<button className="sidebar-backdrop" aria-label="Đóng menu" onClick={()=>{setOpen(false);trigger.current?.focus()}}/>}<aside ref={aside} role={open?'dialog':undefined} aria-modal={open||undefined} className={`workspace-sidebar ${collapsed?'is-collapsed':''} ${open?'drawer-open':''}`} aria-label="Không gian làm việc"><div className="sidebar-brand"><span className="brand"><Coffee size={25}/><span className="brand-name">BrewForge</span></span><button className="desktop-collapse" aria-label={collapsed?'Mở rộng sidebar':'Thu gọn sidebar'} title={collapsed?'Mở rộng sidebar':'Thu gọn sidebar'} onClick={()=>{setCollapsed(!collapsed);save('brewforge.sidebar.'+role,!collapsed)}}>{collapsed?<PanelLeftOpen size={18}/>:<PanelLeftClose size={18}/>}</button><button className="drawer-close" aria-label="Đóng menu" onClick={()=>{setOpen(false);trigger.current?.focus()}}><X/></button></div><p className="sidebar-tagline">Standards in every cup.</p><nav id="workspace-navigation" className="sidebar-nav" aria-label="Điều hướng chính">{groups.map((group,index)=>{const Icon=icons[group]??BookOpen, expanded=!closed.includes(group)||current?.group===group||collapsed;return <section key={group}><button className="nav-group" aria-expanded={expanded} aria-controls={'nav-group-'+index} onClick={()=>{const next=closed.includes(group)?closed.filter(g=>g!==group):[...closed,group];setClosed(next);save('brewforge.groups.'+role,next)}}><span>{group}</span><ChevronDown size={13}/></button><div id={'nav-group-'+index} hidden={!expanded}>{entries.filter(e=>e.group===group).map(entry=><Link key={entry.key} to={prefix+'/'+entry.key} title={collapsed?entry.title:undefined} aria-label={entry.title} aria-current={current?.key===entry.key?'page':undefined} onClick={()=>{setOpen(false);trigger.current?.focus()}} className={`nav-item ${current?.key===entry.key?'active':''}`}>{entry.key==='notifications'?<Bell size={17}/>:<Icon size={17}/>}<span>{entry.title}</span></Link>)}</div></section>})}</nav><div className="sidebar-footer"><Link to={prefix+'/account'} title={name} onClick={()=>setOpen(false)}><UserRound size={18}/><span><strong>{name}</strong><small>{roleConfig[role].label}</small></span></Link></div></aside></>
+
+const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(-2).map((part) => part[0]?.toUpperCase()).join('') || 'BF'
+
+/** Desktop navigation: the role's tasks in a sticky bento panel. Below `lg` the header's pill tabs take over. */
+export function AppSidebar() {
+  const user = useAppSelector((state) => state.auth.user)
+  const { lang, t } = useLang()
+  if (!user) return null
+  const config = roleConfig[user.role]
+  return (
+    <aside className="sticky top-0 hidden h-screen w-[272px] shrink-0 p-4 pr-0 lg:block">
+      <div className="side-panel">
+        <Link to={dashboardPath(user.role)} className="flex items-center gap-3 px-2 py-1" aria-label="BrewForge home">
+          <img
+            src="/brewforge-icon.png"
+            alt="BrewForge Logo"
+            className="size-10 shrink-0 rounded-[12px] border border-brand/30 object-cover shadow-sm"
+          />
+          <span className="leading-tight">
+            <span className="block font-display text-[17px] font-bold tracking-[-0.02em] text-foreground">BrewForge</span>
+            <span className="block font-mono text-[10.5px] uppercase tracking-wider text-brand">{config.label}</span>
+          </span>
+        </Link>
+
+        <p className="mt-7 mb-2 px-3 font-mono text-[10.5px] font-semibold uppercase tracking-[0.09em] text-muted-foreground">
+          {t('KHÔNG GIAN LÀM VIỆC', 'WORKSPACE')}
+        </p>
+        <nav aria-label="Main navigation" className="flex flex-col gap-1">
+          {config.nav.map(({ to, label, icon: Icon }) => (
+            <NavLink key={to} to={to} className="side-pill">
+              <Icon aria-hidden="true" />
+              <span className="truncate">{lang === 'vi' ? (NAV_VI[label] ?? label) : label}</span>
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="mt-auto flex items-center gap-3 rounded-2xl border border-border bg-black/20 p-3">
+          <span className="avatar">{initials(user.name)}</span>
+          <div className="min-w-0 leading-tight">
+            <p className="truncate text-[13.5px] font-semibold">{user.name}</p>
+            <p className="mt-0.5 truncate text-[12px] text-muted-foreground">
+              {user.username ? `@${user.username}` : config.label}
+              {user.branchId ? ` · ${t('Chi nhánh', 'Branch')} #${user.branchId}` : ''}
+            </p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  )
 }

@@ -36,8 +36,29 @@ export function fmtDayTime(value: string | null | undefined) {
   return `${fmtDay(value)} · ${date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`
 }
 
-/** "Chuẩn hóa Pha Chế: Trà sữa Oolong (R01)" → { lead: "Chuẩn hóa Pha Chế", name: "Trà sữa Oolong (R01)" }. */
+/**
+ * Clean up raw seeded course titles for display:
+ * - Strips leading "[Phê La SOP] " or "Chuẩn hóa Pha Chế: "
+ * - Strips page annotations like "(Trang 33, 38)" or "(Trang 39, ...)"
+ * - Strips trailing recipe code suffixes like "(PL11)", "(R06)", "(PL06)"
+ */
+export function cleanCourseTitle(title: string): string {
+  let out = title
+    .replace(/^\[Phê La SOP\]\s*/i, '')
+    .replace(/\s*\(Trang[^)]*\)/gi, '')
+    .replace(/\s*\((?:PL|R)\d{2}[^)]*\)/gi, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+  const at = out.indexOf(': ')
+  if (at > 0 && at < 28) {
+    out = out.slice(at + 2).trim()
+  }
+  return out || title
+}
+
+/** "Chuẩn hóa Pha Chế: Trà sữa Oolong (R01)" → { lead: "Chuẩn hóa Pha Chế", name: "Trà sữa Oolong" }. */
 export function splitTitle(title: string) {
+  const cleaned = cleanCourseTitle(title)
   const at = title.indexOf(': ')
-  return at > 0 ? { lead: title.slice(0, at), name: title.slice(at + 2) } : { lead: null, name: title }
+  return at > 0 && at < 28 ? { lead: title.slice(0, at), name: cleaned } : { lead: null, name: cleaned }
 }

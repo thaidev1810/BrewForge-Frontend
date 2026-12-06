@@ -1,7 +1,21 @@
-import { useCallback, useState } from 'react'
+import { Drawer } from '@/components/common/Drawer'
+import { useCallback, useMemo, useState } from 'react'
+import { Award, CheckCircle2, Coffee, TrendingUp, Users, AlertTriangle } from 'lucide-react'
+import {
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts'
 import { useAppSelector } from '@/app/hooks'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Panel } from '@/components/common/Panel'
+import { StatCard } from '@/components/common/StatCard'
 import { Button } from '@/components/ui/button'
 import {
   DataTable,
@@ -40,49 +54,110 @@ export function BranchStaffReadinessPage() {
   const progressLoader = useCallback(() => brewforgeApi.dashboards.trainingProgress(), [])
   const progress = useAsyncLoad(progressLoader, [] as TrainingProgressRowDto[])
 
+  const stats = useMemo(() => {
+    const list = employees.data
+    const totalCertified = list.reduce((a, e) => a + e.certifiedSkills, 0)
+    const totalRequired = list.reduce((a, e) => a + Math.max(e.requiredSkills, 1), 0)
+    const totalInTraining = list.reduce((a, e) => a + e.inTraining, 0)
+    const totalOverdue = list.reduce((a, e) => a + e.overdue, 0)
+    const readinessPct = list.length > 0 ? Math.min(100, Math.round((totalCertified / Math.max(totalRequired, 1)) * 100)) : 0
+    const chartData = list.slice(0, 10).map((e) => ({
+      name: e.fullName.split(' ').slice(-1)[0] || `#${e.userId}`,
+      certified: e.certifiedSkills,
+      inTraining: e.inTraining,
+      overdue: e.overdue,
+    }))
+    return { totalCertified, totalRequired, totalInTraining, totalOverdue, readinessPct, chartData }
+  }, [employees.data])
+
   return (
-    <>
+    <div className="space-y-6">
       <PageHeader
-        title="Branch Team Readiness"
-        description="Monitor branch staff certification status, required skill matrix coverage, and pending/overdue training courses."
+        title="Độ Sẵn Sàng Đội Ngũ Chi Nhánh (Branch Team Readiness)"
+        description="Theo dõi trực quan năng lực chứng chỉ Barista, tỷ lệ đáp ứng kỹ năng bắt buộc và tiến độ đào tạo tại chi nhánh."
       />
       <ErrorBox error={employees.error ?? progress.error} />
 
-      <Panel title="Branch Employee Skill Passports">
+      {!employees.loading && employees.data.length > 0 && (
+        <>
+          <div className="stat-grid grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <StatCard title="Độ Sẵn Sàng Chi Nhánh" value={`${stats.readinessPct}%`} description={`${stats.totalCertified}/${stats.totalRequired} kỹ năng đạt chuẩn`} icon={Award} trend="Readiness" accent="success" />
+            <StatCard title="Tổng Nhân Sự Quầy Bar" value={employees.data.length} description="Nhân viên thuộc phạm vi chi nhánh" icon={Users} trend="Active Staff" />
+            <StatCard title="Đang Huấn Luyện" value={stats.totalInTraining} description="Khóa học đang tiến hành tại quầy" icon={TrendingUp} trend="In Progress" />
+            <StatCard title="Khóa Quá Hạn" value={stats.totalOverdue} description={stats.totalOverdue === 0 ? 'Không có khóa nào quá hạn' : 'Cần nhắc nhở hoàn thành sớm'} icon={AlertTriangle} accent={stats.totalOverdue > 0 ? 'danger' : 'success'} />
+          </div>
+
+          <section className="dash-panel p-6">
+            <p className="kicker">STAFF SKILL COVERAGE</p>
+            <h3 className="mt-0.5 text-base font-bold text-foreground">Biểu Đồ Chứng Chỉ &amp; Đào Tạo Theo Nhân Viên</h3>
+            <div className="mt-4 h-[230px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={stats.chartData} margin={{ top: 8, right: 12, left: -14, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(244,235,225,0.08)" vertical={false} />
+                  <XAxis dataKey="name" stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
+                  <YAxis stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
+                  <Tooltip contentStyle={{ backgroundColor: '#1f1712', border: '1px solid rgba(216,180,143,0.35)', borderRadius: '12px', fontSize: '12px', color: '#f4ebe1' }} />
+                  <Bar dataKey="certified" name="Kỹ năng đạt chuẩn" fill="#a8d8a6" radius={[6, 6, 0, 0]} maxBarSize={32} />
+                  <Bar dataKey="inTraining" name="Đang học" fill="#d8b48f" radius={[6, 6, 0, 0]} maxBarSize={32} />
+                  <Bar dataKey="overdue" name="Quá hạn" fill="#f0907a" radius={[6, 6, 0, 0]} maxBarSize={32} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </section>
+        </>
+      )}
+
+      <Panel title="Hộ Chiếu Kỹ Năng Nhân Sự (Branch Employee Skill Passports)">
         <Loading show={employees.loading} />
         <DataTable
           rows={employees.data}
           rowKey={(e) => e.userId}
           empty="No employee records found for your branch scope."
           columns={[
-            { header: 'Employee', cell: (e) => e.fullName },
-            { header: 'Branch', cell: (e) => e.branchCode ?? 'HQ' },
-            { header: 'Certified Skills', cell: (e) => `${e.certifiedSkills} / ${e.requiredSkills}` },
-            { header: 'In Training', cell: (e) => e.inTraining },
-            { header: 'Overdue', cell: (e) => (e.overdue > 0 ? <span className="font-bold text-destructive">{e.overdue} overdue</span> : '0') },
-            { header: 'Readiness Status', cell: (e) => <StateBadge value={e.status} /> },
+            { header: 'Nhân viên', cell: (e) => <span className="font-semibold">{e.fullName}</span> },
+            { header: 'Chi nhánh', cell: (e) => <span className="font-mono text-brand">{e.branchCode ?? 'HQ'}</span> },
+            {
+              header: 'Tỷ lệ kỹ năng đạt',
+              cell: (e) => {
+                const pct = Math.min(100, Math.round((e.certifiedSkills / Math.max(e.requiredSkills, 1)) * 100))
+                return (
+                  <div className="min-w-[140px]">
+                    <div className="flex justify-between text-xs font-mono">
+                      <span className="font-bold text-foreground">{e.certifiedSkills}/{e.requiredSkills}</span>
+                      <span className="text-[var(--mint)]">{pct}%</span>
+                    </div>
+                    <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                      <div className="h-full rounded-full bg-[var(--mint)]" style={{ width: `${pct}%` }} />
+                    </div>
+                  </div>
+                )
+              },
+            },
+            { header: 'Đang học', cell: (e) => e.inTraining },
+            { header: 'Quá hạn', cell: (e) => (e.overdue > 0 ? <span className="font-bold text-destructive">{e.overdue} quá hạn</span> : '0') },
+            { header: 'Trạng thái', cell: (e) => <StateBadge value={e.status} /> },
           ]}
         />
       </Panel>
 
-      <Panel title="Branch Course Progress Overview">
+      <Panel title="Tiến Độ Khóa Học Chi Nhánh (Branch Course Progress Overview)">
         <Loading show={progress.loading} />
         <DataTable
           rows={progress.data}
           rowKey={(p) => `${p.branchId}-${p.courseId}`}
           empty="No course progress records."
           columns={[
-            { header: 'Course', cell: (p) => p.courseTitle },
-            { header: 'Assigned', cell: (p) => p.assigned },
-            { header: 'In Progress', cell: (p) => p.inProgress },
-            { header: 'Eligible for Quiz', cell: (p) => p.eligible },
-            { header: 'Passed Theory', cell: (p) => p.passed },
-            { header: 'Valid Certificates', cell: (p) => <span className="font-semibold text-green-700">{p.certifiedValid}</span> },
-            { header: 'Needs Recertification', cell: (p) => (p.needsRecertification > 0 ? <span className="text-amber-800">{p.needsRecertification}</span> : '0') },
+            { header: 'Khóa học', cell: (p) => <span className="font-medium">{p.courseTitle}</span> },
+            { header: 'Đã gán', cell: (p) => p.assigned },
+            { header: 'Đang học', cell: (p) => p.inProgress },
+            { header: 'Đủ ĐK thi', cell: (p) => p.eligible },
+            { header: 'Đã đạt', cell: (p) => p.passed },
+            { header: 'Chứng chỉ hiệu lực', cell: (p) => <span className="font-mono font-bold text-[var(--mint)]">{p.certifiedValid}</span> },
+            { header: 'Cần tái cấp', cell: (p) => (p.needsRecertification > 0 ? <span className="font-mono text-[var(--butter)]">{p.needsRecertification}</span> : '0') },
           ]}
         />
       </Panel>
-    </>
+    </div>
   )
 }
 
@@ -148,7 +223,7 @@ export function BranchSalesPage() {
   const [importResult, setImportResult] = useState<PosImportResultDto | null>(null)
 
   const handleManualSale = () => {
-    const callerBranchId = user?.branchId ? Number(user.branchId) : 0
+    const callerBranchId = user?.numericBranchId ?? (user?.branchId ? Number(user.branchId) : 0)
     void action.run(
       () =>
         brewforgeApi.sales.create({
@@ -190,14 +265,78 @@ export function BranchSalesPage() {
     )
   }
 
+  const salesTrendData = useMemo(() => {
+    const byDate = new Map<string, number>()
+    for (const s of sales.data.items) {
+      byDate.set(s.tradingDate, (byDate.get(s.tradingDate) ?? 0) + s.cupsSold)
+    }
+    return Array.from(byDate.entries())
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([date, cups]) => ({ date: date.slice(5), cups }))
+  }, [sales.data.items])
+
+  const totalPageCups = useMemo(
+    () => sales.data.items.reduce((acc, s) => acc + s.cupsSold, 0),
+    [sales.data.items],
+  )
+
   return (
-    <>
+    <div className="space-y-6">
       <PageHeader
-        title="Branch Sales & POS Import"
-        description="Record daily drink sales for live drinks, correct sales counts, or upload automated POS export CSV/XLSX files."
+        title="Doanh Số Chi Nhánh & Nhập Liệu POS (Branch Sales & POS Import)"
+        description="Theo dõi biểu đồ xu hướng ly bán hàng ngày, nhập dữ liệu bán lẻ hoặc đồng bộ hàng loạt từ hệ thống POS (CSV/XLSX)."
       />
       <ErrorBox error={action.error ?? sales.error ?? drinks.error} />
       <SuccessBox message={action.message} />
+
+      {!sales.loading && salesTrendData.length > 0 && (
+        <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
+          <section className="dash-panel p-5">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <p className="kicker">DAILY SALES PULSE</p>
+                <h3 className="mt-0.5 text-base font-bold text-foreground">Xu Hướng Sản Lượng Ly Bán Gần Đây</h3>
+              </div>
+              <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background/60 px-2.5 py-1 font-mono text-xs text-brand">
+                <Coffee className="size-3.5" /> {totalPageCups.toLocaleString()} ly
+              </span>
+            </div>
+            <div className="mt-4 h-[190px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={salesTrendData} margin={{ top: 8, right: 12, left: -14, bottom: 0 }}>
+                  <defs>
+                    <linearGradient id="branchSalesGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#d8b48f" stopOpacity={0.5} />
+                      <stop offset="95%" stopColor="#d8b48f" stopOpacity={0.02} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(244,235,225,0.08)" vertical={false} />
+                  <XAxis dataKey="date" stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
+                  <YAxis stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
+                  <Tooltip contentStyle={{ backgroundColor: '#1f1712', border: '1px solid rgba(216,180,143,0.35)', borderRadius: '12px', fontSize: '12px', color: '#f4ebe1' }} />
+                  <Area type="monotone" dataKey="cups" name="Số ly bán" stroke="#d8b48f" strokeWidth={2.5} fill="url(#branchSalesGrad)" />
+                </AreaChart>
+              </ResponsiveContainer>
+            </div>
+          </section>
+
+          <div className="grid gap-4">
+            <StatCard
+              title="Món Đủ Điều Kiện Bán (BR-24)"
+              value={`${drinks.data.filter((d) => d.coverageMet).length}/${drinks.data.length}`}
+              description="Các món đã đạt đủ định biên nhân sự có chứng chỉ"
+              icon={CheckCircle2}
+              accent="success"
+            />
+            <StatCard
+              title="Tổng Bản Ghi Bán Hàng"
+              value={sales.data.total}
+              description="Bao gồm dữ liệu nhập tay và đồng bộ POS tự động"
+              icon={TrendingUp}
+            />
+          </div>
+        </div>
+      )}
 
       <div className="grid gap-6 md:grid-cols-2">
         <Panel title="Record Daily Drink Sales (Manual)">
@@ -295,22 +434,23 @@ export function BranchSalesPage() {
         <Pager page={page} size={PAGE_SIZE} total={sales.data.total} onPage={setPage} />
       </Panel>
 
-      {editingSale && (
-        <Panel
-          title={`Correct Sales: #${editingSale.id} · ${editingSale.recipeCode} (${editingSale.tradingDate})`}
-          action={<Button size="sm" variant="ghost" onClick={() => setEditingSale(null)}>Cancel</Button>}
-        >
-          <div className="flex items-end gap-3 max-w-sm">
-            <Field label="Corrected Cups Sold">
-              <TextInput type="number" value={correctionCount} onChange={(e) => setCorrectionCount(e.target.value)} />
-            </Field>
-            <Button size="sm" disabled={action.busy} onClick={handleCorrectSale}>
-              Save Correction
-            </Button>
-          </div>
-        </Panel>
-      )}
-    </>
+      <Drawer
+        open={editingSale !== null}
+        title={editingSale ? `Sửa doanh số #${editingSale.id} · ${editingSale.recipeCode}` : ''}
+        description={editingSale ? `Ngày bán ${editingSale.tradingDate}. Số cũ: ${editingSale.cupsSold} ly.` : undefined}
+        onClose={() => setEditingSale(null)}
+        footer={
+          <>
+            <Button size="sm" variant="outline" onClick={() => setEditingSale(null)}>Hủy</Button>
+            <Button size="sm" disabled={action.busy} onClick={handleCorrectSale}>Lưu số đã sửa</Button>
+          </>
+        }
+      >
+        <Field label="Số ly bán đúng">
+          <TextInput type="number" min={0} value={correctionCount} onChange={(e) => setCorrectionCount(e.target.value)} />
+        </Field>
+      </Drawer>
+    </div>
   )
 }
 

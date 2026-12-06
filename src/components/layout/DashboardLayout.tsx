@@ -1,10 +1,25 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
-import { AppSidebar } from './AppSidebar'
 import { AppHeader } from './AppHeader'
-import { Breadcrumb } from './Breadcrumb'
+import { AppSidebar } from './AppSidebar'
+import { BusyBanner } from './BusyBanner'
 export function DashboardLayout() {
   const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
-  return <div className="app-shell workspace-shell min-h-screen md:flex"><a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-card focus:p-4">Đến nội dung chính</a><AppSidebar /><div className="min-w-0 flex-1"><AppHeader /><main id="main-content" className="mx-auto max-w-7xl p-5 lg:p-8"><Breadcrumb /><Outlet /></main></div></div>
+  // A new page starts at its top, not at the scroll position of the previous one.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return (
+    <div className="app-shell lg:flex">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:rounded-full focus:bg-card focus:px-5 focus:py-3">Skip to content</a>
+      <AppSidebar />
+      <div className="min-w-0 flex-1">
+        <AppHeader />
+        <BusyBanner />
+        <main id="main-content" className="mx-auto max-w-[1440px] px-4 py-8 lg:px-6 lg:py-8">
+          <div key={pathname} className="page-in"><Outlet /></div>
+        </main>
+      </div>
+    </div>
+  )
 }

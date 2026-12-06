@@ -1,3 +1,4 @@
+import { EditSurface } from '@/components/common/Drawer'
 import { useCallback, useState } from 'react'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Panel } from '@/components/common/Panel'
@@ -59,7 +60,7 @@ export function ProductsPage({ readOnly = false }: { readOnly?: boolean }) {
       <ErrorBox error={action.error ?? products.error ?? lookups.error} />
       <SuccessBox message={action.message} />
       {!readOnly && (
-        <Panel title={editing ? `Edit ${editing.productCode}` : 'Create product'}>
+        <EditSurface editing={Boolean(editing)} editTitle={`Edit ${editing?.productCode ?? ""}`} createTitle={'Create product'} onClose={() => { setEditing(null); setForm(empty) }}>
           <div className="grid gap-3 md:grid-cols-3">
             <Field label="Code"><TextInput value={form.productCode} onChange={(e) => setForm({ ...form, productCode: e.target.value })} /></Field>
             <Field label="Name"><TextInput value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
@@ -94,7 +95,7 @@ export function ProductsPage({ readOnly = false }: { readOnly?: boolean }) {
             </Button>
             {editing && <Button size="sm" variant="outline" onClick={() => { setEditing(null); setForm(empty) }}>Cancel</Button>}
           </div>
-        </Panel>
+        </EditSurface>
       )}
       <Panel title="Catalog">
         <Toolbar>
@@ -197,7 +198,15 @@ function RecipeList({
           { header: 'Name', cell: (r) => r.name },
           { header: 'Category', cell: (r) => r.category },
           { header: 'Origin', cell: (r) => r.origin },
-          { header: 'Released', cell: (r) => (r.releasedVersionNo ? `v${r.releasedVersionNo} (#${r.releasedVersionId})` : '—') },
+          {
+            header: 'Released',
+            cell: (r) =>
+              r.releasedVersionNo ? (
+                <span className="font-medium text-emerald-400">v{r.releasedVersionNo} (#{r.releasedVersionId})</span>
+              ) : (
+                <StateBadge value="DRAFT" />
+              ),
+          },
           { header: 'Versions', cell: (r) => r.versionCount },
           { header: 'Status', cell: (r) => <StateBadge value={r.status} /> },
           {
@@ -311,3 +320,4 @@ export function RdManagerRecipesPage() {
     </>
   )
 }
+

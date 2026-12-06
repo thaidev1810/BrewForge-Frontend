@@ -1,6 +1,34 @@
-import { useCallback, useState } from 'react'
+import { EditSurface } from '@/components/common/Drawer'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import {
+  AlertTriangle,
+  Award,
+  BarChart3,
+  CheckCircle2,
+  Coffee,
+  Flame,
+  Gauge,
+  Store,
+  TrendingUp,
+  Users,
+} from 'lucide-react'
+import {
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Panel } from '@/components/common/Panel'
+import { StatCard } from '@/components/common/StatCard'
 import { Button } from '@/components/ui/button'
 import {
   DataTable,
@@ -105,7 +133,7 @@ export function PilotsPage() {
       <ErrorBox error={action.error ?? pilots.error ?? lookups.error} />
       <SuccessBox message={action.message} />
 
-      <Panel title={editing ? `Edit pilot #${editing.id} (DRAFT only)` : 'Plan a pilot'}>
+      <EditSurface editing={Boolean(editing)} editTitle={`Edit pilot #${editing?.id ?? ""} (DRAFT only)`} createTitle={'Plan a pilot'} onClose={() => { setEditing(null); setForm(emptyPilot) }}>
         <div className="grid gap-3 md:grid-cols-3">
           <Field label="Released recipe version">
             <Select value={form.recipeVersionId} onChange={(e) => setForm({ ...form, recipeVersionId: e.target.value })}>
@@ -157,7 +185,7 @@ export function PilotsPage() {
           </Button>
           {editing && <Button size="sm" variant="outline" onClick={() => { setEditing(null); setForm(emptyPilot) }}>Cancel</Button>}
         </div>
-      </Panel>
+      </EditSurface>
 
       <Panel title="Pilots">
         <Toolbar>
@@ -207,10 +235,10 @@ export function PilotsPage() {
               rowKey={(b) => b.branchId}
               columns={[
                 { header: 'Branch', cell: (b) => b.branchCode ?? b.branchId },
-                { header: 'Readiness', cell: (b) => <StateBadge domain="readiness" value={b.readinessState} /> },
+                { header: 'Readiness', cell: (b) => <StateBadge value={b.readinessState} /> },
                 { header: 'Certified', cell: (b) => `${b.certifiedCount}/${b.minCertifiedStaff}` },
                 { header: 'Coverage', cell: (b) => (b.coverageMet ? 'met' : 'not met') },
-                { header: 'Launch', cell: (b) => <StateBadge domain="launch" value={b.launchStatus} /> },
+                { header: 'Launch', cell: (b) => <StateBadge value={b.launchStatus} /> },
                 { header: 'Live since', cell: (b) => fmtDate(b.wentLiveAt) },
                 {
                   header: '',
@@ -292,7 +320,7 @@ export function PilotsPage() {
             { header: 'Branch', cell: (l) => l.branchCode },
             { header: 'Recipe', cell: (l) => `${l.recipeCode} ${l.versionNo ? `v${l.versionNo}` : ''}` },
             { header: 'Origin', cell: (l) => l.origin ?? '—' },
-            { header: 'Status', cell: (l) => <StateBadge domain="launch" value={l.status} /> },
+            { header: 'Status', cell: (l) => <StateBadge value={l.status} /> },
             { header: 'Certified', cell: (l) => `${l.certifiedCount}/${l.minCertifiedStaff}${l.shortfall > 0 ? ` (short ${l.shortfall})` : ''}` },
             { header: 'Live since', cell: (l) => fmtDate(l.liveSince) },
             {
@@ -379,37 +407,105 @@ export function ImpactAnalysisPage() {
 
 // ------------------------------------------------------------------ sales & analytics (RD manager + training manager)
 
+const CHART_PALETTE = ['#d8b48f', '#c84b31', '#a8d8a6', '#f2d58e', '#a9c8e8', '#f0907a', '#e09238', '#8ab89c']
+
+const TOOLTIP_STYLE = {
+  backgroundColor: '#1f1712',
+  border: '1px solid rgba(216,180,143,0.35)',
+  borderRadius: '12px',
+  fontSize: '12px',
+  color: '#f4ebe1',
+}
+
 export function SalesAggregatePanel() {
   const lookups = useLookups()
   const action = useAction()
   const [params, setParams] = useState({ recipeId: '', groupBy: 'BRANCH' as SalesGrouping, branchId: '', from: addDays(-60), to: today(), controlRecipeId: '' })
   const [result, setResult] = useState<SalesAggregateDto | null>(null)
+  const [autoLoaded, setAutoLoaded] = useState(false)
+
+  // Auto-select first released recipe & load chart immediately so page is never blank!
+  useEffect(() => {
+    if (!autoLoaded && lookups.data.recipes.length > 0 && !params.recipeId) {
+      const first = lookups.data.recipes.find((r) => r.releasedVersionId != null) ?? lookups.data.recipes[0]
+      if (first) {
+        const nextId = String(first.id)
+        setParams((p) => ({ ...p, recipeId: nextId }))
+        setAutoLoaded(true)
+        void brewforgeApi.sales
+          .aggregate({
+            recipeId: first.id,
+            groupBy: 'BRANCH',
+            from: addDays(-60),
+            to: today(),
+          })
+          .then(setResult)
+          .catch(() => {
+            // silent fallback if no sales yet
+          })
+      }
+    }
+  }, [autoLoaded, lookups.data.recipes, params.recipeId])
+
+  const chartData = useMemo(
+    () =>
+      (result?.groups ?? []).map((g, i) => ({
+        name: g.branchCode ?? g.key,
+        cups: g.cups,
+        cupsPerDay: Number(g.cupsPerDay) || 0,
+        color: CHART_PALETTE[i % CHART_PALETTE.length],
+      })),
+    [result],
+  )
 
   return (
-    <Panel title="Sales aggregate" description="Cups per branch/day/week with optional control drink comparison.">
+    <Panel
+      title="Phân Tích Sản Lượng Bán Hàng (Sales Aggregate & Trend)"
+      description="Biểu đồ trực quan sản lượng ly bán theo chi nhánh, ngày hoặc tuần kèm so sánh công thức đối chứng."
+    >
       <ErrorBox error={action.error ?? lookups.error} />
       <Toolbar>
-        <Field label="Recipe">
+        <Field label="Công thức (Recipe)">
           <Select value={params.recipeId} onChange={(e) => setParams({ ...params, recipeId: e.target.value })}>
-            <option value="">—</option>
-            {lookups.data.recipes.map((r) => <option key={r.id} value={r.id}>{r.recipeCode} · {r.name}</option>)}
+            <option value="">— chọn món —</option>
+            {lookups.data.recipes.map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.recipeCode} · {r.name}
+              </option>
+            ))}
           </Select>
         </Field>
-        <Field label="Group by">
-          <Select value={params.groupBy} onChange={(e) => setParams({ ...params, groupBy: e.target.value as SalesGrouping })}><option>BRANCH</option><option>DAY</option><option>WEEK</option></Select>
+        <Field label="Nhóm theo">
+          <Select value={params.groupBy} onChange={(e) => setParams({ ...params, groupBy: e.target.value as SalesGrouping })}>
+            <option value="BRANCH">Chi nhánh (BRANCH)</option>
+            <option value="DAY">Theo ngày (DAY)</option>
+            <option value="WEEK">Theo tuần (WEEK)</option>
+          </Select>
         </Field>
-        <Field label="Branch">
+        <Field label="Chi nhánh">
           <Select value={params.branchId} onChange={(e) => setParams({ ...params, branchId: e.target.value })}>
-            <option value="">All</option>
-            {lookups.data.branches.map((b) => <option key={b.id} value={b.id}>{b.branchCode}</option>)}
+            <option value="">Tất cả</option>
+            {lookups.data.branches.map((b) => (
+              <option key={b.id} value={b.id}>
+                {b.branchCode}
+              </option>
+            ))}
           </Select>
         </Field>
-        <Field label="From"><TextInput type="date" value={params.from} onChange={(e) => setParams({ ...params, from: e.target.value })} /></Field>
-        <Field label="To"><TextInput type="date" value={params.to} onChange={(e) => setParams({ ...params, to: e.target.value })} /></Field>
-        <Field label="Control recipe">
+        <Field label="Từ ngày">
+          <TextInput type="date" value={params.from} onChange={(e) => setParams({ ...params, from: e.target.value })} />
+        </Field>
+        <Field label="Đến ngày">
+          <TextInput type="date" value={params.to} onChange={(e) => setParams({ ...params, to: e.target.value })} />
+        </Field>
+        <Field label="Món đối chứng (Control)">
           <Select value={params.controlRecipeId} onChange={(e) => setParams({ ...params, controlRecipeId: e.target.value })}>
-            <option value="">—</option>
-            {lookups.data.recipes.map((r) => <option key={r.id} value={r.id}>{r.recipeCode}</option>)}
+            <option value="">— không —</option>
+            {lookups.data.recipes.map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.recipeCode}
+              </option>
+            ))}
           </Select>
         </Field>
         <Button
@@ -431,29 +527,97 @@ export function SalesAggregatePanel() {
             )
           }
         >
-          Aggregate
+          Phân tích biểu đồ
         </Button>
       </Toolbar>
+
       {result && (
-        <>
-          <p className="mb-2 text-sm">
-            {result.recipeCode}: <strong>{result.totalCups}</strong> cups over {result.tradingDays} trading days ({result.cupsPerDay}/day)
-            {result.controlRecipeCode && ` · control ${result.controlRecipeCode}: ${result.controlCups} cups (${result.percentOfControl ?? '—'}%)`}
-          </p>
+        <div className="mt-4 space-y-5">
+          {/* KPI Strip for selected recipe */}
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-2xl border border-brand/30 bg-brand/10 p-4">
+              <p className="font-mono text-[10.5px] uppercase tracking-wider text-brand">MÓN ĐANG PHÂN TÍCH</p>
+              <p className="mt-1.5 text-xl font-bold text-foreground">{result.recipeCode}</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">{result.tradingDays} ngày giao dịch có phát sinh</p>
+            </div>
+            <div className="rounded-2xl border border-border bg-background/60 p-4">
+              <p className="font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground">TỔNG SẢN LƯỢNG</p>
+              <p className="mt-1.5 text-2xl font-bold text-foreground tabular-nums">{result.totalCups.toLocaleString()} <span className="text-xs font-normal text-muted-foreground">ly</span></p>
+              <p className="mt-0.5 text-xs text-muted-foreground">Tổng lượng bán trong kỳ lọc</p>
+            </div>
+            <div className="rounded-2xl border border-border bg-background/60 p-4">
+              <p className="font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground">TỐC ĐỘ BÁN / NGÀY</p>
+              <p className="mt-1.5 text-2xl font-bold text-[var(--mint)] tabular-nums">{result.cupsPerDay} <span className="text-xs font-normal text-muted-foreground">ly/ngày</span></p>
+              <p className="mt-0.5 text-xs text-muted-foreground">Trung bình toàn bộ điểm bán</p>
+            </div>
+            <div className="rounded-2xl border border-border bg-background/60 p-4">
+              <p className="font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground">SO VỚI MÓN ĐỐI CHỨNG</p>
+              <p className="mt-1.5 text-2xl font-bold text-brand tabular-nums">
+                {result.controlRecipeCode ? `${result.percentOfControl ?? '—'}%` : 'Độc lập'}
+              </p>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                {result.controlRecipeCode ? `${result.controlRecipeCode}: ${result.controlCups} ly` : 'Chưa chọn món đối chứng'}
+              </p>
+            </div>
+          </div>
+
+          {/* Chart Visualization */}
+          {chartData.length > 0 && (
+            <div className="rounded-2xl border border-border bg-background/50 p-4">
+              <div className="mb-3 flex items-center justify-between text-xs">
+                <span className="font-semibold text-foreground">
+                  Biểu đồ sản lượng theo {params.groupBy === 'BRANCH' ? 'Chi nhánh' : params.groupBy === 'DAY' ? 'Ngày' : 'Tuần'}
+                </span>
+                <span className="font-mono text-muted-foreground">Tổng {chartData.length} nhóm dữ liệu</span>
+              </div>
+              <div className="h-[240px] w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  {params.groupBy === 'DAY' || params.groupBy === 'WEEK' ? (
+                    <AreaChart data={chartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
+                      <defs>
+                        <linearGradient id="salesAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="5%" stopColor="#d8b48f" stopOpacity={0.5} />
+                          <stop offset="95%" stopColor="#d8b48f" stopOpacity={0.02} />
+                        </linearGradient>
+                      </defs>
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(244,235,225,0.08)" vertical={false} />
+                      <XAxis dataKey="name" stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
+                      <YAxis stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
+                      <Tooltip contentStyle={TOOLTIP_STYLE} />
+                      <Area type="monotone" dataKey="cups" name="Số ly bán" stroke="#d8b48f" strokeWidth={2.5} fill="url(#salesAreaGrad)" />
+                    </AreaChart>
+                  ) : (
+                    <BarChart data={chartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }} barGap={8}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(244,235,225,0.08)" vertical={false} />
+                      <XAxis dataKey="name" stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
+                      <YAxis stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
+                      <Tooltip cursor={{ fill: 'rgba(244,235,225,0.04)' }} contentStyle={TOOLTIP_STYLE} />
+                      <Bar dataKey="cups" name="Tổng ly bán" radius={[8, 8, 2, 2]} maxBarSize={48}>
+                        {chartData.map((entry, idx) => (
+                          <Cell key={idx} fill={entry.color} />
+                        ))}
+                      </Bar>
+                    </BarChart>
+                  )}
+                </ResponsiveContainer>
+              </div>
+            </div>
+          )}
+
           <DataTable
             rows={result.groups}
             rowKey={(g) => g.key}
             columns={[
-              { header: 'Group', cell: (g) => g.branchCode ?? g.key },
-              { header: 'Range', cell: (g) => `${g.from} → ${g.to}` },
-              { header: 'Cups', cell: (g) => g.cups },
-              { header: 'Days', cell: (g) => g.tradingDays },
-              { header: 'Cups/day', cell: (g) => g.cupsPerDay },
-              { header: 'Change %', cell: (g) => g.changePct ?? '—' },
-              { header: '% of control', cell: (g) => g.percentOfControl ?? '—' },
+              { header: 'Nhóm / Chi nhánh', cell: (g) => <span className="font-semibold">{g.branchCode ?? g.key}</span> },
+              { header: 'Khoảng thời gian', cell: (g) => <span className="font-mono text-xs text-muted-foreground">{g.from} → {g.to}</span> },
+              { header: 'Tổng ly bán', cell: (g) => <span className="font-mono font-bold text-brand">{g.cups.toLocaleString()}</span> },
+              { header: 'Số ngày', cell: (g) => g.tradingDays },
+              { header: 'Ly / ngày', cell: (g) => <span className="font-mono font-semibold text-[var(--mint)]">{g.cupsPerDay}</span> },
+              { header: 'Tăng trưởng %', cell: (g) => g.changePct != null ? `${g.changePct}%` : '—' },
+              { header: '% đối chứng', cell: (g) => g.percentOfControl != null ? `${g.percentOfControl}%` : '—' },
             ]}
           />
-        </>
+        </div>
       )}
     </Panel>
   )
@@ -463,52 +627,308 @@ export function BranchPerformancePanel() {
   const [range, setRange] = useState({ from: addDays(-30), to: today() })
   const loader = useCallback(() => brewforgeApi.dashboards.branchPerformance({ from: range.from || undefined, to: range.to || undefined }), [range])
   const perf = useAsyncLoad(loader, { from: '', to: '', rows: [] })
+
+  const summary = useMemo(() => {
+    const rows = perf.data.rows
+    const totalCups = rows.reduce((acc, r) => acc + (r.cupsTotal || 0), 0)
+    const avgCupsPerDay = rows.length > 0 ? Math.round((rows.reduce((acc, r) => acc + (Number(r.cupsPerDay) || 0), 0) / rows.length) * 10) / 10 : 0
+    const liveCount = rows.filter((r) => r.status === 'LIVE').length
+    const coverageMetCount = rows.filter((r) => r.certifiedCount >= r.minCertifiedStaff).length
+    const topDrink = [...rows].sort((a, b) => b.cupsTotal - a.cupsTotal)[0]
+
+    // Group by recipe for horizontal leaderboard chart
+    const byRecipeMap = new Map<string, { recipe: string; cups: number; cupsPerDay: number }>()
+    const byBranchMap = new Map<string, { branch: string; cups: number; drinks: number }>()
+
+    for (const r of rows) {
+      const recKey = r.recipeCode ?? `#${r.recipeId}`
+      const curR = byRecipeMap.get(recKey) ?? { recipe: recKey, cups: 0, cupsPerDay: 0 }
+      curR.cups += r.cupsTotal || 0
+      curR.cupsPerDay = Math.round((curR.cupsPerDay + (Number(r.cupsPerDay) || 0)) * 10) / 10
+      byRecipeMap.set(recKey, curR)
+
+      const brKey = r.branchCode ?? `B#${r.branchId}`
+      const curB = byBranchMap.get(brKey) ?? { branch: brKey, cups: 0, drinks: 0 }
+      curB.cups += r.cupsTotal || 0
+      curB.drinks += 1
+      byBranchMap.set(brKey, curB)
+    }
+
+    const recipeRanking = Array.from(byRecipeMap.values())
+      .sort((a, b) => b.cups - a.cups)
+      .slice(0, 10)
+    const branchDistribution = Array.from(byBranchMap.values()).sort((a, b) => b.cups - a.cups)
+    const maxCups = Math.max(...rows.map((r) => r.cupsTotal || 0), 1)
+
+    return {
+      totalCups,
+      avgCupsPerDay,
+      liveCount,
+      coverageMetCount,
+      topDrink,
+      recipeRanking,
+      branchDistribution,
+      maxCups,
+    }
+  }, [perf.data.rows])
+
   return (
-    <Panel title="Branch performance" description="Live drinks per branch with certified staff coverage and cups per day.">
-      <ErrorBox error={perf.error} />
-      <Toolbar>
-        <Field label="From"><TextInput type="date" value={range.from} onChange={(e) => setRange({ ...range, from: e.target.value })} /></Field>
-        <Field label="To"><TextInput type="date" value={range.to} onChange={(e) => setRange({ ...range, to: e.target.value })} /></Field>
-      </Toolbar>
-      <Loading show={perf.loading} />
-      <DataTable
-        rows={perf.data.rows}
-        rowKey={(r) => `${r.branchId}-${r.recipeId}`}
-        columns={[
-          { header: 'Branch', cell: (r) => r.branchCode },
-          { header: 'Recipe', cell: (r) => `${r.recipeCode} v${r.versionNo ?? '—'}` },
-          { header: 'Status', cell: (r) => <StateBadge value={r.status} /> },
-          { header: 'Certified', cell: (r) => `${r.certifiedCount}/${r.minCertifiedStaff}` },
-          { header: 'Cups', cell: (r) => r.cupsTotal },
-          { header: 'Cups/day', cell: (r) => r.cupsPerDay },
-          { header: 'Last sale', cell: (r) => r.lastTradingDate ?? '—' },
-        ]}
-      />
-    </Panel>
+    <div className="space-y-6">
+      {/* Executive KPI Summary Row */}
+      {!perf.loading && perf.data.rows.length > 0 && (
+        <div className="stat-grid grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <StatCard
+            title="Tổng Ly Bán Trong Kỳ"
+            value={summary.totalCups}
+            description={`Ghi nhận trên ${perf.data.rows.length} dòng sản phẩm đang theo dõi`}
+            icon={Coffee}
+            trend={`${summary.avgCupsPerDay} ly/ngày TB`}
+            accent="default"
+          />
+          <StatCard
+            title="Món Bán Chạy Nhất"
+            value={summary.topDrink?.recipeCode ?? '—'}
+            description={summary.topDrink ? `${summary.topDrink.cupsTotal.toLocaleString()} ly · ${summary.topDrink.cupsPerDay} ly/ngày (${summary.topDrink.branchCode ?? 'Branch'})` : 'Chưa có dữ liệu'}
+            icon={Flame}
+            trend="Top Seller"
+            accent="success"
+          />
+          <StatCard
+            title="Độ Phủ Nhân Sự Đạt Chuẩn"
+            value={`${Math.round((summary.coverageMetCount / Math.max(perf.data.rows.length, 1)) * 100)}%`}
+            description={`${summary.coverageMetCount}/${perf.data.rows.length} món đạt đủ định biên Barista có chứng chỉ`}
+            icon={Award}
+            trend="BR-24 Met"
+            accent="success"
+          />
+          <StatCard
+            title="Điểm Bán Đang LIVE"
+            value={summary.liveCount}
+            description={`Phân bổ trên ${summary.branchDistribution.length} chi nhánh đang hoạt động`}
+            icon={Store}
+            trend="Live Menu"
+            accent="default"
+          />
+        </div>
+      )}
+
+      {/* Dual Visual Analytics Charts: Top Drinks BarChart + Branch Share Donut */}
+      {!perf.loading && summary.recipeRanking.length > 0 && (
+        <div className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
+          <section className="dash-panel p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="kicker">PRODUCT LEADERBOARD</p>
+                <h3 className="mt-0.5 text-base font-bold text-foreground">
+                  Xếp Hạng Sản Lượng Bán Theo Công Thức (Top Drinks)
+                </h3>
+                <p className="text-xs text-muted-foreground">
+                  Tổng số ly bán tích lũy của từng công thức trong khoảng {range.from} → {range.to}
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background/60 px-2.5 py-1 font-mono text-[11px] text-brand">
+                <BarChart3 className="size-3.5" /> {summary.recipeRanking.length} công thức
+              </span>
+            </div>
+
+            <div className="mt-5 h-[270px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={summary.recipeRanking} margin={{ top: 10, right: 12, left: -10, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(244,235,225,0.08)" vertical={false} />
+                  <XAxis dataKey="recipe" stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
+                  <YAxis stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
+                  <Tooltip cursor={{ fill: 'rgba(244,235,225,0.04)' }} contentStyle={TOOLTIP_STYLE} />
+                  <Bar dataKey="cups" name="Tổng ly bán" radius={[8, 8, 2, 2]} maxBarSize={42}>
+                    {summary.recipeRanking.map((_, idx) => (
+                      <Cell key={idx} fill={CHART_PALETTE[idx % CHART_PALETTE.length]} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </section>
+
+          <section className="dash-panel flex flex-col justify-between p-6">
+            <div>
+              <p className="kicker">BRANCH CONTRIBUTION</p>
+              <h3 className="mt-0.5 text-base font-bold text-foreground">
+                Tỷ Trọng Sản Lượng Theo Chi Nhánh
+              </h3>
+              <p className="text-xs text-muted-foreground">
+                So sánh đóng góp tổng số ly bán và số món LIVE giữa các điểm bán
+              </p>
+            </div>
+
+            <div className="mt-4 grid items-center gap-4 sm:grid-cols-[160px_1fr]">
+              <div className="h-[180px] w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={summary.branchDistribution}
+                      dataKey="cups"
+                      nameKey="branch"
+                      innerRadius={48}
+                      outerRadius={76}
+                      paddingAngle={3}
+                    >
+                      {summary.branchDistribution.map((_, idx) => (
+                        <Cell key={idx} fill={CHART_PALETTE[idx % CHART_PALETTE.length]} />
+                      ))}
+                    </Pie>
+                    <Tooltip contentStyle={TOOLTIP_STYLE} />
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+
+              <div className="space-y-2.5">
+                {summary.branchDistribution.map((b, idx) => {
+                  const share = Math.round((b.cups / Math.max(summary.totalCups, 1)) * 100)
+                  return (
+                    <div key={b.branch} className="rounded-xl border border-border bg-background/50 p-2.5 text-xs">
+                      <div className="flex items-center justify-between">
+                        <span className="flex items-center gap-2 font-semibold text-foreground">
+                          <span
+                            className="inline-block size-2.5 rounded-full"
+                            style={{ backgroundColor: CHART_PALETTE[idx % CHART_PALETTE.length] }}
+                          />
+                          {b.branch}
+                        </span>
+                        <span className="font-mono font-bold text-brand">{share}%</span>
+                      </div>
+                      <p className="mt-1 font-mono text-[11px] text-muted-foreground">
+                        {b.cups.toLocaleString()} ly · {b.drinks} món LIVE
+                      </p>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          </section>
+        </div>
+      )}
+
+      {/* Detailed Branch Performance Table with Inline Progress Bars */}
+      <Panel
+        title="Bảng Chi Tiết Hiệu Suất Chi Nhánh (Branch Performance Matrix)"
+        description="Chi tiết từng món đang bán tại mỗi chi nhánh kèm thanh trực quan tỷ trọng sản lượng và độ phủ Barista."
+      >
+        <ErrorBox error={perf.error} />
+        <Toolbar>
+          <Field label="Từ ngày">
+            <TextInput type="date" value={range.from} onChange={(e) => setRange({ ...range, from: e.target.value })} />
+          </Field>
+          <Field label="Đến ngày">
+            <TextInput type="date" value={range.to} onChange={(e) => setRange({ ...range, to: e.target.value })} />
+          </Field>
+        </Toolbar>
+        <Loading show={perf.loading} />
+        <DataTable
+          rows={perf.data.rows}
+          rowKey={(r) => `${r.branchId}-${r.recipeId}`}
+          columns={[
+            { header: 'Chi nhánh', cell: (r) => <span className="font-mono font-semibold text-brand">{r.branchCode}</span> },
+            { header: 'Công thức', cell: (r) => <span className="font-semibold">{r.recipeCode} <span className="font-mono text-xs text-muted-foreground">v{r.versionNo ?? '—'}</span></span> },
+            { header: 'Trạng thái', cell: (r) => <StateBadge value={r.status} /> },
+            {
+              header: 'Nhân sự đạt chuẩn',
+              cell: (r) => {
+                const ok = r.certifiedCount >= r.minCertifiedStaff
+                return (
+                  <span className={`inline-flex items-center gap-1 font-mono text-xs font-semibold ${ok ? 'text-[var(--mint)]' : 'text-[var(--coral)]'}`}>
+                    {ok ? <CheckCircle2 className="size-3.5" /> : <AlertTriangle className="size-3.5" />}
+                    {r.certifiedCount}/{r.minCertifiedStaff}
+                  </span>
+                )
+              },
+            },
+            {
+              header: 'Tổng sản lượng (Cups)',
+              cell: (r) => {
+                const pct = Math.min(100, Math.round(((r.cupsTotal || 0) / summary.maxCups) * 100))
+                return (
+                  <div className="min-w-[140px]">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-mono font-bold text-foreground">{r.cupsTotal.toLocaleString()}</span>
+                      <span className="font-mono text-[10.5px] text-muted-foreground">{pct}%</span>
+                    </div>
+                    <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                      <div className="h-full rounded-full bg-brand" style={{ width: `${pct}%` }} />
+                    </div>
+                  </div>
+                )
+              },
+            },
+            { header: 'Tốc độ / ngày', cell: (r) => <span className="font-mono font-semibold text-[var(--mint)]">{r.cupsPerDay} ly/ngày</span> },
+            { header: 'Ngày bán gần nhất', cell: (r) => <span className="font-mono text-xs text-muted-foreground">{r.lastTradingDate ?? '—'}</span> },
+          ]}
+        />
+      </Panel>
+    </div>
   )
 }
 
 export function TrainingProgressPanel() {
   const loader = useCallback(() => brewforgeApi.dashboards.trainingProgress(), [])
   const progress = useAsyncLoad(loader, [])
+
+  const chartData = useMemo(
+    () =>
+      progress.data.slice(0, 10).map((r) => ({
+        name: r.courseTitle.length > 18 ? `${r.courseTitle.slice(0, 18)}…` : r.courseTitle,
+        passed: r.passed,
+        inProgress: r.inProgress,
+        overdue: r.overdue,
+      })),
+    [progress.data],
+  )
+
   return (
-    <Panel title="Training progress" description="Per branch and course.">
+    <Panel
+      title="Tiến Độ Đào Tạo Toàn Chuỗi (Training Progress)"
+      description="Biểu đồ so sánh tỷ lệ học viên đã đạt, đang học và quá hạn theo từng khóa học và chi nhánh."
+    >
       <ErrorBox error={progress.error} />
       <Loading show={progress.loading} />
+
+      {!progress.loading && chartData.length > 0 && (
+        <div className="mb-6 rounded-2xl border border-border bg-background/50 p-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-semibold text-foreground">Phân bổ học viên theo khóa học</span>
+            <div className="flex items-center gap-3 font-mono text-[11px]">
+              <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[#a8d8a6]" /> Đã đạt</span>
+              <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[#d8b48f]" /> Đang học</span>
+              <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[#f0907a]" /> Quá hạn</span>
+            </div>
+          </div>
+          <div className="h-[220px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={chartData} margin={{ top: 8, right: 12, left: -14, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(244,235,225,0.08)" vertical={false} />
+                <XAxis dataKey="name" stroke="#a3928a" fontSize={10.5} tickLine={false} axisLine={false} />
+                <YAxis stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
+                <Tooltip cursor={{ fill: 'rgba(244,235,225,0.04)' }} contentStyle={TOOLTIP_STYLE} />
+                <Bar dataKey="passed" name="Đã đạt" stackId="a" fill="#a8d8a6" radius={[0, 0, 0, 0]} maxBarSize={36} />
+                <Bar dataKey="inProgress" name="Đang học" stackId="a" fill="#d8b48f" maxBarSize={36} />
+                <Bar dataKey="overdue" name="Quá hạn" stackId="a" fill="#f0907a" radius={[6, 6, 0, 0]} maxBarSize={36} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      )}
+
       <DataTable
         rows={progress.data}
         rowKey={(r) => `${r.branchId}-${r.courseId}`}
         columns={[
-          { header: 'Branch', cell: (r) => r.branchCode ?? 'HQ' },
-          { header: 'Course', cell: (r) => r.courseTitle },
-          { header: 'Assigned', cell: (r) => r.assigned },
-          { header: 'In progress', cell: (r) => r.inProgress },
-          { header: 'Eligible', cell: (r) => r.eligible },
-          { header: 'Passed', cell: (r) => r.passed },
-          { header: 'Locked', cell: (r) => r.locked },
-          { header: 'Overdue', cell: (r) => r.overdue },
-          { header: 'Valid certs', cell: (r) => r.certifiedValid },
-          { header: 'Needs recert', cell: (r) => r.needsRecertification },
+          { header: 'Chi nhánh', cell: (r) => <span className="font-mono font-semibold text-brand">{r.branchCode ?? 'HQ'}</span> },
+          { header: 'Khóa học', cell: (r) => <span className="font-medium">{r.courseTitle}</span> },
+          { header: 'Đã gán', cell: (r) => r.assigned },
+          { header: 'Đang học', cell: (r) => r.inProgress },
+          { header: 'Đủ ĐK thi', cell: (r) => r.eligible },
+          { header: 'Đã đạt', cell: (r) => <span className="font-mono font-bold text-[var(--mint)]">{r.passed}</span> },
+          { header: 'Quá hạn', cell: (r) => (r.overdue > 0 ? <span className="font-mono font-bold text-[var(--coral)]">{r.overdue}</span> : '0') },
+          { header: 'Chứng chỉ hiệu lực', cell: (r) => <span className="font-mono font-semibold">{r.certifiedValid}</span> },
+          { header: 'Cần tái cấp', cell: (r) => (r.needsRecertification > 0 ? <span className="font-mono text-[var(--butter)]">{r.needsRecertification}</span> : '0') },
         ]}
       />
     </Panel>
@@ -518,30 +938,130 @@ export function TrainingProgressPanel() {
 export function CourseEffectivenessPanel() {
   const loader = useCallback(() => brewforgeApi.dashboards.courseEffectiveness(), [])
   const data = useAsyncLoad(loader, [])
+
+  const summary = useMemo(() => {
+    const list = data.data
+    const totalEnrollments = list.reduce((a, c) => a + c.enrollments, 0)
+    const totalPassed = list.reduce((a, c) => a + c.passed, 0)
+    const totalCups = list.reduce((a, c) => a + c.cupsSold, 0)
+    const validPassRates = list.filter((c) => c.firstAttemptPassRatePct != null)
+    const avgFirstPass =
+      validPassRates.length > 0
+        ? Math.round(validPassRates.reduce((a, c) => a + (c.firstAttemptPassRatePct ?? 0), 0) / validPassRates.length)
+        : 0
+    const chartData = list.slice(0, 8).map((c) => ({
+      name: c.courseTitle.length > 16 ? `${c.courseTitle.slice(0, 16)}…` : c.courseTitle,
+      passRate: c.firstAttemptPassRatePct ?? 0,
+      attendance: c.attendanceRatePct ?? 0,
+    }))
+    return { totalEnrollments, totalPassed, totalCups, avgFirstPass, chartData }
+  }, [data.data])
+
   return (
-    <Panel title="Course effectiveness" description="First-attempt pass rate, retakes, attendance, time to certification; weak modules highlighted.">
+    <Panel
+      title="Hiệu Quả Đào Tạo & Điểm Nghẽn Học Phần (Course Effectiveness)"
+      description="Phân tích tỷ lệ đỗ ngay lần đầu, tỷ lệ chuyên cần, thời gian nhận chứng chỉ và khoanh vùng học phần yếu."
+    >
       <ErrorBox error={data.error} />
       <Loading show={data.loading} />
-      <div className="space-y-4">
+
+      {!data.loading && data.data.length > 0 && (
+        <div className="mb-6 space-y-5">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-2xl border border-brand/30 bg-brand/10 p-4">
+              <div className="flex items-center justify-between text-xs text-brand">
+                <span className="font-mono uppercase">ĐỖ LẦN ĐẦU TRUNG BÌNH</span>
+                <Gauge className="size-4" />
+              </div>
+              <p className="mt-2 text-2xl font-bold text-foreground tabular-nums">{summary.avgFirstPass}%</p>
+            </div>
+            <div className="rounded-2xl border border-border bg-background/60 p-4">
+              <div className="flex items-center justify-between text-xs text-muted-foreground">
+                <span className="font-mono uppercase">TỔNG LƯỢT GHI DANH</span>
+                <Users className="size-4 text-brand" />
+              </div>
+              <p className="mt-2 text-2xl font-bold text-foreground tabular-nums">{summary.totalEnrollments}</p>
+            </div>
+            <div className="rounded-2xl border border-border bg-background/60 p-4">
+              <div className="flex items-center justify-between text-xs text-muted-foreground">
+                <span className="font-mono uppercase">ĐÃ HOÀN THÀNH ĐẠT</span>
+                <CheckCircle2 className="size-4 text-[var(--mint)]" />
+              </div>
+              <p className="mt-2 text-2xl font-bold text-[var(--mint)] tabular-nums">{summary.totalPassed}</p>
+            </div>
+            <div className="rounded-2xl border border-border bg-background/60 p-4">
+              <div className="flex items-center justify-between text-xs text-muted-foreground">
+                <span className="font-mono uppercase">SẢN LƯỢNG SAU ĐÀO TẠO</span>
+                <TrendingUp className="size-4 text-brand" />
+              </div>
+              <p className="mt-2 text-2xl font-bold text-foreground tabular-nums">{summary.totalCups.toLocaleString()} ly</p>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-border bg-background/50 p-4">
+            <p className="mb-3 text-xs font-semibold text-foreground">
+              So sánh Tỷ lệ Đỗ Lần Đầu (%) và Chuyên Cần (%) theo Khóa Học
+            </p>
+            <div className="h-[220px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={summary.chartData} margin={{ top: 8, right: 12, left: -14, bottom: 0 }} barGap={4}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(244,235,225,0.08)" vertical={false} />
+                  <XAxis dataKey="name" stroke="#a3928a" fontSize={10.5} tickLine={false} axisLine={false} />
+                  <YAxis stroke="#a3928a" fontSize={11} domain={[0, 100]} tickLine={false} axisLine={false} />
+                  <Tooltip cursor={{ fill: 'rgba(244,235,225,0.04)' }} contentStyle={TOOLTIP_STYLE} />
+                  <Bar dataKey="passRate" name="Đỗ lần đầu (%)" fill="#d8b48f" radius={[6, 6, 0, 0]} maxBarSize={26} />
+                  <Bar dataKey="attendance" name="Chuyên cần (%)" fill="#a8d8a6" radius={[6, 6, 0, 0]} maxBarSize={26} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="grid gap-4 md:grid-cols-2">
         {data.data.map((c) => (
-          <div key={c.courseId} className="rounded-lg border p-3 text-sm">
-            <p className="font-semibold">
-              {c.courseTitle} <StateBadge value={c.state} />
+          <div key={c.courseId} className="rounded-2xl border border-border bg-background/50 p-4 text-sm transition hover:border-brand/40">
+            <div className="flex items-start justify-between gap-2">
+              <p className="font-semibold text-foreground leading-snug">{c.courseTitle}</p>
+              <StateBadge value={c.state} />
+            </div>
+
+            <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl border border-border bg-card p-2.5 text-center text-xs">
+              <div>
+                <span className="block font-mono text-[10px] text-muted-foreground">ĐỖ LẦN ĐẦU</span>
+                <span className="font-mono text-sm font-bold text-brand">{c.firstAttemptPassRatePct ?? '—'}%</span>
+              </div>
+              <div>
+                <span className="block font-mono text-[10px] text-muted-foreground">CHUYÊN CẦN</span>
+                <span className="font-mono text-sm font-bold text-[var(--mint)]">{c.attendanceRatePct ?? '—'}%</span>
+              </div>
+              <div>
+                <span className="block font-mono text-[10px] text-muted-foreground">LY BÁN RA</span>
+                <span className="font-mono text-sm font-bold text-foreground">{c.cupsSold.toLocaleString()}</span>
+              </div>
+            </div>
+
+            <p className="mt-2.5 text-[11.5px] text-muted-foreground">
+              Ghi danh: <strong className="text-foreground">{c.enrollments}</strong> · Đạt: <strong className="text-[var(--mint)]">{c.passed}</strong> · Thi lại: {c.retakeAttempts} · Đúng hạn: {c.onTimeCompletionRatePct ?? '—'}%
             </p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Enrollments {c.enrollments} · passed {c.passed} · locked {c.locked} · 1st-attempt pass {c.firstAttemptPassRatePct ?? '—'}% · retakes {c.retakeAttempts} ({c.learnersWhoRetook} learners) ·
-              attendance {c.attendanceRatePct ?? '—'}% · avg days to cert {c.avgDaysToCertification ?? '—'} · on time {c.onTimeCompletionRatePct ?? '—'}% · cups sold {c.cupsSold}
-            </p>
-            <div className="mt-2 flex flex-wrap gap-2">
+
+            <div className="mt-3 flex flex-wrap gap-1.5">
               {c.modules.map((m) => (
-                <span key={m.courseModuleId} className={`rounded px-2 py-1 text-xs ${m.highlighted ? 'bg-red-100 text-red-800' : 'bg-muted'}`}>
+                <span
+                  key={m.courseModuleId}
+                  className={`rounded-md border px-2 py-0.5 font-mono text-[10.5px] font-medium ${
+                    m.highlighted
+                      ? 'border-rose-500/40 bg-rose-950/50 text-[var(--coral)]'
+                      : 'border-border bg-card text-muted-foreground'
+                  }`}
+                >
                   {m.moduleType}: {m.passRatePct ?? '—'}% ({m.passed}/{m.firstAttempts})
                 </span>
               ))}
             </div>
           </div>
         ))}
-        {data.data.length === 0 && !data.loading && <p className="text-sm text-muted-foreground">No course data yet.</p>}
+        {data.data.length === 0 && !data.loading && <p className="text-sm text-muted-foreground">Chưa có dữ liệu hiệu quả khóa học.</p>}
       </div>
     </Panel>
   )
@@ -549,13 +1069,16 @@ export function CourseEffectivenessPanel() {
 
 export function SalesAnalyticsPage() {
   return (
-    <>
-      <PageHeader title="Sales & Analytics" description="Sales aggregates, branch performance, training progress, and course effectiveness." />
-      <SalesAggregatePanel />
+    <div className="space-y-6">
+      <PageHeader
+        title="Sales & Analytics"
+        description="Trung tâm phân tích sản lượng bán hàng theo thời gian thực, xếp hạng đồ uống bán chạy, độ phủ nhân sự chi nhánh và hiệu quả đào tạo."
+      />
       <BranchPerformancePanel />
+      <SalesAggregatePanel />
       <TrainingProgressPanel />
       <CourseEffectivenessPanel />
-    </>
+    </div>
   )
 }
 
@@ -638,3 +1161,4 @@ export function ComplianceAndTracePage() {
 export function NotePanel({ note }: { note: string }) {
   return <TextArea readOnly value={note} />
 }
+

@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { cn } from '@/utils/cn'
-import { StatusLabel } from './StatusBadge'
+import { StatusBadge } from './StatusBadge'
 
 export { fmtDate, today, addDays, useAction } from './kitHelpers'
 
@@ -143,8 +143,45 @@ export function Pager({
   )
 }
 
-export function StateBadge({ value, domain }: { value: unknown; domain?: string }) {
-  return <StatusLabel value={value} domain={domain} />
+const stateVariants: Record<string, 'neutral' | 'success' | 'warning' | 'error'> = {
+  ACTIVE: 'success',
+  RELEASED: 'success',
+  PUBLISHED: 'success',
+  PASSED: 'success',
+  VALID: 'success',
+  LIVE: 'success',
+  READY: 'success',
+  COMPLETED: 'success',
+  CLOSED: 'neutral',
+  CERTIFIED: 'success',
+  VALIDATED: 'warning',
+  PENDING_APPROVAL: 'warning',
+  RUNNING: 'warning',
+  IN_PROGRESS: 'warning',
+  ELIGIBLE: 'warning',
+  PREPARING: 'warning',
+  SCHEDULED: 'warning',
+  NEEDS_RECERT: 'warning',
+  NEEDS_REVIEW: 'warning',
+  OPEN: 'warning',
+  OUT_OF_DATE: 'warning',
+  TRAINING: 'warning',
+  DRAFT: 'neutral',
+  FAILED: 'error',
+  REJECTED: 'error',
+  LOCKED: 'error',
+  INACTIVE: 'error',
+  DISCONTINUED: 'error',
+  WITHDRAWN: 'error',
+  CANCELLED: 'error',
+  OVERDUE: 'error',
+  SUPERSEDED: 'neutral',
+  ARCHIVED: 'neutral',
+}
+
+export function StateBadge({ value }: { value: string | null | undefined }) {
+  if (!value) return <span className="text-muted-foreground">—</span>
+  return <StatusBadge variant={stateVariants[value] ?? 'neutral'}>{value}</StatusBadge>
 }
 
 export function Toolbar({ children }: { children: ReactNode }) {

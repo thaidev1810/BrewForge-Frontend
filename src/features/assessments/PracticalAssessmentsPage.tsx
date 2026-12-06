@@ -103,7 +103,7 @@ export function PracticalAssessmentsPage() {
                       {checklist.map((item) => (
                         <fieldset key={item.criterionId} className="flex flex-wrap items-center justify-between gap-3 border-b py-2 last:border-b-0">
                           <legend className="sr-only">{item.label}</legend>
-                          <span className="text-sm">{item.label} {item.critical && <span className="badge">Critical</span>}</span>
+                          <span className="text-sm">{item.label} {item.critical && <StatusBadge variant="warning">Critical</StatusBadge>}</span>
                           <span className="flex gap-4 text-sm">
                             {([true, false] as const).map((value) => (
                               <label key={String(value)} className="flex items-center gap-1"><input type="radio" name={item.criterionId} checked={marks[item.criterionId] === value} onChange={() => setMarks((current) => ({ ...current, [item.criterionId]: value }))} />{value ? 'Pass' : 'Fail'}</label>

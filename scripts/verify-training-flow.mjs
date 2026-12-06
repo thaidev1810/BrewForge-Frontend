@@ -1,16 +1,13 @@
 import assert from 'node:assert/strict'
 import { createServer } from 'vite'
 
-// Isolated legacy demo-adapter coverage; never authenticates or calls the business API.
+// Enrol -> attendance -> quiz -> practical -> certificate, through the real slices and mock services.
+process.env.VITE_ENABLE_MOCK_SERVICES = 'true'
+process.env.VITE_ENABLE_MOCK_AUTH = 'true'
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' })
 const load = (path) => server.ssrLoadModule(`/src/${path}`)
 try {
   const { store } = await load('app/store.ts')
-  for (const [folder, name] of [['training','Training'], ['attendance','Attendance'], ['quizzes','Quiz'], ['assessments','Assessment'], ['certificates','Certificate']]) {
-    const service = await load(`features/${folder}/${name[0].toLowerCase() + name.slice(1)}Service.ts`)
-    const mock = await load(`features/${folder}/mock${name}Service.ts`)
-    service[`configure${name}Service`](mock[`mock${name}Service`])
-  }
   const { demoUsers } = await load('features/auth/mockAuthService.ts')
   const training = await load('features/training/trainingSlice.ts')
   const attendance = await load('features/attendance/attendanceSlice.ts')

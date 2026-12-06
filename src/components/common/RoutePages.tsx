@@ -3,7 +3,7 @@ import { lazy } from 'react'
 import type React from 'react'
 import { useAppSelector } from '@/app/hooks'
 import { dashboardPath } from '@/constants/roles'
-export const LandingPage = lazy(() => import('@/features/landing/LandingPage'))
+
 export const LoginPage = lazy(() => import('@/features/auth/LoginPage').then((module) => ({ default: module.LoginPage })))
 
 export function HomeRedirect() {
@@ -28,28 +28,28 @@ const linkCls = 'inline-flex h-11 items-center rounded-full bg-primary px-6 text
 
 export function NotFound() {
   return (
-    <Notice code="404" title="Không tìm thấy trang này.">
-      <Link to="/" className={linkCls}>Về trang chủ</Link>
+    <Notice code="404" title="This page went cold.">
+      <Link to="/" className={linkCls}>Back to your workspace</Link>
     </Notice>
   )
 }
 
 export function RouteError() {
   const error = useRouteError()
-  const message = error instanceof Error ? true : false
+  const message = error instanceof Error ? error.message : null
 
   return (
     <Notice
       code="Oops"
-      title="Không thể mở trang này."
-      subtitle={message ? 'Có thể hệ thống vừa được cập nhật. Hãy tải lại trang.' : 'Hãy tải lại trang để mở phiên bản mới nhất.'}
+      title="Unable to open this page."
+      subtitle={message ? `A new update may have been deployed (${message}). Click below to refresh.` : 'Please refresh your browser to load the latest workspace version.'}
     >
       <button
         type="button"
         onClick={() => window.location.reload()}
         className={linkCls}
       >
-        Tải lại trang
+        Reload your workspace
       </button>
     </Notice>
   )

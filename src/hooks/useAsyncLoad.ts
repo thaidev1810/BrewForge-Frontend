@@ -37,3 +37,4 @@ export function useAsyncLoad<T>(loader: () => Promise<T>, initialValue: T) {
 
   return { ...state, reload, setData }
 }
+

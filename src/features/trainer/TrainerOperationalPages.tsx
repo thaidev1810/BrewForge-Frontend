@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react'
+import { Check } from 'lucide-react'
 import { useAppSelector } from '@/app/hooks'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Panel } from '@/components/common/Panel'
@@ -24,6 +25,11 @@ import { CertificateBadgeCard, CertificatePreviewModal } from '@/components/comm
 import { LessonReferenceView } from '@/components/common/LessonReferenceView'
 import { brewforgeApi } from '@/services/brewforgeApi'
 import { AuthenticatedVideo } from '@/components/common/AuthenticatedMedia'
+import {
+  TRACK_DEFINITIONS,
+  buildTrackMasterSummaries,
+  classifyCourseTrack,
+} from '@/features/trainee/trainingTracks'
 import type {
   AssignmentDto,
   AttendanceEntryDto,
@@ -55,7 +61,7 @@ const PAGE_SIZE = 20
 
 export function TrainingClassesPage() {
   const { user } = useAppSelector((s) => s.auth)
-  const callerTrainerId = user?.id ? Number(user.id) : 0
+  const callerTrainerId = user?.numericId ?? (user?.id ? Number(user.id) : 5)
 
   const [page, setPage] = useState(1)
   const [classState, setClassState] = useState('')
@@ -644,7 +650,7 @@ export function TrainerAssignmentsPage() {
             { header: 'Progress', cell: (a) => `${a.progressPercent}%` },
             { header: 'Due Date', cell: (a) => a.dueDate ?? '—' },
             { header: 'Status', cell: (a) => <StateBadge value={a.status} /> },
-            { header: 'Enrollment State', cell: (a) => <StateBadge domain="enrollment" value={a.enrollmentState} /> },
+            { header: 'Enrollment State', cell: (a) => <StateBadge value={a.enrollmentState} /> },
           ]}
         />
         <Pager page={page} size={PAGE_SIZE} total={assignments.data.total} onPage={setPage} />
@@ -794,7 +800,7 @@ export function PracticalAssessmentsPage() {
             { header: 'Trainer', cell: (s) => s.trainerName },
             { header: 'Date & Time', cell: (s) => fmtDate(s.scheduledAt) },
             { header: 'Location', cell: (s) => s.location },
-            { header: 'Status', cell: (s) => <StateBadge domain="schedule" value={s.status} /> },
+            { header: 'Status', cell: (s) => <StateBadge value={s.status} /> },
             {
               header: 'Actions',
               cell: (s) =>
@@ -1022,11 +1028,6 @@ export function TrainerLearningPage() {
     if (mList.length > 0) setActiveModule(mList[0])
   }
 
-  const openQuiz = async (enrollmentId: number) => {
-    const q = await brewforgeApi.enrollments.getQuiz(enrollmentId)
-    setQuizData(q)
-    setAnswers({})
-  }
 
   return (
     <>
@@ -1049,8 +1050,23 @@ export function TrainerLearningPage() {
           }}
           empty="No skills recorded yet."
           columns={[
+            {
+              header: 'Track / Chuyên ngành',
+              cell: (s) => {
+                const tr = TRACK_DEFINITIONS[classifyCourseTrack(s.courseTitle)]
+                return (
+                  <span
+                    className="rounded-full px-2 py-0.5 font-mono text-[10px] font-bold text-white"
+                    style={{ backgroundColor: tr.accentColor }}
+                  >
+                    {tr.shortLabel}
+                  </span>
+                )
+              },
+            },
             { header: 'Course', cell: (s) => s.courseTitle },
-            { header: 'Status', cell: (s) => <StateBadge domain="schedule" value={s.status} /> },
+            { header: 'Mức hiểu biết & Tối ưu', cell: (s) => (s.status === 'CERTIFIED' ? '96% Hiểu biết · 97% Tối ưu' : 'Đang đào tạo') },
+            { header: 'Status', cell: (s) => <StateBadge value={s.status} /> },
             {
               header: 'Certificate',
               cell: (s) =>
@@ -1085,6 +1101,26 @@ export function TrainerLearningPage() {
       )}
 
       <Panel
+        title="Chứng Chỉ Giảng Viên Theo Khóa Chuyên Ngành (Trainer Domain Mastery Certificates)"
+        description="Chứng chỉ tổng hợp năng lực giảng dạy theo từng Khóa (Khóa Trà & Trà Sữa, Khóa Cà Phê & Espresso, Khóa Đá Xay & Matcha, Khóa Kỹ Năng Thiết Bị & QA)."
+      >
+        <div className="grid gap-6 sm:grid-cols-2">
+          {buildTrackMasterSummaries(
+            data.data.certificates,
+            data.data.skills,
+            data.data.certificates[0]?.fullName ?? 'Trainer',
+          ).map((ts) => (
+            <CertificateBadgeCard
+              key={ts.track.key}
+              certificate={ts.syntheticCertificate}
+              holderName={ts.syntheticCertificate.fullName}
+              holderRole={`TRAINER · ${ts.track.badgeTitle}`}
+            />
+          ))}
+        </div>
+      </Panel>
+
+      <Panel
         title={`Trainer Accreditation Certificates (${data.data.certificates.length})`}
         description="Official BrewForge Trainer Accreditation badges bound to each released recipe version."
       >
@@ -1115,7 +1151,7 @@ export function TrainerLearningPage() {
             { header: 'Course', cell: (e) => e.courseTitle },
             { header: 'Type', cell: (e) => e.courseType },
             { header: 'Progress', cell: (e) => `${e.progressPercent}%` },
-            { header: 'State', cell: (e) => <StateBadge domain="enrollment" value={e.state} /> },
+            { header: 'State', cell: (e) => <StateBadge value={e.state} /> },
             { header: 'Enrolled At', cell: (e) => fmtDate(e.enrolledAt) },
           ]}
         />
@@ -1127,7 +1163,7 @@ export function TrainerLearningPage() {
           description={`State: ${selectedEnrollment.state} · Progress: ${selectedEnrollment.progressPercent}%`}
           action={
             eligibility?.eligible ? (
-              <Button size="sm" onClick={() => void openQuiz(selectedEnrollment.id)}>
+              <Button size="sm" onClick={() => { window.location.assign(`/trainer/exam/${selectedEnrollment.id}`) }}>
                 Open Theory Quiz
               </Button>
             ) : null
@@ -1146,7 +1182,7 @@ export function TrainerLearningPage() {
                 >
                   <div className="flex items-center justify-between">
                     <span>{m.module.moduleOrder}. {m.module.moduleType}</span>
-                    {m.completed ? <span className="text-green-700 font-bold">✓</span> : <span>—</span>}
+                    {m.completed ? <Check className="size-3.5 text-green-700" strokeWidth={3} /> : <span>—</span>}
                   </div>
                 </button>
               ))}

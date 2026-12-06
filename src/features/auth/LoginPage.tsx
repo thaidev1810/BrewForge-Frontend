@@ -1,22 +1,25 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Eye, EyeOff } from 'lucide-react'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
+import { isDemoMode } from '@/constants/config'
+import { roleConfig } from '@/constants/roles'
 import { CoffeeCanvas } from '@/components/common/CoffeeCanvas'
 import { login } from './authSlice'
-import { loginErrorMessage } from '@/services/operationPresentation'
+import { DEV_SEED_PASSWORD, seededDevAccounts } from './authTypes'
+import { DEMO_PASSWORD, demoUsers } from './mockAuthService'
 
 const schema = z.object({
-  username: z.string().trim().min(1, 'Nhập tên đăng nhập.'),
-  password: z.string().min(1, 'Nhập mật khẩu.'),
+  username: z.string().trim().min(1, 'Enter your username or email.'),
+  password: z.string().min(1, 'Enter your password.'),
 })
 
 type LoginForm = z.infer<typeof schema>
 
-/** Coffee illustration: [seed, palette, caption]. */
+/** Scenes cycled on the showcase panel: [seed, palette, caption]. Seeds follow the shader: 0 latte, 1 beans, 2 espresso, 3 cream, 4 iced. */
 const SHOWCASE: [number, string, string][] = [
   [10, 'crema', 'Rosetta · Released v2'],
   [2, 'caramel', 'Espresso · 18g in, 36g out'],
@@ -25,32 +28,60 @@ const SHOWCASE: [number, string, string][] = [
 ]
 
 const STATS: [string, string][] = [
-  ['1', 'Phiên bản đã phát hành'],
-  ['SOP', 'Học theo tiêu chuẩn'],
-  ['8', 'Vai trò, cùng tiêu chuẩn'],
+  ['1', 'Released version per drink'],
+  ['80%', 'Quiz pass mark'],
+  ['8', 'Roles, one standard'],
 ]
 
 export function LoginPage() {
   const dispatch = useAppDispatch()
   const { loading, error } = useAppSelector((state) => state.auth)
   const [showPassword, setShowPassword] = useState(false)
+  const [picked, setPicked] = useState('')
+  const [scene, setScene] = useState(0)
+  const [fading, setFading] = useState(false)
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<LoginForm>({
     resolver: zodResolver(schema),
     defaultValues: { username: '', password: '' },
   })
 
-  // Keep the sign-in task still; the illustration does not auto-rotate.
-  const [seed, palette, caption] = SHOWCASE[0]
+  // Every few seconds the showcase panel pours into the next coffee scene.
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let swap: ReturnType<typeof setTimeout>
+    const id = setInterval(() => {
+      setFading(true)
+      swap = setTimeout(() => {
+        setScene((value) => (value + 1) % SHOWCASE.length)
+        setFading(false)
+      }, 500)
+    }, 8000)
+    return () => {
+      clearInterval(id)
+      clearTimeout(swap)
+    }
+  }, [])
+
+  const accounts = useMemo(
+    () =>
+      isDemoMode
+        ? demoUsers.map((user) => ({ value: user.email, short: user.username ?? user.role.toLowerCase(), label: `${roleConfig[user.role].label} (${user.username})`, password: DEMO_PASSWORD }))
+        : seededDevAccounts.map((acc) => ({ value: acc.username, short: acc.username, label: acc.label, password: DEV_SEED_PASSWORD })),
+    [],
+  )
+  const pickedAccount = accounts.find((acc) => acc.value === picked)
+  const [seed, palette, caption] = SHOWCASE[scene]
 
   return (
     <main className="grid min-h-screen bg-background lg:grid-cols-[minmax(0,1.12fr)_minmax(460px,.88fr)]">
       {/* Showcase */}
-      <section className="login-showcase grain relative hidden overflow-hidden bg-[#120b09] text-[#f6efe7] lg:block">
-        <div className="absolute inset-x-0 top-0 h-[78%] [mask-image:linear-gradient(to_bottom,#000_72%,transparent)]" aria-hidden="true">
+      <section className="grain relative hidden overflow-hidden bg-[#120b09] text-[#f6efe7] lg:block">
+        <div className={`absolute inset-x-0 top-0 h-[78%] [mask-image:linear-gradient(to_bottom,#000_72%,transparent)] transition-opacity duration-500 ${fading ? 'opacity-0' : 'opacity-100'}`} aria-hidden="true">
           <CoffeeCanvas seed={seed} palette={palette} zoom={1.9} quality={0.75} />
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,11,9,.6)_0%,rgba(18,11,9,0)_20%,rgba(18,11,9,0)_40%,rgba(18,11,9,.88)_68%,#120b09_86%)]" aria-hidden="true" />
@@ -69,12 +100,12 @@ export function LoginPage() {
 
           <div>
             <h2 className="rise text-[clamp(48px,5.8vw,104px)] font-semibold leading-[.92] tracking-[-0.05em]">
-              Một công thức.
+              One recipe.
               <br />
-              <span className="serif-i">Mỗi ly nước.</span>
+              <span className="serif-i">Every cup.</span>
             </h2>
             <p className="rise mt-6 max-w-md text-[17px] leading-snug text-white/70" style={{ '--d': 2 } as React.CSSProperties}>
-              Chuẩn hóa công thức và đào tạo đội ngũ, từ phát triển sản phẩm đến phục vụ tại quầy.
+              Recipe standardization and barista training for a tea and coffee chain, from the R&amp;D bench to the counter.
             </p>
             <dl className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-white/15 pt-6">
               {STATS.map(([value, label], i) => (
@@ -91,7 +122,7 @@ export function LoginPage() {
       {/* Form */}
       <section className="relative flex min-h-screen flex-col justify-center px-6 py-10 sm:px-12 xl:px-20">
         <Link to="/" className="eyebrow plain absolute left-6 top-8 inline-flex items-center gap-2 transition hover:text-brand sm:left-12 xl:left-20">
-          <ArrowLeft className="size-3.5" aria-hidden="true" /> Về trang giới thiệu
+          <ArrowLeft className="size-3.5" aria-hidden="true" /> Back to home
         </Link>
 
         <div className="mx-auto w-full max-w-[440px]">
@@ -103,17 +134,47 @@ export function LoginPage() {
             />
             <div>
               <span className="font-display text-xl font-extrabold tracking-[-0.02em]">BrewForge</span>
-              <span className="block text-xs text-muted-foreground">Chuẩn hóa công thức · Đào tạo đội ngũ</span>
+              <span className="block text-xs text-muted-foreground">Recipe Standardization &amp; Barista Academy</span>
             </div>
           </div>
 
-          <p className="eyebrow rise mb-5">Đăng nhập</p>
+          <p className="eyebrow rise mb-5">Sign in</p>
           <h1 className="rise text-[clamp(40px,4.4vw,60px)] font-semibold leading-[.98] tracking-[-0.045em]" style={{ '--d': 1 } as React.CSSProperties}>
-            Chào mừng <span className="serif-i text-brand">trở lại.</span>
+            Welcome <span className="serif-i text-brand">back.</span>
           </h1>
           <p className="rise mt-4 text-[16px] leading-snug text-muted-foreground" style={{ '--d': 2 } as React.CSSProperties}>
-            Không gian làm việc chung cho công thức chuẩn và đội ngũ tự tin.
+            Your workspace for consistent craft and confident teams.
           </p>
+
+          <div className="rise mt-8" style={{ '--d': 3 } as React.CSSProperties}>
+            <div className="mb-3 flex items-baseline justify-between gap-3">
+              <p id="quick-fill" className="eyebrow plain">{isDemoMode ? 'Try a demo role' : 'Quick fill a seeded account'}</p>
+              <p className="eyebrow plain !text-[10px]">
+                {isDemoMode ? 'Demo' : 'Seed'} password · <span className="text-foreground">{isDemoMode ? DEMO_PASSWORD : DEV_SEED_PASSWORD}</span>
+              </p>
+            </div>
+            <div role="group" aria-labelledby="quick-fill" className="flex flex-wrap gap-2">
+              {accounts.map((acc) => (
+                <button
+                  key={acc.value}
+                  type="button"
+                  className="chip-acct"
+                  aria-pressed={picked === acc.value}
+                  title={acc.label}
+                  onClick={() => {
+                    setPicked(acc.value)
+                    setValue('username', acc.value, { shouldValidate: true })
+                    setValue('password', acc.password, { shouldValidate: true })
+                  }}
+                >
+                  {acc.short}
+                </button>
+              ))}
+            </div>
+            <p className="mt-3 min-h-5 text-[13px] text-muted-foreground" aria-live="polite">
+              {pickedAccount ? pickedAccount.label : 'Pick one to fill the form, or type your own below.'}
+            </p>
+          </div>
 
           <form
             className="rise mt-6 space-y-5"
@@ -124,13 +185,13 @@ export function LoginPage() {
           >
             <div>
               <label htmlFor="username" className="eyebrow plain mb-2 block">
-                Tên đăng nhập
+                Username
               </label>
               <input
                 id="username"
                 type="text"
                 autoComplete="username"
-                placeholder="Tên đăng nhập của bạn"
+                placeholder="e.g. admin, rdspec, trainer…"
                 className="field-ctl"
                 aria-invalid={!!errors.username}
                 aria-describedby={errors.username ? 'username-error' : undefined}
@@ -144,7 +205,7 @@ export function LoginPage() {
             </div>
             <div>
               <label htmlFor="password" className="eyebrow plain mb-2 block">
-                Mật khẩu
+                Password
               </label>
               <div className="relative">
                 <input
@@ -158,8 +219,8 @@ export function LoginPage() {
                 />
                 <button
                   type="button"
-                  className="absolute right-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted-foreground transition hover:bg-accent hover:text-foreground"
-                  aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                  className="absolute right-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-muted-foreground transition hover:bg-accent hover:text-foreground"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
                   aria-pressed={showPassword}
                   onClick={() => setShowPassword((value) => !value)}
                 >
@@ -174,18 +235,18 @@ export function LoginPage() {
             </div>
             {error && (
               <p role="alert" className="note note-error">
-                {loginErrorMessage(error)}
+                {error}
               </p>
             )}
             <button className="btn-go" disabled={loading} type="submit">
               {loading ? (
                 <>
                   <span className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" aria-hidden="true" />
-                  Đang đăng nhập…
+                  Signing in…
                 </>
               ) : (
                 <>
-                  Đăng nhập
+                  Sign in
                   <ArrowRight className="arr size-4" aria-hidden="true" />
                 </>
               )}
@@ -193,7 +254,7 @@ export function LoginPage() {
           </form>
 
           <p className="eyebrow plain rise mt-10 !text-[10px]" style={{ '--d': 5 } as React.CSSProperties}>
-            Nếu cần cấp tài khoản hoặc đổi mật khẩu, liên hệ quản trị viên.
+            BrewForge · Recipe standardization &amp; barista training
           </p>
         </div>
       </section>

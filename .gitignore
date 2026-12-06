@@ -10,9 +10,6 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
-playwright-report/
-test-results/
-playwright/.auth/
 *.local
 .env
 
@@ -26,16 +23,3 @@ playwright/.auth/
 *.njsproj
 *.sln
 *.sw?
-
-# Real E2E account credentials
-.env.e2e.local
-e2e-private/
-
-business-test-results/
-experience-test-results/
-final-flow-test-results/
-ui-test-results/
-ops-live-results/
-ops-isolated-results/
-merge-live-test-results/
-merge-isolated-test-results/

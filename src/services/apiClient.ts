@@ -1,51 +1,106 @@
 import axios, { type InternalAxiosRequestConfig } from 'axios'
-import { apiBaseUrl } from '@/constants/config'
 import { normalizeApiError, ApiError } from './apiError'
+import { parseRetryAfter, reportBusy } from './loadSignal'
+
+interface RetryableConfig extends InternalAxiosRequestConfig {
+  _retried?: boolean
+  _busyRetries?: number
+}
+
+/** Reads are retried after the wait the server asks for; writes are not, so nothing is done twice. */
+const MAX_BUSY_RETRIES = 2
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+// Inject callbacks at app startup to avoid a circular dependency on the Redux store.
 let getAccessToken: () => string | null = () => null
 let onUnauthorized: () => void = () => undefined
-let refreshSession: (() => Promise<string>) | null = null
-let getGeneration: () => number = () => 0
-let refreshing: { generation: number; promise: Promise<string> } | null = null
-export function configureApiAuth(getToken: () => string | null, unauthorized: () => void, refresh?: () => Promise<string>, generation?: () => number) {
-  getAccessToken = getToken; onUnauthorized = unauthorized; refreshSession = refresh ?? null; getGeneration = generation ?? (() => 0)
+let tryRefreshToken: (() => Promise<string | null>) | null = null
+let refreshInFlight: Promise<string | null> | null = null
+
+export function configureApiAuth(
+  getToken: () => string | null,
+  unauthorized: () => void,
+  refreshAccessToken?: () => Promise<string | null>,
+) {
+  getAccessToken = getToken
+  onUnauthorized = unauthorized
+  tryRefreshToken = refreshAccessToken ?? null
 }
-export const authTransport = axios.create({ baseURL: apiBaseUrl, timeout: 20000, headers: { Accept: 'application/json' } })
-export const apiClient = axios.create({ baseURL: apiBaseUrl, timeout: 30000, headers: { Accept: 'application/json' } })
-type SessionRequest = InternalAxiosRequestConfig & { sessionGeneration?: number; retried?: boolean; usedToken?: string | null; retryAfterRefresh?: boolean }
-apiClient.interceptors.request.use(async (config: SessionRequest) => {
-  if (!config.baseURL) throw new ApiError('Chưa cấu hình VITE_API_BASE_URL.')
-  config.sessionGeneration ??= getGeneration()
-  if (refreshing?.generation === config.sessionGeneration) await refreshing.promise
-  if (config.sessionGeneration !== undefined && config.sessionGeneration !== getGeneration()) throw new ApiError('Phiên đăng nhập đã thay đổi.', 401)
-  const token = getAccessToken(); config.usedToken = token
-  if (token) config.headers.set('Authorization', `Bearer ${token}`); else config.headers.delete('Authorization')
+
+export const apiClient = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE_URL || undefined,
+  timeout: 30000,
+  headers: { Accept: 'application/json' },
+})
+
+/** Seconds until a JWT expires, or null when the token cannot be read. */
+function secondsLeft(token: string): number | null {
+  try {
+    const part = token.split('.')[1]
+    if (!part) return null
+    const payload = JSON.parse(atob(part.replace(/-/g, '+').replace(/_/g, '/'))) as { exp?: number }
+    return typeof payload.exp === 'number' ? payload.exp - Date.now() / 1000 : null
+  } catch {
+    return null
+  }
+}
+
+function sharedRefresh(): Promise<string | null> {
+  if (!tryRefreshToken) return Promise.resolve(null)
+  refreshInFlight ??= tryRefreshToken().finally(() => {
+    refreshInFlight = null
+  })
+  return refreshInFlight
+}
+
+apiClient.interceptors.request.use(async (config) => {
+  if (!config.baseURL) throw new ApiError('Set VITE_API_BASE_URL before using the backend API.')
+  let token = getAccessToken()
+  const url = config.url ?? ''
+  // Refresh before sending when the access token is (nearly) expired, so the server never sees a stale
+  // token — this is what turned sign-out into a 401. Login and refresh themselves never wait on it.
+  const refreshable = !url.includes('/auth/login') && !url.includes('/auth/refresh')
+  if (token && refreshable) {
+    const left = secondsLeft(token)
+    if (left !== null && left < 15) token = (await sharedRefresh()) ?? token
+  }
+  if (token) config.headers.set('Authorization', `Bearer ${token}`)
   return config
 })
-apiClient.interceptors.response.use(response => {
-  if ((response.config as SessionRequest).sessionGeneration !== getGeneration()) throw new ApiError('Phiên đăng nhập đã thay đổi.', 401)
-  return response
-}, async (error: unknown) => {
-  if (axios.isAxiosError(error) && error.response?.data instanceof Blob) {
-    try { error.response.data = JSON.parse(await error.response.data.text()) } catch { /* Proxy may return HTML. */ }
-  }
-  const normalized = normalizeApiError(error)
-  const config = axios.isAxiosError(error) ? error.config as SessionRequest | undefined : undefined
-  if (normalized.status !== 401 || !config || /\/auth\/(login|refresh|logout)/.test(config.url ?? '')) throw normalized
-  if (config.sessionGeneration !== getGeneration()) throw normalized
-  if (['TOKEN_INVALID', 'TOKEN_REVOKED', 'TOKEN_REUSED', 'SESSION_REVOKED', 'ACCOUNT_INACTIVE'].includes(normalized.rule ?? '')) { onUnauthorized(); throw normalized }
-  if (config.retried || !refreshSession || !getAccessToken()) { onUnauthorized(); throw normalized }
-  config.retried = true
-  try {
-    const generation = getGeneration()
-    if (refreshing?.generation === generation) await refreshing.promise
-    else if (config.usedToken === getAccessToken()) {
-      if (!refreshing || refreshing.generation !== generation) refreshing = { generation, promise: refreshSession().finally(() => { if (refreshing?.generation === generation) refreshing = null }) }
-      await refreshing.promise
+
+apiClient.interceptors.response.use(
+  (response) => response,
+  async (error: unknown) => {
+    const normalized = normalizeApiError(error)
+    if ((normalized.status === 429 || normalized.status === 503 || normalized.status === 504) && axios.isAxiosError(error)) {
+      const wait = parseRetryAfter(error.response?.headers?.['retry-after'])
+      reportBusy({ status: normalized.status, retryAfterSeconds: wait, at: Date.now() })
+      const config = error.config as RetryableConfig | undefined
+      const method = (config?.method ?? 'get').toLowerCase()
+      if (config && normalized.status !== 504 && (method === 'get' || method === 'head')
+        && (config._busyRetries ?? 0) < MAX_BUSY_RETRIES) {
+        config._busyRetries = (config._busyRetries ?? 0) + 1
+        // A little jitter so the waiting tabs do not all come back in the same millisecond.
+        await sleep(wait * 1000 + Math.random() * 400)
+        return apiClient.request(config)
+      }
     }
-    if (config.sessionGeneration !== getGeneration()) throw new ApiError('Phiên đăng nhập đã thay đổi.', 401)
-  } catch (refreshError) { const refusal = normalizeApiError(refreshError); if (config.sessionGeneration === getGeneration() && refusal.status === 401) onUnauthorized(); throw refusal }
-  if (!['get', 'head', 'options'].includes((config.method ?? 'get').toLowerCase()) && !config.retryAfterRefresh) {
-    throw new ApiError('Phiên đăng nhập đã được làm mới. Yêu cầu thay đổi chưa được gửi lại; hãy kiểm tra và xác nhận lại thao tác.', 401)
-  }
-  return apiClient.request(config)
-})
+    if (normalized.status === 401 && axios.isAxiosError(error) && error.config) {
+      const config = error.config as RetryableConfig
+      const url = config.url ?? ''
+      const isAuthCall = url.includes('/auth/login') || url.includes('/auth/refresh') || url.includes('/auth/logout')
+      if (!isAuthCall && !config._retried && tryRefreshToken) {
+        config._retried = true
+        const refreshed = await sharedRefresh()
+        if (refreshed) {
+          config.headers.set('Authorization', `Bearer ${refreshed}`)
+          return apiClient.request(config)
+        }
+      }
+      if (!isAuthCall) onUnauthorized()
+    } else if (normalized.status === 401) {
+      onUnauthorized()
+    }
+    return Promise.reject(normalized)
+  },
+)

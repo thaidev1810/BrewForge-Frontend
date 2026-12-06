@@ -1,40 +1,35 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAppSelector } from '@/app/hooks';
+import { ArrowUpRight, CheckCircle2, Coffee } from 'lucide-react';
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
+import { login } from '@/features/auth/authSlice';
+import { DEMO_PASSWORD } from '@/features/auth/mockAuthService';
 import { dashboardPath, roleConfig } from '@/constants/roles';
-import { ROLES } from '@/features/auth/authTypes';
+import { ROLES, type Role } from '@/features/auth/authTypes';
 import { COFFEE_FS } from '@/lib/coffeeShader';
 
 export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
-  const landingRef = useRef<HTMLDivElement>(null);
+  const dispatch = useAppDispatch();
   const { user, isAuthenticated } = useAppSelector((state) => state.auth);
 
+  const handleQuickLogin = async (role: Role) => {
+    const email = `${role.toLowerCase()}@demo.brewforge.test`;
+    try {
+      const res = await dispatch(login({ email, password: DEMO_PASSWORD }));
+      if (login.fulfilled.match(res)) {
+        navigate(dashboardPath(role));
+      }
+    } catch {
+      navigate('/login');
+    }
+  };
+
   useEffect(() => {
-    const d = document, container = landingRef.current;
-    if (!container) return;
-    const root = container;
-    const listeners = new AbortController();
-    let disposed = false;
-    const frames = new Set<number>();
-    const timers = new Set<ReturnType<typeof window.setTimeout>>();
-    const requestAnimationFrame = (callback: FrameRequestCallback) => {
-      if (disposed) return 0;
-      const id = window.requestAnimationFrame(time => { frames.delete(id); if (!disposed) callback(time); });
-      frames.add(id);
-      return id;
-    };
-    const setTimeout = (callback: () => void, delay: number) => {
-      const id = window.setTimeout(() => { timers.delete(id); if (!disposed) callback(); }, delay);
-      timers.add(id);
-      return id;
-    };
-    const originalScrollRestoration = history.scrollRestoration;
-    const splitText = Array.from(root.querySelectorAll<HTMLElement>('[data-split], [data-words-split]')).map(el => [el, el.textContent] as const);
-    root.classList.add('js');
-    d.body.classList.add('landing-active');
-    const $ = (s: string, r: ParentNode = root) => r.querySelector(s) as HTMLElement | null;
-    const $$ = (s: string, r: ParentNode = root) => Array.from(r.querySelectorAll(s)) as HTMLElement[];
+    const d = document, root = d.documentElement;
+    root.classList.add('js', 'landing-page');
+    const $ = (s: string, r: ParentNode = d) => r.querySelector(s) as HTMLElement | null;
+    const $$ = (s: string, r: ParentNode = d) => Array.from(r.querySelectorAll(s)) as HTMLElement[];
     const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const FINE = matchMedia('(pointer: fine)').matches;
     const clamp = (v: number, a = 0, b = 1) => v < a ? a : v > b ? b : v;
@@ -226,7 +221,7 @@ export const LandingPage: React.FC = () => {
       caseListEl.innerHTML = CASES.map((c, i) => `<article class="case" data-i="${i}">
         <div class="case-inner">
           <div class="case-row pad"><span class="mono lab"><i class="sq"></i>Standard</span><span class="case-line"></span><span class="case-num">${pad2(i + 1)}</span></div>
-          <div class="case-body pad"><p class="mono">${c.year}</p><h3 class="case-name">${esc(c.name)}</h3><p class="case-desc">${esc(c.desc)}</p><a class="case-link mono" ${ext(c.url)}>Explore Platform <span>→</span></a></div>
+          <div class="case-body pad"><p class="mono">${c.year}</p><h3 class="case-name">${esc(c.name)}</h3><p class="case-desc">${esc(c.desc)}</p><a class="case-link mono" ${ext(c.url)}>Explore Specification <span>→</span></a></div>
           <div class="case-cats"><p class="mono">Domains</p><div class="chips mono">${c.cats.map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div></div>
         </div>
       </article>`).join('');
@@ -300,7 +295,7 @@ export const LandingPage: React.FC = () => {
 
     const faqListEl = $('#faqList');
     if (faqListEl) {
-      faqListEl.innerHTML = FAQ.map((f, i) => `<div class="qa"${i === 0 ? ' open' : ''}><button type="button" aria-expanded="${i === 0}" aria-controls="qa${i}">${esc(f[0])}<i aria-hidden="true">+</i></button><div class="qa-a" id="qa${i}" aria-hidden="${i !== 0}"><div><p>${esc(f[1])}</p></div></div></div>`).join('');
+      faqListEl.innerHTML = FAQ.map((f, i) => `<div class="qa"${i === 0 ? ' open' : ''}><button type="button" aria-expanded="${i === 0}" aria-controls="qa${i}">${esc(f[0])}<i aria-hidden="true">+</i></button><div class="qa-a" id="qa${i}"><div><p>${esc(f[1])}</p></div></div></div>`).join('');
     }
 
     /* ---------- text splitting ---------- */
@@ -324,7 +319,7 @@ export const LandingPage: React.FC = () => {
 
     /* ---------- smooth wheel scroll ---------- */
     const sm = { t: window.scrollY, c: window.scrollY, on: false, en: !RM && FINE };
-    const maxS = () => d.documentElement.scrollHeight - window.innerHeight;
+    const maxS = () => root.scrollHeight - window.innerHeight;
     const onWheel = (e: WheelEvent) => {
       if (e.ctrlKey || e.defaultPrevented) return;
       e.preventDefault();
@@ -348,21 +343,13 @@ export const LandingPage: React.FC = () => {
       else window.scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' });
     }
     const docTop = (el: HTMLElement) => el.getBoundingClientRect().top + window.scrollY;
-    const restoreAnchor = () => {
-      const target = location.hash && d.getElementById(location.hash.slice(1));
-      if (target && root.contains(target)) scrollToY(docTop(target) - ($('#nav')?.offsetHeight ?? 0));
-    };
-    window.addEventListener('popstate', restoreAnchor, { signal: listeners.signal });
-    window.addEventListener('hashchange', restoreAnchor, { signal: listeners.signal });
     $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
       const id = a.getAttribute('href');
-      const t = id && id.length > 1 ? root.querySelector<HTMLElement>(id) : null;
+      const t = id && id.length > 1 ? d.getElementById(id.slice(1)) : null;
       if (!t) return;
       e.preventDefault();
-      history.pushState(history.state, '', id);
-      t.tabIndex = -1; t.focus({ preventScroll: true });
-      scrollToY(id === '#top' ? 0 : docTop(t) - ($('#nav')?.offsetHeight ?? 0));
-    }, { signal: listeners.signal }));
+      scrollToY(id === '#top' ? 0 : docTop(t));
+    }));
 
     /* ---------- scramble effect ---------- */
     const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=/<>';
@@ -386,7 +373,7 @@ export const LandingPage: React.FC = () => {
     }
     $$('[data-scramble]').forEach(el => {
       const h = el.closest('a,button') || el;
-      h.addEventListener('mouseenter', () => scramble(el), { signal: listeners.signal });
+      h.addEventListener('mouseenter', () => scramble(el));
     });
 
     /* ---------- reveal & countUp ---------- */
@@ -749,16 +736,14 @@ export const LandingPage: React.FC = () => {
     let rpx = 0, rpy = 0, reelVis = false;
     function toggleReel() {
       reelPlay = !reelPlay;
-      reelCard?.setAttribute('aria-pressed', String(reelPlay));
       if (reelIcon) reelIcon.textContent = reelPlay ? '❚❚' : '▶';
-      if (reelState) reelState.textContent = reelPlay ? 'Playing · Generative illustration' : 'Paused · Generative illustration';
+      if (reelState) reelState.textContent = reelPlay ? 'Playing · Masterclass 2026' : 'Showreel · 01:24';
     }
     if (reelCard) {
-      reelCard.setAttribute('aria-pressed', 'false');
-      reelCard.addEventListener('click', toggleReel, { signal: listeners.signal });
+      reelCard.addEventListener('click', toggleReel);
       reelCard.addEventListener('keydown', e => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleReel(); }
-      }, { signal: listeners.signal });
+      });
     }
     function updateReel() {
       if (!reelCard || !reelPlayEl) return;
@@ -777,7 +762,7 @@ export const LandingPage: React.FC = () => {
       reelPlayEl.style.transform = `translate3d(${rpx.toFixed(1)}px,${rpy.toFixed(1)}px,0)`;
       reelPlayEl.style.setProperty('--ps', inside ? '1.15' : '1');
       if (reelGL) {
-        if (reelPlay) rtime += dt * 3;
+        rtime += dt * (reelPlay ? 3 : 0.7);
         reelGL.draw(rtime, 4.2, PF.forge, PF.espresso, 0.4, 1.05);
       }
     }
@@ -813,8 +798,7 @@ export const LandingPage: React.FC = () => {
         const o = !q.hasAttribute('open');
         q.toggleAttribute('open', o);
         b.setAttribute('aria-expanded', String(o));
-        $('.qa-a', q)?.setAttribute('aria-hidden', String(!o));
-      }, { signal: listeners.signal });
+      });
     });
     function updateFaq() {
       qas.forEach(q => {
@@ -864,7 +848,7 @@ export const LandingPage: React.FC = () => {
     if ('ResizeObserver' in window) {
       let roT: ReturnType<typeof setTimeout>;
       ro = new ResizeObserver(() => { clearTimeout(roT); roT = setTimeout(() => { measurePhone(); }, 120); });
-      ro.observe(root);
+      ro.observe(d.body);
     }
 
     let last = performance.now();
@@ -900,30 +884,23 @@ export const LandingPage: React.FC = () => {
     onResize();
     animFrameId = requestAnimationFrame(frame);
 
+    let disposed = false;
     const go = () => {
       // A cleaned-up run (React StrictMode mounts twice in dev) must not claim 'ready' and starve the live run of its bake pass.
       if (disposed || root.classList.contains('ready')) return;
       onResize();
       root.classList.add('ready');
-      restoreAnchor();
       setTimeout(bakeSome, 250);
     };
     type DocumentWithFonts = Document & { fonts?: { ready?: Promise<void> } };
     const docFonts = (d as DocumentWithFonts).fonts;
     const fontsReady = docFonts?.ready ?? Promise.resolve();
-    Promise.race([fontsReady, new Promise<void>(r => setTimeout(r, 1400))]).then(() => requestAnimationFrame(go));
+    Promise.race([fontsReady, new Promise(r => setTimeout(r, 1400))]).then(() => requestAnimationFrame(go));
     if (docFonts?.ready) docFonts.ready.then(() => setTimeout(onResize, 50));
     const fallbackTO = setTimeout(go, 2500);
 
     return () => {
       disposed = true;
-      listeners.abort();
-      frames.forEach(id => window.cancelAnimationFrame(id));
-      timers.forEach(id => window.clearTimeout(id));
-      root.classList.remove('js', 'ready');
-      d.body.classList.remove('landing-active');
-      splitText.forEach(([el, text]) => { el.textContent = text; });
-      history.scrollRestoration = originalScrollRestoration;
       cancelAnimationFrame(animFrameId);
       clearTimeout(rzT);
       clearTimeout(fallbackTO);
@@ -937,11 +914,12 @@ export const LandingPage: React.FC = () => {
       }
       ro?.disconnect();
       io.disconnect();
+      root.classList.remove('js', 'ready', 'landing-page');
     };
   }, []);
 
   return (
-    <div ref={landingRef} className="landing-root landing-page">
+    <div className="landing-root">
       <header className="nav" id="nav">
         <div className="nav-in">
           <a className="nav-logo" href="#top" aria-label="BrewForge, back to top" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
@@ -995,9 +973,9 @@ export const LandingPage: React.FC = () => {
                 <div className="ph-swap" id="phBottom">
                   <p className="ph-cap" id="phCap">Draft the recipe, validate it, send it to review.</p>
                   <div className="ph-meta">
-                    <span>★ <span id="phLikes">Draft → Released</span></span>
-                    <span>↗ One standard</span>
-                    <span>☕ BrewForge</span>
+                    <span className="inline-flex items-center gap-1"><CheckCircle2 className="size-3" /> <span id="phLikes">Draft → Released</span></span>
+                    <span className="inline-flex items-center gap-1"><ArrowUpRight className="size-3" /> One standard</span>
+                    <span className="inline-flex items-center gap-1"><Coffee className="size-3" /> BrewForge</span>
                   </div>
                 </div>
               </div>
@@ -1018,13 +996,13 @@ export const LandingPage: React.FC = () => {
               Recipe standardization and barista training for a tea and coffee chain. Release one trusted recipe per drink, train every branch on it, and certify who can make it.
             </p>
             <div className="roles-bar intro-fade" style={{ marginTop: '20px' }}>
-              <span className="mono" style={{ color: 'var(--mute)', fontSize: '10px' }}>Workspace roles:</span>
+              <span className="mono" style={{ color: 'var(--mute)', fontSize: '10px' }}>Quick Demo:</span>
               {ROLES.map((role) => (
                 <button
                   key={role}
                   type="button"
                   className="role-pill"
-                  onClick={() => navigate('/login')}
+                  onClick={() => handleQuickLogin(role)}
                   title={`Sign in as ${roleConfig[role].label}`}
                 >
                   <span className="sq" style={{ width: '5px', height: '5px' }}></span>
@@ -1036,7 +1014,7 @@ export const LandingPage: React.FC = () => {
           <div className="slot slot-hero" id="slotHero"></div>
           <div className="tags mono" aria-hidden="true">
             <span className="tag-p t1" data-depth="22" style={{ left: 'calc(57.5% - var(--pw)*.98)', top: 'calc(max(10.5vh,84px) + var(--ph)*.44)' }}>
-              <span className="tag" style={{ '--k': 0 } as React.CSSProperties}>★ Recipe &amp; SOP R&amp;D</span>
+              <span className="tag" style={{ '--k': 0 } as React.CSSProperties}>Recipe &amp; SOP R&amp;D</span>
             </span>
             <span className="tag-p t2" data-depth="-16" style={{ left: 'calc(57.5% + var(--pw)*.36)', top: 'calc(max(10.5vh,84px) + var(--ph)*.5)' }}>
               <span className="tag" style={{ '--k': 1 } as React.CSSProperties}>Released Recipe Versions</span>
@@ -1148,7 +1126,7 @@ export const LandingPage: React.FC = () => {
                 <p className="mono" style={{ color: 'var(--mute-d)' }}>Want to see it work?</p>
                 <h3>Try the 7-role interactive simulation.</h3>
                 <p>
-                  Sign in with your assigned account as Administrator, R&amp;D Specialist, R&amp;D Manager, Trainer, Training Manager, Store Manager, Barista, or Quality Auditor.
+                  Switch instantly between Administrator, R&amp;D Specialist, R&amp;D Manager, Trainer, Store Manager, Barista, and Quality Auditor to experience how BrewForge powers your entire operation.
                 </p>
                 <button
                   type="button"
@@ -1156,7 +1134,7 @@ export const LandingPage: React.FC = () => {
                   onClick={() => navigate('/login')}
                   style={{ marginTop: '16px' }}
                 >
-                  <span className="btn-l" data-scramble>Open Workspace</span>
+                  <span className="btn-l" data-scramble>Open Demo Workspace</span>
                   <span className="btn-a" aria-hidden="true"><i>→</i><i>→</i></span>
                 </button>
               </div>
