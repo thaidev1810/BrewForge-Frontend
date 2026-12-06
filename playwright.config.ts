@@ -13,7 +13,7 @@ export default defineConfig({
   webServer: {
     command: `npm run dev -- --host ${target.hostname} --port ${target.port || '5173'} --strictPort`,
     url: baseURL, reuseExistingServer: true, timeout: 120_000,
-    env: { ...(process.env.E2E_API_BASE_URL ? { VITE_API_BASE_URL: process.env.E2E_API_BASE_URL } : {}) },
+    env: { ...(process.env.E2E_API_BASE_URL ? { VITE_API_BASE_URL: process.env.E2E_API_BASE_URL.replace(/\/api\/v1\/?$/, '').replace(/\/$/, '') + '/api/v1' } : {}) },
   },
 })
 

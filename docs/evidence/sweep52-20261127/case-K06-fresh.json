@@ -1,0 +1,78 @@
+{
+  "id": "K06-fresh",
+  "status": "PASS_LIVE_UI",
+  "role": [
+    "TRAINER",
+    "BRANCH_MANAGER"
+  ],
+  "route": "/trainer/workshops; /store-manager/branch-inventory",
+  "expected": {
+    "before": 1220,
+    "after": [
+      1020,
+      1020,
+      1070
+    ],
+    "actualWorkshop": 150,
+    "salesUnchanged": true,
+    "lossAfterClosing": 10
+  },
+  "actual": {
+    "amounts": [
+      1020,
+      1020,
+      1070
+    ],
+    "salesUnchanged": true,
+    "report": {
+      "ingredientId": 8,
+      "ingredientCode": "ING-MILK",
+      "unit": "ml",
+      "openingStock": 650,
+      "received": 1000,
+      "closingStock": 1070,
+      "actualUsed": 580,
+      "theoreticalUsed": 320,
+      "loss": 10,
+      "variancePct": 3.12,
+      "flagged": false,
+      "openingCountedOn": "2026-11-23",
+      "closingCountedOn": "2026-11-27",
+      "workshopUsed": 150,
+      "declaredWaste": 100,
+      "transferIn": 0,
+      "transferOut": 0
+    }
+  },
+  "readback": [
+    {
+      "id": 127,
+      "branchId": 1,
+      "ingredientId": 8,
+      "lotId": 64,
+      "salesRecordId": null,
+      "quantity": 50,
+      "reason": "WORKSHOP_REVERSAL",
+      "reference": "workshop:1;ingredient:8",
+      "reversesId": 126,
+      "recordedBy": 5,
+      "createdAt": "2026-11-26T20:19:53.68533+00:00",
+      "businessDate": "2026-11-27"
+    },
+    {
+      "id": 126,
+      "branchId": 1,
+      "ingredientId": 8,
+      "lotId": 64,
+      "salesRecordId": null,
+      "quantity": -200,
+      "reason": "WORKSHOP_ACTUAL",
+      "reference": "workshop:1;ingredient:8",
+      "reversesId": null,
+      "recordedBy": 5,
+      "createdAt": "2026-11-26T20:19:52.586856+00:00",
+      "businessDate": "2026-11-27"
+    }
+  ],
+  "recordedAt": "2026-11-26T20:19:56.833Z"
+}

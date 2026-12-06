@@ -1,0 +1,18 @@
+{
+  "runId": "FULL_UI_20261128-223800",
+  "source": "D:\\capstone\\BrewForge-task-artifacts\\full-ui-20261128-223800",
+  "scope": "Fresh owned synthetic full run; results are not inherited from sweep52. Public provider tests are explicit; no credentials/subscription endpoints included.",
+  "graphs": {
+    "main": "brewforge_test_6210e39b29314d4997e89189956200a9",
+    "stock": "brewforge_test_6b4902ea86dc4404971fb88b37364c02",
+    "legacy": "brewforge_test_0e0fca00bd39478bafb3a89411ec6876"
+  },
+  "schema": 27,
+  "portableCases": 54,
+  "recordedAt": "2026-11-29T10:18:11.997312+00:00",
+  "graphSchemas": {
+    "main": 27,
+    "legacy": 27,
+    "stockAtInventoryAcceptance": 26
+  }
+}

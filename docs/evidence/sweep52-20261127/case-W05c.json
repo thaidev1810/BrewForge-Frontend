@@ -1,0 +1,57 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": [
+    "TRAINEE",
+    "TRAINER",
+    "BRANCH_MANAGER",
+    "TRAINING_MANAGER"
+  ],
+  "route": "/barista/learning; /store-manager/workshops; /trainer/assessment",
+  "data": {
+    "username": "umwxq2oiiw05c",
+    "userId": 18,
+    "enrollmentId": 18,
+    "sessionId": 5,
+    "otherSessionId": 6
+  },
+  "makeup": 11,
+  "expected": "EXCUSED requires makeup; learner requests it, branch adds roster, trainer marks, learner requests exam; no automatic certificate",
+  "actual": "All handoffs clicked, request and appointment persist after F5",
+  "readback": {
+    "gate": {
+      "eligible": true,
+      "items": [
+        {
+          "requirementId": 1,
+          "name": "SWEEP52_20261126T154057Z Vệ sinh và định lượng",
+          "met": true,
+          "message": "Đã tham dự và đạt kỹ năng."
+        },
+        {
+          "requirementId": 2,
+          "name": "SWEEP52_20261126T154057Z Luyện cảm quan",
+          "met": true,
+          "message": "Đã tham dự và đạt kỹ năng."
+        }
+      ]
+    },
+    "certificates": [],
+    "requests": [
+      {
+        "id": 522,
+        "kind": "MAKEUP",
+        "requirementId": 1,
+        "note": null,
+        "createdAt": "2026-11-26T15:46:11.787064+00:00"
+      },
+      {
+        "id": 537,
+        "kind": "PRACTICAL",
+        "requirementId": null,
+        "note": null,
+        "createdAt": "2026-11-26T15:46:20.859658+00:00"
+      }
+    ]
+  },
+  "recordedAt": "2026-11-26T15:46:26.149Z"
+}

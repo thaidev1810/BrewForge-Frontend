@@ -1,0 +1,72 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": [
+    "TRAINEE",
+    "TRAINER"
+  ],
+  "route": "/barista/learning; /trainer/assessment; /barista/certificates",
+  "steps": [
+    "Actual workshop present/skill failure then improvement in ui-main-retest",
+    "Theory/quiz fixture API explicitly PREP; practical schedule actual UI GAP case",
+    "Native file selection, POST upload, playback keyboard, full checklist/evaluation",
+    "Certificate exact SOP/current cycle F5/fresh login"
+  ],
+  "prerequisites": "Existing qualified trainer on source13 from initial fixture; no DB gate mutation in this flow",
+  "expected": "Only exam passed grants exact certificate, workshop alone did not",
+  "actual": "Video uploaded/decoded and evaluated; one VALID certificate",
+  "readback": {
+    "learner": {
+      "username": "umwxq2je0w05a",
+      "userId": 16,
+      "enrollmentId": 10,
+      "sessionId": 1,
+      "otherSessionId": 2
+    },
+    "certificate": {
+      "id": 12,
+      "userId": 16,
+      "fullName": "SWEEP52_20261126T154057Z W05a",
+      "branchId": 1,
+      "courseId": 4,
+      "courseTitle": "Course 906abac8984f4",
+      "recipeVersionId": 13,
+      "recipeCode": "T5B762576E",
+      "recipeName": "Test drink T5B762576E",
+      "versionNo": 1,
+      "issuedAt": "2026-11-26T16:00:04.429215+00:00",
+      "status": "VALID",
+      "supersededBy": null,
+      "issuedBy": "SYSTEM",
+      "enrollmentId": 10,
+      "assessedById": 5,
+      "assessedByName": "Phạm Lê Nhật Huy"
+    },
+    "gate": {
+      "eligible": true,
+      "items": [
+        {
+          "requirementId": 1,
+          "name": "SWEEP52_20261126T154057Z Vệ sinh và định lượng",
+          "met": true,
+          "message": "Đã tham dự và đạt kỹ năng."
+        },
+        {
+          "requirementId": 2,
+          "name": "SWEEP52_20261126T154057Z Luyện cảm quan",
+          "met": true,
+          "message": "Đã tham dự và đạt kỹ năng."
+        }
+      ]
+    },
+    "eligible": {
+      "eligible": true,
+      "missingModules": [],
+      "attendancePct": 100,
+      "minAttendancePct": 80,
+      "attendanceStillReachable": true,
+      "retakesLeft": 2,
+      "regulationId": 2,
+      "state": "ELIGIBLE"
+    }
+  }
+}

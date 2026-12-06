@@ -6,7 +6,7 @@ test('login renders without JavaScript errors and fits desktop', async ({ page }
   await page.goto('/login');
   await expect(page.getByRole('heading', { name: 'Đăng nhập workspace' })).toBeVisible();
   await expect(page.getByLabel('Tên đăng nhập')).toBeVisible();
-  await expect(page.getByLabel('Mật khẩu')).toBeVisible();
+  await expect(page.getByLabel('Mật khẩu', { exact: true })).toBeVisible();
   for (const width of [1280, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -21,7 +21,7 @@ test('empty credentials validate locally without API requests', async ({ page })
   await page.goto('/login');
   await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
   await expect(page.getByLabel('Tên đăng nhập')).toHaveAttribute('aria-invalid', 'true');
-  await expect(page.getByLabel('Mật khẩu')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.getByLabel('Mật khẩu', { exact: true })).toHaveAttribute('aria-invalid', 'true');
   expect(requests).toBe(0);
 });
 

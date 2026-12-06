@@ -1,0 +1,19 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": "RD_MANAGER in two independent contexts",
+  "route": "/rd-manager/impact",
+  "prepared": "Own SOP from actual UI regression; a separate fresh course was authored/published via official API between previews to induce staleness. No primary demo resources affected.",
+  "expected": "Old preview409, user re-analyzes and reviews; one same-run commit200, competitor409, both recover to committed after F5",
+  "actual": "All analyze/commit/recover actions clicked; course title reviewed in both contexts, stale and already-applied guidance persisted",
+  "readback": {
+    "originalRun": "cfefb5b53d2145c1b4928bf630651516",
+    "newRun": "be9cfdeb459e4aabbbd40f7cffc3b72a",
+    "statuses": [
+      200,
+      409
+    ],
+    "courseId": 10,
+    "committed": true
+  },
+  "recordedAt": "2026-11-28T16:03:26.527Z"
+}

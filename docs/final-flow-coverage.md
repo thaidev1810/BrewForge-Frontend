@@ -1,4 +1,60 @@
-# Current BrewForge flow coverage — post-landing review 04/11/2026
+## 26/11/2026 ? provider/legacy/rollout continuation
+
+Genuine pre020 historical API fixture upgraded on its own PostgreSQL: conservative backfill, dedup assignment, waiver/closed history, quiz lock/reset, shared retake cycle and fresh UI learning/practical before closure verified. Branch2 earned its own SOP certificate and went LIVE through UI; scoped sales/in-app notice persisted. Separate REVISE/DISCONTINUE pilots2/3 are RUNNING and resume after27/11 00:00 UTC+7; neither decision is accepted yet.
+
+AI/SMTP lack configuration. Test VAPID keys stored BE-only in User Secrets; no external AI/mail/push send. FE push subscription cleanup at logout/fresh login repaired with adapter/browser regressions. BE User Secrets loading added for Development, excluded from Testing. API5113 remains unchanged: its startup migration/seed configuration blocks safe shared-DB restart. Targeted API96/96, FE100+4 adapter checks, typecheck/lint/E2E TS/build and browser logout regression passed in this new run; no historical614/482 result reused.
+
+[Case matrix, evidence, limits and resume](provider-legacy-rollout-retest-20261126.md); [exact provider setup keys](../../backend/docs/local-providers.md). Historical entries retained below.
+
+## 26/11/2026 ? full source retest checkpoint
+
+Patched isolated API5115 / FE5177, schema23; preserved retained UUID DB and merge/index. Actual PRODUCT learning/quiz/practical/certificate, retraining, quality evidence, class close/cancel, POS CSV/XLSX replay/recovery, impact concurrency, notification/report flows were exercised. Natural pilot END and UI ROLLOUT passed at01:57 UTC+7 (F5 and duplicate409), superseding the earlier time blocker. Image decoding/video container rejection and FE local-file error guidance were repaired without changing business rules. Final new-run checks: API614/614 (0skipped), Domain482/482, FE100 adapter regressions; typecheck/lint/E2E TS/build passed. API5113 was not deployed or restarted by this work.
+
+Media: real image decoding before storage; bounded video container validation with rejected-file cleanup. Public course-hosting upload/delivery/error, dated stock boundaries and native Chromium zoom200% verified. External AI/mail/push, owned legacy migration UI, separate REVISE/DISCONTINUE pilots and post-rollout second-branch UI remain unverified. No full arbitrary video-codec decoding claim or Linux runtime claim.
+
+[Current evidence, commands, runtime hashes, coverage and remaining gaps](full-retest-20261125.md). Historical sections below are retained.
+
+## 25/11/2026 — operational retest delta
+
+Xem [ma trận A–M và kết quả lượt mới](operations-retest-20261125.md). Các kết quả dưới đây là lịch sử; không cộng vào lượt mới hoặc thay thế evidence UI bằng API suite. Spec51/52/53/54 bổ sung upload concurrency, real audit image persistence, stock scope và new-cycle retraining.
+
+## 20/11/2026 — dữ liệu bổ sung và live gaps
+
+Run `GAPS_20261120_mwos5e9a`, BE/runtime vẫn f76c8d0/schema23/23, BE sạch/read-only. Tạo đúng4 TRAINER33–36 để branch1 có21người/20mỗi trang; PRODUCT22/SOP24 mới. **A01–A06 PASS_LIVE_UI:** chọn33/36 qua2trang/search/refetch, submit đúng IDs, receipt/readback/F5/dedup; mixed33already+34new. Không dùng INDUCTION làm gate.
+
+**Pilot2:** ngưỡng2, coverage2/2 từ enrollment168/170 mới, đã PREPARING→READY→LIVE qua UI/F5. Sale2 một ly mô phỏng hôm nay trên recipe22 riêng; evaluation coverageComplete/overall PASS. C01 thiếu coverage409 BR-23, C09 sai role403/sai branch404, C10 thông báo nội bộ mở đúng pilot theo quyền. **C04–C06 BLOCKED_TIME:** ROLLOUT thật chỉ sau ENDED, sớm nhất21/11/2026 00:00UTC+7; không dùng go-live trong pilot để báo rollout. Pilot1 ENDED/REVISE giữ nguyên.
+
+Legacy B01–B06 live BLOCKED_DATA vì chỉ có migration020 backfill trên action1/2/shared employee10; actual-source Domain25 PASS_ISOLATED, không DB. Zoom accelerator đã thử lại nhưng DPR/viewport không đổi: **NOT_RUN**. Cần fixture legacy độc quyền trước migration trong DB cô lập và kiểm zoom thủ công bằng Chrome thật. Không có FE bug mới, không dựng BEFORE/AFTER. Cross-trigger FAIL_BE lịch sử chưa sửa; không retest hoặc đổi assertion để che.
+
+Baseline PRODUCT21/SOP23/enrollment163/certificate18 chỉ đọc và còn đúng;30/31 vẫn0 INDUCTION. Không mutation resource baseline. Nhân sự test5/29 tái dùng cho course22 có lịch sử hội nhập từ trước; không giao/học hội nhập trong lượt này, không gọi pilot này là hai người chưa từng học hội nhập. Manifest không secret, lưu IDs/parent/purpose và checkpoint; không auto-retry POST không xác định, không tự cleanup. Typecheck/lint/E2E TS/Node100/build đã chạy. [Case matrix, ảnh, inventory và resume](live-gaps-20261120.md). Số liệu lịch sử dưới đây giữ nguyên, không cộng vào lượt mới.
+
+# PRODUCT trực tiếp — lượt riêng20/11/2026
+
+Không cộng số liệu lịch sử dưới đây vào lượt mới. PRODUCT21/SOP23 đã được TRAINER tạo/soạn/submit và RD_MANAGER duyệt qua UI. Bulk user30/31 qua UI → enrollment163/164, API repeat không trùng. User30 hoàn thành UI bài học/quiz và trainer5 video/checklist UI → certificate18 VALID/PASSED, F5/đăng nhập mới giữ đúng; cả30/31 không có INDUCTION enrollment trước/sau. User31 chỉ negative quiz API; user32 chỉ scope API. [Bảng T01–T06, ảnh và giới hạn coverage](product-direct-20261120.md).
+
+Quyết định chính thức: INDUCTION độc lập, không phải tiên quyết PRODUCT. Fixture prerequisite khác chuyển sang EQUIPMENT ở browser-authoring/spec21/spec40/domain; spec42 riêng kiểm cấu hình lệch PRODUCT→INDUCTION không bypass. Spec27 đưa coverage hội nhập xuống sau PRODUCT và không chấp nhận cấu hình lệch; không chạy lại business writes spec27 trong lượt này.
+
+# Current BrewForge flow coverage — follow-up 20/11/2026
+
+Nguồn hiện hành: [follow-up](followup-20261120.md), tiếp nối [merge report](backend-merge-20261120.md). Baseline BE f76c8d0/FE a7802c7;193 operations là denominator registry, không tuyên bố đã kiểm hết193.
+
+| Nhóm | Kết quả lượt mới |
+| --- | --- |
+| Prerequisite | P01 PASS_LIVE_UI; P02/P03/P05/configured P04 BLOCKED_DATA live vì4 rule null/chỉ chain-wide; recovery/mixed UI PASS_ISOLATED |
+| Legacy | Action1/2 thật PENDING/legacy/unlinked đọc UI; mutations BLOCKED_DATA vì shared user10; source Domain/FE PASS_ISOLATED, không runtime close PASS |
+| Impact | Sequential cross-trigger PASS_LIVE_API;2 concurrent graphs FAIL_BE:200/200/2 audits; repeat409 PASS; giữ test đỏ |
+| Pilot1 | ENDED/REVISE PASS_LIVE_UI; snapshot INCOMPLETE/1 audit/repeat BR-27; staff4/2 đủ, thiếu05–11/11 sales; rollout data BLOCKED_DATA |
+| FE/regression | Nhóm tiên quyết/reload và legacy copy fixes;12 cặp BEFORE/AFTER; Node100+11,Domain25,browser74/11/5; xem report giới hạn |
+
+Không cộng wrapper/viewports/requests thành lifecycle. Phần18/11 và04/11 bên dưới giữ nguyên lịch sử, bao gồm G-19 FAIL trước fix.
+
+## Historical coverage — 18/11/2026
+
+Lượt Cloudinary test mới nhất: [capability/case/report](cloudinary-test-upload-20261118.md),5wrapper4pass/1G-19FAIL, có isolated faults riêng. Không thêm BE operations, denominator191 không đổi; không cộng số lượt training cũ vào lượt Cloudinary.
+
+Coverage hiện hành: [training-live-coverage-20261118.md](training-live-coverage-20261118.md), với toàn bộ191operations hiện tại và từng capability có case hoặc lý do NOT_RUN/BLOCKED. [Report](training-live-report-20261118.md). Bảng04/11 bên dưới được giữ làm lịch sử; không cộng kết quả cũ vào lượt mới.
+
+## Historical post-landing review — 04/11/2026
 
 Run E2E_REVIEW_MW1K2W7N; FE dc5c06a / branch feat/train; BE source33e2ed2. Current evidence only; earlier61 cases are historical in final-flow-report.md.
 

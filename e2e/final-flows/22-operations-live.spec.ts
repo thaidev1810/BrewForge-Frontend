@@ -5,7 +5,7 @@ import { Actors, api } from './harness.js'
 import { roles } from '../helpers/environment.js'
 import matrix from '../fixtures/permission-matrix.json' with { type: 'json' }
 import { captureEvidence } from '../helpers/evidence.js'
-const before = process.env.OPS_PHASE === 'before', runId = 'OPS_20261106'
+const before = process.env.OPS_PHASE === 'before', runId = process.env.UI_EVIDENCE_RUN_ID ?? 'OPS_20261106'
 for (const role of roles) test('OPS live task dashboard and shared consumer ' + role, async ({ browser }, info) => {
   const actors = new Actors(browser, String(info.project.use.baseURL), 'e2e-private/ops-operations.json')
   const old = JSON.parse(fs.readFileSync('e2e-private/final-flows-manifest.json','utf8'))

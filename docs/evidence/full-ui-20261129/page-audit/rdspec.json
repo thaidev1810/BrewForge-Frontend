@@ -1,0 +1,138 @@
+{
+  "role": "rdspec",
+  "pages": [
+    {
+      "route": "/rd-specialist/dashboard",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/rd-specialist/ingredients",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/rd-specialist/equipment",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/rd-specialist/products",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/rd-specialist/recipes",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/rd-specialist/sensory-lab",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/rd-specialist/trainer-qualifications",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/rd-specialist/feedback",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/rd-specialist/branches",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/rd-specialist/categories",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/rd-specialist/notifications",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/rd-specialist/account",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/rd-specialist/push",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    }
+  ],
+  "findings": [],
+  "logout": "Actual logout, reload and protected route return to login",
+  "scope": "Actual menu pages, labelled controls, four widths, modal keyboard/Escape/focus. Separate functional cases verify writes."
+}

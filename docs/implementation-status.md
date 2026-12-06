@@ -1,4 +1,35 @@
+## 26/11/2026 ? provider/legacy/rollout continuation
+
+Genuine pre020 historical API fixture upgraded on its own PostgreSQL: conservative backfill, dedup assignment, waiver/closed history, quiz lock/reset, shared retake cycle and fresh UI learning/practical before closure verified. Branch2 earned its own SOP certificate and went LIVE through UI; scoped sales/in-app notice persisted. Separate REVISE/DISCONTINUE pilots2/3 are RUNNING and resume after27/11 00:00 UTC+7; neither decision is accepted yet.
+
+AI/SMTP lack configuration. Test VAPID keys stored BE-only in User Secrets; no external AI/mail/push send. FE push subscription cleanup at logout/fresh login repaired with adapter/browser regressions. BE User Secrets loading added for Development, excluded from Testing. API5113 remains unchanged: its startup migration/seed configuration blocks safe shared-DB restart. Targeted API96/96, FE100+4 adapter checks, typecheck/lint/E2E TS/build and browser logout regression passed in this new run; no historical614/482 result reused.
+
+[Case matrix, evidence, limits and resume](provider-legacy-rollout-retest-20261126.md); [exact provider setup keys](../../backend/docs/local-providers.md). Historical entries retained below.
+
+## 26/11/2026 ? full source retest checkpoint
+
+Patched isolated API5115 / FE5177, schema23; preserved retained UUID DB and merge/index. Actual PRODUCT learning/quiz/practical/certificate, retraining, quality evidence, class close/cancel, POS CSV/XLSX replay/recovery, impact concurrency, notification/report flows were exercised. Natural pilot END and UI ROLLOUT passed at01:57 UTC+7 (F5 and duplicate409), superseding the earlier time blocker. Image decoding/video container rejection and FE local-file error guidance were repaired without changing business rules. Final new-run checks: API614/614 (0skipped), Domain482/482, FE100 adapter regressions; typecheck/lint/E2E TS/build passed. API5113 was not deployed or restarted by this work.
+
+Media: real image decoding before storage; bounded video container validation with rejected-file cleanup. Public course-hosting upload/delivery/error, dated stock boundaries and native Chromium zoom200% verified. External AI/mail/push, owned legacy migration UI, separate REVISE/DISCONTINUE pilots and post-rollout second-branch UI remain unverified. No full arbitrary video-codec decoding claim or Linux runtime claim.
+
+[Current evidence, commands, runtime hashes, coverage and remaining gaps](full-retest-20261125.md). Historical sections below are retained.
+
+## 25/11/2026 — operational media delta
+
+FE EvidenceInput khóa gửi/lưu đồng thời, hủy upload, bỏ late response và giữ draft; BE kiểm signature/extension/size trước storage evidence và recording. Không đổi enum, prerequisite PRODUCT, quyền hoặc cấp chứng chỉ. [Báo cáo hiện hành](operations-retest-20261125.md); source chưa được triển khai vào API5113. Merge và index giữ nguyên.
+
 # Kết quả triển khai frontend theo backend
+
+## 20/11/2026 — quyết định PRODUCT trực tiếp
+
+PRODUCT được giao, học và cấp chứng chỉ trực tiếp; INDUCTION độc lập, không phải tiên quyết PRODUCT. Đây là nghiệp vụ chính thức, không phải workaround hoặc chỉ là mặc định có thể đổi lại thành INDUCTION bắt buộc. Giữ tiên quyết của các loại khóa khác và toàn bộ điều kiện SOP/nội dung/duyệt/bài học/quiz/practical-video/quyền-phạm vi/chứng chỉ.
+
+BE thực tế và runtime: `f76c8d0bf343fa86099a85ae1cde85ede329fd7c`, schema23/23 ready. GET quy định: PRODUCT id2 `prerequisiteType: null`; không sửa regulation dùng chung. `null` không kiểm tra chứng chỉ loại khóa trước. Cơ chế tổng quát vẫn có thể biểu diễn prerequisite khác null; nếu PRODUCT bị cấu hình INDUCTION, đó là lệch nghiệp vụ cần báo BE/quản trị, FE không bypass và không hướng dẫn học hội nhập để vượt lỗi. Endpoint quản trị tạo/cập nhật regulation tồn tại, lượt này chỉ đọc.
+
+Luồng chính: SOP → PRODUCT → giao học → bài học/quiz → practical có video và trainer độc lập → chứng chỉ PRODUCT. Hội nhập được giữ như luồng riêng. TRAINER tạo/submit, RD_MANAGER duyệt PRODUCT gắn SOP, TRAINING_MANAGER giao. Điều kiện giảng dạy lớp có SOP không tự áp dụng cho direct assessment.
+
+Lượt test mới: course21, SOP23; hai người mới user30/31 chưa có enrollment/chứng chỉ INDUCTION được chọn bulk qua UI. Kết quả live, giới hạn coverage, trainer5, ảnh BEFORE/AFTER và regression được ghi riêng trong [báo cáo PRODUCT trực tiếp](product-direct-20261120.md). Các mục cũ bên dưới là lịch sử, không dùng làm hướng dẫn bắt INDUCTION trước PRODUCT. Lỗi cross-trigger cũ giữ nguyên, không chạy lại hoặc sửa trong lượt này.
+
 
 ## 04/11/2026 — kiểm tra merge BE `33e2ed2`
 

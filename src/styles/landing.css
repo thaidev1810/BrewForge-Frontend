@@ -5,19 +5,19 @@ body.landing-active { overflow-x: clip; }
 /* BrewForge Editorial Design System & Kinetic Experience
    Tailored for Specialty Coffee Franchise, Recipe R&D, SOP Standardization, and Barista Academy. */
 & {
-  --ink: #18110e;
-  --accent: #c84b31;
+  --ink: #3B2418;
+  --accent: #28659B;
   --gold: #e09238;
-  --paper: #faf8f5;
-  --fog: #f3ebe3;
-  --coal: #120b09;
-  --mute: #75665e;
+  --paper: #F2E8DA;
+  --fog: #EADCCB;
+  --coal: #3B2418;
+  --mute: #705745;
   --mute-d: #a19188;
   --line: rgba(75, 48, 40, 0.12);
   --line-d: rgba(255, 255, 255, 0.12);
-  --f-display: "Inter Tight", "Inter Display", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --f-mono: "Geist Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  --f-wm: "Archivo", "Arial Black", "Helvetica Neue", Impact, sans-serif;
+  --f-display: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --f-wm: "Be Vietnam Pro", sans-serif;
   --g: clamp(16px, 2.1vw, 30px);
   --r: clamp(18px, 2vw, 28px);
   --pw: 300px;
@@ -26,10 +26,8 @@ body.landing-active { overflow-x: clip; }
   color-scheme: light;
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
+/* The landing page owns these resets only while it is mounted. Unlayered element rules would otherwise
+   override Tailwind's layered utilities everywhere else in the app (buttons losing their background, border and padding). */
 & {
   scroll-behavior: auto;
   background: var(--coal);
@@ -47,24 +45,24 @@ body.landing-active { overflow-x: clip; }
   overflow-x: clip;
 }
 
-a {
+:where(.landing-root) a {
   color: inherit;
   text-decoration: none;
 }
 
-button, input, select, textarea {
+:where(.landing-root) :is(button, input, select, textarea) {
   font: inherit;
   color: inherit;
 }
 
-button {
+:where(.landing-root) button {
   cursor: pointer;
   background: none;
   border: 0;
   padding: 0;
 }
 
-::selection {
+:where(.landing-root) ::selection {
   background: var(--accent);
   color: #ffffff;
 }
@@ -96,7 +94,7 @@ button {
   white-space: nowrap;
 }
 
-h1, h2, h3, p {
+:where(.landing-root) :is(h1, h2, h3, p) {
   margin: 0;
 }
 
@@ -242,7 +240,7 @@ h1, h2, h3, p {
 
 .btn-red {
   --bb: var(--accent);
-  --bf: #ffffff;
+  --bf: #3B2418;
 }
 
 .btn-amber {
@@ -643,7 +641,7 @@ h1, h2, h3, p {
 &.js.ready .wm-hero .wm-g {
   transform: none;
   opacity: 1;
-  color: var(--accent);
+  color: var(--ink);
   transition: transform 1.3s var(--ease) calc(0.5s + var(--k) * 80ms), opacity 0.6s ease calc(0.5s + var(--k) * 80ms), color 1.6s ease calc(0.9s + var(--k) * 80ms);
 }
 
@@ -1648,6 +1646,7 @@ h1, h2, h3, p {
 .roles-bar {
   display: flex;
   flex-wrap: wrap;
+  max-width: min(30rem, 42vw);
   gap: 8px;
   margin-top: 24px;
   align-items: center;
@@ -1676,6 +1675,9 @@ h1, h2, h3, p {
 
 /* Responsive queries */
 @media (max-width: 900px) {
+  .roles-bar {
+    max-width: none;
+  }
   .sec-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1719,21 +1721,21 @@ h1, h2, h3, p {
     min-height: 0;
     padding-top: calc(env(safe-area-inset-top, 0px) + 74px);
   }
-  .hero .h1, .hero .roles-bar { max-width: 100%; }
-  .hero .tags { display: none; }
-  .nav-logo { opacity: 1; transform: none; font-size: 20px; }
+  /* The phone sits below the copy and the role buttons, never over them. */
   .slot-hero {
-    position: relative;
-    top: auto !important;
-    left: auto;
+    top: 470px !important;
+    left: 50%;
+    margin-left: calc(var(--pw) / -2);
     right: auto;
-    margin: 30px auto;
   }
   .hero {
-    padding-top: 0;
+    padding-top: calc(470px + var(--ph) - 70px);
+  }
+  .tags {
+    display: none;
   }
   .hero-lead {
-    max-width: 100%;
+    max-width: 18em;
   }
   .tag {
     font-size: 9px;

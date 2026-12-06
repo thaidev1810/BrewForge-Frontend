@@ -1,0 +1,55 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": "RD_MANAGER",
+  "route": "/ → /rd-manager/dashboard; F5; logout",
+  "expected": "Server-expired real token yields concurrent401, exactly one successful refresh, dashboard and F5 work, logout returns login",
+  "actual": "Matched without injecting auth/storage/store or altering time",
+  "events": [
+    {
+      "path": "/api/v1/me/notifications/unread-count",
+      "status": 401,
+      "at": "2026-11-28T22:13:27.482Z"
+    },
+    {
+      "path": "/api/v1/pilots",
+      "status": 401,
+      "at": "2026-11-28T22:13:27.507Z"
+    },
+    {
+      "path": "/api/v1/auth/refresh",
+      "status": 200,
+      "at": "2026-11-28T22:13:29.458Z"
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "at": "2026-11-28T22:13:29.581Z"
+    },
+    {
+      "path": "/api/v1/pilots",
+      "status": 200,
+      "at": "2026-11-28T22:13:29.663Z"
+    },
+    {
+      "path": "/api/v1/me/notifications/unread-count",
+      "status": 200,
+      "at": "2026-11-28T22:13:29.755Z"
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "at": "2026-11-28T22:13:30.939Z"
+    },
+    {
+      "path": "/api/v1/me/notifications/unread-count",
+      "status": 200,
+      "at": "2026-11-28T22:13:30.977Z"
+    },
+    {
+      "path": "/api/v1/pilots",
+      "status": 200,
+      "at": "2026-11-28T22:13:31.017Z"
+    }
+  ],
+  "expiresAt": "2026-11-28T22:12:50.000Z"
+}

@@ -1,0 +1,18 @@
+{
+  "result": "PASS_LIVE_UI",
+  "scope": "Read-only resume validation; does not add business cases or replay all acceptance branches",
+  "role": [
+    "BRANCH_MANAGER",
+    "TRAINING_MANAGER"
+  ],
+  "runtime": "FE5180→API5120 retained owned DB",
+  "readback": {
+    "mainCourseId": 5,
+    "qualifiedTrainers": 0,
+    "normalPilotId": 2,
+    "endDate": "2026-12-03",
+    "state": "RUNNING",
+    "recertRecipeId": 20
+  },
+  "recordedAt": "2026-11-28T05:30:22.941Z"
+}

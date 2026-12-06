@@ -31,7 +31,7 @@ export function AssignmentResultView({ result }: { result: AssignmentResultDto }
     <p className={partial || enrollmentIds.length === 0 ? 'notice-box' : 'success-box'} role="status">
       Giao mới: {enrollmentIds.length} · Đã có đăng ký: {alreadyEnrolled.length} · Bỏ qua: {skipped.length}
     </p>
-    {partial && <Notice>Một số nhân viên chưa được giao. Kiểm tra lý do bên dưới và hoàn thành điều kiện còn thiếu.</Notice>}
+    {partial && <Notice>Một số nhân viên chưa được giao. Kiểm tra lý do bên dưới và trao đổi với quản lý đào tạo về điều kiện của khóa học. Khóa pha chế không cần hoàn thành hội nhập trước.</Notice>}
     {enrollmentIds.length > 0 && <p>Đã tạo {enrollmentIds.length} lần học. Mở danh sách giao khóa để kiểm tra từng người; kết quả này chưa có thông tin người nhận cho các lần học mới.</p>}
     {rows.length > 0 && <DataTable data={rows} columns={['fullName', 'userId', 'outcome', 'reason']} pageSize={20} />}
     {!rows.length && enrollmentIds.length === 0 && <p>Không tạo thêm lần học trong lần xử lý này.</p>}

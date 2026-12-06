@@ -1,0 +1,121 @@
+{
+  "id": "D02",
+  "status": "PASS_LIVE_UI",
+  "role": "QUALITY_AUDITOR",
+  "route": "/quality-auditor/quality-summary; branch-audits; corrective-actions",
+  "prepared": "Two own immutable audits in branches1/2 through official API, one noncritical failure",
+  "expected": "Audits and corrective totals match actual rows and branch/date filter",
+  "actual": "Summary numeric values and each branch UI row checked; corrective linked; F5 and crossbranch404",
+  "readback": {
+    "created": [
+      {
+        "id": 2,
+        "branchId": 1,
+        "branchCode": "B01",
+        "branchName": "BrewForge Nguyễn Huệ",
+        "recipeVersionId": 20,
+        "recipeId": 19,
+        "recipeCode": "R54MWXR2FNR",
+        "recipeName": "SWEEP52_20261126T154057Z PATH FEEDBACK A",
+        "versionNo": 1,
+        "auditorId": 8,
+        "auditorName": "Đỗ Thị Kim Anh",
+        "auditedAt": "2026-11-26T20:18:50.457471+00:00",
+        "score": 100,
+        "result": "PASSED",
+        "comment": "INVENTORY54 report prerequisite",
+        "items": [
+          {
+            "id": 2,
+            "criterion": "INVENTORY54 branch 1",
+            "expected": "SOP",
+            "actual": "SOP",
+            "passed": true,
+            "critical": false,
+            "comment": null,
+            "evidenceUrl": null
+          }
+        ],
+        "correctiveActionId": null
+      },
+      {
+        "id": 3,
+        "branchId": 2,
+        "branchCode": "B02",
+        "branchName": "BrewForge Thảo Điền",
+        "recipeVersionId": 20,
+        "recipeId": 19,
+        "recipeCode": "R54MWXR2FNR",
+        "recipeName": "SWEEP52_20261126T154057Z PATH FEEDBACK A",
+        "versionNo": 1,
+        "auditorId": 8,
+        "auditorName": "Đỗ Thị Kim Anh",
+        "auditedAt": "2026-11-26T20:18:51.418835+00:00",
+        "score": 0,
+        "result": "FAILED",
+        "comment": "INVENTORY54 report prerequisite",
+        "items": [
+          {
+            "id": 3,
+            "criterion": "INVENTORY54 branch 2",
+            "expected": "SOP",
+            "actual": "Sai lệch",
+            "passed": false,
+            "critical": false,
+            "comment": null,
+            "evidenceUrl": null
+          }
+        ],
+        "correctiveActionId": 2
+      }
+    ],
+    "summary": {
+      "from": "2026-11-26",
+      "to": "2026-11-26",
+      "audits": 3,
+      "passed": 1,
+      "failed": 2,
+      "openCorrectiveActions": 1,
+      "lowestCompliance": {
+        "branchId": 2,
+        "branchCode": "B02",
+        "branchName": "BrewForge Thảo Điền",
+        "audits": 1,
+        "averageScore": 0
+      },
+      "branches": [
+        {
+          "branchId": 2,
+          "branchCode": "B02",
+          "branchName": "BrewForge Thảo Điền",
+          "audits": 1,
+          "averageScore": 0
+        },
+        {
+          "branchId": 1,
+          "branchCode": "B01",
+          "branchName": "BrewForge Nguyễn Huệ",
+          "audits": 2,
+          "averageScore": 50
+        }
+      ]
+    },
+    "corrective": {
+      "id": 2,
+      "branchAuditId": 3,
+      "branchId": 2,
+      "branchCode": "B02",
+      "description": "Deviations: INVENTORY54 branch 2 (expected SOP, actual Sai lệch)",
+      "retrainingRequired": false,
+      "employeeIds": [],
+      "status": "OPEN",
+      "dueDate": "2026-11-27",
+      "createdAt": "2026-11-26T20:18:51.418835+00:00",
+      "closedAt": null,
+      "closedBy": null,
+      "closureNote": null,
+      "obligations": []
+    }
+  },
+  "recordedAt": "2026-11-26T20:18:59.968Z"
+}

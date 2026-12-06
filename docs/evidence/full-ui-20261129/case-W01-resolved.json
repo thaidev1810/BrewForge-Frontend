@@ -1,0 +1,47 @@
+{
+  "id": "W01",
+  "status": "PASS_LIVE_UI",
+  "supersedes": "case-W01.json (initial circular prerequisite, before user approved the new policy)",
+  "sources": [
+    "case-W01-authoring.json",
+    "qualification-three-candidates.json",
+    "qualification-first-workshop-certificate.json",
+    "qualification-teaching-retake.json"
+  ],
+  "readback": {
+    "roundId": 1,
+    "courseId": 5,
+    "recipeVersionId": 5,
+    "expertId": 2,
+    "expertSopCertificateCount": 0,
+    "initialCandidateResults": [
+      {
+        "userId": 62,
+        "performancePassed": true,
+        "teachingPassed": true,
+        "canTeach": true,
+        "certificateId": 16
+      },
+      {
+        "userId": 63,
+        "performancePassed": true,
+        "teachingPassed": false,
+        "canTeach": false,
+        "certificateId": 17
+      },
+      {
+        "userId": 64,
+        "performancePassed": false,
+        "teachingPassed": true,
+        "canTeach": false,
+        "certificateId": null
+      }
+    ],
+    "firstOrdinaryLearnerCertificateId": 18,
+    "workshopSessions": [
+      17,
+      18
+    ]
+  },
+  "policy": "Explicit user-approved version and cycle scoped qualification; no seeded certificate or universal TRAINER bypass."
+}

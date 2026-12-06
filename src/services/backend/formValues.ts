@@ -16,6 +16,7 @@ export function formDefaults(schema: string): RecordData {
 }
 export function requestFields(schema: string, value: unknown): RecordData {
   const source = asRecord(value), result = formDefaults(schema)
+  if(schema==='PilotRequest')result.demoTenMinutes=source.isDemo??source.demoTenMinutes??false
   fieldsFor(schema).forEach(f => {
     const v = source[f.name]
     if (v === undefined) return

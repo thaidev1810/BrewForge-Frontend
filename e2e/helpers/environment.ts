@@ -2,7 +2,7 @@
 import { fileURLToPath } from 'node:url'
 import process from 'node:process'
 const file = fileURLToPath(new URL('../../.env.e2e.local', import.meta.url))
-if (existsSync(file)) process.loadEnvFile(file)
+if (existsSync(file) && process.env.E2E_USE_ISOLATED_HOST !== 'true') process.loadEnvFile(file)
 export const roles = ['ADMIN', 'RD_SPECIALIST', 'RD_MANAGER', 'TRAINER', 'TRAINING_MANAGER', 'TRAINEE', 'BRANCH_MANAGER', 'QUALITY_AUDITOR'] as const
 export type TestRole = typeof roles[number]
 export function getTestCredentials(role: TestRole) {

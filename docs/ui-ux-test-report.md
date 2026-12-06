@@ -1,4 +1,16 @@
-# BrewForge — cải tổ nội dung và workspace, 06/11/2026
+# BrewForge — UI/UX test report
+
+## Cập nhật Cloudinary unsigned test — 18/11/2026
+
+[Report mới, ảnh before/after và regression](cloudinary-test-upload-20261118.md): một upload Cloudinary thật → lesson save thật → F5 → learner play/pause/seek, không auto-complete. Cancel/error/save failure có isolated tests riêng;4pass/1G-19FAIL trong lượt gộp5wrapper, không cộng lượt training trước. .env.local/BE/practical/wire contracts giữ nguyên. Đây là public synthetic integration test, không production/private storage.
+
+## Cập nhật18/11/2026 — TRAINING_20261118
+
+Ca bổ sung mixed outcome PASS (`2new + 1already`); video URL lỗi → thông báo → thay URL/F5/phát lại PASS. Tổng các lượt chọn cuối18wrappers riêng biệt:17pass/1FAIL; retest/viewport không cộng thành workflow.90PNG trong current+final regression folders có index/hash và kiểm link.
+
+Đã sửa/test live multi-person assignment, named TRAINER learning/certification và URL video instructor/learner. Lượt tổng17wrappers:16pass/1freshG-19FAIL, exit1. Pilot thực tế đã ENDED, final evaluation thiếu dữ liệu. [Report chi tiết + ảnh trước/sau + giới hạn](training-live-report-20261118.md), [coverage191operations](training-live-coverage-20261118.md). Không cộng số06/11 dưới đây vào lượt mới. Một số after OPS cũ được refresh bởi lượt regression đầu; before giữ nguyên; lượt cuối đã dùng run ID riêng.
+
+## Lịch sử06/11/2026 — cải tổ nội dung và workspace
 
 Run **OPS_20261106**: **100 cặp before/after**, **216 PNG**, 116 role/viewport records, 29 case IDs. Bốn viewport1440/768/390/360 px được tính là bằng chứng responsive, không phải bốn luồng nghiệp vụ.
 

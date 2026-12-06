@@ -1,0 +1,37 @@
+﻿[
+    {
+        "port":  5180,
+        "pid":  20648,
+        "executable":  "C:\\Program Files\\nodejs\\node.exe"
+    },
+    {
+        "port":  5177,
+        "pid":  1488,
+        "executable":  "C:\\Program Files\\nodejs\\node.exe"
+    },
+    {
+        "port":  5113,
+        "pid":  27072,
+        "executable":  "D:\\capstone\\BrewForge\\backend\\src\\BrewForge.Api\\bin\\Debug\\net10.0\\BrewForge.Api.exe"
+    },
+    {
+        "port":  5121,
+        "pid":  16320,
+        "executable":  "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\legacy-build\\bin\\BranchWorkshopLegacy\\debug\\BranchWorkshopLegacy.exe"
+    },
+    {
+        "port":  5120,
+        "pid":  26704,
+        "executable":  "D:\\capstone\\BrewForge-task-artifacts\\SWEEP52_20261126T154057Z\\pilot-host-build\\bin\\BranchWorkshopDemo\\debug\\BranchWorkshopDemo.exe"
+    },
+    {
+        "port":  5115,
+        "pid":  10728,
+        "executable":  "D:\\capstone\\BrewForge-task-artifacts\\inventory54-runtime\\bin\\BranchWorkshopDemo\\debug\\BranchWorkshopDemo.exe"
+    },
+    {
+        "port":  5113,
+        "pid":  27072,
+        "executable":  "D:\\capstone\\BrewForge\\backend\\src\\BrewForge.Api\\bin\\Debug\\net10.0\\BrewForge.Api.exe"
+    }
+]

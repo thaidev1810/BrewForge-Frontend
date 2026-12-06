@@ -1,0 +1,345 @@
+{
+  "id": "T07",
+  "status": "PASS_LIVE_UI",
+  "role": [
+    "TRAINING_MANAGER",
+    "fresh TRAINEE"
+  ],
+  "route": "/training-manager/learning-path; /barista/learning-path",
+  "prepared": "Fresh branchA learner before launching two independent PRODUCT courses via API normal pilots cancelled after go-live",
+  "expected": "Multi-course batch assigns only open missing courses, dedup and scope enforced",
+  "actual": "UI assigned two or more new enrollments, repeat0, learner F5 and foreignbranch403",
+  "readback": {
+    "userId": 66,
+    "before": {
+      "userId": 66,
+      "username": "i54pathmx0y9795",
+      "fullName": "FULL_UI_20261128-223800 PATH",
+      "role": "TRAINEE",
+      "branchId": 1,
+      "stages": [
+        {
+          "courseType": "INDUCTION",
+          "prerequisiteType": null,
+          "blocked": false,
+          "regulationId": 1,
+          "dueDays": 7,
+          "courses": [
+            {
+              "courseId": 1,
+              "title": "Welcome to the chain",
+              "recipeVersionId": null,
+              "status": "ENROLLED",
+              "enrollmentId": 194,
+              "enrollmentState": "ASSIGNED",
+              "dueDate": "2026-12-05",
+              "certificateId": null
+            }
+          ]
+        },
+        {
+          "courseType": "PRODUCT",
+          "prerequisiteType": null,
+          "blocked": false,
+          "regulationId": 2,
+          "dueDays": 14,
+          "courses": [
+            {
+              "courseId": 2,
+              "title": "Cà phê sữa đá",
+              "recipeVersionId": 7,
+              "status": "ENROLLED",
+              "enrollmentId": 195,
+              "enrollmentState": "ASSIGNED",
+              "dueDate": "2026-12-12",
+              "certificateId": null
+            },
+            {
+              "courseId": 3,
+              "title": "Course 5c21ff4d45484",
+              "recipeVersionId": 12,
+              "status": "ENROLLED",
+              "enrollmentId": 196,
+              "enrollmentState": "ASSIGNED",
+              "dueDate": "2026-12-12",
+              "certificateId": null
+            },
+            {
+              "courseId": 5,
+              "title": "FULL_UI_20261128-223800 PRODUCT UI",
+              "recipeVersionId": 5,
+              "status": "ENROLLED",
+              "enrollmentId": 197,
+              "enrollmentState": "ASSIGNED",
+              "dueDate": "2026-12-12",
+              "certificateId": null
+            },
+            {
+              "courseId": 12,
+              "title": "FULL_UI_20261128-223800_ROLLOUT PRODUCT mx0lp3t5",
+              "recipeVersionId": 20,
+              "status": "ENROLLED",
+              "enrollmentId": 198,
+              "enrollmentState": "ASSIGNED",
+              "dueDate": "2026-12-12",
+              "certificateId": null
+            },
+            {
+              "courseId": 13,
+              "title": "FULL_UI_20261128-223800_REVISE PRODUCT mx0lpvil",
+              "recipeVersionId": 21,
+              "status": "ENROLLED",
+              "enrollmentId": 199,
+              "enrollmentState": "ASSIGNED",
+              "dueDate": "2026-12-12",
+              "certificateId": null
+            },
+            {
+              "courseId": 14,
+              "title": "FULL_UI_20261128-223800_DISCONTINUE PRODUCT mx0lquub",
+              "recipeVersionId": 22,
+              "status": "ENROLLED",
+              "enrollmentId": 200,
+              "enrollmentState": "ASSIGNED",
+              "dueDate": "2026-12-12",
+              "certificateId": null
+            },
+            {
+              "courseId": 16,
+              "title": "FULL_UI_20261128-223800 PRODUCT mx0y7bu0",
+              "recipeVersionId": 23,
+              "status": "AVAILABLE",
+              "enrollmentId": null,
+              "enrollmentState": null,
+              "dueDate": null,
+              "certificateId": null
+            }
+          ]
+        }
+      ]
+    },
+    "assigned": {
+      "path": {
+        "userId": 66,
+        "username": "i54pathmx0y9795",
+        "fullName": "FULL_UI_20261128-223800 PATH",
+        "role": "TRAINEE",
+        "branchId": 1,
+        "stages": [
+          {
+            "courseType": "INDUCTION",
+            "prerequisiteType": null,
+            "blocked": false,
+            "regulationId": 1,
+            "dueDays": 7,
+            "courses": [
+              {
+                "courseId": 1,
+                "title": "Welcome to the chain",
+                "recipeVersionId": null,
+                "status": "ENROLLED",
+                "enrollmentId": 194,
+                "enrollmentState": "ASSIGNED",
+                "dueDate": "2026-12-05",
+                "certificateId": null
+              }
+            ]
+          },
+          {
+            "courseType": "PRODUCT",
+            "prerequisiteType": null,
+            "blocked": false,
+            "regulationId": 2,
+            "dueDays": 14,
+            "courses": [
+              {
+                "courseId": 2,
+                "title": "Cà phê sữa đá",
+                "recipeVersionId": 7,
+                "status": "ENROLLED",
+                "enrollmentId": 195,
+                "enrollmentState": "ASSIGNED",
+                "dueDate": "2026-12-12",
+                "certificateId": null
+              },
+              {
+                "courseId": 3,
+                "title": "Course 5c21ff4d45484",
+                "recipeVersionId": 12,
+                "status": "ENROLLED",
+                "enrollmentId": 196,
+                "enrollmentState": "ASSIGNED",
+                "dueDate": "2026-12-12",
+                "certificateId": null
+              },
+              {
+                "courseId": 5,
+                "title": "FULL_UI_20261128-223800 PRODUCT UI",
+                "recipeVersionId": 5,
+                "status": "ENROLLED",
+                "enrollmentId": 197,
+                "enrollmentState": "ASSIGNED",
+                "dueDate": "2026-12-12",
+                "certificateId": null
+              },
+              {
+                "courseId": 12,
+                "title": "FULL_UI_20261128-223800_ROLLOUT PRODUCT mx0lp3t5",
+                "recipeVersionId": 20,
+                "status": "ENROLLED",
+                "enrollmentId": 198,
+                "enrollmentState": "ASSIGNED",
+                "dueDate": "2026-12-12",
+                "certificateId": null
+              },
+              {
+                "courseId": 13,
+                "title": "FULL_UI_20261128-223800_REVISE PRODUCT mx0lpvil",
+                "recipeVersionId": 21,
+                "status": "ENROLLED",
+                "enrollmentId": 199,
+                "enrollmentState": "ASSIGNED",
+                "dueDate": "2026-12-12",
+                "certificateId": null
+              },
+              {
+                "courseId": 14,
+                "title": "FULL_UI_20261128-223800_DISCONTINUE PRODUCT mx0lquub",
+                "recipeVersionId": 22,
+                "status": "ENROLLED",
+                "enrollmentId": 200,
+                "enrollmentState": "ASSIGNED",
+                "dueDate": "2026-12-12",
+                "certificateId": null
+              },
+              {
+                "courseId": 16,
+                "title": "FULL_UI_20261128-223800 PRODUCT mx0y7bu0",
+                "recipeVersionId": 23,
+                "status": "ENROLLED",
+                "enrollmentId": 201,
+                "enrollmentState": "ASSIGNED",
+                "dueDate": "2026-12-12",
+                "certificateId": null
+              }
+            ]
+          }
+        ]
+      },
+      "enrollmentIds": [
+        201
+      ]
+    },
+    "repeat": {
+      "path": {
+        "userId": 66,
+        "username": "i54pathmx0y9795",
+        "fullName": "FULL_UI_20261128-223800 PATH",
+        "role": "TRAINEE",
+        "branchId": 1,
+        "stages": [
+          {
+            "courseType": "INDUCTION",
+            "prerequisiteType": null,
+            "blocked": false,
+            "regulationId": 1,
+            "dueDays": 7,
+            "courses": [
+              {
+                "courseId": 1,
+                "title": "Welcome to the chain",
+                "recipeVersionId": null,
+                "status": "ENROLLED",
+                "enrollmentId": 194,
+                "enrollmentState": "ASSIGNED",
+                "dueDate": "2026-12-05",
+                "certificateId": null
+              }
+            ]
+          },
+          {
+            "courseType": "PRODUCT",
+            "prerequisiteType": null,
+            "blocked": false,
+            "regulationId": 2,
+            "dueDays": 14,
+            "courses": [
+              {
+                "courseId": 2,
+                "title": "Cà phê sữa đá",
+                "recipeVersionId": 7,
+                "status": "ENROLLED",
+                "enrollmentId": 195,
+                "enrollmentState": "ASSIGNED",
+                "dueDate": "2026-12-12",
+                "certificateId": null
+              },
+              {
+                "courseId": 3,
+                "title": "Course 5c21ff4d45484",
+                "recipeVersionId": 12,
+                "status": "ENROLLED",
+                "enrollmentId": 196,
+                "enrollmentState": "ASSIGNED",
+                "dueDate": "2026-12-12",
+                "certificateId": null
+              },
+              {
+                "courseId": 5,
+                "title": "FULL_UI_20261128-223800 PRODUCT UI",
+                "recipeVersionId": 5,
+                "status": "ENROLLED",
+                "enrollmentId": 197,
+                "enrollmentState": "ASSIGNED",
+                "dueDate": "2026-12-12",
+                "certificateId": null
+              },
+              {
+                "courseId": 12,
+                "title": "FULL_UI_20261128-223800_ROLLOUT PRODUCT mx0lp3t5",
+                "recipeVersionId": 20,
+                "status": "ENROLLED",
+                "enrollmentId": 198,
+                "enrollmentState": "ASSIGNED",
+                "dueDate": "2026-12-12",
+                "certificateId": null
+              },
+              {
+                "courseId": 13,
+                "title": "FULL_UI_20261128-223800_REVISE PRODUCT mx0lpvil",
+                "recipeVersionId": 21,
+                "status": "ENROLLED",
+                "enrollmentId": 199,
+                "enrollmentState": "ASSIGNED",
+                "dueDate": "2026-12-12",
+                "certificateId": null
+              },
+              {
+                "courseId": 14,
+                "title": "FULL_UI_20261128-223800_DISCONTINUE PRODUCT mx0lquub",
+                "recipeVersionId": 22,
+                "status": "ENROLLED",
+                "enrollmentId": 200,
+                "enrollmentState": "ASSIGNED",
+                "dueDate": "2026-12-12",
+                "certificateId": null
+              },
+              {
+                "courseId": 16,
+                "title": "FULL_UI_20261128-223800 PRODUCT mx0y7bu0",
+                "recipeVersionId": 23,
+                "status": "ENROLLED",
+                "enrollmentId": 201,
+                "enrollmentState": "ASSIGNED",
+                "dueDate": "2026-12-12",
+                "certificateId": null
+              }
+            ]
+          }
+        ]
+      },
+      "enrollmentIds": []
+    }
+  },
+  "recordedAt": "2026-11-28T21:56:18.365Z"
+}

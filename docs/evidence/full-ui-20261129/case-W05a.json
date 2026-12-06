@@ -1,0 +1,35 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": [
+    "TRAINER",
+    "TRAINEE"
+  ],
+  "route": "/trainer/workshops; /barista/learning/10",
+  "data": {
+    "username": "umx0ktgyaw05a",
+    "userId": 16,
+    "enrollmentId": 10,
+    "sessionId": 1,
+    "otherSessionId": 2
+  },
+  "expected": "Presence does not compensate failed Dose; after actual trainer mark gate opens",
+  "actual": "Named Định lượng, trainer booking disabled, corrected mark persisted after reload",
+  "readback": {
+    "eligible": true,
+    "items": [
+      {
+        "requirementId": 1,
+        "name": "FULL_UI_20261128-223800 Vệ sinh và định lượng",
+        "met": true,
+        "message": "Đã tham dự và đạt kỹ năng."
+      },
+      {
+        "requirementId": 2,
+        "name": "FULL_UI_20261128-223800 Luyện cảm quan",
+        "met": true,
+        "message": "Đã tham dự và đạt kỹ năng."
+      }
+    ]
+  },
+  "recordedAt": "2026-11-28T15:40:27.317Z"
+}

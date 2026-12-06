@@ -1,0 +1,138 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": [
+    "QUALITY_AUDITOR",
+    "TRAINEE",
+    "TRAINER"
+  ],
+  "route": "/quality-auditor/branch-audits; corrective-actions; /barista/learning; /trainer/assessment",
+  "prerequisites": "Existing PRODUCT and prior actual UI PASSED certificate from this run; published contract has no mandatory workshops; no API completes this new cycle",
+  "steps": [
+    "UI audit without optional photo",
+    "Start; old PASSED cannot close",
+    "Assign fresh cycle; repeat creates0; close blocked",
+    "UI all lessons/quiz/request/book/upload/play/evaluate",
+    "Exact new certificate and UI close persisted; old PASSED retained"
+  ],
+  "readback": {
+    "audit": {
+      "id": 2,
+      "branchId": 1,
+      "branchCode": "B01",
+      "branchName": "BrewForge Nguyễn Huệ",
+      "recipeVersionId": 23,
+      "recipeId": 22,
+      "recipeCode": "R54MX0Y7ADS",
+      "recipeName": "FULL_UI_20261128-223800 PATH COURSE B",
+      "versionNo": 1,
+      "auditorId": 8,
+      "auditorName": "Đỗ Thị Kim Anh",
+      "auditedAt": "2026-11-28T21:55:27.566658+00:00",
+      "score": 0,
+      "result": "FAILED",
+      "comment": null,
+      "items": [
+        {
+          "id": 2,
+          "criterion": "SWEEP52 quality fresh mx0y85kv quan sát tổng hợp",
+          "expected": "Dụng cụ sạch và thao tác đúng SOP",
+          "actual": "Sai lệch tổng hợp dùng cho kiểm thử",
+          "passed": false,
+          "critical": true,
+          "comment": null,
+          "evidenceUrl": null
+        }
+      ],
+      "correctiveActionId": 2
+    },
+    "assigned": {
+      "correctiveActionId": 2,
+      "courseId": 16,
+      "results": [
+        {
+          "employeeId": 12,
+          "outcome": "ASSIGNED",
+          "enrollmentId": 193,
+          "reasonCode": null,
+          "obligationId": 2
+        }
+      ],
+      "enrollmentIds": [
+        193
+      ],
+      "alreadyEnrolled": []
+    },
+    "repeat": {
+      "correctiveActionId": 2,
+      "courseId": 16,
+      "results": [
+        {
+          "employeeId": 12,
+          "outcome": "ALREADY_ENROLLED",
+          "enrollmentId": 193,
+          "reasonCode": null,
+          "obligationId": 2
+        }
+      ],
+      "enrollmentIds": [],
+      "alreadyEnrolled": [
+        12
+      ]
+    },
+    "oldEnrollmentId": 192,
+    "newEnrollmentId": 193,
+    "certificate": {
+      "id": 22,
+      "userId": 12,
+      "fullName": "Bùi Anh Khoa",
+      "branchId": 1,
+      "courseId": 16,
+      "courseTitle": "FULL_UI_20261128-223800 PRODUCT mx0y7bu0",
+      "recipeVersionId": 23,
+      "recipeCode": "R54MX0Y7ADS",
+      "recipeName": "FULL_UI_20261128-223800 PATH COURSE B",
+      "versionNo": 1,
+      "issuedAt": "2026-11-28T21:55:56.379342+00:00",
+      "status": "VALID",
+      "supersededBy": null,
+      "issuedBy": "SYSTEM",
+      "enrollmentId": 193,
+      "assessedById": 5,
+      "assessedByName": "Phạm Lê Nhật Huy"
+    },
+    "final": {
+      "id": 2,
+      "branchAuditId": 2,
+      "branchId": 1,
+      "branchCode": "B01",
+      "description": "Deviations: SWEEP52 quality fresh mx0y85kv quan sát tổng hợp (expected Dụng cụ sạch và thao tác đúng SOP, actual Sai lệch tổng hợp dùng cho kiểm thử)",
+      "retrainingRequired": true,
+      "employeeIds": [
+        12
+      ],
+      "status": "CLOSED",
+      "dueDate": "2026-12-12",
+      "createdAt": "2026-11-28T21:55:27.566658+00:00",
+      "closedAt": "2026-11-28T21:55:58.799184+00:00",
+      "closedBy": 8,
+      "closureNote": "Fresh assigned cycle actually passed with practical video and complete checklist",
+      "obligations": [
+        {
+          "id": 2,
+          "employeeId": 12,
+          "status": "ASSIGNED",
+          "courseId": 16,
+          "recipeVersionId": 23,
+          "enrollmentId": 193,
+          "enrollmentState": "PASSED",
+          "assignedAt": "2026-11-28T21:55:30.726175+00:00",
+          "completed": true,
+          "legacy": false,
+          "exemptReason": null,
+          "exemptedBy": null,
+          "exemptedAt": null
+        }
+      ]
+    }
+  }
+}

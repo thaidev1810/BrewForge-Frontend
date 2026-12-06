@@ -1,0 +1,158 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": "TRAINING_MANAGER",
+  "route": "/training-manager/*",
+  "expected": "Role menu reaches its own UI, deep links and reload; logout revokes access",
+  "actual": "Every sidebar route opened, primary heading visible; logout and protected redirect verified",
+  "readback": [
+    {
+      "route": "/training-manager/dashboard",
+      "label": "Tổng quan",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/training-manager/assignments",
+      "label": "Giao khóa & tiến độ",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/training-manager/regulations",
+      "label": "Quy định đào tạo",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/training-manager/learning-path",
+      "label": "Lộ trình học",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/training-manager/courses",
+      "label": "Quản lý khóa học",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/training-manager/workshops",
+      "label": "Workshop thực hành",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/training-manager/feedback",
+      "label": "Phản hồi SOP",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/training-manager/needs",
+      "label": "Nhu cầu đào tạo",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/training-manager/employees",
+      "label": "Kỹ năng đội ngũ",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/training-manager/branch-inventory",
+      "label": "Kho chi nhánh",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/training-manager/branches",
+      "label": "Chi nhánh",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/training-manager/ingredients",
+      "label": "Nguyên liệu",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/training-manager/equipment",
+      "label": "Nhóm thiết bị",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/training-manager/products",
+      "label": "Sản phẩm",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/training-manager/recipes",
+      "label": "Công thức & SOP",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/training-manager/course-effectiveness",
+      "label": "Hiệu quả khóa học",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/training-manager/sales-analytics",
+      "label": "Phân tích doanh số",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/training-manager/categories",
+      "label": "Danh mục",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/training-manager/notifications",
+      "label": "Hộp thông báo",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/training-manager/account",
+      "label": "Tài khoản",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/training-manager/push",
+      "label": "Thông báo trình duyệt",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    }
+  ],
+  "limits": "Read coverage does not prove CRUD, external delivery or every filter. Mutation scenarios are reported separately.",
+  "recordedAt": "2026-11-26T15:50:49.091Z"
+}

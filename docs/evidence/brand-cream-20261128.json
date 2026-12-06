@@ -1,0 +1,487 @@
+{
+  "runId": "BRAND_CREAM_20261128",
+  "recordedAt": "2026-11-28T10:50:58.980163+00:00",
+  "scope": "UI implementation plus selected live regressions. Counts are from separate invocations; not a full replay of inventory54 or every CRUD/error combination.",
+  "runtime": {
+    "frontend": "http://localhost:5180",
+    "api": "http://localhost:5120/api/v1",
+    "environment": "Testing",
+    "database": "brewforge_test_743c51ba33214dff8421876ead43086d",
+    "schema": 26,
+    "restoredRuntime": {
+      "database": "brewforge_test_743c51ba33214dff8421876ead43086d",
+      "apiPid": 18232,
+      "restoredFromUnchangedBackendSource": true,
+      "binary": "D:/capstone/BrewForge-task-artifacts/brand-cream-20261128/runtime-build/bin/BranchWorkshopDemo/debug/BranchWorkshopDemo.exe"
+    },
+    "backendSourceDriftAgainstSweep52": [],
+    "sharedApi5113PidUnchanged": 20472,
+    "hostAssemblies": {
+      "BrewForge.Api.dll": "14ba07f7849b41d512643ff5bd717071fa99f83bddfb2187f4894189dad1f5bd",
+      "BrewForge.Application.dll": "c9af33ed0b2af32698c6da07c9258a5284347b1f7f86c7d002042cf3a2ccc7be",
+      "BrewForge.Domain.dll": "f2ee67fbf6c5ec9944eef439217da6d73bef6409e9b91efb81fa6d09588d8979",
+      "BrewForge.Infrastructure.dll": "4b189160850fc511a04ba93226a40c3bde26f434beaa7d46a972cf8a527fe59e"
+    }
+  },
+  "skills": {
+    "source": "https://github.com/LemonFace0309/charles-skills",
+    "reviewedCommit": "a24c5f2c54d477c67e5407d49ae6c9da08c7ed80",
+    "installed": [
+      {
+        "name": "charles-design-laws",
+        "path": ".agents/skills/charles-design-laws",
+        "skillSha256": "46c519bf0dd7c17b92737b0cf18781b2d7c2840a1102aa6dd1f362320dc1a456",
+        "license": "MIT, Charles Liu 2026"
+      },
+      {
+        "name": "charles-ux-animation",
+        "path": ".agents/skills/charles-ux-animation",
+        "skillSha256": "d2a778a3c18e81d67edc1249c07e37b0b1e0d09e7f8aaa6a6bdd0c6a2e68ea98",
+        "license": "MIT, Charles Liu 2026"
+      }
+    ],
+    "existingApplied": "ui-ux-pro-max",
+    "installation": "skill-installer --dest project .agents/skills; selected folders only, no upstream site/scripts or Claude plugin",
+    "unusedExtras": "Installer included examples/evals. Automatic policy review rejected cleanup; retained without bypass."
+  },
+  "palette": {
+    "brown": "#3B2418",
+    "cream": "#F2E8DA",
+    "babyBlue": "#8EC5FF",
+    "surface": "#FFFBF5",
+    "focus": "#28659B",
+    "fonts": [
+      "Be Vietnam Pro",
+      "JetBrains Mono"
+    ],
+    "tokenContrast": {
+      "brownOnCream": 11.94,
+      "brownOnBabyBlue": 7.98,
+      "mutedOnSurface": 6.49,
+      "inputBoundaryOnSurface": 3.57,
+      "focusOnCream": 5.06,
+      "successOnSurface": 7.1,
+      "warningOnSurface": 6.4,
+      "dangerOnSurface": 6.69
+    },
+    "contrastScope": "Token pairs measured; not a full WCAG certification."
+  },
+  "checks": {
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "npmIntegrationAuthoringSessionAdapters": "PASS_TEST_ONLY",
+    "e2eTypeScript": "PASS",
+    "productionBuild": "PASS",
+    "isolatedBackendHostBuild": "PASS, zero warnings/errors",
+    "diffCheck": "PASS"
+  },
+  "browser": {
+    "selectedCasesPassed": 14,
+    "counting": "4 brand UI cases + 4 existing shared component cases + 1 training/certificate + 1 quality/retraining + 3 business + 1 real ten-minute pilot. Repeated targeted retests are not added.",
+    "menuReadTraversal": {
+      "rolePageCount": 162,
+      "byRole": {
+        "admin": 22,
+        "rdspec": 12,
+        "rdmanager": 30,
+        "trainer": 25,
+        "trainingmgr": 21,
+        "trainee": 13,
+        "branchmgr": 19,
+        "auditor": 20
+      },
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "scope": "Menu routes/read/layout only, not 162 business acceptance flows"
+    },
+    "representativePages": [
+      {
+        "role": "rdspec",
+        "route": "/rd-specialist/recipes",
+        "widths": [
+          1440,
+          768,
+          390,
+          360
+        ],
+        "result": "PASS_LIVE_UI_READ"
+      },
+      {
+        "role": "rdspec",
+        "route": "/rd-specialist/versions/18",
+        "widths": [
+          1440,
+          768,
+          390,
+          360
+        ],
+        "result": "PASS_LIVE_UI_READ"
+      },
+      {
+        "role": "trainer",
+        "route": "/trainer/courses",
+        "widths": [
+          1440,
+          768,
+          390,
+          360
+        ],
+        "result": "PASS_LIVE_UI_READ"
+      },
+      {
+        "role": "trainer",
+        "route": "/trainer/courses/10",
+        "widths": [
+          1440,
+          768,
+          390,
+          360
+        ],
+        "result": "PASS_LIVE_UI_READ"
+      },
+      {
+        "role": "trainingmgr",
+        "route": "/training-manager/workshops",
+        "widths": [
+          1440,
+          768,
+          390,
+          360
+        ],
+        "result": "PASS_LIVE_UI_READ"
+      },
+      {
+        "role": "trainingmgr",
+        "route": "/training-manager/assignments",
+        "widths": [
+          1440,
+          768,
+          390,
+          360
+        ],
+        "result": "PASS_LIVE_UI_READ"
+      },
+      {
+        "role": "branchmgr",
+        "route": "/store-manager/branch-inventory",
+        "widths": [
+          1440,
+          768,
+          390,
+          360
+        ],
+        "result": "PASS_LIVE_UI_READ"
+      },
+      {
+        "role": "branchmgr",
+        "route": "/store-manager/sales",
+        "widths": [
+          1440,
+          768,
+          390,
+          360
+        ],
+        "result": "PASS_LIVE_UI_READ"
+      },
+      {
+        "role": "branchmgr",
+        "route": "/store-manager/branch-audits",
+        "widths": [
+          1440,
+          768,
+          390,
+          360
+        ],
+        "result": "PASS_LIVE_UI_READ"
+      },
+      {
+        "role": "rdmanager",
+        "route": "/rd-manager/pilots",
+        "widths": [
+          1440,
+          768,
+          390,
+          360
+        ],
+        "result": "PASS_LIVE_UI_READ"
+      },
+      {
+        "role": "rdmanager",
+        "route": "/rd-manager/training-progress",
+        "widths": [
+          1440,
+          768,
+          390,
+          360
+        ],
+        "result": "PASS_LIVE_UI_READ"
+      },
+      {
+        "role": "admin",
+        "route": "/admin/notifications",
+        "widths": [
+          1440,
+          768,
+          390,
+          360
+        ],
+        "result": "PASS_LIVE_UI_READ"
+      },
+      {
+        "role": "admin",
+        "route": "/admin/account",
+        "widths": [
+          1440,
+          768,
+          390,
+          360
+        ],
+        "result": "PASS_LIVE_UI_READ"
+      }
+    ],
+    "phases": [
+      "All-role menu horizontal layout passed before final tablet header height correction",
+      "Public and 13 representative pages retested after final correction, including header/main geometry",
+      "Mobile drawer desktop-resize isolation regression passed",
+      "Existing 18-ui-evidence shared suite: four passing cases, run BRAND_CREAM_20261128"
+    ],
+    "training": {
+      "recipeId": 23,
+      "versionId": 26,
+      "courseId": 18,
+      "learner": {
+        "username": "trainee",
+        "userId": 12,
+        "enrollmentId": 204
+      }
+    },
+    "certificateAtInitialPass": 20,
+    "quality": {
+      "previousEnrollmentId": 204,
+      "currentEnrollmentId": 205,
+      "certificateId": 20,
+      "correctiveActionId": 4,
+      "finalState": "CLOSED"
+    },
+    "bulk": {
+      "result": "PASS_LIVE_UI",
+      "userIds": [
+        64,
+        84
+      ],
+      "enrollmentIds": [
+        311,
+        312
+      ],
+      "scope": "Two-page/search selection and real save/F5 readback on new records"
+    },
+    "workshop": {
+      "result": "PASS_LIVE_UI",
+      "id": 26,
+      "enrollmentId": 209,
+      "scope": "New workshop/roster; existing legitimately qualified trainer/SOP; real schedule/assign/accept/attendance/F5. Historical test session date, no host clock change."
+    },
+    "sales": {
+      "result": "PASS_LIVE_UI",
+      "saleId": 9,
+      "recipeId": 5,
+      "date": "2026-11-28",
+      "finalCups": 2,
+      "lotsAfterFirstImport": [
+        {
+          "id": 65,
+          "quantity": 0
+        },
+        {
+          "id": 27,
+          "quantity": 0
+        },
+        {
+          "id": 63,
+          "quantity": 0
+        },
+        {
+          "id": 62,
+          "quantity": 1000
+        },
+        {
+          "id": 67,
+          "quantity": 1000
+        },
+        {
+          "id": 76,
+          "quantity": 1000
+        },
+        {
+          "id": 64,
+          "quantity": 70
+        },
+        {
+          "id": 50,
+          "quantity": 504
+        },
+        {
+          "id": 51,
+          "quantity": 7920
+        },
+        {
+          "id": 52,
+          "quantity": 3360
+        },
+        {
+          "id": 53,
+          "quantity": 56
+        },
+        {
+          "id": 60,
+          "quantity": 5040
+        },
+        {
+          "id": 61,
+          "quantity": 6000
+        },
+        {
+          "id": 66,
+          "quantity": 1000
+        },
+        {
+          "id": 1,
+          "quantity": 17800
+        },
+        {
+          "id": 8,
+          "quantity": 1000
+        },
+        {
+          "id": 15,
+          "quantity": 400
+        },
+        {
+          "id": 25,
+          "quantity": 400
+        },
+        {
+          "id": 28,
+          "quantity": 2200
+        },
+        {
+          "id": 29,
+          "quantity": 9000
+        },
+        {
+          "id": 30,
+          "quantity": 12000
+        },
+        {
+          "id": 31,
+          "quantity": 1764
+        },
+        {
+          "id": 37,
+          "quantity": 2000
+        },
+        {
+          "id": 38,
+          "quantity": 3000
+        },
+        {
+          "id": 2,
+          "quantity": 1800
+        },
+        {
+          "id": 3,
+          "quantity": 4000
+        },
+        {
+          "id": 9,
+          "quantity": 1800
+        },
+        {
+          "id": 10,
+          "quantity": 4000
+        },
+        {
+          "id": 17,
+          "quantity": 1800
+        },
+        {
+          "id": 18,
+          "quantity": 4000
+        },
+        {
+          "id": 23,
+          "quantity": 1820
+        },
+        {
+          "id": 24,
+          "quantity": 1000
+        }
+      ],
+      "scope": "New day row only; web save, offline file retention/retry, POS repeated total with unchanged stock, unavailable SOP reason. No lost-after-commit claim."
+    },
+    "pilot": {
+      "result": "PASS_LIVE_UI",
+      "pilotId": 11,
+      "startedAt": "2026-11-28T10:39:32.766489+00:00",
+      "endsAt": "2026-11-28T10:49:32.766489+00:00",
+      "observedAt": "2026-11-28T10:49:35.184Z",
+      "recipeId": 23,
+      "versionId": 26,
+      "branchId": 1,
+      "decision": "ROLLOUT",
+      "scope": "New one-branch pilot, real 600 seconds, live sale and rollout persisted. Daily ABSOLUTE total, not sales timestamped within ten minutes. Normal pilot2 and second branch untouched."
+    }
+  },
+  "resolvedFindings": [
+    "Opener focus attempted while background was inert; restore after isolation cleanup",
+    "Sidebar width transition caused temporary tablet document overflow; disabled without page clipping",
+    "Tablet fixed header height overlapped breadcrumb; auto-height specificity corrected and geometry retested",
+    "Login showcase rotation removed, two font families, explicit control/focus/status contrasts"
+  ],
+  "retainedFailureHistory": [
+    "Initial local parsing/lint errors corrected before final checks",
+    "Menu harness read before mounted DOM; now awaits render/loading state",
+    "Workshop setup saw an already-issued own assignment; exact user/course enrollment read back",
+    "Sales selector corrected to actual field label; one concurrent-run login wait timed out, isolated rerun passed without relaxed business assertions",
+    "Pilot first attempt after continuation: test runtime offline; old binary hashes mismatched, source matched, guarded host rebuilt and resumed exact retained test DB"
+  ],
+  "limits": [
+    "No replay of every CRUD/unhappy combination",
+    "No fresh second-branch rollout, REVISE or DISCONTINUE acceptance in this color pass",
+    "POS retry/repeated-total passed; lost-response-after-commit not replayed",
+    "No usability study or full WCAG certification",
+    "First trainer bootstrap policy for a new mandatory-workshop SOP remains unresolved",
+    "Normal pilot2 remains RUNNING, endDate 2026-12-03, decision null; resume 2026-12-04 00:00 UTC+7",
+    "Email/AI remain deferred"
+  ],
+  "sourceHashes": {
+    "frontend/index.html": "86a771760dc7c05646691daf3fe089cc55fc7ade5eb93fdf93e6ebc244257aa1",
+    "frontend/src/index.css": "5be8a3326237a836b54932483f655e856848eecef60073d05004f19b178417c7",
+    "frontend/src/styles/brand.css": "d78055cb5a6cfe449cfbc45a05b8c27f8bf315ed0b079d159644aebb5ee0d8d8",
+    "frontend/src/styles/app.css": "9c2745bae9dcea10796102fc4f7d6f21f4818cdc89dcc2cd3b17939afae24450",
+    "frontend/src/styles/landing.css": "12281c51a398ce599a35b7af0d4f4064d01014846f59fa75d85176080f9936e4",
+    "frontend/src/styles/status.css": "a9fd465bdef2a86d96ad990c091caece68c6fff8a1e3eb9398e7768e69ec91fd",
+    "frontend/src/components/ui/button.tsx": "37edd7e912ef72ca6ff0d16345773f38bed2c9266549b2c5d6aec65c042f648d",
+    "frontend/src/components/common/ActionDialog.tsx": "8e67f7fa6e3c51857c33f2b2c932a3b7cd437f7e6a5f779d6ccc2a86b5f68393",
+    "frontend/src/components/layout/AppSidebar.tsx": "cd87c2d5578171b558b2b7f86be558246686a81bd8c017ba76e9e19b206a139c",
+    "frontend/src/features/auth/LoginPage.tsx": "ffe48e6de334389a5c43229c3a063386923c1d5a0c8e737d19298f3ba44cbf8a",
+    "frontend/src/hooks/useModalIsolation.ts": "133b45ca5c4db111452cdc2cde299c6ac1c2045db2b14ee939625e12ed8cf08e",
+    "frontend/e2e/brand-cream.spec.ts": "4e876e3d3e5dfa248f287c535a8c022d9ed9795c596f4c2e7c10f0e9b5004bc8",
+    "frontend/e2e/brand-business.spec.ts": "c13bf80facd1e049ed39190fe15e451a52318cc2890d99f71e0084ce3379d85d",
+    "frontend/e2e/brand-pilot.spec.ts": "9bd39bee2f924c2684a58133af7f3ab306b0d5a05f18078ce9de4bee3e9fd1c9",
+    "frontend/playwright.brand.config.ts": "a824c3a8f86158d02787c708d1493a05f8ff86cc386a7572e387a9273dea3684",
+    "docs/ui-ux-guidelines.md": "dbbce637de3ee8d59cb128b9c98dda4609b5cf8c6a6fe0b1819eced6574e3744",
+    "docs/current-work.md": "2487b2dd8f3783fc7d98f41ce2e464b28f1a24b46b6025a122179ad30f99d137"
+  },
+  "artifactRoot": "D:\\capstone\\BrewForge-task-artifacts\\brand-cream-20261128",
+  "productionIndexSha256": "cbec13aafbfb722fe4f21e16d7591b99c0fe356879304962d7f96a6a9ace0037",
+  "git": {
+    "rootBranch": "main",
+    "frontendBranch": "feat/complete",
+    "operations": "No stage/commit/push/pull/switch/reset/clean/stash/merge abort; existing working changes retained."
+  }
+}

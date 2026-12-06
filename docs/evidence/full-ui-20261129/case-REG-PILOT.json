@@ -1,0 +1,71 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": [
+    "RD_MANAGER",
+    "BRANCH_MANAGER"
+  ],
+  "route": "/rd-manager/pilots; /store-manager/launch",
+  "prepared": "Own released SOP15 from UI regression; no existing pilot decisions changed",
+  "expected": "Create/start own current-date pilot; missing certificate blocks go-live; RUNNING has no decision control; existing LIVE is distinct from ROLLOUT",
+  "actual": "Actual form create/start, readiness/evaluation, go-live409 and F5, branch launch/inbox opened",
+  "readback": {
+    "pilot": {
+      "id": 7,
+      "recipeVersionId": 14,
+      "recipeId": 14,
+      "recipeCode": "URMX0KXVOK",
+      "recipeName": "FULL_UI_20261128-223800 đồ uống nghiệm thu R&D",
+      "versionNo": 1,
+      "name": "FULL_UI_20261128-223800 PILOT NATURAL TIME",
+      "startDate": "2026-11-29",
+      "endDate": "2026-12-06",
+      "minCertifiedStaff": 1,
+      "state": "RUNNING",
+      "createdBy": 3,
+      "criteria": [
+        {
+          "type": "ABSOLUTE",
+          "cupsPerDayPerBranch": 1,
+          "controlRecipeId": null,
+          "minPercentOfControl": null,
+          "maxDropSecondHalfPct": null
+        }
+      ],
+      "branches": [
+        {
+          "branchId": 1,
+          "branchCode": "B01",
+          "branchName": "BrewForge Nguyễn Huệ",
+          "readinessState": "PREPARING",
+          "wentLiveAt": null
+        }
+      ],
+      "decision": null,
+      "isDemo": false,
+      "demoStartedAt": null,
+      "demoEndsAt": null,
+      "serverNow": "2026-11-29T09:45:53.619278+00:00"
+    },
+    "readiness": {
+      "pilotId": 7,
+      "state": "RUNNING",
+      "recipeVersionId": 14,
+      "minCertifiedStaff": 1,
+      "branches": [
+        {
+          "branchId": 1,
+          "branchCode": "B01",
+          "readinessState": "PREPARING",
+          "certifiedCount": 0,
+          "minCertifiedStaff": 1,
+          "coverageMet": false,
+          "launchStatus": "PREPARING",
+          "liveVersionId": null,
+          "wentLiveAt": null
+        }
+      ]
+    },
+    "liveRecipeId": 12
+  },
+  "recordedAt": "2026-11-29T09:45:55.338Z"
+}

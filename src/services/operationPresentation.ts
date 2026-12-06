@@ -28,6 +28,7 @@ export function appointmentTime(value: string): string {
 }
 export function trainerReason(value: unknown): string {
   if(value==='belongs to another branch')return 'Giảng viên thuộc chi nhánh khác với lớp.'
+  if(value==='not qualified to teach this SOP version')return 'Giảng viên chưa đạt thẩm định năng lực hướng dẫn trên đúng phiên bản SOP.'
   if(typeof value==='string'&&/^not certified on recipe version \d+$/.test(value))return 'Giảng viên chưa có chứng chỉ hiệu lực trên phiên bản quy trình của khóa học.'
   return 'Chưa đáp ứng điều kiện phụ trách khóa học; chọn giảng viên khác hoặc kiểm tra với quản lý đào tạo.'
 }

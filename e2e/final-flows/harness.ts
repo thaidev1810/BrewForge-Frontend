@@ -1,9 +1,17 @@
 import fs from 'node:fs'
+import process from 'node:process'
 import type { Browser, BrowserContext, Page } from '@playwright/test'
 import type { Operation } from '../../src/services/backend/contracts.js'
 import { loginAsRole } from '../helpers/auth.js'
 import type { TestRole } from '../helpers/environment.js'
 import catalog from '../fixtures/business-readiness.json' with { type: 'json' }
+
+export function approvedApiUrls(): string[] {
+  if (process.env.E2E_USE_ISOLATED_HOST !== 'true') return ['http://localhost:5113/api/v1', 'http://127.0.0.1:5113/api/v1']
+  const host = JSON.parse(fs.readFileSync(process.env.E2E_OPERATIONAL_HOST_MANIFEST || 'e2e-private/operations-host-20261125.json', 'utf8'))
+  if (!['http://localhost:5114/api/v1','http://localhost:5115/api/v1'].includes(host.api) || host.api !== process.env.E2E_APPROVED_API_BASE_URL || host.environment !== 'Testing' || !/^brewforge_test_[a-f0-9]{32}$/.test(host.database)) throw new Error('Isolated host identity not verified')
+  return [host.api]
+}
 
 function observe(page: Page, role: string, file: string) {
   page.on('response', response => {
@@ -46,23 +54,23 @@ export class Actors {
     observe(page, role, this.operationsFile)
     await page.route('**/*', route => {
       const url = new URL(route.request().url())
-      if (url.pathname.startsWith('/api/') && !['http://localhost:5113', 'http://127.0.0.1:5113'].includes(url.origin)) return route.abort()
+      if (url.pathname.startsWith('/api/') && !approvedApiUrls().some(base => new URL(base).origin === url.origin)) return route.abort()
       return route.continue()
     })
     const result = await loginAsRole(page, role)
     if (!result.ok) throw new Error('Authentication prerequisite rejected; HTTP ' + (result.status ?? 0))
-    const local = await page.evaluate(async () => { const { apiBaseUrl } = await import(/* @vite-ignore */ String('/src/constants/config.ts')); return ['http://localhost:5113/api/v1', 'http://127.0.0.1:5113/api/v1'].includes(apiBaseUrl) })
+    const local = await page.evaluate(async allowed => { const { apiBaseUrl } = await import(/* @vite-ignore */ String('/src/constants/config.ts')); return allowed.includes(apiBaseUrl) }, approvedApiUrls())
     if (!local) throw new Error('Destination did not match approved local test API')
     return page
   }
   async close() { for (const context of this.contexts) await context.close().catch(() => {}) }
-  async loginGenerated(username: string, password: string) {
+  async loginGenerated(username: string, password: string, destination = '/barista/dashboard') {
     const context = await this.browser.newContext({ baseURL: this.baseURL, viewport: { width: 1440, height: 1000 } }); this.contexts.push(context)
     const page = await context.newPage()
     observe(page, 'AUTHORIZED_TEST_TRAINEE', this.operationsFile)
     await page.route('**/*', route => {
       const url = new URL(route.request().url())
-      if (url.pathname.startsWith('/api/') && !['http://localhost:5113', 'http://127.0.0.1:5113'].includes(url.origin)) return route.abort()
+      if (url.pathname.startsWith('/api/') && !approvedApiUrls().some(base => new URL(base).origin === url.origin)) return route.abort()
       return route.continue()
     })
     await page.goto('/login')
@@ -71,7 +79,7 @@ export class Actors {
       element.dispatchEvent(new Event('input', { bubbles: true })); element.dispatchEvent(new Event('change', { bubbles: true }))
     }, secret)
     await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click()
-    await page.waitForURL('**/barista/dashboard')
+    await page.waitForURL(url => url.pathname === destination)
     return page
   }
 }
@@ -101,7 +109,7 @@ export async function ownCheckpoint(page: Page, m: Manifest) {
   entity(m, 'recipe', m.ids.recipe, String(recipe.data.origin)); entity(m, 'version', m.ids.version, String(version.data.state)); entity(m, 'course', m.ids.course, String(course.data.state))
   return { recipe: recipe.data, version: version.data, course: course.data }
 }
-export async function upload(page: Page, operation: 'Enrollments.UploadPracticalVideo' | 'BranchAudits.UploadEvidence' | 'Sales.Import', params: Record<string, number | string>, path: string, idempotencyKey?: string) {
+export async function upload(page: Page, operation: 'Enrollments.UploadPracticalVideo' | 'BranchAudits.UploadEvidence' | 'Sales.Import' | 'Lessons.AddMedia', params: Record<string, number | string>, path: string, idempotencyKey?: string) {
   const bytes = Array.from(fs.readFileSync(path)), name = path.split(/[\\/]/).at(-1)!
   return page.evaluate(async input => {
     const { bootstrapAuth } = await import(/* @vite-ignore */ String('/src/app/store.ts'))

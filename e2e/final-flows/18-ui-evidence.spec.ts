@@ -5,13 +5,18 @@ import { captureEvidence } from '../helpers/evidence.js'
 
 const runId = process.env.UI_EVIDENCE_RUN_ID ?? 'UIUX_20261106', before = process.env.UI_EVIDENCE_PHASE === 'before'
 const phase = before ? 'before' as const : 'after' as const
-async function isolated(page: Page, route: string, role = 'ADMIN') {
+async function isolated(page: Page, route: string, role = 'ADMIN', rejectWrite = false) {
   await page.route('**/api/**', request => request.abort())
+  await page.addInitScript(() => performance.setResourceTimingBufferSize(4096))
   await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto('/login'); await page.locator('#username').waitFor()
-  await page.evaluate(async role => {
-    const { store } = await import(/* @vite-ignore */ String('/src/app/store.ts'))
-    const auth = await import(/* @vite-ignore */ String('/src/features/auth/authSlice.ts'))
-    const { apiClient } = await import(/* @vite-ignore */ String('/src/services/apiClient.ts'))
+  await page.evaluate(async ({ role, rejectWrite }) => {
+    // Vite may append an HMR timestamp. Import the modules the actual page loaded;
+    // a plain path after regeneration can create a second store/client in this isolated harness.
+    const loaded = (path: string) => performance.getEntriesByType('resource').map(e => e.name)
+      .find(name => new URL(name).origin === location.origin && new URL(name).pathname === path) ?? path
+    const { store } = await import(/* @vite-ignore */ String(loaded('/src/app/store.ts')))
+    const auth = await import(/* @vite-ignore */ String(loaded('/src/features/auth/authSlice.ts')))
+    const { apiClient } = await import(/* @vite-ignore */ String(loaded('/src/services/apiClient.ts')))
     const state = window as unknown as { releaseUiWrite: () => void; uiWritePending: boolean }
     state.uiWritePending = false
     apiClient.defaults.adapter = async (config: InternalAxiosRequestConfig) => {
@@ -19,17 +24,51 @@ async function isolated(page: Page, route: string, role = 'ADMIN') {
       if (config.url?.includes('unread-count')) data = { count: 0 }
       if (config.url === '/roles') data = ['ADMIN','RD_SPECIALIST','RD_MANAGER','TRAINER','TRAINING_MANAGER','TRAINEE','BRANCH_MANAGER','QUALITY_AUDITOR'].map(role => ({ role, permissions: [] }))
       if (config.url === '/ingredients' && config.method === 'get') data = { items: Array.from({ length: 2 }, (_, index) => ({ id: index + 701, ingredientCode: 'TEST_ONLY_' + index, name: 'TEST_ONLY nguyên liệu đối soát', unit: 'g', shelfLifeHours: 24, status: 'ACTIVE' })), total: 2, page: 1, size: 20 }
-      if (config.url === '/ingredients' && config.method === 'post') { state.uiWritePending = true; await new Promise<void>(resolve => { state.releaseUiWrite = resolve }); data = { id: 703, ...JSON.parse(String(config.data)) } }
+      if (config.url === '/ingredients' && config.method === 'post') {
+        state.uiWritePending = true
+        await new Promise<void>(resolve => { state.releaseUiWrite = resolve })
+        if (rejectWrite) throw { isAxiosError: true, config, response: { status: 409, headers: {}, data: { code: 'CONFLICT', message: 'TEST_ONLY refused write', rule: 'TEST_ONLY', traceId: 'test-only', details: [] } } }
+        data = { id: 703, ...(typeof config.data === 'string' ? JSON.parse(config.data) : config.data) }
+      }
       return { config, status: config.method === 'post' ? 201 : 200, statusText: 'OK', headers: {}, data }
     }
     const arg = { username: 'TEST_ONLY', password: 'TEST_ONLY' }
     store.dispatch(auth.login.pending('TEST_ONLY', arg)); store.dispatch(auth.login.fulfilled({ user: { id: '991', name: 'TEST_ONLY', username: 'TEST_ONLY', role, email: 'test@example.invalid', branchId: null }, accessToken: 'TEST_ONLY', refreshToken: 'TEST_ONLY' }, 'TEST_ONLY', arg))
-  }, role)
+  }, { role, rejectWrite })
   await expect(page).toHaveURL(/\/admin\/dashboard$/)
   await page.evaluate(route => { history.pushState({ ...history.state, idx: Number(history.state?.idx ?? 0) + 1 }, '', route); dispatchEvent(new PopStateEvent('popstate', { state: history.state })) }, route)
   await expect(page.locator('main h1').first()).toBeVisible()
 }
 const evidence = (page: Page, caseId: string, assertion: string, role = 'ADMIN') => captureEvidence(page, { runId, caseId, role, phase, scope: 'ISOLATED_UI', routeTemplate: '/admin/ingredients', assertion, result: before ? 'REPRODUCED' : 'PASS' })
+
+test('UIUX-ERROR-ESCAPE uses the current close state on the frame a server error appears', async ({ page }) => {
+  await isolated(page, '/admin/ingredients', 'ADMIN', true)
+  const opener = page.getByRole('button', { name: 'Thêm mới', exact: true })
+  await opener.click()
+  await page.locator('#ingredientCode').fill('TEST_ONLY_ERROR_ESCAPE')
+  await page.locator('#name').fill('TEST_ONLY retained error draft')
+  await page.locator('#unit').selectOption('g')
+  await page.locator('#shelfLifeHours').fill('24')
+  await page.getByRole('dialog').locator('button[type=submit]').click()
+  await expect.poll(() => page.evaluate(() => (window as unknown as { uiWritePending: boolean }).uiWritePending)).toBe(true)
+  page.once('dialog', async d => { expect(d.type()).toBe('confirm'); await d.accept() })
+  await page.evaluate(() => {
+    const state = window as unknown as { errorEscapeObserved: boolean; draftAtError: string; releaseUiWrite: () => void }
+    const observer = new MutationObserver(() => {
+      if (!document.querySelector('.dialog [role=alert]')) return
+      observer.disconnect()
+      state.errorEscapeObserved = true
+      state.draftAtError = (document.querySelector('#name') as HTMLInputElement).value
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    })
+    observer.observe(document.body, { childList: true, subtree: true })
+    state.releaseUiWrite()
+  })
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  expect(await page.evaluate(() => (window as unknown as { errorEscapeObserved: boolean }).errorEscapeObserved)).toBe(true)
+  expect(await page.evaluate(() => (window as unknown as { draftAtError: string }).draftAtError)).toBe('TEST_ONLY retained error draft')
+  await expect(opener).toBeFocused()
+})
 
 test('UIUX-DIALOG focus stays inside during pending write and returns to opener after close', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 }); await isolated(page, '/admin/ingredients')

@@ -1,0 +1,20 @@
+{
+  "id": "EDGE52-AUTH-5XX-RECOVERY",
+  "result": "PASS_LIVE_UI",
+  "role": "TRAINEE on fresh isolated legacy DB only",
+  "route": "/barista/certificates → F5/bootstrap retry",
+  "runtime": "API5121/FE5181/schema26, owned pre023 fixture UUID DB; no shared/main/demo DB touched",
+  "prerequisites": "Reversible per-DB connection admission disabled and its connections terminated for actual backend failure, restored in finally; no business rows/migration/time/response/store mutated",
+  "steps": [
+    "Actual form login and certificates",
+    "Temporarily unavailable owned DB causes real GETauth/me500",
+    "UI retains session and offers restore retry, no redirect/login or refresh replay",
+    "Restore DB admission in finally; actual UI retry GETme200 and F5 certificates work"
+  ],
+  "readback": {
+    "database": "brewforge_test_ce907c800e964232a9a838df425aee25",
+    "faultStatus": 500,
+    "restoredAllowConnections": true,
+    "refreshes": 0
+  }
+}

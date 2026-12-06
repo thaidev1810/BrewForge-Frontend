@@ -1,0 +1,137 @@
+{
+  "id": "EDGE52-QUALITY-LEGACY",
+  "result": "PASS_LIVE_UI",
+  "role": "QUALITY_AUDITOR",
+  "route": "/quality-auditor/corrective-actions/:id",
+  "runtime": "Owned pre001-019 fixture upgraded020-026, temporary API5121/FE5181; separate DB from all demos/main/previous legacy",
+  "prerequisites": "Historical CLOSED/OPEN audit/action rows seeded while retraining_obligation table proven absent, schema19; migration020 actually creates pending legacy duty only for OPEN row. Not a current-row legacy relabel and not a production snapshot.",
+  "steps": [
+    "UI old CLOSED action remains read only after F5; replay409",
+    "Old CLOSED row receives0 obligations and exact DTO/closure history unchanged",
+    "UI starts migrated OPEN row; pending legacy close409 retains note",
+    "Blank waiver reason blocked/focused; explicit reasoned waiver and close via actual UI",
+    "F5 new CLOSED and EXEMPTED, initial old CLOSED still unchanged"
+  ],
+  "readback": {
+    "database": "brewforge_test_bda508420b8c4bc79f66142299ca3eb2",
+    "preScripts": 19,
+    "quality": {
+      "closedAuditId": 2,
+      "closedActionId": 1,
+      "openAuditId": 3,
+      "openActionId": 2,
+      "auditorId": 8,
+      "employeeId": 12,
+      "branchId": 1,
+      "auditedVersionId": 1,
+      "pre020ObligationTableAbsent": true,
+      "createdBeforeMigration": 20,
+      "ledgerBootstrap": "022 ledger and023 notification metadata DDL for current DataSeeder; ordered business schema001-019, retraining_obligation absent",
+      "provenance": "Owned pre020 fixture resumed after seeder notification metadata and audit SOP NOTNULL setup errors; rows created atomically before actual020 upgrade, no legacy flag manually set, not a production snapshot."
+    },
+    "closedBefore": {
+      "id": 1,
+      "branchAuditId": 2,
+      "branchId": 1,
+      "branchCode": "B01",
+      "description": "SWEEP52 pre020 CLOSED history retention fixture",
+      "retrainingRequired": true,
+      "employeeIds": [
+        12
+      ],
+      "status": "CLOSED",
+      "dueDate": null,
+      "createdAt": "2026-11-26T21:47:20.476266+00:00",
+      "closedAt": "2026-11-26T21:47:20.476266+00:00",
+      "closedBy": 8,
+      "closureNote": "SWEEP52 historical closure captured before020; retained fixture only",
+      "obligations": []
+    },
+    "closedAfter": {
+      "id": 1,
+      "branchAuditId": 2,
+      "branchId": 1,
+      "branchCode": "B01",
+      "description": "SWEEP52 pre020 CLOSED history retention fixture",
+      "retrainingRequired": true,
+      "employeeIds": [
+        12
+      ],
+      "status": "CLOSED",
+      "dueDate": null,
+      "createdAt": "2026-11-26T21:47:20.476266+00:00",
+      "closedAt": "2026-11-26T21:47:20.476266+00:00",
+      "closedBy": 8,
+      "closureNote": "SWEEP52 historical closure captured before020; retained fixture only",
+      "obligations": []
+    },
+    "openBefore": {
+      "id": 2,
+      "branchAuditId": 3,
+      "branchId": 1,
+      "branchCode": "B01",
+      "description": "SWEEP52 pre020 OPEN legacy reconciliation fixture",
+      "retrainingRequired": true,
+      "employeeIds": [
+        12
+      ],
+      "status": "OPEN",
+      "dueDate": null,
+      "createdAt": "2026-11-26T21:47:20.476266+00:00",
+      "closedAt": null,
+      "closedBy": null,
+      "closureNote": null,
+      "obligations": [
+        {
+          "id": 1,
+          "employeeId": 12,
+          "status": "PENDING",
+          "courseId": null,
+          "recipeVersionId": null,
+          "enrollmentId": null,
+          "enrollmentState": null,
+          "assignedAt": null,
+          "completed": false,
+          "legacy": true,
+          "exemptReason": null,
+          "exemptedBy": null,
+          "exemptedAt": null
+        }
+      ]
+    },
+    "reconciled": {
+      "id": 2,
+      "branchAuditId": 3,
+      "branchId": 1,
+      "branchCode": "B01",
+      "description": "SWEEP52 pre020 OPEN legacy reconciliation fixture",
+      "retrainingRequired": true,
+      "employeeIds": [
+        12
+      ],
+      "status": "CLOSED",
+      "dueDate": null,
+      "createdAt": "2026-11-26T21:47:20.476266+00:00",
+      "closedAt": "2026-11-26T21:48:10.307384+00:00",
+      "closedBy": 8,
+      "closureNote": "Owned legacy reconciliation completed; reasoned waiver preserved separately",
+      "obligations": [
+        {
+          "id": 1,
+          "employeeId": 12,
+          "status": "EXEMPTED",
+          "courseId": null,
+          "recipeVersionId": null,
+          "enrollmentId": null,
+          "enrollmentState": null,
+          "assignedAt": null,
+          "completed": true,
+          "legacy": true,
+          "exemptReason": "Reconcile owned historical test obligation with explicit auditor rationale; no real employee qualification asserted",
+          "exemptedBy": 8,
+          "exemptedAt": "2026-11-26T21:48:08.673647+00:00"
+        }
+      ]
+    }
+  }
+}

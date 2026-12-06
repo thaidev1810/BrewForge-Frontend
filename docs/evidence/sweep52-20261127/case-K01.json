@@ -1,0 +1,28 @@
+{
+  "id": "K01",
+  "status": "PASS_LIVE_UI",
+  "role": "BRANCH_MANAGER",
+  "route": "/store-manager/sales; /store-manager/branch-inventory",
+  "data": {
+    "recipeId": 12,
+    "ingredientId": 17
+  },
+  "expected": [
+    200,
+    20,
+    1020
+  ],
+  "actual": [
+    200,
+    20,
+    1020
+  ],
+  "readback": {
+    "counter": 1020,
+    "canServe": true
+  },
+  "unrelatedBlackRecipeId": 5,
+  "branchBUnchanged": true,
+  "prerequisites": "Fresh owned UUID fixture; branch B historical launch/certificate through guarded test harness, other ingredients/assets via official API",
+  "recordedAt": "2026-11-26T16:02:46.847Z"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "M02",
+  "status": "PASS_LIVE_UI",
+  "role": "admin",
+  "route": "/admin/branches",
+  "prepared": "No business prerequisites",
+  "branches": [
+    "create/view/edit/deactivate through actual UI",
+    "invalid input blocks and preserves draft",
+    "F5 and GET persistence",
+    "wrong role URL and API403"
+  ],
+  "expected": "Own entity lifecycle and immutable reference identifiers retained",
+  "actual": "Form actions, rejected input and readback all matched",
+  "readback": {
+    "createdId": 4,
+    "edited": {
+      "id": 4,
+      "branchCode": "M02MX0L782U",
+      "name": "FULL_UI_20261128-223800 M02 EDITED",
+      "address": "Địa chỉ tổng hợp",
+      "status": "ACTIVE"
+    },
+    "persisted": {
+      "id": 4,
+      "branchCode": "M02MX0L782U",
+      "name": "FULL_UI_20261128-223800 M02 EDITED",
+      "address": "Địa chỉ tổng hợp",
+      "status": "CLOSED"
+    }
+  },
+  "recordedAt": "2026-11-28T15:50:47.234Z"
+}

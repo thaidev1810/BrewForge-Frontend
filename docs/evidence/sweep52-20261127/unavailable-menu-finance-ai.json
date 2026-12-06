@@ -1,0 +1,7 @@
+{
+  "role": "ADMIN",
+  "route": "/admin/finance-ai",
+  "actualLabel": "Tài chính & dòng tiền (chưa khả dụng)",
+  "result": "PASS_LIVE_UI",
+  "expected": "Menu labels disclose unavailable capability before user opens the route; existing route remains"
+}

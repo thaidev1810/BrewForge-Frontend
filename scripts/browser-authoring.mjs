@@ -36,7 +36,7 @@ try {
     const launchNoticeSubjects=['Training needed for a drink','Branch ready to open a drink','Drink on sale','Drink withdrawn','Pilot ended','Sales missing'];
     const state=window.__regression={calls:[],defer:false,waiting:[],course,run:null,reads:[],attempts:[],flow:false,lessonState:'ASSIGNED',notices:launchNoticeSubjects.map((subject,index)=>({id:81+index,subject,message:'TEST_ONLY launch notice body; rendered as text without guessed route or action',createdAt:'2026-10-19T00:00:00Z',readAt:null,read:false})),classState:'PLANNED'};
     const learning=()=>({id:70,userId:state.practicalDelta?2:1,courseId:101,courseTitle:'TEST_ONLY Learning',courseType:'PRODUCT',trainingClassId:null,recipeVersionId:201,enrolledAt:state.reset?'2026-10-19T01:00:00Z':'2026-10-19T00:00:00Z',dueDate:'2026-11-01',progressPercent:state.reads.length===2?100:0,state:state.lessonState,overdue:false});
-    const path=()=>({userId:1,username:'TEST_ONLY',fullName:'TEST_ONLY Learner',role:'TRAINEE',branchId:2,stages:[{courseType:'INDUCTION',prerequisiteType:null,blocked:false,regulationId:1,dueDays:7,courses:[{courseId:101,title:'TEST_ONLY Learning',status:'ENROLLED',enrollmentId:70,enrollmentState:state.lessonState,dueDate:'2026-11-01',certificateId:null,recipeVersionId:201}]},{courseType:'PRODUCT',prerequisiteType:'INDUCTION',blocked:true,regulationId:2,dueDays:7,courses:[{courseId:102,title:'TEST_ONLY Blocked',status:'BLOCKED',enrollmentId:null,enrollmentState:null,dueDate:null,certificateId:null,recipeVersionId:201}]}]});
+    const path=()=>({userId:1,username:'TEST_ONLY',fullName:'TEST_ONLY Learner',role:'TRAINEE',branchId:2,stages:[{courseType:'INDUCTION',prerequisiteType:null,blocked:false,regulationId:1,dueDays:7,courses:[{courseId:101,title:'TEST_ONLY Learning',status:'ENROLLED',enrollmentId:70,enrollmentState:state.lessonState,dueDate:'2026-11-01',certificateId:null,recipeVersionId:201}]},{courseType:'PRODUCT',prerequisiteType:'EQUIPMENT',blocked:true,regulationId:2,dueDays:7,courses:[{courseId:102,title:'TEST_ONLY Blocked',status:'BLOCKED',enrollmentId:null,enrollmentState:null,dueDate:null,certificateId:null,recipeVersionId:201}]}]});
     const reply=(config,data)=>({config,data:structuredClone(data),status:200,statusText:'OK',headers:{}});const fail=(config,status,data)=>Promise.reject({isAxiosError:true,config,response:{config,status,data}});
     apiClient.defaults.adapter=async config=>{
       const url=config.url,method=config.method;state.calls.push({url,method,params:config.params,body:typeof config.data==='string'?JSON.parse(config.data):null});
@@ -146,11 +146,12 @@ try {
   await click('Thêm mới')
   await until('[...document.querySelectorAll("[role=dialog] select")].some(s=>s.getAttribute("aria-label")==="Chi nhánh" && [...s.options].some(o=>o.value==="2"))')
   await evaluate(`var s=document.querySelector('[role=dialog] select[aria-label="Chi nhánh"]');s.value="2";s.dispatchEvent(new Event("change",{bubbles:true}))`)
-  await until('[...document.querySelectorAll("[role=dialog] select[multiple] option")].some(o=>o.value==="221")')
-  await evaluate('var s=document.querySelector("[role=dialog] select[multiple]");s.options[0].selected=true;s.dispatchEvent(new Event("change",{bubbles:true}))')
+  await until('[...document.querySelectorAll("[role=dialog] input[type=checkbox]")].some(o=>o.value==="221")')
+  await evaluate(`document.querySelector('[role=dialog] input[type=checkbox][value="221"]').click()`)
+  await until(`[...document.querySelectorAll("button")].some(button=>button.getAttribute("aria-label")==="Trang nhân viên sau"&&!button.disabled)`)
   await evaluate(`[...document.querySelectorAll("button")].find(button=>button.getAttribute("aria-label")==="Trang nhân viên sau").click()`)
-  await until('[...document.querySelectorAll("[role=dialog] select[multiple] option")].some(o=>o.value==="222")')
-  assert(await evaluate('[...document.querySelectorAll("[role=dialog] select[multiple] option")].some(o=>o.value==="221" && o.selected && o.textContent.includes("Selected name"))'))
+  await until('[...document.querySelectorAll("[role=dialog] input[type=checkbox]")].some(o=>o.value==="222")')
+  assert(await evaluate('[...document.querySelectorAll("[role=dialog] button")].some(o=>o.textContent.includes("Selected name"))'))
   pass('directory picker pages on server and retains selected name from the preceding page')
   await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true})
   await delay(150)
@@ -160,7 +161,7 @@ try {
   pass('paged staff picker with selected labels fits the mobile viewport')
   await command('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false})
   await evaluate(`var s=document.querySelector('[role=dialog] select[aria-label="Chi nhánh"]');s.value="3";s.dispatchEvent(new Event("change",{bubbles:true}))`)
-  await until('window.__regression.calls.some(c=>c.url==="/users/lookup"&&c.params?.branchId===3) && document.querySelector("[role=dialog] select[multiple]")?.selectedOptions.length===0')
+  await until('window.__regression.calls.some(c=>c.url==="/users/lookup"&&c.params?.branchId===3) && document.querySelectorAll("[role=dialog] input[type=checkbox]:checked").length===0')
   pass('changing assignment branch clears previously selected staff')
   await evaluate(`document.querySelector('[role=dialog] input[placeholder="Tìm tên hoặc tên đăng nhập…"]').focus()`)
   await command('Input.insertText',{text:'TEST_ONLY Search'})
@@ -182,7 +183,7 @@ try {
   await click('Xác nhận');await until('document.querySelector("[role=dialog]")?.textContent.includes("Đã lưu kết quả")');await click('Đóng')
   assert(await evaluate('[...document.querySelectorAll("button")].some(b=>b.textContent==="Áp dụng ảnh hưởng")'))
   await evaluate('[...document.querySelectorAll("a")].find(a=>a.textContent.includes("Mở chi tiết lần phân tích")).click()')
-  await until('location.pathname.includes("11111111111111111111111111111111") && document.body.textContent.includes("Không có tài nguyên downstream")')
+  await until('location.pathname.includes("11111111111111111111111111111111") && document.body.textContent.includes("Kết quả chưa có khóa học")')
   pass('empty persisted impact has detail link, GET and commit action')
   await click('Áp dụng ảnh hưởng');await click('Xác nhận')
   await until('document.body.textContent.includes("Đã áp dụng. Không thể gửi áp dụng lần nữa.")')

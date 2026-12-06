@@ -1,0 +1,88 @@
+{
+  "id": "EDGE52-AUTH-PENDING-IDENTITY",
+  "result": "PASS_LIVE_UI",
+  "role": [
+    "RD_MANAGER",
+    "BRANCH_MANAGER branch2"
+  ],
+  "route": "/ → /rd-manager/dashboard; logout; /login; /store-manager/branch-inventory",
+  "prerequisites": "Actual original token expired naturally after15minutes; native per-URL refresh response bandwidth only, no intercepted/fake response or auth/storage state writes",
+  "steps": [
+    "Actual401 launches delayed real refresh",
+    "Actual UI logout before refresh response completed",
+    "Actual form SPA login to different role/branch while old refresh pending; performance.timeOrigin proves no intervening navigation",
+    "Release real pending network response; current UI remains branch manager",
+    "F5/new bootstrap uses subjectB, no old role menu or identity restored"
+  ],
+  "readback": {
+    "subjectB": 11,
+    "observedSubject": "11",
+    "roleB": "BRANCH_MANAGER",
+    "branchB": 2,
+    "sameDocumentDuringIdentitySwitch": true,
+    "lateRefreshHttpStatus": 200,
+    "oldRefreshCompletedAfterLoginB": true,
+    "events": [
+      {
+        "path": "/api/v1/me/notifications/unread-count",
+        "status": 401
+      },
+      {
+        "path": "/api/v1/pilots",
+        "status": 401
+      },
+      {
+        "path": "/api/v1/auth/logout",
+        "status": 401
+      },
+      {
+        "path": "/api/v1/auth/login",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/auth/me",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/auth/refresh",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/auth/me",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/me/notifications/unread-count",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/branch-inventory",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/auth/me",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/me/notifications/unread-count",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/branch-inventory",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/auth/me",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/me/notifications/unread-count",
+        "status": 200
+      },
+      {
+        "path": "/api/v1/branch-inventory",
+        "status": 200
+      }
+    ]
+  }
+}

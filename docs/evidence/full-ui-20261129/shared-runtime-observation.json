@@ -1,0 +1,18 @@
+{
+  "earlierSessionObservation": {
+    "processId": 20472,
+    "reportedSchema": 26
+  },
+  "finalReadOnlyObservation": {
+    "processId": 13228,
+    "parentProcessId": 15080,
+    "parentIsDotnetRun": true,
+    "parentIsWatch": false,
+    "parentUsesTaskArtifacts": false,
+    "environment": "Development",
+    "startedAt": "2026-11-29T09:41:36.0900008+00:00",
+    "schema": 27
+  },
+  "actionsOfThisRun": "No writes, migration, restart or rollback targeted API5113/backing database. Explicit test hosts and migrations used separate UUID databases. The changed Development process/schema was observed; its initiating action is not established by this run.",
+  "limit": "Do not claim the Development environment remained unchanged; its backing DB identity is not exposed by system/info."
+}

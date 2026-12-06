@@ -1,0 +1,86 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": "BRANCH_MANAGER",
+  "route": "/store-manager/branch-inventory; /store-manager/sales",
+  "prerequisites": "Existing recipeR08 has legitimate historical LIVE date from initial fixture. Ingredient Fresh milk has zero counter stock; all four receipts/counts/sales/physical disposal entered via UI; no clock or launch timestamp changed.",
+  "expected": {
+    "opening": 650,
+    "received": 1000,
+    "closing": 1220,
+    "actual": 430,
+    "theoretical": 320,
+    "waste": 100,
+    "loss": 10,
+    "latePhysicalChange": 0
+  },
+  "actual": {
+    "ingredientId": 8,
+    "ingredientCode": "ING-MILK",
+    "unit": "ml",
+    "openingStock": 650,
+    "received": 1000,
+    "closingStock": 1220,
+    "actualUsed": 430,
+    "theoreticalUsed": 320,
+    "loss": 10,
+    "variancePct": 3.12,
+    "flagged": false,
+    "openingCountedOn": "2026-11-23",
+    "closingCountedOn": "2026-11-26",
+    "workshopUsed": 0,
+    "declaredWaste": 100,
+    "transferIn": 0,
+    "transferOut": 0
+  },
+  "readback": {
+    "ingredientId": 8,
+    "recipeId": 8,
+    "lotIds": [
+      63,
+      64,
+      65,
+      66
+    ],
+    "saleId": 6,
+    "countId": 2,
+    "opening": {
+      "id": 1,
+      "branchId": 1,
+      "ingredientId": 8,
+      "ingredientCode": "ING-MILK",
+      "quantity": 650,
+      "unit": "ml",
+      "date": "2026-11-23"
+    },
+    "late": [
+      {
+        "id": 118,
+        "branchId": 1,
+        "ingredientId": 8,
+        "lotId": null,
+        "salesRecordId": 6,
+        "quantity": 80,
+        "reason": "COUNT_RECONCILIATION",
+        "reference": "stock-count:2",
+        "reversesId": null,
+        "recordedBy": 10,
+        "createdAt": "2026-11-26T16:28:18.209819+00:00",
+        "businessDate": "2026-11-24"
+      },
+      {
+        "id": 113,
+        "branchId": 1,
+        "ingredientId": 8,
+        "lotId": null,
+        "salesRecordId": 6,
+        "quantity": -80,
+        "reason": "COUNT_RECONCILIATION",
+        "reference": "stock-count:2",
+        "reversesId": null,
+        "recordedBy": 10,
+        "createdAt": "2026-11-26T16:28:16.131544+00:00",
+        "businessDate": "2026-11-24"
+      }
+    ]
+  }
+}

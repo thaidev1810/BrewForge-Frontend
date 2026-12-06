@@ -1,0 +1,19 @@
+{
+  "id": "UX52-INVENTORY-READ-RECOVERY",
+  "result": "PASS_LIVE_UI",
+  "role": "BRANCH_MANAGER",
+  "route": "/store-manager/branch-inventory",
+  "prerequisites": "Actual browser per-URL bandwidth makes real GET exceed configured30seconds; then native offline interrupts next periodic read; no response mocking/interception",
+  "steps": [
+    "Actual timeout shows readable failure and manual read retry",
+    "Restore network and UI retry reads actual200",
+    "Enter draft, real offline poll error keeps old data/draft and warns stale",
+    "Restore network, normal read refetch on reconnect200 keeps draft; first failure was recovered by explicit retry; zero inventory mutations"
+  ],
+  "readback": {
+    "draftRetained": true,
+    "staleWarning": true,
+    "manualReadRetry": true,
+    "inventoryWrites": 0
+  }
+}

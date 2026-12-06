@@ -1,0 +1,228 @@
+{
+  "role": "trainingmgr",
+  "pages": [
+    {
+      "route": "/training-manager/dashboard",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/assignments",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/regulations",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/learning-path",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/courses",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/trainer-qualifications",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/workshops",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/feedback",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/needs",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/employees",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/branch-inventory",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/branches",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/ingredients",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/equipment",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/products",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/recipes",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/course-effectiveness",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/sales-analytics",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/categories",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/notifications",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/account",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/training-manager/push",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    }
+  ],
+  "findings": [],
+  "logout": "Actual logout, reload and protected route return to login",
+  "scope": "Actual menu pages, labelled controls, four widths, modal keyboard/Escape/focus. Separate functional cases verify writes."
+}

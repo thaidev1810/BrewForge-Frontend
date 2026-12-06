@@ -316,6 +316,24 @@ export const schemas = {
       "name": "refreshToken"
     }
   ],
+  "OwnAccountRequest": [
+    {
+      "type": "string?",
+      "name": "fullName"
+    },
+    {
+      "type": "string?",
+      "name": "email"
+    },
+    {
+      "type": "string?",
+      "name": "currentPassword"
+    },
+    {
+      "type": "string?",
+      "name": "newPassword"
+    }
+  ],
   "LoginResponse": [
     {
       "type": "string",
@@ -1014,6 +1032,24 @@ export const schemas = {
       "name": "comment"
     }
   ],
+  "CourseReturnHistoryDto": [
+    {
+      "type": "long",
+      "name": "id"
+    },
+    {
+      "type": "long?",
+      "name": "returnedBy"
+    },
+    {
+      "type": "DateTimeOffset",
+      "name": "returnedAt"
+    },
+    {
+      "type": "string?",
+      "name": "comment"
+    }
+  ],
   "TrainerOptionDto": [
     {
       "type": "long",
@@ -1418,6 +1454,328 @@ export const schemas = {
       "name": "warning"
     }
   ],
+  "LotReceiptRequest": [
+    {
+      "type": "long",
+      "name": "ingredientId"
+    },
+    {
+      "type": "string",
+      "name": "lotCode"
+    },
+    {
+      "type": "DateOnly",
+      "name": "expiresOn"
+    },
+    {
+      "type": "DateOnly",
+      "name": "receivedOn"
+    },
+    {
+      "type": "string",
+      "name": "location"
+    },
+    {
+      "type": "decimal",
+      "name": "quantity"
+    },
+    {
+      "type": "string",
+      "name": "unit"
+    },
+    {
+      "type": "string",
+      "name": "commandKey"
+    }
+  ],
+  "LotMoveRequest": [
+    {
+      "type": "decimal",
+      "name": "quantity"
+    },
+    {
+      "type": "string",
+      "name": "reason"
+    },
+    {
+      "type": "string",
+      "name": "commandKey"
+    }
+  ],
+  "TransferRequest": [
+    {
+      "type": "long",
+      "name": "destinationBranchId"
+    },
+    {
+      "type": "decimal",
+      "name": "quantity"
+    },
+    {
+      "type": "string",
+      "name": "reason"
+    },
+    {
+      "type": "string",
+      "name": "commandKey"
+    }
+  ],
+  "TransferReceiveRequest": [
+    {
+      "type": "decimal",
+      "name": "quantity"
+    },
+    {
+      "type": "string",
+      "name": "reason"
+    },
+    {
+      "type": "string",
+      "name": "commandKey"
+    }
+  ],
+  "LotReconcileRequest": [
+    {
+      "type": "string",
+      "name": "lotCode"
+    },
+    {
+      "type": "DateOnly",
+      "name": "expiresOn"
+    },
+    {
+      "type": "string",
+      "name": "location"
+    },
+    {
+      "type": "decimal",
+      "name": "quantity"
+    },
+    {
+      "type": "string",
+      "name": "reason"
+    },
+    {
+      "type": "string",
+      "name": "commandKey"
+    }
+  ],
+  "AssetTransferRequest": [
+    {
+      "type": "long",
+      "name": "destinationBranchId"
+    },
+    {
+      "type": "string",
+      "name": "reason"
+    },
+    {
+      "type": "string",
+      "name": "commandKey"
+    }
+  ],
+  "AssetRequest": [
+    {
+      "type": "string",
+      "name": "equipmentClass"
+    },
+    {
+      "type": "string",
+      "name": "assetCode"
+    },
+    {
+      "type": "string",
+      "name": "location"
+    }
+  ],
+  "AssetStateRequest": [
+    {
+      "type": "string",
+      "name": "status"
+    },
+    {
+      "type": "string",
+      "name": "reason"
+    }
+  ],
+  "HoldRequest": [
+    {
+      "type": "long?",
+      "name": "recipeId"
+    },
+    {
+      "type": "long?",
+      "name": "ingredientId"
+    },
+    {
+      "type": "bool",
+      "name": "active"
+    },
+    {
+      "type": "string",
+      "name": "reason"
+    }
+  ],
+  "LotView": [
+    {
+      "type": "StockLot",
+      "name": "lot"
+    },
+    {
+      "type": "string",
+      "name": "ingredientName"
+    },
+    {
+      "type": "string",
+      "name": "unit"
+    },
+    {
+      "type": "bool",
+      "name": "usable"
+    }
+  ],
+  "ServingVariantView": [
+    {
+      "type": "string",
+      "name": "code"
+    },
+    {
+      "type": "string",
+      "name": "name"
+    },
+    {
+      "type": "bool",
+      "name": "canServe"
+    },
+    {
+      "type": "IReadOnlyList<string>",
+      "name": "reasons"
+    },
+    {
+      "type": "IReadOnlyList<string>",
+      "name": "warnings"
+    }
+  ],
+  "ServingView": [
+    {
+      "type": "long",
+      "name": "recipeId"
+    },
+    {
+      "type": "string",
+      "name": "name"
+    },
+    {
+      "type": "long",
+      "name": "recipeVersionId"
+    },
+    {
+      "type": "bool",
+      "name": "canServe"
+    },
+    {
+      "type": "IReadOnlyList<string>",
+      "name": "reasons"
+    },
+    {
+      "type": "IReadOnlyList<string>",
+      "name": "warnings"
+    },
+    {
+      "type": "IReadOnlyList<ServingVariantView>",
+      "name": "variants"
+    },
+    {
+      "type": "string",
+      "name": "salesBasisNote"
+    },
+    {
+      "type": "DateTimeOffset",
+      "name": "observedSince"
+    },
+    {
+      "type": "DateTimeOffset",
+      "name": "evaluatedAt"
+    }
+  ],
+  "InventoryDestinationDto": [
+    {
+      "type": "long",
+      "name": "id"
+    },
+    {
+      "type": "string",
+      "name": "branchCode"
+    },
+    {
+      "type": "string",
+      "name": "name"
+    }
+  ],
+  "InventoryIngredientDto": [
+    {
+      "type": "long",
+      "name": "id"
+    },
+    {
+      "type": "string",
+      "name": "name"
+    },
+    {
+      "type": "string",
+      "name": "unit"
+    }
+  ],
+  "InventoryView": [
+    {
+      "type": "long",
+      "name": "branchId"
+    },
+    {
+      "type": "DateOnly",
+      "name": "businessDate"
+    },
+    {
+      "type": "IReadOnlyList<LotView>",
+      "name": "lots"
+    },
+    {
+      "type": "IReadOnlyList<BranchAsset>",
+      "name": "assets"
+    },
+    {
+      "type": "IReadOnlyList<StockEntry>",
+      "name": "entries"
+    },
+    {
+      "type": "IReadOnlyList<StockTransfer>",
+      "name": "transfers"
+    },
+    {
+      "type": "IReadOnlyList<ServingView>",
+      "name": "serving"
+    },
+    {
+      "type": "DateTimeOffset?",
+      "name": "stockUpdatedAt"
+    },
+    {
+      "type": "DateTimeOffset?",
+      "name": "salesRecordedAt"
+    },
+    {
+      "type": "IReadOnlyList<InventoryIngredientDto>",
+      "name": "ingredients"
+    },
+    {
+      "type": "IReadOnlyList<string>",
+      "name": "equipmentClasses"
+    },
+    {
+      "type": "IReadOnlyList<InventoryDestinationDto>",
+      "name": "destinations"
+    }
+  ],
   "StockReceiptRequest": [
     {
       "type": "long?",
@@ -1528,6 +1886,30 @@ export const schemas = {
     {
       "type": "bool",
       "name": "flagged"
+    },
+    {
+      "type": "DateOnly",
+      "name": "openingCountedOn"
+    },
+    {
+      "type": "DateOnly",
+      "name": "closingCountedOn"
+    },
+    {
+      "type": "decimal",
+      "name": "workshopUsed"
+    },
+    {
+      "type": "decimal",
+      "name": "declaredWaste"
+    },
+    {
+      "type": "decimal",
+      "name": "transferIn"
+    },
+    {
+      "type": "decimal",
+      "name": "transferOut"
     }
   ],
   "StockLossReportDto": [
@@ -1620,6 +2002,20 @@ export const schemas = {
     {
       "type": "DateTimeOffset?",
       "name": "liveSince"
+    },
+    {
+      "type": "DateTimeOffset?",
+      "name": "branchConfirmedAt"
+    }
+  ],
+  "PilotCapabilitiesDto": [
+    {
+      "type": "bool",
+      "name": "demoTenMinutes"
+    },
+    {
+      "type": "int",
+      "name": "durationMinutes"
     }
   ],
   "PilotCriterionRequest": [
@@ -1672,6 +2068,10 @@ export const schemas = {
     {
       "type": "IReadOnlyList<PilotCriterionRequest>?",
       "name": "criteria"
+    },
+    {
+      "type": "bool?",
+      "name": "demoTenMinutes"
     }
   ],
   "DecisionRequest": [
@@ -1784,6 +2184,22 @@ export const schemas = {
     {
       "type": "LaunchDecisionDto?",
       "name": "decision"
+    },
+    {
+      "type": "bool",
+      "name": "isDemo"
+    },
+    {
+      "type": "DateTimeOffset?",
+      "name": "demoStartedAt"
+    },
+    {
+      "type": "DateTimeOffset?",
+      "name": "demoEndsAt"
+    },
+    {
+      "type": "DateTimeOffset",
+      "name": "serverNow"
     }
   ],
   "BranchReadinessDto": [
@@ -2226,12 +2642,78 @@ export const schemas = {
     {
       "type": "bool",
       "name": "read"
+    },
+    {
+      "type": "string?",
+      "name": "referenceType"
+    },
+    {
+      "type": "long?",
+      "name": "referenceId"
+    },
+    {
+      "type": "JsonElement?",
+      "name": "context"
     }
   ],
   "UnreadCountDto": [
     {
       "type": "int",
       "name": "count"
+    }
+  ],
+  "RetrainingObligationDto": [
+    {
+      "type": "long",
+      "name": "id"
+    },
+    {
+      "type": "long",
+      "name": "employeeId"
+    },
+    {
+      "type": "ObligationStatus",
+      "name": "status"
+    },
+    {
+      "type": "long?",
+      "name": "courseId"
+    },
+    {
+      "type": "long?",
+      "name": "recipeVersionId"
+    },
+    {
+      "type": "long?",
+      "name": "enrollmentId"
+    },
+    {
+      "type": "EnrollmentState?",
+      "name": "enrollmentState"
+    },
+    {
+      "type": "DateTimeOffset?",
+      "name": "assignedAt"
+    },
+    {
+      "type": "bool",
+      "name": "completed"
+    },
+    {
+      "type": "bool",
+      "name": "legacy"
+    },
+    {
+      "type": "string?",
+      "name": "exemptReason"
+    },
+    {
+      "type": "long?",
+      "name": "exemptedBy"
+    },
+    {
+      "type": "DateTimeOffset?",
+      "name": "exemptedAt"
     }
   ],
   "CorrectiveActionDto": [
@@ -2286,12 +2768,22 @@ export const schemas = {
     {
       "type": "string?",
       "name": "closureNote"
+    },
+    {
+      "type": "IReadOnlyList<RetrainingObligationDto>",
+      "name": "obligations"
     }
   ],
   "CloseCorrectiveActionRequest": [
     {
       "type": "string?",
       "name": "note"
+    }
+  ],
+  "ExemptObligationRequest": [
+    {
+      "type": "string?",
+      "name": "reason"
     }
   ],
   "RetrainingRequest": [
@@ -2342,6 +2834,10 @@ export const schemas = {
     {
       "type": "string?",
       "name": "reasonCode"
+    },
+    {
+      "type": "long?",
+      "name": "obligationId"
     }
   ],
   "RetrainingResultDto": [
@@ -3532,6 +4028,32 @@ export const schemas = {
       "name": "recipeVersionId"
     }
   ],
+  "FeedbackChoiceDto": [
+    {
+      "type": "long",
+      "name": "recipeId"
+    },
+    {
+      "type": "string",
+      "name": "recipeName"
+    },
+    {
+      "type": "long",
+      "name": "recipeVersionId"
+    },
+    {
+      "type": "int",
+      "name": "versionNo"
+    },
+    {
+      "type": "bool",
+      "name": "staffCertified"
+    },
+    {
+      "type": "bool",
+      "name": "onSale"
+    }
+  ],
   "FeedbackVersionSummaryDto": [
     {
       "type": "long",
@@ -3600,6 +4122,10 @@ export const schemas = {
     {
       "type": "IReadOnlyList<StepDecisionRequest>?",
       "name": "decisions"
+    },
+    {
+      "type": "string?",
+      "name": "note"
     }
   ],
   "StepDecisionRequest": [
@@ -3614,6 +4140,10 @@ export const schemas = {
     {
       "type": "string?",
       "name": "editedText"
+    },
+    {
+      "type": "string?",
+      "name": "comment"
     }
   ],
   "ReviewResultDto": [
@@ -3624,6 +4154,62 @@ export const schemas = {
     {
       "type": "RecipeVersionDto",
       "name": "version"
+    },
+    {
+      "type": "long",
+      "name": "reviewId"
+    }
+  ],
+  "RecipeVersionReviewDto": [
+    {
+      "type": "long",
+      "name": "id"
+    },
+    {
+      "type": "long",
+      "name": "recipeVersionId"
+    },
+    {
+      "type": "long",
+      "name": "reviewerId"
+    },
+    {
+      "type": "string?",
+      "name": "reviewerName"
+    },
+    {
+      "type": "ReviewOutcome",
+      "name": "outcome"
+    },
+    {
+      "type": "string?",
+      "name": "note"
+    },
+    {
+      "type": "DateTimeOffset",
+      "name": "reviewedAt"
+    },
+    {
+      "type": "IReadOnlyList<RecipeStepReviewDto>",
+      "name": "steps"
+    }
+  ],
+  "RecipeStepReviewDto": [
+    {
+      "type": "int",
+      "name": "stepOrder"
+    },
+    {
+      "type": "string",
+      "name": "stepText"
+    },
+    {
+      "type": "ReviewAction",
+      "name": "action"
+    },
+    {
+      "type": "string?",
+      "name": "comment"
     }
   ],
   "ReleaseResultDto": [
@@ -4314,6 +4900,10 @@ export const schemas = {
     {
       "type": "EnrollmentState",
       "name": "enrollmentState"
+    },
+    {
+      "type": "TrainingPolicyDto",
+      "name": "policy"
     }
   ],
   "PathCourseDto": [
@@ -4348,6 +4938,10 @@ export const schemas = {
     {
       "type": "long?",
       "name": "certificateId"
+    },
+    {
+      "type": "TrainingPolicyDto?",
+      "name": "policy"
     }
   ],
   "PathStageDto": [
@@ -4410,6 +5004,42 @@ export const schemas = {
     {
       "type": "IReadOnlyList<long>",
       "name": "enrollmentIds"
+    }
+  ],
+  "LearningRequestCreateRequest": [
+    {
+      "type": "string",
+      "name": "kind"
+    },
+    {
+      "type": "long?",
+      "name": "requirementId"
+    },
+    {
+      "type": "string?",
+      "name": "note"
+    }
+  ],
+  "LearningRequestDto": [
+    {
+      "type": "long",
+      "name": "id"
+    },
+    {
+      "type": "string",
+      "name": "kind"
+    },
+    {
+      "type": "long?",
+      "name": "requirementId"
+    },
+    {
+      "type": "string?",
+      "name": "note"
+    },
+    {
+      "type": "DateTimeOffset",
+      "name": "createdAt"
     }
   ],
   "PracticalScheduleDto": [
@@ -4602,6 +5232,288 @@ export const schemas = {
     {
       "type": "string",
       "name": "status"
+    }
+  ],
+  "QualificationCreateRequest": [
+    {
+      "type": "long",
+      "name": "courseId"
+    },
+    {
+      "type": "string",
+      "name": "name"
+    },
+    {
+      "type": "IReadOnlyList<long>",
+      "name": "candidateIds"
+    },
+    {
+      "type": "IReadOnlyList<string>",
+      "name": "teachingChecklist"
+    }
+  ],
+  "QualificationExpertRequest": [
+    {
+      "type": "long",
+      "name": "expertId"
+    },
+    {
+      "type": "string",
+      "name": "scope"
+    },
+    {
+      "type": "string",
+      "name": "rationale"
+    }
+  ],
+  "QualificationApprovalRequest": [
+    {
+      "type": "string",
+      "name": "reason"
+    },
+    {
+      "type": "IReadOnlyList<QualificationExpertRequest>",
+      "name": "experts"
+    }
+  ],
+  "QualificationReasonRequest": [
+    {
+      "type": "string",
+      "name": "reason"
+    }
+  ],
+  "QualificationSessionRequest": [
+    {
+      "type": "long",
+      "name": "expertAssignmentId"
+    },
+    {
+      "type": "DateTimeOffset",
+      "name": "startsAt"
+    },
+    {
+      "type": "DateTimeOffset",
+      "name": "endsAt"
+    },
+    {
+      "type": "string",
+      "name": "location"
+    }
+  ],
+  "QualificationAttendanceRequest": [
+    {
+      "type": "bool",
+      "name": "present"
+    },
+    {
+      "type": "string",
+      "name": "note"
+    }
+  ],
+  "QualificationMark": [
+    {
+      "type": "string",
+      "name": "item"
+    },
+    {
+      "type": "bool",
+      "name": "passed"
+    },
+    {
+      "type": "string",
+      "name": "note"
+    }
+  ],
+  "QualificationEvaluationRequest": [
+    {
+      "type": "string",
+      "name": "part"
+    },
+    {
+      "type": "long",
+      "name": "practicalVideoId"
+    },
+    {
+      "type": "IReadOnlyList<QualificationMark>",
+      "name": "marks"
+    },
+    {
+      "type": "string",
+      "name": "comment"
+    },
+    {
+      "type": "string",
+      "name": "submissionKey"
+    }
+  ],
+  "QualificationPerson": [
+    {
+      "type": "long",
+      "name": "id"
+    },
+    {
+      "type": "string",
+      "name": "name"
+    },
+    {
+      "type": "string",
+      "name": "role"
+    }
+  ],
+  "QualificationCourse": [
+    {
+      "type": "long",
+      "name": "id"
+    },
+    {
+      "type": "string",
+      "name": "title"
+    },
+    {
+      "type": "long",
+      "name": "recipeVersionId"
+    },
+    {
+      "type": "string",
+      "name": "recipeName"
+    },
+    {
+      "type": "int",
+      "name": "versionNo"
+    }
+  ],
+  "QualificationSop": [
+    {
+      "type": "long",
+      "name": "recipeId"
+    },
+    {
+      "type": "string",
+      "name": "recipeName"
+    },
+    {
+      "type": "string",
+      "name": "recipeCode"
+    },
+    {
+      "type": "int",
+      "name": "versionNo"
+    }
+  ],
+  "QualificationChecklistItem": [
+    {
+      "type": "string",
+      "name": "item"
+    },
+    {
+      "type": "int",
+      "name": "stepOrder"
+    },
+    {
+      "type": "string",
+      "name": "actionText"
+    }
+  ],
+  "QualificationOptions": [
+    {
+      "type": "IReadOnlyList<QualificationCourse>",
+      "name": "courses"
+    },
+    {
+      "type": "IReadOnlyList<QualificationPerson>",
+      "name": "candidates"
+    },
+    {
+      "type": "IReadOnlyList<QualificationPerson>",
+      "name": "experts"
+    }
+  ],
+  "QualificationCandidateView": [
+    {
+      "type": "TrainerQualificationCandidate",
+      "name": "candidate"
+    },
+    {
+      "type": "string",
+      "name": "name"
+    },
+    {
+      "type": "bool",
+      "name": "theoryComplete"
+    },
+    {
+      "type": "bool",
+      "name": "quizPassed"
+    },
+    {
+      "type": "bool",
+      "name": "attended"
+    },
+    {
+      "type": "bool",
+      "name": "performancePassed"
+    },
+    {
+      "type": "bool",
+      "name": "teachingPassed"
+    },
+    {
+      "type": "long?",
+      "name": "certificateId"
+    },
+    {
+      "type": "bool",
+      "name": "canTeach"
+    },
+    {
+      "type": "bool",
+      "name": "currentCycle"
+    },
+    {
+      "type": "IReadOnlyList<PracticalVideoDto>",
+      "name": "recordings"
+    },
+    {
+      "type": "IReadOnlyList<TrainerQualificationEvaluation>",
+      "name": "evaluations"
+    }
+  ],
+  "QualificationRoundView": [
+    {
+      "type": "TrainerQualificationRound",
+      "name": "round"
+    },
+    {
+      "type": "string",
+      "name": "courseTitle"
+    },
+    {
+      "type": "IReadOnlyList<TrainerExpertAssignment>",
+      "name": "experts"
+    },
+    {
+      "type": "IReadOnlyList<TrainerQualificationSession>",
+      "name": "sessions"
+    },
+    {
+      "type": "IReadOnlyList<TrainerQualificationAttendance>",
+      "name": "attendance"
+    },
+    {
+      "type": "IReadOnlyList<QualificationCandidateView>",
+      "name": "candidates"
+    },
+    {
+      "type": "QualificationSop",
+      "name": "sop"
+    },
+    {
+      "type": "IReadOnlyList<QualificationChecklistItem>",
+      "name": "performanceItems"
+    },
+    {
+      "type": "IReadOnlyList<QualificationPerson>",
+      "name": "people"
     }
   ],
   "TrainingRegulationDto": [
@@ -4944,6 +5856,90 @@ export const schemas = {
       "name": "note"
     }
   ],
+  "TrainingPolicyDto": [
+    {
+      "type": "DateOnly",
+      "name": "assignedOn"
+    },
+    {
+      "type": "string",
+      "name": "timeZone"
+    },
+    {
+      "type": "long?",
+      "name": "regulationId"
+    },
+    {
+      "type": "int",
+      "name": "dueDays"
+    },
+    {
+      "type": "int",
+      "name": "maxRetakes"
+    },
+    {
+      "type": "int",
+      "name": "minAttendancePct"
+    },
+    {
+      "type": "DateTimeOffset?",
+      "name": "dueExclusiveAt"
+    },
+    {
+      "type": "string",
+      "name": "provenance"
+    },
+    {
+      "type": "string",
+      "name": "reconciliationStatus"
+    },
+    {
+      "type": "int",
+      "name": "effectiveMaxRetakes"
+    },
+    {
+      "type": "int",
+      "name": "effectiveMinAttendancePct"
+    },
+    {
+      "type": "TrainingPolicyTransitionDto?",
+      "name": "transitionException"
+    }
+  ],
+  "TrainingPolicyTransitionDto": [
+    {
+      "type": "DateTimeOffset",
+      "name": "cycleStartedAt"
+    },
+    {
+      "type": "int",
+      "name": "reconstructedDueDays"
+    },
+    {
+      "type": "int",
+      "name": "reconstructedMaxRetakes"
+    },
+    {
+      "type": "int",
+      "name": "reconstructedMinAttendancePct"
+    },
+    {
+      "type": "string",
+      "name": "reason"
+    },
+    {
+      "type": "IReadOnlyList<long>",
+      "name": "sourceAuditIds"
+    },
+    {
+      "type": "long",
+      "name": "approvedBy"
+    },
+    {
+      "type": "DateTimeOffset",
+      "name": "approvedAt"
+    }
+  ],
   "EnrollmentDto": [
     {
       "type": "long",
@@ -4996,6 +5992,10 @@ export const schemas = {
     {
       "type": "bool",
       "name": "overdue"
+    },
+    {
+      "type": "TrainingPolicyDto",
+      "name": "policy"
     }
   ],
   "EnrollmentModuleDto": [
@@ -5080,6 +6080,466 @@ export const schemas = {
     {
       "type": "EnrollmentState",
       "name": "state"
+    }
+  ],
+  "PolicyRulesView": [
+    {
+      "type": "long?",
+      "name": "regulationId"
+    },
+    {
+      "type": "int",
+      "name": "dueDays"
+    },
+    {
+      "type": "int",
+      "name": "maxRetakes"
+    },
+    {
+      "type": "int",
+      "name": "minAttendancePct"
+    }
+  ],
+  "PolicyRightsImpact": [
+    {
+      "type": "int",
+      "name": "attemptsUsedThisCycle"
+    },
+    {
+      "type": "int",
+      "name": "retakesLeftBefore"
+    },
+    {
+      "type": "int",
+      "name": "retakesLeftAfter"
+    },
+    {
+      "type": "int",
+      "name": "attendancePercent"
+    },
+    {
+      "type": "int",
+      "name": "attendanceMinimumBefore"
+    },
+    {
+      "type": "int",
+      "name": "attendanceMinimumAfter"
+    },
+    {
+      "type": "bool",
+      "name": "attendanceMetBefore"
+    },
+    {
+      "type": "bool",
+      "name": "attendanceMetAfter"
+    },
+    {
+      "type": "bool",
+      "name": "currentlyEligible"
+    },
+    {
+      "type": "bool",
+      "name": "wouldReduceRights"
+    }
+  ],
+  "TrainingPolicyReconciliationPreviewDto": [
+    {
+      "type": "long",
+      "name": "enrollmentId"
+    },
+    {
+      "type": "bool",
+      "name": "evidenceComplete"
+    },
+    {
+      "type": "string",
+      "name": "provenance"
+    },
+    {
+      "type": "string",
+      "name": "reconciliationStatus"
+    },
+    {
+      "type": "string?",
+      "name": "previewHash"
+    },
+    {
+      "type": "DateTimeOffset",
+      "name": "previewedAt"
+    },
+    {
+      "type": "PolicyRulesView",
+      "name": "current"
+    },
+    {
+      "type": "PolicyRulesView?",
+      "name": "reconstructed"
+    },
+    {
+      "type": "DateOnly?",
+      "name": "dueDate"
+    },
+    {
+      "type": "IReadOnlyList<long>",
+      "name": "sourceAuditIds"
+    },
+    {
+      "type": "IReadOnlyList<string>",
+      "name": "evidenceGaps"
+    },
+    {
+      "type": "PolicyRightsImpact?",
+      "name": "rightsImpact"
+    }
+  ],
+  "ApproveTrainingPolicyCorrectionRequest": [
+    {
+      "type": "string?",
+      "name": "previewHash"
+    },
+    {
+      "type": "string?",
+      "name": "approvalNote"
+    }
+  ],
+  "TrainingPolicyCorrectionResultDto": [
+    {
+      "type": "long",
+      "name": "enrollmentId"
+    },
+    {
+      "type": "bool",
+      "name": "applied"
+    },
+    {
+      "type": "bool",
+      "name": "transitionExceptionRecorded"
+    },
+    {
+      "type": "string",
+      "name": "provenance"
+    },
+    {
+      "type": "string",
+      "name": "reconciliationStatus"
+    },
+    {
+      "type": "string",
+      "name": "message"
+    },
+    {
+      "type": "PolicyRulesView",
+      "name": "current"
+    },
+    {
+      "type": "PolicyRulesView?",
+      "name": "reconstructed"
+    },
+    {
+      "type": "DateOnly?",
+      "name": "dueDate"
+    },
+    {
+      "type": "PolicyRightsImpact",
+      "name": "rightsImpact"
+    },
+    {
+      "type": "IReadOnlyList<long>",
+      "name": "sourceAuditIds"
+    }
+  ],
+  "TrainingPolicyCycleHistoryDto": [
+    {
+      "type": "DateTimeOffset?",
+      "name": "cycleStartedAt"
+    },
+    {
+      "type": "DateTimeOffset?",
+      "name": "resetAt"
+    },
+    {
+      "type": "bool",
+      "name": "active"
+    },
+    {
+      "type": "bool",
+      "name": "snapshotAvailable"
+    },
+    {
+      "type": "string?",
+      "name": "calendarTimeZone"
+    },
+    {
+      "type": "string?",
+      "name": "provenance"
+    },
+    {
+      "type": "string?",
+      "name": "reconciliationStatus"
+    },
+    {
+      "type": "PolicyRulesView?",
+      "name": "effective"
+    },
+    {
+      "type": "PolicyRulesView?",
+      "name": "reconstructed"
+    },
+    {
+      "type": "string?",
+      "name": "exceptionReason"
+    },
+    {
+      "type": "long?",
+      "name": "approvedBy"
+    },
+    {
+      "type": "DateTimeOffset?",
+      "name": "approvedAt"
+    },
+    {
+      "type": "IReadOnlyList<long>",
+      "name": "sourceAuditIds"
+    },
+    {
+      "type": "string",
+      "name": "message"
+    }
+  ],
+  "TrainingPolicyCycleHistoryPageDto": [
+    {
+      "type": "IReadOnlyList<TrainingPolicyCycleHistoryDto>",
+      "name": "items"
+    },
+    {
+      "type": "int",
+      "name": "page"
+    },
+    {
+      "type": "int",
+      "name": "size"
+    },
+    {
+      "type": "int",
+      "name": "total"
+    }
+  ],
+  "WorkshopCourseOption": [
+    {
+      "type": "long",
+      "name": "id"
+    },
+    {
+      "type": "string",
+      "name": "title"
+    },
+    {
+      "type": "CourseState",
+      "name": "state"
+    }
+  ],
+  "WorkshopRequirementRequest": [
+    {
+      "type": "string",
+      "name": "name"
+    },
+    {
+      "type": "string",
+      "name": "skill"
+    },
+    {
+      "type": "int",
+      "name": "durationMinutes"
+    },
+    {
+      "type": "bool",
+      "name": "mandatory"
+    },
+    {
+      "type": "string",
+      "name": "passCriteria"
+    },
+    {
+      "type": "IReadOnlyList<string>",
+      "name": "criticalSkills"
+    },
+    {
+      "type": "IReadOnlyList<long>?",
+      "name": "preparationModuleIds"
+    }
+  ],
+  "WorkshopSessionRequest": [
+    {
+      "type": "long",
+      "name": "requirementId"
+    },
+    {
+      "type": "long",
+      "name": "branchId"
+    },
+    {
+      "type": "DateTimeOffset?",
+      "name": "startsAt"
+    },
+    {
+      "type": "DateTimeOffset?",
+      "name": "endsAt"
+    },
+    {
+      "type": "string",
+      "name": "timeZone"
+    },
+    {
+      "type": "string",
+      "name": "room"
+    },
+    {
+      "type": "string",
+      "name": "address"
+    },
+    {
+      "type": "int",
+      "name": "capacity"
+    },
+    {
+      "type": "bool",
+      "name": "draft"
+    },
+    {
+      "type": "string?",
+      "name": "equipmentClass"
+    },
+    {
+      "type": "long?",
+      "name": "assetId"
+    }
+  ],
+  "WorkshopSchedulingRequest": [
+    {
+      "type": "long",
+      "name": "branchId"
+    },
+    {
+      "type": "string",
+      "name": "reason"
+    }
+  ],
+  "WorkshopRosterRequest": [
+    {
+      "type": "IReadOnlyList<long>",
+      "name": "enrollmentIds"
+    }
+  ],
+  "WorkshopAssignRequest": [
+    {
+      "type": "long",
+      "name": "trainerId"
+    }
+  ],
+  "WorkshopReplyRequest": [
+    {
+      "type": "bool",
+      "name": "accept"
+    },
+    {
+      "type": "string",
+      "name": "reason"
+    }
+  ],
+  "WorkshopMarkRequest": [
+    {
+      "type": "string",
+      "name": "attendance"
+    },
+    {
+      "type": "IReadOnlyDictionary<string, bool>?",
+      "name": "skills"
+    },
+    {
+      "type": "string",
+      "name": "reason"
+    }
+  ],
+  "WorkshopUsageRequest": [
+    {
+      "type": "long",
+      "name": "ingredientId"
+    },
+    {
+      "type": "decimal",
+      "name": "quantity"
+    },
+    {
+      "type": "string",
+      "name": "reason"
+    }
+  ],
+  "WorkshopGateItem": [
+    {
+      "type": "long",
+      "name": "requirementId"
+    },
+    {
+      "type": "string",
+      "name": "name"
+    },
+    {
+      "type": "bool",
+      "name": "met"
+    },
+    {
+      "type": "string",
+      "name": "message"
+    }
+  ],
+  "WorkshopGateDto": [
+    {
+      "type": "bool",
+      "name": "eligible"
+    },
+    {
+      "type": "IReadOnlyList<WorkshopGateItem>",
+      "name": "items"
+    }
+  ],
+  "WorkshopSessionView": [
+    {
+      "type": "WorkshopSession",
+      "name": "session"
+    },
+    {
+      "type": "WorkshopRequirement",
+      "name": "requirement"
+    },
+    {
+      "type": "string",
+      "name": "branchName"
+    },
+    {
+      "type": "string?",
+      "name": "trainerName"
+    },
+    {
+      "type": "IReadOnlyList<WorkshopParticipantView>",
+      "name": "participants"
+    },
+    {
+      "type": "IReadOnlyList<string>",
+      "name": "equipmentWarnings"
+    }
+  ],
+  "WorkshopParticipantView": [
+    {
+      "type": "WorkshopParticipant",
+      "name": "participant"
+    },
+    {
+      "type": "string",
+      "name": "fullName"
+    },
+    {
+      "type": "long",
+      "name": "userId"
     }
   ],
   "UserDto": [
@@ -5409,6 +6869,650 @@ export const schemas = {
       "type": "bool",
       "name": "highlighted"
     }
+  ],
+  "SchemaInfoDto": [
+    {
+      "type": "bool",
+      "name": "reachable"
+    },
+    {
+      "type": "string?",
+      "name": "latestScript"
+    },
+    {
+      "type": "int",
+      "name": "expectedScripts"
+    },
+    {
+      "type": "int",
+      "name": "appliedScripts"
+    },
+    {
+      "type": "IReadOnlyList<string>",
+      "name": "missing"
+    },
+    {
+      "type": "IReadOnlyList<string>",
+      "name": "changed"
+    }
+  ],
+  "SystemInfoDto": [
+    {
+      "type": "string",
+      "name": "application"
+    },
+    {
+      "type": "string",
+      "name": "version"
+    },
+    {
+      "type": "string?",
+      "name": "commit"
+    },
+    {
+      "type": "string",
+      "name": "environment"
+    },
+    {
+      "type": "DateTimeOffset",
+      "name": "startedAt"
+    },
+    {
+      "type": "SchemaInfoDto",
+      "name": "database"
+    },
+    {
+      "type": "bool",
+      "name": "ready"
+    }
+  ],
+  "StockLot": [
+    {
+      "name": "id",
+      "type": "long"
+    },
+    {
+      "name": "branchId",
+      "type": "long"
+    },
+    {
+      "name": "ingredientId",
+      "type": "long"
+    },
+    {
+      "name": "lotCode",
+      "type": "string"
+    },
+    {
+      "name": "expiresOn",
+      "type": "DateOnly?"
+    },
+    {
+      "name": "receivedOn",
+      "type": "DateOnly"
+    },
+    {
+      "name": "location",
+      "type": "string"
+    },
+    {
+      "name": "quantity",
+      "type": "decimal"
+    },
+    {
+      "name": "createdBy",
+      "type": "long"
+    },
+    {
+      "name": "updatedAt",
+      "type": "DateTimeOffset"
+    }
+  ],
+  "StockEntry": [
+    {
+      "name": "id",
+      "type": "long"
+    },
+    {
+      "name": "branchId",
+      "type": "long"
+    },
+    {
+      "name": "ingredientId",
+      "type": "long"
+    },
+    {
+      "name": "lotId",
+      "type": "long?"
+    },
+    {
+      "name": "salesRecordId",
+      "type": "long?"
+    },
+    {
+      "name": "quantity",
+      "type": "decimal"
+    },
+    {
+      "name": "reason",
+      "type": "string"
+    },
+    {
+      "name": "reference",
+      "type": "string"
+    },
+    {
+      "name": "reversesId",
+      "type": "long?"
+    },
+    {
+      "name": "recordedBy",
+      "type": "long"
+    },
+    {
+      "name": "createdAt",
+      "type": "DateTimeOffset"
+    },
+    {
+      "name": "businessDate",
+      "type": "DateOnly"
+    }
+  ],
+  "BranchAsset": [
+    {
+      "name": "id",
+      "type": "long"
+    },
+    {
+      "name": "branchId",
+      "type": "long"
+    },
+    {
+      "name": "equipmentClass",
+      "type": "string"
+    },
+    {
+      "name": "assetCode",
+      "type": "string"
+    },
+    {
+      "name": "location",
+      "type": "string"
+    },
+    {
+      "name": "status",
+      "type": "string"
+    },
+    {
+      "name": "reason",
+      "type": "string"
+    },
+    {
+      "name": "confirmedBy",
+      "type": "long"
+    },
+    {
+      "name": "updatedAt",
+      "type": "DateTimeOffset"
+    }
+  ],
+  "ServiceHold": [
+    {
+      "name": "id",
+      "type": "long"
+    },
+    {
+      "name": "branchId",
+      "type": "long"
+    },
+    {
+      "name": "recipeId",
+      "type": "long?"
+    },
+    {
+      "name": "ingredientId",
+      "type": "long?"
+    },
+    {
+      "name": "active",
+      "type": "bool"
+    },
+    {
+      "name": "reason",
+      "type": "string"
+    },
+    {
+      "name": "confirmedBy",
+      "type": "long"
+    },
+    {
+      "name": "updatedAt",
+      "type": "DateTimeOffset"
+    }
+  ],
+  "StockTransfer": [
+    {
+      "name": "id",
+      "type": "long"
+    },
+    {
+      "name": "sourceBranchId",
+      "type": "long"
+    },
+    {
+      "name": "destinationBranchId",
+      "type": "long"
+    },
+    {
+      "name": "lotId",
+      "type": "long"
+    },
+    {
+      "name": "quantity",
+      "type": "decimal"
+    },
+    {
+      "name": "received",
+      "type": "decimal?"
+    },
+    {
+      "name": "status",
+      "type": "string"
+    },
+    {
+      "name": "reason",
+      "type": "string"
+    },
+    {
+      "name": "recordedBy",
+      "type": "long"
+    },
+    {
+      "name": "confirmedBy",
+      "type": "long?"
+    },
+    {
+      "name": "createdAt",
+      "type": "DateTimeOffset"
+    }
+  ],
+  "TrainerQualificationRound": [
+    {
+      "name": "id",
+      "type": "long"
+    },
+    {
+      "name": "courseId",
+      "type": "long"
+    },
+    {
+      "name": "recipeVersionId",
+      "type": "long"
+    },
+    {
+      "name": "name",
+      "type": "string"
+    },
+    {
+      "name": "state",
+      "type": "string"
+    },
+    {
+      "name": "performanceChecklistJson",
+      "type": "string"
+    },
+    {
+      "name": "teachingChecklistJson",
+      "type": "string"
+    },
+    {
+      "name": "createdBy",
+      "type": "long"
+    },
+    {
+      "name": "createdAt",
+      "type": "DateTimeOffset"
+    },
+    {
+      "name": "approvedBy",
+      "type": "long?"
+    },
+    {
+      "name": "approvedAt",
+      "type": "DateTimeOffset?"
+    },
+    {
+      "name": "approvalReason",
+      "type": "string?"
+    }
+  ],
+  "TrainerQualificationCandidate": [
+    {
+      "name": "id",
+      "type": "long"
+    },
+    {
+      "name": "roundId",
+      "type": "long"
+    },
+    {
+      "name": "userId",
+      "type": "long"
+    },
+    {
+      "name": "enrollmentId",
+      "type": "long"
+    },
+    {
+      "name": "cycleStartedAt",
+      "type": "DateTimeOffset"
+    }
+  ],
+  "TrainerExpertAssignment": [
+    {
+      "name": "id",
+      "type": "long"
+    },
+    {
+      "name": "roundId",
+      "type": "long"
+    },
+    {
+      "name": "expertId",
+      "type": "long"
+    },
+    {
+      "name": "scope",
+      "type": "string"
+    },
+    {
+      "name": "rationale",
+      "type": "string"
+    },
+    {
+      "name": "approvedBy",
+      "type": "long"
+    },
+    {
+      "name": "approvedAt",
+      "type": "DateTimeOffset"
+    },
+    {
+      "name": "revokedBy",
+      "type": "long?"
+    },
+    {
+      "name": "revokedAt",
+      "type": "DateTimeOffset?"
+    },
+    {
+      "name": "revocationReason",
+      "type": "string?"
+    }
+  ],
+  "TrainerQualificationSession": [
+    {
+      "name": "id",
+      "type": "long"
+    },
+    {
+      "name": "roundId",
+      "type": "long"
+    },
+    {
+      "name": "expertAssignmentId",
+      "type": "long"
+    },
+    {
+      "name": "startsAt",
+      "type": "DateTimeOffset"
+    },
+    {
+      "name": "endsAt",
+      "type": "DateTimeOffset"
+    },
+    {
+      "name": "location",
+      "type": "string"
+    },
+    {
+      "name": "createdBy",
+      "type": "long"
+    }
+  ],
+  "TrainerQualificationAttendance": [
+    {
+      "name": "id",
+      "type": "long"
+    },
+    {
+      "name": "sessionId",
+      "type": "long"
+    },
+    {
+      "name": "candidateId",
+      "type": "long"
+    },
+    {
+      "name": "present",
+      "type": "bool"
+    },
+    {
+      "name": "note",
+      "type": "string"
+    },
+    {
+      "name": "markedBy",
+      "type": "long"
+    },
+    {
+      "name": "markedAt",
+      "type": "DateTimeOffset"
+    }
+  ],
+  "TrainerQualificationEvaluation": [
+    {
+      "name": "id",
+      "type": "long"
+    },
+    {
+      "name": "candidateId",
+      "type": "long"
+    },
+    {
+      "name": "expertAssignmentId",
+      "type": "long"
+    },
+    {
+      "name": "part",
+      "type": "string"
+    },
+    {
+      "name": "practicalVideoId",
+      "type": "long"
+    },
+    {
+      "name": "marksJson",
+      "type": "string"
+    },
+    {
+      "name": "comment",
+      "type": "string"
+    },
+    {
+      "name": "passed",
+      "type": "bool"
+    },
+    {
+      "name": "evaluatedBy",
+      "type": "long"
+    },
+    {
+      "name": "evaluatedAt",
+      "type": "DateTimeOffset"
+    },
+    {
+      "name": "submissionKey",
+      "type": "string"
+    },
+    {
+      "name": "practicalEvaluationId",
+      "type": "long?"
+    }
+  ],
+  "WorkshopRequirement": [
+    {
+      "name": "id",
+      "type": "long"
+    },
+    {
+      "name": "courseId",
+      "type": "long"
+    },
+    {
+      "name": "recipeVersionId",
+      "type": "long?"
+    },
+    {
+      "name": "name",
+      "type": "string"
+    },
+    {
+      "name": "skill",
+      "type": "string"
+    },
+    {
+      "name": "durationMinutes",
+      "type": "int"
+    },
+    {
+      "name": "mandatory",
+      "type": "bool"
+    },
+    {
+      "name": "passCriteria",
+      "type": "string"
+    },
+    {
+      "name": "criticalSkillsJson",
+      "type": "string"
+    },
+    {
+      "name": "preparationModuleIdsJson",
+      "type": "string"
+    }
+  ],
+  "WorkshopSession": [
+    {
+      "name": "id",
+      "type": "long"
+    },
+    {
+      "name": "requirementId",
+      "type": "long"
+    },
+    {
+      "name": "courseId",
+      "type": "long"
+    },
+    {
+      "name": "recipeVersionId",
+      "type": "long?"
+    },
+    {
+      "name": "branchId",
+      "type": "long"
+    },
+    {
+      "name": "startsAt",
+      "type": "DateTimeOffset?"
+    },
+    {
+      "name": "endsAt",
+      "type": "DateTimeOffset?"
+    },
+    {
+      "name": "timeZone",
+      "type": "string"
+    },
+    {
+      "name": "room",
+      "type": "string"
+    },
+    {
+      "name": "address",
+      "type": "string"
+    },
+    {
+      "name": "capacity",
+      "type": "int"
+    },
+    {
+      "name": "trainerId",
+      "type": "long?"
+    },
+    {
+      "name": "state",
+      "type": "string"
+    },
+    {
+      "name": "equipmentClass",
+      "type": "string?"
+    },
+    {
+      "name": "assetId",
+      "type": "long?"
+    },
+    {
+      "name": "reason",
+      "type": "string"
+    },
+    {
+      "name": "createdBy",
+      "type": "long"
+    },
+    {
+      "name": "updatedAt",
+      "type": "DateTimeOffset"
+    }
+  ],
+  "WorkshopParticipant": [
+    {
+      "name": "cycleStartedAt",
+      "type": "DateTimeOffset"
+    },
+    {
+      "name": "id",
+      "type": "long"
+    },
+    {
+      "name": "sessionId",
+      "type": "long"
+    },
+    {
+      "name": "enrollmentId",
+      "type": "long"
+    },
+    {
+      "name": "attendance",
+      "type": "string?"
+    },
+    {
+      "name": "skillsJson",
+      "type": "string?"
+    },
+    {
+      "name": "reason",
+      "type": "string?"
+    },
+    {
+      "name": "confirmedBy",
+      "type": "long?"
+    },
+    {
+      "name": "updatedAt",
+      "type": "DateTimeOffset?"
+    }
   ]
 } as const
 export const enumValues = {
@@ -5498,6 +7602,7 @@ export const enumValues = {
     "PREPARING",
     "READY",
     "LIVE",
+    "SUSPENDED",
     "WITHDRAWN"
   ],
   "CriterionType": [
@@ -5560,6 +7665,11 @@ export const enumValues = {
     "OPEN",
     "IN_PROGRESS",
     "CLOSED"
+  ],
+  "ObligationStatus": [
+    "PENDING",
+    "ASSIGNED",
+    "EXEMPTED"
   ],
   "RecipeCategory": [
     "TEA",
@@ -5931,6 +8041,30 @@ export const endpoints = {
     "idempotency": false,
     "status": 200
   },
+  "Auth.UpdateMe": {
+    "method": "PUT",
+    "path": "/api/v1/auth/me",
+    "roles": [
+      "ADMIN",
+      "RD_SPECIALIST",
+      "RD_MANAGER",
+      "TRAINER",
+      "TRAINEE",
+      "QUALITY_AUDITOR",
+      "BRANCH_MANAGER",
+      "TRAINING_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/AuthController.cs",
+    "body": "OwnAccountRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [],
+    "response": "MeResponse",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
   "Branches.List": {
     "method": "GET",
     "path": "/api/v1/branches",
@@ -6061,6 +8195,258 @@ export const endpoints = {
       }
     ],
     "response": "BranchDto",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "BranchInventory.Read": {
+    "method": "GET",
+    "path": "/api/v1/branch-inventory",
+    "roles": [
+      "BRANCH_MANAGER",
+      "ADMIN",
+      "RD_MANAGER",
+      "TRAINING_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/BranchInventoryController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [
+      {
+        "name": "branchId",
+        "type": "long?"
+      }
+    ],
+    "params": [],
+    "response": "InventoryView",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "BranchInventory.Receive": {
+    "method": "POST",
+    "path": "/api/v1/branch-inventory/lots",
+    "roles": [
+      "BRANCH_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/BranchInventoryController.cs",
+    "body": "LotReceiptRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [],
+    "response": "long",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "BranchInventory.Replenish": {
+    "method": "POST",
+    "path": "/api/v1/branch-inventory/lots/{id:long}/replenish",
+    "roles": [
+      "BRANCH_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/BranchInventoryController.cs",
+    "body": "LotMoveRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "long",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "BranchInventory.Waste": {
+    "method": "POST",
+    "path": "/api/v1/branch-inventory/lots/{id:long}/waste",
+    "roles": [
+      "BRANCH_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/BranchInventoryController.cs",
+    "body": "LotMoveRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "long",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "BranchInventory.Reconcile": {
+    "method": "POST",
+    "path": "/api/v1/branch-inventory/lots/{id:long}/reconcile",
+    "roles": [
+      "BRANCH_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/BranchInventoryController.cs",
+    "body": "LotReconcileRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "long",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "BranchInventory.TransferAsset": {
+    "method": "POST",
+    "path": "/api/v1/branch-inventory/assets/{id:long}/transfer",
+    "roles": [
+      "BRANCH_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/BranchInventoryController.cs",
+    "body": "AssetTransferRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "long",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "BranchInventory.Count": {
+    "method": "POST",
+    "path": "/api/v1/branch-inventory/lots/{id:long}/count",
+    "roles": [
+      "BRANCH_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/BranchInventoryController.cs",
+    "body": "LotMoveRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "long",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "BranchInventory.Transfer": {
+    "method": "POST",
+    "path": "/api/v1/branch-inventory/lots/{id:long}/transfer",
+    "roles": [
+      "BRANCH_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/BranchInventoryController.cs",
+    "body": "TransferRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "long",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "BranchInventory.ReceiveTransfer": {
+    "method": "POST",
+    "path": "/api/v1/branch-inventory/transfers/{id:long}/receive",
+    "roles": [
+      "BRANCH_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/BranchInventoryController.cs",
+    "body": "TransferReceiveRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "long",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "BranchInventory.Asset": {
+    "method": "POST",
+    "path": "/api/v1/branch-inventory/assets",
+    "roles": [
+      "BRANCH_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/BranchInventoryController.cs",
+    "body": "AssetRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [],
+    "response": "BranchAsset",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "BranchInventory.AssetState": {
+    "method": "PUT",
+    "path": "/api/v1/branch-inventory/assets/{id:long}/status",
+    "roles": [
+      "BRANCH_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/BranchInventoryController.cs",
+    "body": "AssetStateRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "BranchAsset",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "BranchInventory.Hold": {
+    "method": "PUT",
+    "path": "/api/v1/branch-inventory/holds",
+    "roles": [
+      "BRANCH_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/BranchInventoryController.cs",
+    "body": "HoldRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [],
+    "response": "ServiceHold",
     "binary": false,
     "upload": false,
     "idempotency": false,
@@ -7263,6 +9649,29 @@ export const endpoints = {
     "idempotency": false,
     "status": 200
   },
+  "Courses.ReturnHistory": {
+    "method": "GET",
+    "path": "/api/v1/courses/{id:long}/return-history",
+    "roles": [
+      "TRAINER",
+      "RD_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/CoursesController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "IReadOnlyList<CourseReturnHistoryDto>",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
   "Courses.Rebuild": {
     "method": "POST",
     "path": "/api/v1/courses/{id:long}/rebuild",
@@ -7820,6 +10229,52 @@ export const endpoints = {
     "idempotency": false,
     "status": 200
   },
+  "LearningRequests.List": {
+    "method": "GET",
+    "path": "/api/v1/enrollments/{id:long}/requests",
+    "roles": [
+      "TRAINEE",
+      "TRAINER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/LearningRequestsController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "IReadOnlyList<LearningRequestDto>",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "LearningRequests.Send": {
+    "method": "POST",
+    "path": "/api/v1/enrollments/{id:long}/requests",
+    "roles": [
+      "TRAINEE",
+      "TRAINER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/LearningRequestsController.cs",
+    "body": "LearningRequestCreateRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "IActionResult",
+    "binary": true,
+    "upload": false,
+    "idempotency": false,
+    "status": 204
+  },
   "Notifications.PushConfig": {
     "method": "GET",
     "path": "/api/v1/push/config",
@@ -8039,6 +10494,23 @@ export const endpoints = {
     "idempotency": false,
     "status": 204
   },
+  "Pilots.Capabilities": {
+    "method": "GET",
+    "path": "/api/v1/pilots/capabilities",
+    "roles": [
+      "RD_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/PilotsController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [],
+    "response": "PilotCapabilitiesDto",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
   "Pilots.List": {
     "method": "GET",
     "path": "/api/v1/pilots",
@@ -8209,7 +10681,8 @@ export const endpoints = {
     "method": "POST",
     "path": "/api/v1/pilots/{id:long}/branches/{branchId:long}/go-live",
     "roles": [
-      "RD_MANAGER"
+      "RD_MANAGER",
+      "BRANCH_MANAGER"
     ],
     "source": "backend/src/BrewForge.Api/Controllers/PilotsController.cs",
     "body": null,
@@ -8301,6 +10774,28 @@ export const endpoints = {
     ],
     "params": [],
     "response": "IReadOnlyList<BranchLaunchStatusDto>",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "BranchLaunchStatus.ConfirmReadiness": {
+    "method": "POST",
+    "path": "/api/v1/branch-launch-status/{id:long}/confirm-readiness",
+    "roles": [
+      "BRANCH_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/PilotsController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "BranchLaunchStatusDto",
     "binary": false,
     "upload": false,
     "idempotency": false,
@@ -8626,6 +11121,32 @@ export const endpoints = {
     "idempotency": false,
     "status": 200
   },
+  "CorrectiveActions.ExemptObligation": {
+    "method": "POST",
+    "path": "/api/v1/corrective-actions/{id:long}/obligations/{employeeId:long}/exempt",
+    "roles": [
+      "QUALITY_AUDITOR"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/QualityController.cs",
+    "body": "ExemptObligationRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      },
+      {
+        "type": "long",
+        "name": "employeeId"
+      }
+    ],
+    "response": "CorrectiveActionDto",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
   "CorrectiveActions.Close": {
     "method": "POST",
     "path": "/api/v1/corrective-actions/{id:long}/close",
@@ -8643,6 +11164,25 @@ export const endpoints = {
       }
     ],
     "response": "CorrectiveActionDto",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "RecipeFeedback.Choices": {
+    "method": "GET",
+    "path": "/api/v1/recipe-feedback/choices",
+    "roles": [
+      "TRAINEE",
+      "TRAINER",
+      "BRANCH_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/RecipeFeedbackController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [],
+    "response": "IReadOnlyList<FeedbackChoiceDto>",
     "binary": false,
     "upload": false,
     "idempotency": false,
@@ -9313,6 +11853,29 @@ export const endpoints = {
     "idempotency": false,
     "status": 200
   },
+  "RecipeVersions.Reviews": {
+    "method": "GET",
+    "path": "/api/v1/recipe-versions/{id:long}/reviews",
+    "roles": [
+      "RD_SPECIALIST",
+      "RD_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/RecipeVersionsController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "IReadOnlyList<RecipeVersionReviewDto>",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
   "RecipeVersions.Release": {
     "method": "POST",
     "path": "/api/v1/recipe-versions/{id:long}/release",
@@ -9641,6 +12204,317 @@ export const endpoints = {
     ],
     "params": [],
     "response": "StockLossReportDto",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "System.Info": {
+    "method": "GET",
+    "path": "/api/v1/system/info",
+    "roles": [],
+    "source": "backend/src/BrewForge.Api/Controllers/SystemController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [],
+    "response": "SystemInfoDto",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "TrainerQualifications.Options": {
+    "method": "GET",
+    "path": "/api/v1/trainer-qualifications/options",
+    "roles": [
+      "TRAINING_MANAGER",
+      "RD_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/TrainerQualificationsController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [],
+    "response": "QualificationOptions",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "TrainerQualifications.List": {
+    "method": "GET",
+    "path": "/api/v1/trainer-qualifications",
+    "roles": [
+      "TRAINING_MANAGER",
+      "RD_MANAGER",
+      "RD_SPECIALIST",
+      "TRAINER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/TrainerQualificationsController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [],
+    "response": "IReadOnlyList<TrainerQualificationRound>",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "TrainerQualifications.Get": {
+    "method": "GET",
+    "path": "/api/v1/trainer-qualifications/{id:long}",
+    "roles": [
+      "TRAINING_MANAGER",
+      "RD_MANAGER",
+      "RD_SPECIALIST",
+      "TRAINER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/TrainerQualificationsController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "QualificationRoundView",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "TrainerQualifications.Create": {
+    "method": "POST",
+    "path": "/api/v1/trainer-qualifications",
+    "roles": [
+      "TRAINING_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/TrainerQualificationsController.cs",
+    "body": "QualificationCreateRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [],
+    "response": "TrainerQualificationRound",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "TrainerQualifications.Approve": {
+    "method": "POST",
+    "path": "/api/v1/trainer-qualifications/{id:long}/approve",
+    "roles": [
+      "RD_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/TrainerQualificationsController.cs",
+    "body": "QualificationApprovalRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "TrainerQualificationRound",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "TrainerQualifications.AssignExpert": {
+    "method": "POST",
+    "path": "/api/v1/trainer-qualifications/{id:long}/experts",
+    "roles": [
+      "RD_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/TrainerQualificationsController.cs",
+    "body": "QualificationExpertRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "bool",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "TrainerQualifications.Revoke": {
+    "method": "POST",
+    "path": "/api/v1/trainer-qualifications/{id:long}/experts/{assignmentId:long}/revoke",
+    "roles": [
+      "RD_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/TrainerQualificationsController.cs",
+    "body": "QualificationReasonRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      },
+      {
+        "type": "long",
+        "name": "assignmentId"
+      }
+    ],
+    "response": "bool",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "TrainerQualifications.Session": {
+    "method": "POST",
+    "path": "/api/v1/trainer-qualifications/{id:long}/sessions",
+    "roles": [
+      "TRAINING_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/TrainerQualificationsController.cs",
+    "body": "QualificationSessionRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "TrainerQualificationSession",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "TrainerQualifications.Attendance": {
+    "method": "POST",
+    "path": "/api/v1/trainer-qualifications/{id:long}/sessions/{sessionId:long}/candidates/{candidateId:long}/attendance",
+    "roles": [
+      "TRAINING_MANAGER",
+      "RD_MANAGER",
+      "RD_SPECIALIST",
+      "TRAINER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/TrainerQualificationsController.cs",
+    "body": "QualificationAttendanceRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      },
+      {
+        "type": "long",
+        "name": "sessionId"
+      },
+      {
+        "type": "long",
+        "name": "candidateId"
+      }
+    ],
+    "response": "TrainerQualificationAttendance",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "TrainerQualifications.Upload": {
+    "method": "POST",
+    "path": "/api/v1/trainer-qualifications/{id:long}/candidates/{candidateId:long}/recordings",
+    "roles": [
+      "TRAINING_MANAGER",
+      "RD_MANAGER",
+      "RD_SPECIALIST",
+      "TRAINER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/TrainerQualificationsController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      },
+      {
+        "type": "long",
+        "name": "candidateId"
+      }
+    ],
+    "response": "PracticalVideoDto",
+    "binary": false,
+    "upload": true,
+    "idempotency": false,
+    "status": 200
+  },
+  "TrainerQualifications.Content": {
+    "method": "GET",
+    "path": "/api/v1/trainer-qualifications/{id:long}/candidates/{candidateId:long}/recordings/{videoId:long}/content",
+    "roles": [
+      "TRAINING_MANAGER",
+      "RD_MANAGER",
+      "RD_SPECIALIST",
+      "TRAINER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/TrainerQualificationsController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      },
+      {
+        "type": "long",
+        "name": "candidateId"
+      },
+      {
+        "type": "long",
+        "name": "videoId"
+      }
+    ],
+    "response": "IActionResult",
+    "binary": true,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "TrainerQualifications.Evaluate": {
+    "method": "POST",
+    "path": "/api/v1/trainer-qualifications/{id:long}/candidates/{candidateId:long}/evaluations",
+    "roles": [
+      "TRAINING_MANAGER",
+      "RD_MANAGER",
+      "RD_SPECIALIST",
+      "TRAINER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/TrainerQualificationsController.cs",
+    "body": "QualificationEvaluationRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      },
+      {
+        "type": "long",
+        "name": "candidateId"
+      }
+    ],
+    "response": "TrainerQualificationEvaluation",
     "binary": false,
     "upload": false,
     "idempotency": false,
@@ -10363,6 +13237,85 @@ export const endpoints = {
     "idempotency": false,
     "status": 200
   },
+  "TrainingPolicyReconciliation.Preview": {
+    "method": "POST",
+    "path": "/api/v1/enrollments/{id:long}/policy-reconciliation/preview",
+    "roles": [
+      "TRAINING_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/TrainingPolicyReconciliationController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "TrainingPolicyReconciliationPreviewDto",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "TrainingPolicyReconciliation.History": {
+    "method": "GET",
+    "path": "/api/v1/enrollments/{id:long}/policy-reconciliation/history",
+    "roles": [
+      "TRAINING_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/TrainingPolicyReconciliationController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [
+      {
+        "name": "page",
+        "type": "int?"
+      },
+      {
+        "name": "size",
+        "type": "int?"
+      },
+      {
+        "name": "sort",
+        "type": "string?"
+      }
+    ],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "TrainingPolicyCycleHistoryPageDto",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "TrainingPolicyReconciliation.Approve": {
+    "method": "POST",
+    "path": "/api/v1/enrollments/{id:long}/policy-reconciliation/approve",
+    "roles": [
+      "TRAINING_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/TrainingPolicyReconciliationController.cs",
+    "body": "ApproveTrainingPolicyCorrectionRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "TrainingPolicyCorrectionResultDto",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
   "Users.List": {
     "method": "GET",
     "path": "/api/v1/users",
@@ -10545,5 +13498,341 @@ export const endpoints = {
     "upload": false,
     "idempotency": false,
     "status": 200
+  },
+  "Workshops.List": {
+    "method": "GET",
+    "path": "/api/v1/workshops",
+    "roles": [
+      "BRANCH_MANAGER",
+      "TRAINING_MANAGER",
+      "TRAINER",
+      "TRAINEE"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/WorkshopsController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [],
+    "response": "IReadOnlyList<WorkshopSessionView>",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "Workshops.RequestScheduling": {
+    "method": "POST",
+    "path": "/api/v1/workshops/courses/{courseId:long}/request-scheduling",
+    "roles": [
+      "TRAINER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/WorkshopsController.cs",
+    "body": "WorkshopSchedulingRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "courseId"
+      }
+    ],
+    "response": "IActionResult",
+    "binary": true,
+    "upload": false,
+    "idempotency": false,
+    "status": 204
+  },
+  "Workshops.Courses": {
+    "method": "GET",
+    "path": "/api/v1/workshops/courses",
+    "roles": [
+      "BRANCH_MANAGER",
+      "TRAINING_MANAGER",
+      "TRAINER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/WorkshopsController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [],
+    "response": "IReadOnlyList<WorkshopCourseOption>",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "Workshops.Requirements": {
+    "method": "GET",
+    "path": "/api/v1/workshops/courses/{courseId:long}/requirements",
+    "roles": [
+      "TRAINER",
+      "BRANCH_MANAGER",
+      "TRAINING_MANAGER",
+      "TRAINEE"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/WorkshopsController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "courseId"
+      }
+    ],
+    "response": "IReadOnlyList<WorkshopRequirement>",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "Workshops.Requirement": {
+    "method": "POST",
+    "path": "/api/v1/workshops/courses/{courseId:long}/requirements",
+    "roles": [
+      "TRAINER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/WorkshopsController.cs",
+    "body": "WorkshopRequirementRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "courseId"
+      }
+    ],
+    "response": "WorkshopRequirement",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "Workshops.Create": {
+    "method": "POST",
+    "path": "/api/v1/workshops",
+    "roles": [
+      "BRANCH_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/WorkshopsController.cs",
+    "body": "WorkshopSessionRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [],
+    "response": "WorkshopSession",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "Workshops.Reschedule": {
+    "method": "PUT",
+    "path": "/api/v1/workshops/{id:long}",
+    "roles": [
+      "BRANCH_MANAGER",
+      "TRAINING_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/WorkshopsController.cs",
+    "body": "WorkshopSessionRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "WorkshopSession",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "Workshops.Participants": {
+    "method": "POST",
+    "path": "/api/v1/workshops/{id:long}/participants",
+    "roles": [
+      "BRANCH_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/WorkshopsController.cs",
+    "body": "WorkshopRosterRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "IActionResult",
+    "binary": true,
+    "upload": false,
+    "idempotency": false,
+    "status": 204
+  },
+  "Workshops.Assign": {
+    "method": "POST",
+    "path": "/api/v1/workshops/{id:long}/assign",
+    "roles": [
+      "TRAINING_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/WorkshopsController.cs",
+    "body": "WorkshopAssignRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "IActionResult",
+    "binary": true,
+    "upload": false,
+    "idempotency": false,
+    "status": 204
+  },
+  "Workshops.Reply": {
+    "method": "POST",
+    "path": "/api/v1/workshops/{id:long}/reply",
+    "roles": [
+      "TRAINER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/WorkshopsController.cs",
+    "body": "WorkshopReplyRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "IActionResult",
+    "binary": true,
+    "upload": false,
+    "idempotency": false,
+    "status": 204
+  },
+  "Workshops.Cancel": {
+    "method": "POST",
+    "path": "/api/v1/workshops/{id:long}/cancel",
+    "roles": [
+      "BRANCH_MANAGER",
+      "TRAINING_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/WorkshopsController.cs",
+    "body": "WorkshopReplyRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "IActionResult",
+    "binary": true,
+    "upload": false,
+    "idempotency": false,
+    "status": 204
+  },
+  "Workshops.Mark": {
+    "method": "PUT",
+    "path": "/api/v1/workshops/{id:long}/participants/{enrollmentId:long}",
+    "roles": [
+      "TRAINER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/WorkshopsController.cs",
+    "body": "WorkshopMarkRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      },
+      {
+        "type": "long",
+        "name": "enrollmentId"
+      }
+    ],
+    "response": "IActionResult",
+    "binary": true,
+    "upload": false,
+    "idempotency": false,
+    "status": 204
+  },
+  "Workshops.Gate": {
+    "method": "GET",
+    "path": "/api/v1/workshops/enrollments/{enrollmentId:long}/gate",
+    "roles": [
+      "TRAINER",
+      "BRANCH_MANAGER",
+      "TRAINING_MANAGER",
+      "TRAINEE"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/WorkshopsController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "enrollmentId"
+      }
+    ],
+    "response": "WorkshopGateDto",
+    "binary": false,
+    "upload": false,
+    "idempotency": false,
+    "status": 200
+  },
+  "Workshops.Usage": {
+    "method": "PUT",
+    "path": "/api/v1/workshops/{id:long}/usage",
+    "roles": [
+      "TRAINER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/WorkshopsController.cs",
+    "body": "WorkshopUsageRequest",
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "id"
+      }
+    ],
+    "response": "IActionResult",
+    "binary": true,
+    "upload": false,
+    "idempotency": false,
+    "status": 204
+  },
+  "Workshops.Scope": {
+    "method": "POST",
+    "path": "/api/v1/workshops/teaching-scope/{trainerId:long}/{branchId:long}",
+    "roles": [
+      "TRAINING_MANAGER"
+    ],
+    "source": "backend/src/BrewForge.Api/Controllers/WorkshopsController.cs",
+    "body": null,
+    "optionalBody": false,
+    "query": [],
+    "params": [
+      {
+        "type": "long",
+        "name": "trainerId"
+      },
+      {
+        "type": "long",
+        "name": "branchId"
+      }
+    ],
+    "response": "IActionResult",
+    "binary": true,
+    "upload": false,
+    "idempotency": false,
+    "status": 204
   }
 } as const

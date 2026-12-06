@@ -6,6 +6,8 @@ export function clearDependentPeople(value: RecordData, field: string, next: unk
     for (const name of ['userId', 'trainerId']) if (name in result) result[name] = null
   }
   if (field === 'courseId' && value[field] !== next && 'trainerId' in result) result.trainerId = null
+  if (field === 'courseId' && value[field] !== next && 'employeeIds' in result) result.employeeIds = []
+  if (['branchId', 'courseId'].includes(field) && value[field] !== next && 'allTrainees' in result) result.allTrainees = false
   return result
 }
 export function mergePeopleSelection(selected: string[], visible: number[], chosen: number[]): number[] {

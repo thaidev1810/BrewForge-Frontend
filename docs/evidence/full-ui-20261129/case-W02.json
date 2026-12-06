@@ -1,0 +1,38 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": [
+    "BRANCH_MANAGER",
+    "TRAINING_MANAGER",
+    "TRAINER"
+  ],
+  "route": "/store-manager/workshops; /training-manager/workshops; /trainer/workshops",
+  "expected": "Two contexts compete for one seat; duplicate is harmless, decline retains roster, trainer/room/scope conflicts explained with drafts retained",
+  "actual": "204/409 race, final count1, failed form focused; decline/reassign/accept and conflict recovery clicked; foreign session omitted with explanation",
+  "readback": {
+    "sessionId": 19,
+    "overlap": 20,
+    "foreign": 21,
+    "statuses": [
+      204,
+      409
+    ],
+    "participant": [
+      {
+        "participant": {
+          "cycleStartedAt": "2026-11-28T15:39:59.673808+00:00",
+          "id": 21,
+          "sessionId": 19,
+          "enrollmentId": 14,
+          "attendance": null,
+          "skillsJson": null,
+          "reason": null,
+          "confirmedBy": null,
+          "updatedAt": null
+        },
+        "fullName": "FULL_UI_20261128-223800 W05b",
+        "userId": 17
+      }
+    ]
+  },
+  "recordedAt": "2026-11-28T16:05:55.523Z"
+}

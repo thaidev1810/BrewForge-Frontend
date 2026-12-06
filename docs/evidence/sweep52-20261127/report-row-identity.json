@@ -1,0 +1,9 @@
+{
+  "role": "RD_MANAGER",
+  "route": "/rd-manager/training-progress",
+  "sourceRows": 13,
+  "branchRows": 7,
+  "duplicateErrors": 0,
+  "expected": "No duplicate React keys across branch/course rows; exact source counts through filter/refetch",
+  "result": "PASS_LIVE_UI"
+}

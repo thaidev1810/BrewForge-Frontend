@@ -1,0 +1,144 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": "BRANCH_MANAGER",
+  "route": "/store-manager/*",
+  "expected": "Role menu reaches its own UI, deep links and reload; logout revokes access",
+  "actual": "Every sidebar route opened, primary heading visible; logout and protected redirect verified",
+  "readback": [
+    {
+      "route": "/store-manager/dashboard",
+      "label": "Tổng quan",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/store-manager/launch",
+      "label": "Sẵn sàng & mở bán",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/store-manager/sales",
+      "label": "Doanh số",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/store-manager/branch-inventory",
+      "label": "Kho chi nhánh",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/store-manager/branches",
+      "label": "Chi nhánh",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/store-manager/workshops",
+      "label": "Workshop thực hành",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/store-manager/feedback",
+      "label": "Phản hồi SOP",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/store-manager/assignments",
+      "label": "Giao khóa & tiến độ",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/store-manager/employees",
+      "label": "Kỹ năng đội ngũ",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/store-manager/branch-audits",
+      "label": "Kiểm định chi nhánh",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/store-manager/corrective-actions",
+      "label": "Khắc phục sai lệch",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/store-manager/training-progress",
+      "label": "Tiến độ đào tạo",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/store-manager/branch-performance",
+      "label": "Hiệu quả chi nhánh",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/store-manager/finance-ai",
+      "label": "Tài chính & dòng tiền",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/store-manager/products",
+      "label": "Sản phẩm",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/store-manager/categories",
+      "label": "Danh mục",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/store-manager/notifications",
+      "label": "Hộp thông báo",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/store-manager/account",
+      "label": "Tài khoản",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    },
+    {
+      "route": "/store-manager/push",
+      "label": "Thông báo trình duyệt",
+      "status": "PASS_LIVE_UI",
+      "kind": "page read and reachable controls only",
+      "mutationCoverage": "NOT_RUN unless linked to a separately evidenced flow"
+    }
+  ],
+  "limits": "Read coverage does not prove CRUD, external delivery or every filter. Mutation scenarios are reported separately.",
+  "recordedAt": "2026-11-26T15:50:13.371Z"
+}

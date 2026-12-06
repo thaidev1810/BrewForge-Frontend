@@ -2,13 +2,16 @@ import type { ServerError } from './backend/operations'
 import type { Operation } from './backend/contracts'
 import { label, fieldContext } from '@/components/common/presentation'
 const messages: Record<string, string> = {
+  CATALOG_UNIT_IN_USE: 'Nguyên liệu đã có định mức hoặc lịch sử kho nên không thể đổi đơn vị cơ sở. Giữ đơn vị hiện tại; tạo nguyên liệu mới nếu cần đơn vị khác.',
   'BR-31': 'Khóa học chưa đủ nội dung, thời lượng hoặc chưa rà soát xong. Kiểm tra từng học phần bên dưới.',
   'BR-34': 'Giảng viên phải có chứng nhận hiệu lực trên đúng phiên bản SOP của khóa học.',
   'BR-39': 'Chưa thể thao tác lịch thực hành. Kiểm tra quiz trong chu kỳ hiện tại, lịch đang mở và trạng thái lịch.',
   'BR-21': 'Khóa học chưa đủ bài kiểm tra hoặc checklist thực hành. Kiểm tra chi tiết bên dưới.',
   IMPACT_ALREADY_COMMITTED: 'Lần phân tích này đã được áp dụng. Tải lại để xem trạng thái mới nhất.',
+  IMPACT_STALE: 'Kết quả xem trước đã cũ. Phân tích lại và xem kết quả mới trước khi áp dụng.',
+  OBLIGATION_EXEMPTED: 'Nhân viên đã được miễn học lại trong yêu cầu này. Tải lại để xem thông tin mới nhất.',
   'MSG-E12': 'Khóa học còn học phần thiếu nội dung hoặc thời lượng.',
-  PREREQUISITE: 'Nhân viên chưa đạt nhóm khóa học tiên quyết. Kiểm tra lộ trình và hoàn thành nhóm học trước khi giao khóa này.',
+  PREREQUISITE: 'Nhân viên chưa đạt nhóm khóa học tiên quyết. Kiểm tra lộ trình và thiết lập với quản lý đào tạo. Khóa pha chế không cần hoàn thành hội nhập trước.',
   RETRAINING_INCOMPLETE: 'Còn nhân viên chưa đạt yêu cầu học lại. Giữ ghi chú và kiểm tra tiến độ học lại trước khi đóng yêu cầu.',
   RETRAINING_COURSE_NOT_ALLOWED: 'Khóa học lại không còn phù hợp với quy trình hiện hành. Tải lại lựa chọn và chọn khóa hợp lệ; nội dung đã nhập được giữ lại.',
   IDEMPOTENCY_KEY_MISMATCH: 'Tệp khác với lần gửi trước. Kiểm tra kết quả lần nhập cũ; chỉ chọn tệp mới khi muốn bắt đầu một lần nhập khác.',
@@ -29,6 +32,21 @@ export function errorMessage(e: ServerError, operation?: Operation): string {
   return 'Chưa thể thực hiện yêu cầu. Kiểm tra thông tin đã chọn hoặc liên hệ người quản lý kèm mã hỗ trợ nếu có.'
 }
 export function issueMessage(issue: string, field?: string): string {
+  const mediaIssues: Record<string, string> = {
+    'must contain a complete, decodable image': 'Ảnh bị thiếu dữ liệu hoặc không đọc được. Chọn một ảnh hợp lệ.',
+    'decoded image exceeds pixel or frame limits': 'Ảnh có kích thước hoặc số khung hình quá lớn. Hãy chọn ảnh nhỏ hơn.',
+    'must contain a complete video container': 'Video bị thiếu dữ liệu hoặc không có nội dung hình ảnh hợp lệ. Chọn bản ghi đầy đủ.',
+    'content does not match the named video container': 'Nội dung video không khớp đuôi tệp. Chọn bản ghi đúng định dạng.',
+  }
+  if (mediaIssues[issue]) return mediaIssues[issue]
+  const prerequisite = issue.match(/^user (\d+) has not passed a (INDUCTION|PRODUCT|EQUIPMENT|RECERTIFICATION) course$/)
+  if (prerequisite) {
+    const group: Record<string, string> = { INDUCTION: 'Hội nhập', PRODUCT: 'Sản phẩm', EQUIPMENT: 'Thiết bị', RECERTIFICATION: 'Chứng nhận lại' }
+    return `Nhân viên #${prerequisite[1]} chưa có chứng chỉ của nhóm ${group[prerequisite[2]]}. Kiểm tra điều kiện của loại khóa đang giao với quản lý đào tạo rồi tải lại lộ trình; khóa pha chế không yêu cầu học hội nhập trước.`
+  }
+  if (/^(Course|Certificate|BranchLaunchStatus) \d+: (NEWLY_AFFECTED|NO_LONGER_AFFECTED)$/.test(issue)) return 'Danh sách bị ảnh hưởng đã thay đổi. Phân tích lại để xem kết quả mới.'
+  const duty = issue.match(/^employee (\d+): (NOT_ASSIGNED|NOT_PASSED|LEGACY_PENDING)$/)
+  if (duty) return `Nhân viên #${duty[1]}: ${{ NOT_ASSIGNED: 'chưa được giao học lại.', NOT_PASSED: 'chưa đạt lần học lại được giao.', LEGACY_PENDING: 'nghĩa vụ cũ cần được giao học lại hoặc miễn có lý do.' }[duty[2]]}`
   const name = field ? label(field.replace(/\[\d+\]/g, '').split('.').at(-1) ?? field).toLocaleLowerCase('vi') : 'thông tin'
   if (['is required', 'Trường này bắt buộc.', 'required'].includes(issue)) return `${/Id(s)?$|Type$|status$|state$|unit$|passed$|role$/.test(field ?? '') ? 'Chọn' : 'Nhập'} ${name}.`
   const known: Record<string, string> = { 'has no content': 'Thiếu nội dung giảng viên hoặc chưa có bài học.', 'has no duration': 'Chưa thiết lập thời lượng (phút).', 'needs review after the rebuild': 'Cần rà soát sau khi cập nhật SOP.', 'is required': 'Trường này bắt buộc.', 'is empty': 'Chưa có dữ liệu.', 'has no questions': 'Bài kiểm tra chưa có câu hỏi.', 'must be in the future': 'Thời gian phải ở tương lai.' }

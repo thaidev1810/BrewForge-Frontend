@@ -1,0 +1,268 @@
+{
+  "role": "trainer",
+  "pages": [
+    {
+      "route": "/trainer/dashboard",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/courses",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/classes",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/assignments",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/agenda",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/learning-path",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/learning",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/trainer-qualifications",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/workshops",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/feedback",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/needs",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/question-bank",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/certificates",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/skills",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/employees",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/branches",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/ingredients",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/equipment",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/products",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/recipes",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/sensory-lab",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/training-progress",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/categories",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/notifications",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/account",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    },
+    {
+      "route": "/trainer/push",
+      "widths": [
+        1440,
+        768,
+        390,
+        360
+      ],
+      "result": "REVIEWED"
+    }
+  ],
+  "findings": [],
+  "logout": "Actual logout, reload and protected route return to login",
+  "scope": "Actual menu pages, labelled controls, four widths, modal keyboard/Escape/focus. Separate functional cases verify writes."
+}

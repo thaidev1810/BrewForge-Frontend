@@ -37,11 +37,18 @@ for (const { file, text } of sources.filter(s => s.file.includes('/Controllers/'
       let response = m[1].replace(/\s+/g, ''); while (/^(Task|ActionResult)<.*>$/.test(response)) response = response.replace(/^(?:Task|ActionResult)<(.*)>$/, '$1')
       const raw = segment.slice(finish, methods[mi + 1]?.index ?? segment.length)
       const id = c[1].replace(/Controller$/, '') + '.' + m[2]
-      endpoints[id] = { method: http[1].toUpperCase(), path: '/' + [prefix, http[2]].filter(Boolean).join('/'), roles, source: file, body: body?.type.replace('?', '') ?? null, optionalBody: body?.type.endsWith('?') ?? false, query: queries.flatMap(p => p.type === 'PageQuery' ? [{ name: 'page', type: 'int?' }, { name: 'size', type: 'int?' }, { name: 'sort', type: 'string?' }] : [{ name: p.name, type: p.type }]), params: paths, response, binary: ['IActionResult', 'FileContentResult'].includes(response), upload: /UploadEvidence|UploadPracticalVideo|\.Import$/.test(id), idempotency: parameters.some(p => p.binding === 'FromHeader'), status: raw.includes('NoContent()') ? 204 : /CreatedAtAction\(|\bCreated\(|StatusCodes.Status201Created/.test(raw) ? 201 : 200 }
+      endpoints[id] = { method: http[1].toUpperCase(), path: '/' + [prefix, http[2]].filter(Boolean).join('/'), roles, source: file, body: body?.type.replace('?', '') ?? null, optionalBody: body?.type.endsWith('?') ?? false, query: queries.flatMap(p => p.type === 'PageQuery' ? [{ name: 'page', type: 'int?' }, { name: 'size', type: 'int?' }, { name: 'sort', type: 'string?' }] : [{ name: p.name, type: p.type }]), params: paths, response, binary: ['IActionResult', 'FileContentResult'].includes(response), upload: /UploadEvidence|UploadPracticalVideo|TrainerQualifications\.Upload$|\.Import$/.test(id), idempotency: parameters.some(p => p.binding === 'FromHeader'), status: raw.includes('NoContent()') ? 204 : /CreatedAtAction\(|\bCreated\(|StatusCodes.Status201Created/.test(raw) ? 201 : 200 }
     }
   }
 }
-if (Object.keys(endpoints).length !== 191) throw new Error('Controller endpoint coverage changed: ' + Object.keys(endpoints).length + '; review before generating')
+// Inventory/workshop entities are simple property records on the wire.
+for (const {file, text} of sources.filter(({file}) => /\/(BranchInventory|Workshop|TrainerQualification)\.cs$/.test(file))) {
+  for (const match of text.matchAll(/public sealed class (\w+)\s*\{([\s\S]*?)^\}/gm)) {
+    const fields = [...match[2].matchAll(/public ([\w?]+) (\w+) \{ get; set; \}/g)].map(p => ({ name: p[2][0].toLowerCase() + p[2].slice(1), type: p[1] }))
+    records[match[1]] = { source: file, fields }
+  }
+}
+if (Object.keys(endpoints).length !== 243) throw new Error('Controller endpoint coverage changed: ' + Object.keys(endpoints).length + '; review before generating')
 const used = new Set(['RoleName', 'ErrorEnvelope', 'ErrorDetail'])
 function collect(t) { if (!t) return; const tokens = t.match(/\b\w+\b/g) ?? []; for (const n of tokens) if ((records[n] || enums[n]) && !used.has(n)) { used.add(n); records[n]?.fields.forEach(f => collect(f.type)) } }
 Object.values(endpoints).forEach(e => { collect(e.body); collect(e.response) })

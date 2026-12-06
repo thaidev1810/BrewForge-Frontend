@@ -1,4 +1,45 @@
+## 29/11/2026 —237 operations,325 wire types/enums
+
+Thêm 12 route `TrainerQualifications.*` sinh từ controller/DTO thật. [Quy trình và contract nghiệp vụ](../../docs/trainer-qualification.md), [kết quả full retest](../../docs/full-retest-20261129.md). Tạo đợt bởi TRAINING_MANAGER; duyệt nội dung/phân công bởi RD_MANAGER; grading còn phải qua approved assignment đúng scope, không tự chấm/tự duyệt và không suy quyền từ role R&D. Certificate SOP mới không bắt buộc với chuyên gia được chỉ định.
+
+`QualificationRoundView` cung cấp SOP name/versionNo, checklist stepOrder/actionText và tên người liên quan trong scope. `TrainerQualifications.Upload` nhận FormData, path chỉ gồm `id/candidateId`; authorization chạy trước đọc multipart. `PERFORMANCE`/`TEACHING` có hai kết quả riêng; replay409; retake chỉ phần chưa đạt, giữ history/certificate đã có. Eligible trainer và workshop assignment cùng kiểm tra qualification hai phần, exact valid certificate và điều kiện course/version/account hiện tại; scope chi nhánh/lịch vẫn giữ. UI không tạo certificate hoặc bypass workshop bằng role TRAINER. Migration027 chỉ chạy ở DB test riêng trong đợt này.
+
+Các ghi chú225/304 bên dưới là lịch sử, không phải số operation/type hiện hành.
+
+## Inventory completion26/11/2026 —225 operations
+
+Bổ sung PUT `/api/v1/auth/me` (mọi identity đăng nhập, currentPassword bắt buộc, không đổi role/branch; đổi password tăng SecurityVersion/revoke phiên) và GET `/api/v1/recipe-feedback/choices` (TRAINEE/TRAINER/BRANCH_MANAGER, chỉ SOP từng được chứng nhận của chính mình hoặc SOP LIVE tại branch mình).225 operations/304 wiretypes/enums đã generate và verify consumers. Variant editor dùng PUT variants hiện có; feedback Address cho chọn cả draft later-version theo contract, không tự ép release. Không thêm migration trong lượt hoàn thiện này.
+
+## 26/11/2026 — pilot demo / 223 endpoints
+
+`GET /pilots/capabilities` (RD_MANAGER) advertises server support. PilotRequest adds nullable `demoTenMinutes`; omitted on update preserves mode. DTO adds `isDemo`, UTC `demoStartedAt/demoEndsAt`, `serverNow`. Explicit `PilotDemo:Enabled` plus permitted environment/loopback-owned UUID required; defaultfalse. Demo Start freezes +600s and requires zero daily baseline, ABSOLUTE only, no trading-day crossover. Calendar mode untouched. EndDue lazy/scheduled and decision locks prevent duplicate END/DECIDE; ROLLOUT still requires separate branch go-live. Sales remain daily totals, not ten-minute transactions.
+
+[Current walkthrough/tests/evidence](pilot-ten-minute-20261126.md) · [Acceptance rates and per-case required evidence](acceptance-rates-20261126.md). Earlier222/220 figures below are historical.
+
+## 26/11/2026 — UI acceptance follow-up / 222 endpoints
+
+Current generated contract has222 endpoints. GET/POST `/enrollments/{id}/requests` is own-enrollment only: MAKEUP references a missing current snapshot requirement; PRACTICAL requires workshop/theory/quiz eligibility and no open appointment. Requests are current-cycle audited, locked/deduplicated and send in-app references; they do not book, grade or certify. UI exposes learner requests and existing dated stock counts/loss reports under actual role permissions. TM inventory does not show unauthorized report/Sales controls.
+
+[Current UI cases, exact test runs, limitations and route inventory](branch-workshop-ui-followup-20261126.md). Earlier220/621 figures below remain historical.
+
+## 26/11/2026 — inventory / workshops
+
+Contracts generated from current BE: 220 endpoints. `/branch-inventory` supplies scoped lots, ledger, assets, transfers, serving variants and observed timestamps plus narrow form metadata; commands are branch-scoped and stock keys protect retries. `/workshops` supplies course requirements, scheduling handoff, draft/session/roster/assignment/reply/marks/usage and enrollment gate. Practical booking/upload/evaluation enforce the gate at BE. Existing sales/POS keys, replace and authorization remain authoritative.
+
+[Rules, migrations024/025, case evidence and demo](branch-workshop-20261126.md). Historical contract notes below are preserved.
+
 # Business service contracts for future .NET integration
+
+## 20/11/2026 — quyết định PRODUCT trực tiếp
+
+PRODUCT được giao, học và cấp chứng chỉ trực tiếp; INDUCTION độc lập, không phải tiên quyết PRODUCT. Đây là nghiệp vụ chính thức, không phải workaround hoặc chỉ là mặc định có thể đổi lại thành INDUCTION bắt buộc. Giữ tiên quyết của các loại khóa khác và toàn bộ điều kiện SOP/nội dung/duyệt/bài học/quiz/practical-video/quyền-phạm vi/chứng chỉ.
+
+BE thực tế và runtime: `f76c8d0bf343fa86099a85ae1cde85ede329fd7c`, schema23/23 ready. GET quy định: PRODUCT id2 `prerequisiteType: null`; không sửa regulation dùng chung. `null` không kiểm tra chứng chỉ loại khóa trước. Cơ chế tổng quát vẫn có thể biểu diễn prerequisite khác null; nếu PRODUCT bị cấu hình INDUCTION, đó là lệch nghiệp vụ cần báo BE/quản trị, FE không bypass và không hướng dẫn học hội nhập để vượt lỗi. Endpoint quản trị tạo/cập nhật regulation tồn tại, lượt này chỉ đọc.
+
+Luồng chính: SOP → PRODUCT → giao học → bài học/quiz → practical có video và trainer độc lập → chứng chỉ PRODUCT. Hội nhập được giữ như luồng riêng. TRAINER tạo/submit, RD_MANAGER duyệt PRODUCT gắn SOP, TRAINING_MANAGER giao. Điều kiện giảng dạy lớp có SOP không tự áp dụng cho direct assessment.
+
+Lượt test mới: course21, SOP23; hai người mới user30/31 chưa có enrollment/chứng chỉ INDUCTION được chọn bulk qua UI. Kết quả live, giới hạn coverage, trainer5, ảnh BEFORE/AFTER và regression được ghi riêng trong [báo cáo PRODUCT trực tiếp](product-direct-20261120.md). Các mục cũ bên dưới là lịch sử, không dùng làm hướng dẫn bắt INDUCTION trước PRODUCT. Lỗi cross-trigger cũ giữ nguyên, không chạy lại hoặc sửa trong lượt này.
+
 
 > Historical reference only (updated 2026-10-13): the frontend now integrates the verified backend using `src/services/backend/contracts.ts` and `schema.ts`. See [actual API contract](../../docs/api-contract.md), [implementation status](implementation-status.md) and [current README](../README.md). Provisional interfaces and mock rules below are preserved for context, are not the current wire contract, and are not used by the new routes.
 
@@ -133,6 +174,17 @@ Latest request IDs discard out-of-order responses for a list or one detail. Per-
 
 Logout, HTTP 401 session clearing, and successful login/demo role switching clear all business caches and pending request identities. Late results from the previous session cannot restore data. The mock backing Maps remain in memory as a simulated server database across logout; browser reload starts fixtures again. Mock services return deep copies so consumers cannot mutate backing records or published content by editing a read result.
 
+## Attendance
+
+`features/attendance` is the tenth domain. `recordAttendance({ operation: 'record', id, input: { assignmentId, sessionDate, status, note, recordedBy } })` writes one record per assignment and session day (`id` = `attendanceId(assignmentId, sessionDate)`, which only serializes writes per record); recording the same day again corrects it. `status` is `PRESENT`, `ABSENT` or `EXCUSED`. Rules the mock enforces and a real adapter must keep:
+
+- the assignment exists and is not cancelled (409), the date is a valid `YYYY-MM-DD` not in the future (400), the note is at most 255 characters (400);
+- staff record attendance, never the trainee (403);
+- an excused session is left out of the percentage, nothing recorded is not a shortfall, and 4 of 5 is exactly 80% (`summarizeAttendance`, `MIN_ATTENDANCE_PERCENT`);
+- a quiz attempt is refused with 409 while the assignment's attendance is below 80%.
+
+The practical assessment also refuses an assessor who is the trainee (403). The screens (`BaristaLearningPage`, `QuizPage`, `AttendancePage`, `PracticalAssessmentsPage`, `BranchReadinessPage`, `CertificatesPage`, `TrainerAssignmentsPage`) read only slices and selectors; the stage of an enrolment (`stageOf`) is derived from quiz attempts, assessments and certificates and is never stored. The mock quiz derives its questions from the SOP steps (`quizBuilder`) and sends only counts; a real adapter serves its own questions and grades on the server.
+
 ## Errors and server responsibilities
 
 Use the existing Axios client and `ApiError` normalization in real adapters. ASP.NET Core ProblemDetails (`title`, `detail`, `status`, `errors`) maps to the Redux error model. Proposed error meanings are validation `400`, unknown reference `404`, workflow/version conflict `409`, and server authorization `401/403`. Agree exact server semantics before integration; they are not claimed existing endpoint behavior.
@@ -141,4 +193,9 @@ The server must enforce roles, ownership, referential integrity, workflow transi
 
 ## Verification
 
-`npm run verify:business` loads the actual TypeScript modules through Vite and checks all nine list/detail lifecycles, mutation outcomes/errors, SOP review/publication/deprecation/revision, training snapshots, the quiz threshold, quiz prerequisite, critical failure, exact-version certification, branch standards, cache resets, stale response races, duplicate-write prevention, cancellation, and API-mode adapter registration. No backend network calls are made. The script explicitly enables mocks for its development graph, then disables them in a fresh graph to test all unconfigured API services.
+`npm run verify:training` runs the whole flow (enrol, attendance, quiz gate, no self-assessment, critical auto-fail, certificate) through the slices. `npm run verify:business` loads the actual TypeScript modules through Vite and checks all nine list/detail lifecycles, mutation outcomes/errors, SOP review/publication/deprecation/revision, training snapshots, the quiz threshold, quiz prerequisite, critical failure, exact-version certification, branch standards, cache resets, stale response races, duplicate-write prevention, cancellation, and API-mode adapter registration. No backend network calls are made. The script explicitly enables mocks for its development graph, then disables them in a fresh graph to test all unconfigured API services.
+> **25/11/2026 — phạm vi hiện hành:** các domain/mock contracts bên dưới là tài liệu adapter thử nghiệm lịch sử, không phải wire contract production. Runtime dùng `src/services/backend/{contracts,schema,operations}` sinh từ BE local `cfcd67f`, 193 operations. `verify:training` đăng ký mocks trực tiếp trong process test; cờ môi trường không bật mock auth/services của ứng dụng. PRODUCT không có tiên quyết INDUCTION. AI nháp/sửa dùng RecipeVersions; BE local không cung cấp `/intelligence/*`, màn tài chính/cảm quan chỉ báo chưa khả dụng. Xem [báo cáo merge](merge-review-20261125.md).
+## 30/11/2026 — workshop interaction corrections
+
+No endpoint/DTO change. Workshop roster consumes server-paged Assignments.List (courseId, branchId, page, size20, total), retains selection across pages, and scopes selection to the session. Workshop usage PUT continues to replace the total; session-scoped drafts clear after success. Eligibility query errors/refetch block practical booking and expose retry. Migration028 permits missing schedule timestamps only for DRAFT/CANCELLED, preserving active-session constraints and existing history. See [new review](../../docs/logic-review-20261130.md); UI cancellation acceptance requires verified schema28.
+

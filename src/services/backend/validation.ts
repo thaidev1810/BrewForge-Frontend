@@ -13,10 +13,10 @@ const required: Record<string, string[]> = {
   PracticalScheduleRequest: ['scheduledAt', 'location'], QuizAttemptRequest: [], QuizAnswerRequest: ['questionId'], PracticalEvaluationRequest: ['items', 'practicalVideoId'], ChecklistMarkRequest: ['passed'],
   SalesRecordRequest: ['branchId', 'recipeId', 'tradingDate', 'cupsSold'], SalesCorrectionRequest: ['cupsSold'], PilotRequest: ['name', 'startDate', 'endDate', 'branchIds', 'criteria'], PilotCriterionRequest: ['type'],
   DecisionRequest: ['decision'], ImpactRequest: ['entityType', 'entityId'], BranchAuditRequest: ['branchId', 'recipeVersionId', 'items'], AuditItemRequest: ['criterion', 'passed'],
-  CancelClassRequest: ['reason'], RetrainingRequest: ['courseId'], SettingRequest: ['value'], PushSubscriptionRequest: ['endpoint', 'keys'], PushSubscriptionKeys: ['p256dh', 'auth'],
+  ExemptObligationRequest: ['reason'], CancelClassRequest: ['reason'], RetrainingRequest: ['courseId'], SettingRequest: ['value'], PushSubscriptionRequest: ['endpoint', 'keys'], PushSubscriptionKeys: ['p256dh', 'auth'],
 }
 const limits: Record<string, number> = { username: 64, email: 160, fullName: 120, branchCode: 16, ingredientCode: 24, equipmentCode: 24, recipeCode: 24, productCode: 24, equipmentClass: 40, name: 120, address: 255, storageRule: 255, actionText: 500, techniqueGate: 255, unit: 12, description: 1000, imageUrl: 500, title: 160, mediaUrl: 500, questionText: 500, correctOption: 8, key: 8, reason: 255, criterion: 160, expected: 255, actual: 255, evidenceUrl: 500, location: 160, editedText: 500 }
-const maxBySchema: Record<string, Record<string, number>> = { CancelClassRequest: { reason: 500 }, GenerateDraftRequest: { description: 4000 }, CategoryRequest: { code: 40 }, SessionRequest: { location: 120 }, AttendanceEntryRequest: { note: 255 }, BranchAuditRequest: { comment: 1000 }, AuditItemRequest: { comment: 500 }, ReturnCourseRequest: { comment: 1000 } }
+const maxBySchema: Record<string, Record<string, number>> = { ExemptObligationRequest: { reason: 500 }, CancelClassRequest: { reason: 500 }, GenerateDraftRequest: { description: 4000 }, CategoryRequest: { code: 40 }, SessionRequest: { location: 120 }, AttendanceEntryRequest: { note: 255 }, BranchAuditRequest: { comment: 1000 }, AuditItemRequest: { comment: 500 }, ReturnCourseRequest: { comment: 1000 } }
 export function requiredField(schema: string, field: string, creating = false): boolean {
   return (required[schema] ?? []).includes(field) || creating && ({ BranchRequest: ['branchCode'], IngredientRequest: ['ingredientCode'], EquipmentClassRequest: ['equipmentCode', 'equipmentClass'], CategoryRequest: ['kind', 'code'], ProductRequest: ['productCode'], TrainingClassRequest: ['courseId', 'branchId', 'startDate', 'endDate'], PilotRequest: ['recipeVersionId'] }[schema] ?? []).includes(field)
 }
@@ -69,6 +69,9 @@ export function validateRequest(schema: string, body: RecordData, creating = fal
     steps.forEach((step, i) => { if (step.stepOrder !== i + 1) add(`steps[${i}].stepOrder`, 'Các bước liên tục từ 1.'); if (Array.isArray(step.dependsOn) && step.dependsOn.some(d => (d as RecordData).stepOrder === step.stepOrder)) add(`steps[${i}].dependsOn`, 'Bước không phụ thuộc chính nó.') })
   }
   if (schema === 'StepDecisionRequest' && body.action === 'EDIT' && !String(body.editedText ?? '').trim()) add('editedText', 'Nhập nội dung chỉnh sửa.')
+  if (schema === 'StepDecisionRequest' && body.action === 'REJECT' && !String(body.comment ?? '').trim()) add('comment', 'Nhập lý do từ chối.')
+  if (schema === 'StepDecisionRequest' && String(body.comment ?? '').length > 500) add('comment', 'Tối đa 500 ký tự.')
+  if (schema === 'ReviewRequest' && String(body.note ?? '').length > 1000) add('note', 'Tối đa 1000 ký tự.')
   if (schema === 'PracticalScheduleRequest' && (!body.scheduledAt || !Number.isFinite(Date.parse(String(body.scheduledAt))) || Date.parse(String(body.scheduledAt)) <= Date.now())) add('scheduledAt', 'Đặt thời gian hợp lệ trong tương lai.')
   if (schema === 'TrainingRegulationRequest' && body.prerequisiteType && body.prerequisiteType === body.courseType) add('prerequisiteType', 'Loại khóa học không là tiên quyết của chính nó.')
   if (schema === 'QuizQuestionRequest' || schema === 'QuestionBankRequest') {

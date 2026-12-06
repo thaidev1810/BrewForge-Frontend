@@ -1,0 +1,34 @@
+{
+  "id": "M01",
+  "status": "PASS_LIVE_UI",
+  "role": [
+    "ADMIN",
+    "fresh TRAINER→TRAINEE"
+  ],
+  "route": "/admin/users; /trainer/account; /barista/account",
+  "prepared": "No prerequisite mutations",
+  "branches": [
+    "create plus invalid input",
+    "edit/name/role/branch",
+    "old session revoked and new identity correct",
+    "direct forbidden URL",
+    "deactivate and login401"
+  ],
+  "expected": "Own test identity only; role/branch/deactivation revoke stale sessions",
+  "actual": "All admin mutations clicked; old sessions returned to login and new role persisted after F5",
+  "readback": {
+    "userId": 26,
+    "roleAfterEdit": {
+      "id": 26,
+      "username": "i54mx0l6ic6",
+      "email": "i54mx0l6ic6@example.invalid",
+      "fullName": "FULL_UI_20261128-223800 M01 EDITED",
+      "role": "TRAINEE",
+      "branchId": 2,
+      "status": "ACTIVE",
+      "createdAt": "2026-11-28T15:50:05.184831+00:00"
+    },
+    "deactivated": true
+  },
+  "recordedAt": "2026-11-28T15:50:21.819Z"
+}

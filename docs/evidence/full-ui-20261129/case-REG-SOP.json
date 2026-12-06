@@ -1,0 +1,73 @@
+{
+  "status": "PASS_LIVE_UI",
+  "role": [
+    "RD_SPECIALIST",
+    "RD_MANAGER"
+  ],
+  "route": "/rd-specialist/recipes; /rd-specialist/versions; /rd-manager/versions",
+  "prepared": "No API mutation prerequisites. Existing seeded ingredient/equipment catalogue only.",
+  "expected": "Manual draft validates, rejected step returns for correction, revised review releases immutable SOP",
+  "actual": "Recipe, version, every step, validation, reject/revise/review/release clicked; F5 removes edit action",
+  "readback": {
+    "id": 14,
+    "recipeId": 14,
+    "versionNo": 1,
+    "state": "RELEASED",
+    "isImmutable": true,
+    "contentHash": "de887ee097771cf7d4711881d8535cc6e03cba74b5b8062fb03d75c3a7e5b7e8",
+    "createdBy": 2,
+    "approvedBy": 3,
+    "releasedAt": "2026-11-28T15:43:36.4742+00:00",
+    "supersededAt": null,
+    "steps": [
+      {
+        "id": 42,
+        "stepOrder": 1,
+        "actionText": "Đã sửa theo duyệt: ủ18g trà với dụng cụ sạch",
+        "equipmentClass": "TEA_BREWER",
+        "techniqueGate": "Giữ nước90C",
+        "durationSeconds": 480,
+        "ingredients": [
+          {
+            "ingredientId": 1,
+            "ingredientCode": "ING-OOLONG",
+            "ingredientName": "Oolong tea leaf",
+            "quantity": 18,
+            "unit": "g"
+          }
+        ],
+        "dependsOn": [],
+        "temperatureC": null,
+        "pressureBar": null
+      },
+      {
+        "id": 43,
+        "stepOrder": 2,
+        "actionText": "Thêm nền sữa sau khi ủ",
+        "equipmentClass": null,
+        "techniqueGate": "Rót nhẹ xuống thành ly",
+        "durationSeconds": 20,
+        "ingredients": [
+          {
+            "ingredientId": 9,
+            "ingredientCode": "ING-MILKBASE",
+            "ingredientName": "Milk tea base",
+            "quantity": 120,
+            "unit": "ml"
+          }
+        ],
+        "dependsOn": [
+          {
+            "stepId": 42,
+            "stepOrder": 1,
+            "type": "FINISH_TO_START"
+          }
+        ],
+        "temperatureC": null,
+        "pressureBar": null
+      }
+    ],
+    "variants": []
+  },
+  "recordedAt": "2026-11-28T15:43:37.383Z"
+}

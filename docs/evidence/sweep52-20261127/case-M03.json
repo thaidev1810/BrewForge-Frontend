@@ -1,0 +1,46 @@
+{
+  "id": "M03",
+  "status": "PASS_LIVE_UI",
+  "role": "admin",
+  "route": "/admin/ingredients",
+  "prepared": "Own draft SOP reference created by API after UI catalogue creation",
+  "branches": [
+    "create/view/edit/deactivate through actual UI",
+    "invalid input blocks and preserves draft",
+    "F5 and GET persistence",
+    "wrong role URL and API403",
+    "SOP reference retained after soft deactivation"
+  ],
+  "expected": "Own entity lifecycle and immutable reference identifiers retained",
+  "actual": "Form actions, rejected input and readback all matched",
+  "readback": {
+    "createdId": 20,
+    "edited": {
+      "id": 20,
+      "ingredientCode": "M03MWXQ7TYJ",
+      "name": "SWEEP52_20261126T154057Z M03 EDITED",
+      "unit": "g",
+      "shelfLifeHours": 144,
+      "storageRule": "Kho test riêng",
+      "status": "ACTIVE",
+      "brewTempMinC": 80,
+      "brewTempMaxC": 95
+    },
+    "persisted": {
+      "id": 20,
+      "ingredientCode": "M03MWXQ7TYJ",
+      "name": "SWEEP52_20261126T154057Z M03 EDITED",
+      "unit": "g",
+      "shelfLifeHours": 144,
+      "storageRule": "Kho test riêng",
+      "status": "INACTIVE",
+      "brewTempMinC": 80,
+      "brewTempMaxC": 95
+    },
+    "reference": {
+      "recipeId": 14,
+      "versionId": 14
+    }
+  },
+  "recordedAt": "2026-11-26T15:47:52.815Z"
+}

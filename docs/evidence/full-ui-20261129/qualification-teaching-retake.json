@@ -1,0 +1,151 @@
+{
+  "status": "PASS_LIVE_UI",
+  "before": {
+    "candidate": {
+      "id": 2,
+      "roundId": 1,
+      "userId": 63,
+      "enrollmentId": 185,
+      "cycleStartedAt": "2026-11-28T21:41:20.163371+00:00"
+    },
+    "name": "FULL_UI_20261128-223800 QUAL 1",
+    "theoryComplete": true,
+    "quizPassed": true,
+    "attended": true,
+    "performancePassed": true,
+    "teachingPassed": false,
+    "certificateId": 17,
+    "canTeach": false,
+    "currentCycle": true,
+    "recordings": [
+      {
+        "id": 8,
+        "enrollmentId": 185,
+        "uploadedBy": 2,
+        "fileName": "synthetic-practical.mp4",
+        "contentType": "video/mp4",
+        "sizeBytes": 4227,
+        "sha256": "e8c82fae2b905750efb1604bcbd55cc395deb6b76a09460d6e1c3ff29ad0123b",
+        "uploadedAt": "2026-11-28T21:44:16.150799+00:00",
+        "evaluationId": null
+      }
+    ],
+    "evaluations": [
+      {
+        "id": 3,
+        "candidateId": 2,
+        "expertAssignmentId": 1,
+        "part": "PERFORMANCE",
+        "practicalVideoId": 8,
+        "marksJson": "[{\"Item\":\"16\",\"Passed\":true,\"Note\":\"Synthetic assessment criterion observation\"}]",
+        "comment": "Synthetic integration fixture: passed",
+        "passed": true,
+        "evaluatedBy": 2,
+        "evaluatedAt": "2026-11-28T21:44:17.100607+00:00",
+        "submissionKey": "1d80b9d2-1fd6-4cb9-ae3c-d9e097475b3d",
+        "practicalEvaluationId": 8
+      },
+      {
+        "id": 4,
+        "candidateId": 2,
+        "expertAssignmentId": 1,
+        "part": "TEACHING",
+        "practicalVideoId": 8,
+        "marksJson": "[{\"Item\":\"L\\u00E0m m\\u1EABu \\u0111\\u00FAng SOP\",\"Passed\":false,\"Note\":\"Synthetic assessment criterion observation\"},{\"Item\":\"Gi\\u1EA3i th\\u00EDch c\\u0103n c\\u1EE9 v\\u00E0 thao t\\u00E1c\",\"Passed\":false,\"Note\":\"Synthetic assessment criterion observation\"},{\"Item\":\"Nh\\u1EADn di\\u1EC7n v\\u00E0 h\\u01B0\\u1EDBng d\\u1EABn s\\u1EEDa l\\u1ED7i\",\"Passed\":false,\"Note\":\"Synthetic assessment criterion observation\"}]",
+        "comment": "Synthetic integration fixture: needs further practice",
+        "passed": false,
+        "evaluatedBy": 2,
+        "evaluatedAt": "2026-11-28T21:44:17.881485+00:00",
+        "submissionKey": "2d752f89-50f5-410a-b637-c517fd583d61",
+        "practicalEvaluationId": null
+      }
+    ]
+  },
+  "after": {
+    "candidate": {
+      "id": 2,
+      "roundId": 1,
+      "userId": 63,
+      "enrollmentId": 185,
+      "cycleStartedAt": "2026-11-28T21:41:20.163371+00:00"
+    },
+    "name": "FULL_UI_20261128-223800 QUAL 1",
+    "theoryComplete": true,
+    "quizPassed": true,
+    "attended": true,
+    "performancePassed": true,
+    "teachingPassed": true,
+    "certificateId": 17,
+    "canTeach": true,
+    "currentCycle": true,
+    "recordings": [
+      {
+        "id": 17,
+        "enrollmentId": 185,
+        "uploadedBy": 2,
+        "fileName": "synthetic-practical.mp4",
+        "contentType": "video/mp4",
+        "sizeBytes": 4227,
+        "sha256": "e8c82fae2b905750efb1604bcbd55cc395deb6b76a09460d6e1c3ff29ad0123b",
+        "uploadedAt": "2026-11-29T09:59:28.326165+00:00",
+        "evaluationId": null
+      },
+      {
+        "id": 8,
+        "enrollmentId": 185,
+        "uploadedBy": 2,
+        "fileName": "synthetic-practical.mp4",
+        "contentType": "video/mp4",
+        "sizeBytes": 4227,
+        "sha256": "e8c82fae2b905750efb1604bcbd55cc395deb6b76a09460d6e1c3ff29ad0123b",
+        "uploadedAt": "2026-11-28T21:44:16.150799+00:00",
+        "evaluationId": null
+      }
+    ],
+    "evaluations": [
+      {
+        "id": 3,
+        "candidateId": 2,
+        "expertAssignmentId": 1,
+        "part": "PERFORMANCE",
+        "practicalVideoId": 8,
+        "marksJson": "[{\"Item\":\"16\",\"Passed\":true,\"Note\":\"Synthetic assessment criterion observation\"}]",
+        "comment": "Synthetic integration fixture: passed",
+        "passed": true,
+        "evaluatedBy": 2,
+        "evaluatedAt": "2026-11-28T21:44:17.100607+00:00",
+        "submissionKey": "1d80b9d2-1fd6-4cb9-ae3c-d9e097475b3d",
+        "practicalEvaluationId": 8
+      },
+      {
+        "id": 4,
+        "candidateId": 2,
+        "expertAssignmentId": 1,
+        "part": "TEACHING",
+        "practicalVideoId": 8,
+        "marksJson": "[{\"Item\":\"L\\u00E0m m\\u1EABu \\u0111\\u00FAng SOP\",\"Passed\":false,\"Note\":\"Synthetic assessment criterion observation\"},{\"Item\":\"Gi\\u1EA3i th\\u00EDch c\\u0103n c\\u1EE9 v\\u00E0 thao t\\u00E1c\",\"Passed\":false,\"Note\":\"Synthetic assessment criterion observation\"},{\"Item\":\"Nh\\u1EADn di\\u1EC7n v\\u00E0 h\\u01B0\\u1EDBng d\\u1EABn s\\u1EEDa l\\u1ED7i\",\"Passed\":false,\"Note\":\"Synthetic assessment criterion observation\"}]",
+        "comment": "Synthetic integration fixture: needs further practice",
+        "passed": false,
+        "evaluatedBy": 2,
+        "evaluatedAt": "2026-11-28T21:44:17.881485+00:00",
+        "submissionKey": "2d752f89-50f5-410a-b637-c517fd583d61",
+        "practicalEvaluationId": null
+      },
+      {
+        "id": 7,
+        "candidateId": 2,
+        "expertAssignmentId": 1,
+        "part": "TEACHING",
+        "practicalVideoId": 17,
+        "marksJson": "[{\"Item\":\"L\\u00E0m m\\u1EABu \\u0111\\u00FAng SOP\",\"Passed\":true,\"Note\":\"Synthetic teaching retake criterion observation\"},{\"Item\":\"Gi\\u1EA3i th\\u00EDch c\\u0103n c\\u1EE9 v\\u00E0 thao t\\u00E1c\",\"Passed\":true,\"Note\":\"Synthetic teaching retake criterion observation\"},{\"Item\":\"Nh\\u1EADn di\\u1EC7n v\\u00E0 h\\u01B0\\u1EDBng d\\u1EABn s\\u1EEDa l\\u1ED7i\",\"Passed\":true,\"Note\":\"Synthetic teaching retake criterion observation\"}]",
+        "comment": "Retake only the previously failed teaching part; original performance and certificate retained.",
+        "passed": true,
+        "evaluatedBy": 2,
+        "evaluatedAt": "2026-11-29T09:59:29.877407+00:00",
+        "submissionKey": "e7ea840c-f0f6-461f-896e-def579cb13b0",
+        "practicalEvaluationId": null
+      }
+    ]
+  },
+  "source": "Real authenticated video upload after certification; only failed teaching part reassessed; both teaching attempts and performance kept."
+}
