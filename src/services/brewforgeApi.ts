@@ -654,13 +654,13 @@ export const brewforgeApi = {
   inventory: {
     read: async (branchId?: number) =>
       (await apiClient.get<any>('/branch-inventory', { params: branchId ? { branchId } : undefined })).data,
-    receiveLot: async (body: { ingredientId: number; quantity: number; receivedOn: string; expiresOn: string; location: string; reason: string; idempotencyKey?: string }) =>
+    receiveLot: async (body: { ingredientId: number; lotCode: string; quantity: number; unit: string; receivedOn: string; expiresOn: string; location: string; commandKey: string }) =>
       (await apiClient.post<number>('/branch-inventory/lots', body)).data,
-    replenishLot: async (id: number, body: { quantity: number; reason: string; idempotencyKey?: string }) =>
+    replenishLot: async (id: number, body: { quantity: number; reason: string; commandKey: string }) =>
       (await apiClient.post<number>(`/branch-inventory/lots/${id}/replenish`, body)).data,
-    wasteLot: async (id: number, body: { quantity: number; reason: string; idempotencyKey?: string }) =>
+    wasteLot: async (id: number, body: { quantity: number; reason: string; commandKey: string }) =>
       (await apiClient.post<number>(`/branch-inventory/lots/${id}/waste`, body)).data,
-    addAsset: async (body: { equipmentClass: string; code: string; status: string; reason: string }) =>
+    addAsset: async (body: { equipmentClass: string; assetCode: string; location: string }) =>
       (await apiClient.post<any>('/branch-inventory/assets', body)).data,
     updateAssetStatus: async (id: number, body: { status: string; reason: string }) =>
       (await apiClient.put<any>(`/branch-inventory/assets/${id}/status`, body)).data,

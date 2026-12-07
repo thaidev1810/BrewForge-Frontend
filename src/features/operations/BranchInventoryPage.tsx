@@ -1,3 +1,5 @@
+import { PageTabs, Tab } from '@/components/common/PageTabs'
+import { CreateDrawer } from '@/components/common/Drawer'
 import { useCallback, useState } from 'react'
 import { useAppSelector } from '@/app/hooks'
 import { PageHeader } from '@/components/common/PageHeader'
@@ -26,17 +28,16 @@ export function BranchInventoryPage() {
 
   const [lotForm, setLotForm] = useState({
     ingredientId: '',
+    lotCode: `LOT-${today().replace(/-/g, '')}`,
     quantity: '500',
     receivedOn: today(),
     expiresOn: addDays(7),
     location: 'COUNTER',
-    reason: 'Initial branch stock receipt',
   })
   const [assetForm, setAssetForm] = useState({
     equipmentClass: '',
-    code: '',
-    status: 'WORKING',
-    reason: 'Registered on bar counter',
+    assetCode: '',
+    location: 'BAR_COUNTER',
   })
 
   const data = inv.data
@@ -72,40 +73,10 @@ export function BranchInventoryPage() {
 
       {data && (
         <>
-          <Panel
-            title={t(`Khả năng phục vụ đồ uống (${serving.length} món)`, `Drink Serving Readiness (${serving.length} drinks)`)}
-            description={t('Đánh giá trực tiếp dựa trên tồn quầy COUNTER, thiết bị WORKING và tỷ lệ Barista đạt chứng chỉ.', 'Evaluated live from COUNTER stock, WORKING equipment assets, and certified barista coverage.')}
-          >
-            <DataTable
-              rows={serving}
-              rowKey={(s: any) => s.recipeId}
-              empty={t('Chưa có món đang mở bán.', 'No live drinks at this branch.')}
-              columns={[
-                { header: t('Món', 'Drink'), cell: (s: any) => <span className="font-semibold">{s.recipeName}</span> },
-                { header: t('Trạng thái phục vụ', 'Serving'), cell: (s: any) => <StateBadge value={s.canServe ? 'PASSED' : 'FAILED'} /> },
-                {
-                  header: t('Lý do / Cảnh báo', 'Reasons / Warnings'),
-                  cell: (s: any) => (
-                    <div className="space-y-0.5 text-xs">
-                      {(s.reasons ?? []).slice(0, 2).map((r: string, idx: number) => (
-                        <p key={idx} className="text-amber-300">{r}</p>
-                      ))}
-                      {(s.warnings ?? []).slice(0, 1).map((w: string, idx: number) => (
-                        <p key={idx} className="text-muted-foreground">{w}</p>
-                      ))}
-                      {s.canServe && (!s.warnings || s.warnings.length === 0) && (
-                        <span className="text-emerald-400">{t('Đủ nguyên liệu & thiết bị', 'Ready to serve')}</span>
-                      )}
-                    </div>
-                  ),
-                },
-              ]}
-            />
-          </Panel>
-
+      <PageTabs actions={<>
           {isBranchMgr && (
-            <div className="grid gap-6 lg:grid-cols-2">
-              <Panel title={t('Nhập lô nguyên liệu mới', 'Receive New Stock Lot')}>
+            <>
+              <CreateDrawer label={t('Nhập lô nguyên liệu mới', 'Receive New Stock Lot')}>
                 <div className="grid gap-3 md:grid-cols-2">
                   <Field label={t('Nguyên liệu', 'Ingredient')}>
                     <Select value={lotForm.ingredientId} onChange={(e) => setLotForm({ ...lotForm, ingredientId: e.target.value })}>
@@ -127,36 +98,38 @@ export function BranchInventoryPage() {
                   <Field label={t('Hạn sử dụng', 'Expires On')}>
                     <TextInput type="date" value={lotForm.expiresOn} onChange={(e) => setLotForm({ ...lotForm, expiresOn: e.target.value })} />
                   </Field>
-                  <Field label={t('Lý do / Ghi chú', 'Reason')} className="md:col-span-2">
-                    <TextInput value={lotForm.reason} onChange={(e) => setLotForm({ ...lotForm, reason: e.target.value })} />
+                  <Field label={t('Mã lô (Lot Code)', 'Lot Code')} className="md:col-span-2">
+                    <TextInput value={lotForm.lotCode} onChange={(e) => setLotForm({ ...lotForm, lotCode: e.target.value })} />
                   </Field>
                 </div>
                 <Button
                   size="sm"
                   className="mt-3"
                   disabled={action.busy || !lotForm.ingredientId}
-                  onClick={() =>
+                  onClick={() => {
+                    const selectedIng = ingredients.find((i: any) => String(i.id) === lotForm.ingredientId)
                     void action.run(
                       () =>
                         brewforgeApi.inventory.receiveLot({
                           ingredientId: Number(lotForm.ingredientId),
+                          lotCode: lotForm.lotCode.trim() || `LOT-${Date.now()}`,
                           quantity: Number(lotForm.quantity),
+                          unit: selectedIng?.unit ?? 'g',
                           receivedOn: lotForm.receivedOn,
                           expiresOn: lotForm.expiresOn,
                           location: lotForm.location,
-                          reason: lotForm.reason,
-                          idempotencyKey: newIdempotencyKey(),
+                          commandKey: newIdempotencyKey(),
                         }),
                       t('Đã nhập lô nguyên liệu vào kho chi nhánh.', 'Stock lot received.'),
                       () => inv.reload(),
                     )
-                  }
+                  }}
                 >
                   {t('Nhập kho', 'Receive Lot')}
                 </Button>
-              </Panel>
+              </CreateDrawer>
 
-              <Panel title={t('Đăng ký thiết bị tại quầy', 'Register Branch Equipment Asset')}>
+              <CreateDrawer label={t('Đăng ký thiết bị tại quầy', 'Register Branch Equipment Asset')}>
                 <div className="grid gap-3 md:grid-cols-2">
                   <Field label={t('Nhóm thiết bị chuẩn', 'Equipment Class')}>
                     <Select value={assetForm.equipmentClass} onChange={(e) => setAssetForm({ ...assetForm, equipmentClass: e.target.value })}>
@@ -167,31 +140,65 @@ export function BranchInventoryPage() {
                     </Select>
                   </Field>
                   <Field label={t('Mã máy / Serial', 'Asset Code')}>
-                    <TextInput value={assetForm.code} onChange={(e) => setAssetForm({ ...assetForm, code: e.target.value })} placeholder="EQ-B01-01" />
+                    <TextInput value={assetForm.assetCode} onChange={(e) => setAssetForm({ ...assetForm, assetCode: e.target.value })} placeholder="EQ-B01-01" />
                   </Field>
-                  <Field label={t('Ghi chú', 'Reason')} className="md:col-span-2">
-                    <TextInput value={assetForm.reason} onChange={(e) => setAssetForm({ ...assetForm, reason: e.target.value })} />
+                  <Field label={t('Vị trí quầy', 'Location')} className="md:col-span-2">
+                    <TextInput value={assetForm.location} onChange={(e) => setAssetForm({ ...assetForm, location: e.target.value })} />
                   </Field>
                 </div>
                 <Button
                   size="sm"
                   className="mt-3"
-                  disabled={action.busy || !assetForm.equipmentClass || !assetForm.code.trim()}
+                  disabled={action.busy || !assetForm.equipmentClass || !assetForm.assetCode.trim()}
                   onClick={() =>
                     void action.run(
                       () => brewforgeApi.inventory.addAsset(assetForm),
                       t('Đã thêm thiết bị tại chi nhánh.', 'Branch asset registered.'),
-                      () => { setAssetForm({ ...assetForm, code: '' }); inv.reload() },
+                      () => { setAssetForm({ ...assetForm, assetCode: '' }); inv.reload() },
                     )
                   }
                 >
                   {t('Thêm thiết bị', 'Add Equipment')}
                 </Button>
-              </Panel>
-            </div>
+              </CreateDrawer>
+            </>
           )}
+      </>}>
+      <Tab id="serving" label={t('Khả năng phục vụ', 'Serving readiness')} count={serving.length}>
+          <Panel
+            title={t(`Khả năng phục vụ đồ uống (${serving.length} món)`, `Drink Serving Readiness (${serving.length} drinks)`)}
+            description={t('Đánh giá trực tiếp dựa trên tồn quầy COUNTER, thiết bị WORKING và tỷ lệ Barista đạt chứng chỉ.', 'Evaluated live from COUNTER stock, WORKING equipment assets, and certified barista coverage.')}
+          >
+            <DataTable
+              rows={serving}
+              rowKey={(s: any) => s.recipeId}
+              empty={t('Chưa có món đang mở bán.', 'No live drinks at this branch.')}
+              columns={[
+                { header: t('Món', 'Drink'), cell: (s: any) => <span className="font-semibold">{s.name ?? s.recipeName}</span> },
+                { header: t('Trạng thái phục vụ', 'Serving'), cell: (s: any) => <StateBadge value={s.canServe ? 'PASSED' : 'FAILED'} /> },
+                {
+                  header: t('Lý do / Cảnh báo', 'Reasons / Warnings'),
+                  cell: (s: any) => (
+                    <div className="space-y-0.5 text-xs">
+                      {(s.reasons ?? []).slice(0, 2).map((r: string, idx: number) => (
+                        <p key={idx} className="text-amber-300">{r}</p>
+                      ))}
+                      {(s.warnings ?? []).slice(0, 1).map((w: string, idx: number) => (
+                        <p key={idx} className="text-muted-foreground">{w}</p>
+                      ))}
+                      {s.canServe && (!s.warnings || s.warnings.length === 0) && (
+                        <span className="text-emerald-400">{t('Đủ nguyên liệu & thiết bị', 'Ready to serve')}</span>
+                      )}
+                    </div>
+                  ),
+                },
+              ]}
+            />
+          </Panel>
+      </Tab>
 
-          <div className="grid gap-6 lg:grid-cols-2">
+
+      <Tab id="lots" label={t('Tồn kho theo lô', 'Stock lots')} count={lots.length}>
             <Panel title={t(`Tồn kho theo lô (${lots.length})`, `Stock Lots (${lots.length})`)}>
               <DataTable
                 rows={lots}
@@ -214,7 +221,7 @@ export function BranchInventoryPage() {
                                 disabled={action.busy}
                                 onClick={() =>
                                   void action.run(
-                                    () => brewforgeApi.inventory.replenishLot(l.lot.id, { quantity: Math.min(l.lot.quantity, 100), reason: 'Replenish bar counter', idempotencyKey: newIdempotencyKey() }),
+                                    () => brewforgeApi.inventory.replenishLot(l.lot.id, { quantity: Math.min(l.lot.quantity, 100), reason: 'Replenish bar counter', commandKey: newIdempotencyKey() }),
                                     t('Đã tiếp quầy COUNTER.', 'Replenished to COUNTER.'),
                                     () => inv.reload(),
                                   )
@@ -231,14 +238,16 @@ export function BranchInventoryPage() {
                 ]}
               />
             </Panel>
+      </Tab>
 
+      <Tab id="assets" label={t('Thiết bị', 'Equipment')} count={assets.length}>
             <Panel title={t(`Thiết bị tại chi nhánh (${assets.length})`, `Branch Equipment Assets (${assets.length})`)}>
               <DataTable
                 rows={assets}
                 rowKey={(a: any) => a.id}
                 empty={t('Chưa đăng ký thiết bị nào.', 'No assets registered.')}
                 columns={[
-                  { header: t('Mã máy', 'Code'), cell: (a: any) => a.code },
+                  { header: t('Mã máy', 'Code'), cell: (a: any) => a.assetCode ?? a.code },
                   { header: t('Loại thiết bị', 'Class'), cell: (a: any) => a.equipmentClass },
                   { header: t('Trạng thái', 'Status'), cell: (a: any) => <StateBadge value={a.status === 'WORKING' ? 'ACTIVE' : 'FAILED'} /> },
                   ...(isBranchMgr
@@ -271,7 +280,8 @@ export function BranchInventoryPage() {
                 ]}
               />
             </Panel>
-          </div>
+      </Tab>
+      </PageTabs>
         </>
       )}
     </div>
