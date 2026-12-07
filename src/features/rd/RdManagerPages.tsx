@@ -49,6 +49,7 @@ import {
 } from '@/components/common/Kit'
 import { useAsyncLoad } from '@/hooks/useAsyncLoad'
 import { brewforgeApi } from '@/services/brewforgeApi'
+import { useLang } from '@/i18n/LanguageContext'
 import { AuditLogPanel } from '@/features/admin/AdminPages'
 import type {
   BranchDto,
@@ -88,6 +89,7 @@ const emptyPilot = {
 }
 
 export function PilotsPage() {
+  const { t } = useLang()
   const lookups = useLookups()
   const [stateFilter, setStateFilter] = useState('')
   const loader = useCallback(async () => (await brewforgeApi.pilots.list({ page: 1, size: 100, state: stateFilter || undefined })).items, [stateFilter])
@@ -129,7 +131,13 @@ export function PilotsPage() {
 
   return (
     <>
-      <PageHeader title="Pilots & Launches" description="Plan a pilot, check readiness (certified staff coverage), go live, evaluate sales, decide ROLLOUT/REVISE/DISCONTINUE, and manage branch launches." />
+      <PageHeader
+        title={t('Thử nghiệm & Mở bán chi nhánh', 'Pilots & Launches')}
+        description={t(
+          'Lập kế hoạch pilot, kiểm tra độ phủ chứng chỉ & xác nhận chi nhánh (G-13), mở bán (Go Live), đánh giá doanh số và quyết định ROLLOUT/REVISE/DISCONTINUE.',
+          'Plan a pilot, check readiness (certified staff coverage & branch confirmation), go live, evaluate sales, decide ROLLOUT/REVISE/DISCONTINUE, and manage branch launches.',
+        )}
+      />
       <ErrorBox error={action.error ?? pilots.error ?? lookups.error} />
       <SuccessBox message={action.message} />
 

@@ -18,6 +18,7 @@ import {
 } from '@/components/common/Kit'
 import { useAsyncLoad } from '@/hooks/useAsyncLoad'
 import { brewforgeApi } from '@/services/brewforgeApi'
+import { useLang } from '@/i18n/LanguageContext'
 import type { CategoryDto, ProductDto, RecipeCategory, RecipeDto, RecipeOrigin } from '@/types/backend'
 import { RecipeVersionStudio, StepEditor, rowsToSteps, ValidationView } from './RecipeStudio'
 
@@ -27,6 +28,7 @@ const CATEGORIES: RecipeCategory[] = ['TEA', 'COFFEE', 'OTHER']
 // ------------------------------------------------------------------ products
 
 export function ProductsPage({ readOnly = false }: { readOnly?: boolean }) {
+  const { t } = useLang()
   const [page, setPage] = useState(1)
   const [q, setQ] = useState('')
   const loader = useCallback(() => brewforgeApi.products.list({ page, size: PAGE_SIZE, q: q || undefined }), [page, q])
@@ -56,7 +58,10 @@ export function ProductsPage({ readOnly = false }: { readOnly?: boolean }) {
 
   return (
     <>
-      <PageHeader title="Products" description="Drink catalog. A product shows the released version of its recipe." />
+      <PageHeader
+        title={t('Danh mục sản phẩm', 'Products')}
+        description={t('Danh mục đồ uống. Mỗi sản phẩm hiển thị phiên bản công thức đang được ban hành (RELEASED).', 'Drink catalog. A product shows the released version of its recipe.')}
+      />
       <ErrorBox error={action.error ?? products.error ?? lookups.error} />
       <SuccessBox message={action.message} />
       {!readOnly && (
@@ -229,6 +234,7 @@ function RecipeList({
 // ------------------------------------------------------------------ R&D specialist recipes
 
 export function RecipesPage() {
+  const { t } = useLang()
   const [selected, setSelected] = useState<RecipeDto | null>(null)
   const [reloadKey, setReloadKey] = useState(0)
   const action = useAction()
@@ -243,7 +249,10 @@ export function RecipesPage() {
 
   return (
     <>
-      <PageHeader title="Recipes & Versions" description="Create recipes, AI drafts, 3-check validation, repair, and submit for review. Import existing recipes." />
+      <PageHeader
+        title={t('Công thức & Phiên bản SOP', 'Recipes & Versions')}
+        description={t('Tạo công thức, sinh bản nháp AI, kiểm định 3 tầng (BR-09/10/11), sửa lỗi và nộp duyệt.', 'Create recipes, AI drafts, 3-check validation, repair, and submit for review. Import existing recipes.')}
+      />
       <ErrorBox error={action.error} />
       <SuccessBox message={action.message} />
       <Panel title="Create recipe">

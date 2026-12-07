@@ -166,14 +166,16 @@ export function BranchStaffReadinessPage() {
 export function BranchLaunchesPage() {
   const launchesLoader = useCallback(() => brewforgeApi.pilots.listBranchLaunchStatus(), [])
   const launches = useAsyncLoad(launchesLoader, [] as BranchLaunchStatusDto[])
+  const action = useAction()
 
   return (
     <>
       <PageHeader
         title="Drink Launches & Branch Pilot Status"
-        description="Track menu launches at your branch, certified barista coverage gates, and live dates."
+        description="Track menu launches at your branch, confirm branch readiness (BR-45), and monitor live/suspended status."
       />
-      <ErrorBox error={launches.error} />
+      <ErrorBox error={launches.error ?? action.error} />
+      <SuccessBox message={action.message} />
 
       <Panel title="Branch Launch Status Registry">
         <Loading show={launches.loading} />
@@ -189,6 +191,30 @@ export function BranchLaunchesPage() {
             { header: 'Certified Baristas', cell: (l) => `${l.certifiedCount} / ${l.minCertifiedStaff}` },
             { header: 'Coverage Met', cell: (l) => (l.coverageMet ? <span className="text-green-700 font-semibold">MET</span> : <span className="text-destructive font-semibold">SHORTFALL ({l.shortfall})</span>) },
             { header: 'Live Since', cell: (l) => fmtDate(l.liveSince) },
+            {
+              header: 'Readiness Gate',
+              cell: (l) =>
+                l.branchConfirmedAt && l.status !== 'LIVE' && l.status !== 'SUSPENDED' ? (
+                  <span className="text-xs font-semibold text-emerald-400">Confirmed · {fmtDate(l.branchConfirmedAt)}</span>
+                ) : l.status === 'READY' || (l.status === 'PREPARING' && l.coverageMet) ? (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={action.busy}
+                    onClick={() =>
+                      void action.run(
+                        () => brewforgeApi.pilots.confirmBranchReadiness(l.id),
+                        `Confirmed branch readiness for ${l.recipeCode}.`,
+                        () => launches.reload(),
+                      )
+                    }
+                  >
+                    Confirm Readiness
+                  </Button>
+                ) : (
+                  <span className="text-xs text-muted-foreground">{l.status === 'LIVE' ? 'Live' : l.status === 'SUSPENDED' ? 'Suspended (Audit)' : '—'}</span>
+                ),
+            },
           ]}
         />
       </Panel>

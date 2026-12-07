@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { useAsyncLoad } from '@/hooks/useAsyncLoad'
 import { brewforgeApi } from '@/services/brewforgeApi'
 import { roleConfig } from '@/constants/roles'
+import { useLang } from '@/i18n/LanguageContext'
 import type { RecipeSuggestionDto, SeasonDto, TrendOverviewDto } from '@/types/backend'
 
 const vnd = new Intl.NumberFormat('vi-VN')
@@ -75,39 +76,40 @@ function SuggestionCard({
   onDraft: (s: RecipeSuggestionDto) => void
   busy: boolean
 }) {
+  const { t } = useLang()
   const [open, setOpen] = useState(false)
   const margin = suggestion.estimatedMarginPct
   return (
     <article className={`idea-card rise ${suggestion.available ? '' : 'is-muted'}`} style={{ ['--d' as string]: rank }}>
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="kicker">#{String(rank + 1).padStart(2, '0')} · {suggestion.category === 'COFFEE' ? 'Cà phê' : 'Trà'} · {suggestion.hot ? 'Nóng' : 'Đá'}</p>
+          <p className="kicker">#{String(rank + 1).padStart(2, '0')} · {suggestion.category === 'COFFEE' ? t('Cà phê', 'Coffee') : t('Trà', 'Tea')} · {suggestion.hot ? t('Nóng', 'Hot') : t('Đá', 'Iced')}</p>
           <h3 className="display-serif mt-1.5 text-[22px] font-semibold leading-tight">{suggestion.name}</h3>
           <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{suggestion.pitch}</p>
         </div>
-        <div className="idea-score" aria-label={`Điểm phù hợp ${suggestion.score}`}>
+        <div className="idea-score" aria-label={`Score ${suggestion.score}`}>
           <span>{suggestion.score}</span>
-          <small>điểm</small>
+          <small>{t('điểm', 'pts')}</small>
         </div>
       </header>
 
       <dl className="idea-facts">
-        <div><dt>Giá gợi ý</dt><dd>{vnd.format(suggestion.suggestedPriceVnd)} đ</dd></div>
-        <div><dt>Giá vốn ước tính</dt><dd>{vnd.format(suggestion.estimatedCostVnd)} đ{!suggestion.costComplete && '*'}</dd></div>
-        <div><dt>Biên gộp</dt><dd className={margin !== null && margin >= 60 ? 'text-[#a8d8a6]' : ''}>{margin === null ? '—' : `${margin}%`}{!suggestion.costComplete && '*'}</dd></div>
+        <div><dt>{t('Giá gợi ý', 'Suggested Price')}</dt><dd>{vnd.format(suggestion.suggestedPriceVnd)} đ</dd></div>
+        <div><dt>{t('Giá vốn ước tính', 'Est. COGS')}</dt><dd>{vnd.format(suggestion.estimatedCostVnd)} đ{!suggestion.costComplete && '*'}</dd></div>
+        <div><dt>{t('Biên gộp', 'Gross Margin')}</dt><dd className={margin !== null && margin >= 60 ? 'text-[#a8d8a6]' : ''}>{margin === null ? '—' : `${margin}%`}{!suggestion.costComplete && '*'}</dd></div>
       </dl>
 
       <ScoreBar suggestion={suggestion} />
 
       {!suggestion.available && (
-        <p className="note note-warning mt-4 text-xs">Danh mục chưa có: {suggestion.missingIngredients.join(', ')}. Thêm nguyên liệu trước khi đưa vào hệ thống.</p>
+        <p className="note note-warning mt-4 text-xs">{t('Danh mục chưa có:', 'Missing in catalog:')} {suggestion.missingIngredients.join(', ')}. {t('Thêm nguyên liệu trước khi đưa vào hệ thống.', 'Add ingredients before drafting.')}</p>
       )}
       {!suggestion.costComplete && (
-        <p className="mt-3 text-[11.5px] text-muted-foreground">* Một số nguyên liệu Phê La chưa có giá trong mô hình chi phí nên giá vốn chỉ tính phần đã biết.</p>
+        <p className="mt-3 text-[11.5px] text-muted-foreground">* {t('Một số nguyên liệu chưa có giá trong mô hình chi phí nên giá vốn chỉ tính phần đã biết.', 'Some ingredients lack unit costs in the cost model; COGS is partial.')}</p>
       )}
 
       <button type="button" className="idea-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-        <ChevronDown className="h-4 w-4" aria-hidden /> {open ? 'Ẩn công thức' : `Xem công thức ${suggestion.steps.length} bước`}
+        <ChevronDown className="h-4 w-4" aria-hidden /> {open ? t('Ẩn công thức', 'Hide recipe') : t(`Xem công thức ${suggestion.steps.length} bước`, `View ${suggestion.steps.length}-step recipe`)}
       </button>
       {open && (
         <ol className="idea-steps">
@@ -134,21 +136,21 @@ function SuggestionCard({
       <footer className="mt-5 flex flex-wrap items-center gap-3">
         {suggestion.existingRecipeId !== null ? (
           <>
-            <StatusBadge variant="warning">Đã tạo bản nháp · {suggestion.draftRecipeCode} (Chờ kiểm định &amp; duyệt)</StatusBadge>
-            <Link to={recipesPath} className="text-sm font-medium text-[var(--latte)] underline-offset-4 hover:underline">Mở Recipes để kiểm định &amp; trình duyệt →</Link>
+            <StatusBadge variant="warning">{t(`Đã tạo bản nháp · ${suggestion.draftRecipeCode} (Chờ kiểm định & duyệt)`, `Draft created · ${suggestion.draftRecipeCode} (Pending validation & review)`)}</StatusBadge>
+            <Link to={recipesPath} className="text-sm font-medium text-[var(--latte)] underline-offset-4 hover:underline">{t('Mở Recipes để kiểm định & trình duyệt →', 'Open Recipes to validate & submit →')}</Link>
           </>
         ) : (
           <Button
             size="sm"
             disabled={!canDraft || !suggestion.available || busy}
             onClick={() => onDraft(suggestion)}
-            title={canDraft ? undefined : 'Chỉ R&D Specialist tạo được công thức nháp'}
+            title={canDraft ? undefined : t('Chỉ R&D Specialist tạo được công thức nháp', 'Only R&D Specialist can create draft recipes')}
           >
-            <Send /> Tạo công thức nháp (DRAFT)
+            <Send /> {t('Tạo công thức nháp (DRAFT)', 'Create Draft Recipe (DRAFT)')}
           </Button>
         )}
         {!canDraft && suggestion.existingRecipeId === null && (
-          <span className="text-xs text-muted-foreground">R&D Specialist bấm để tạo bản nháp.</span>
+          <span className="text-xs text-muted-foreground">{t('R&D Specialist bấm để tạo bản nháp.', 'R&D Specialist clicks to create a draft.')}</span>
         )}
       </footer>
     </article>
@@ -156,6 +158,7 @@ function SuggestionCard({
 }
 
 export function TrendsPage() {
+  const { t, lang } = useLang()
   const role = useAppSelector((state) => state.auth.user?.role)
   const canDraft = role === 'RD_SPECIALIST'
   const recipesPath = role ? `${roleConfig[role].prefix}/recipes` : '/'
@@ -180,28 +183,31 @@ export function TrendsPage() {
   return (
     <>
       <PageHeader
-        title="Xu hướng & công thức theo mùa"
-        description="Kéo tín hiệu từ doanh số của chuỗi, lịch mùa và từ khóa đang được tìm kiếm, chấm điểm các ý tưởng đồ uống, rồi đưa ý tưởng được chọn thẳng vào hệ thống thành công thức nháp."
-        action={<Button variant="outline" size="sm" onClick={overview.reload} disabled={overview.loading}>Kéo lại xu hướng</Button>}
+        title={t('Xu hướng & công thức theo mùa', 'Trends & Seasonal Recipes')}
+        description={t(
+          'Kéo tín hiệu từ doanh số của chuỗi, lịch mùa và từ khóa đang được tìm kiếm, chấm điểm các ý tưởng đồ uống, rồi đưa ý tưởng được chọn vào hệ thống thành công thức nháp.',
+          'Pull live signals from chain sales, seasonal calendar, and external search trends, score drink ideas, and create a draft recipe for validation.',
+        )}
+        action={<Button variant="outline" size="sm" onClick={overview.reload} disabled={overview.loading}>{t('Kéo lại xu hướng', 'Refresh Trends')}</Button>}
       />
       <ErrorBox error={overview.error ?? action.error} />
       <SuccessBox message={action.message} />
-      <Loading show={overview.loading && !data} text="Đang kéo xu hướng…" />
+      <Loading show={overview.loading && !data} text={t('Đang kéo xu hướng…', 'Loading trends…')} />
 
       {data && (
         <>
           <section className="season-hero grain mb-6">
             <div className="relative z-[1] grid gap-6 lg:grid-cols-[1.4fr_1fr]">
               <div>
-                <p className="kicker">Hôm nay · {new Date(data.date).toLocaleDateString('vi-VN')}</p>
+                <p className="kicker">{t('Hôm nay', 'Today')} · {new Date(data.date).toLocaleDateString(lang === 'en' ? 'en-US' : 'vi-VN')}</p>
                 <h2 className="season-title">
                   {(data.focusSeason ? [data.focusSeason] : data.currentSeasons).map((s) => s.name).join(' · ')}
                 </h2>
                 <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#e8d9c9]">
                   {(data.focusSeason ?? data.currentSeasons[0]).leaning}. {(data.focusSeason ?? data.currentSeasons[0]).weather}.
                 </p>
-                <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Chọn mùa để chấm điểm">
-                  <button type="button" className="season-chip" aria-pressed={season === ''} onClick={() => setSeason('')}>Mùa hiện tại</button>
+                <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label={t('Chọn mùa để chấm điểm', 'Select season to score')}>
+                  <button type="button" className="season-chip" aria-pressed={season === ''} onClick={() => setSeason('')}>{t('Mùa hiện tại', 'Current Season')}</button>
                   {SEASONS.map((s) => {
                     const Icon = SEASON_ICON[s.code]
                     return (
@@ -213,7 +219,7 @@ export function TrendsPage() {
                 </div>
               </div>
               <div className="season-next">
-                <p className="kicker">Mùa tiếp theo</p>
+                <p className="kicker">{t('Mùa tiếp theo', 'Next Season')}</p>
                 <p className="mt-2 text-xl font-semibold">{data.nextSeason.name}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{data.nextSeason.leaning}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
@@ -225,10 +231,13 @@ export function TrendsPage() {
 
           <div className="mb-6 grid gap-6 xl:grid-cols-3">
             <Panel
-              title="Đang được tìm kiếm"
+              title={t('Đang được tìm kiếm', 'External Search Trends')}
               description={data.external.reachable
-                ? `${data.external.totalItems} xu hướng từ ${data.external.sources.join(', ')} · cập nhật ${new Date(data.external.fetchedAt).toLocaleTimeString('vi-VN')}`
-                : 'Chưa đọc được nguồn xu hướng bên ngoài; gợi ý dựa trên mùa và doanh số.'}
+                ? t(
+                    `${data.external.totalItems} xu hướng từ ${data.external.sources.join(', ')} · cập nhật ${new Date(data.external.fetchedAt).toLocaleTimeString('vi-VN')}`,
+                    `${data.external.totalItems} trends from ${data.external.sources.join(', ')} · updated ${new Date(data.external.fetchedAt).toLocaleTimeString('en-US')}`,
+                  )
+                : t('Chưa đọc được nguồn xu hướng bên ngoài; gợi ý dựa trên mùa và doanh số.', 'External trend feed unreachable; suggestions use season & sales.')}
               action={<Globe2 className="h-5 w-5 text-muted-foreground" aria-hidden />}
             >
               {data.external.drinkRelated.length === 0 ? (
@@ -255,8 +264,8 @@ export function TrendsPage() {
             </Panel>
 
             <Panel
-              title="Doanh số đang lên / xuống"
-              description={data.salesWindowEnd ? `${data.salesWindowDays} ngày đến ${data.salesWindowEnd} so với ${data.salesWindowDays} ngày trước đó` : 'Chưa có dữ liệu bán hàng.'}
+              title={t('Doanh số đang lên / xuống', 'Rising / Falling Sales')}
+              description={data.salesWindowEnd ? t(`${data.salesWindowDays} ngày đến ${data.salesWindowEnd} so với ${data.salesWindowDays} ngày trước đó`, `${data.salesWindowDays} days to ${data.salesWindowEnd} vs prior ${data.salesWindowDays} days`) : t('Chưa có dữ liệu bán hàng.', 'No sales data yet.')}
             >
               <ul className="space-y-2.5 text-sm">
                 {data.rising.map((t) => (
@@ -275,7 +284,7 @@ export function TrendsPage() {
               </ul>
             </Panel>
 
-            <Panel title="Nguyên liệu theo số ly dùng" description="Mỗi ly bán ra tính một lần cho từng nguyên liệu trong công thức.">
+            <Panel title={t('Nguyên liệu theo số ly dùng', 'Ingredient Demand by Cups')} description={t('Mỗi ly bán ra tính một lần cho từng nguyên liệu trong công thức.', 'Each cup sold counts once per ingredient in its released recipe.')}>
               <ul className="space-y-3">
                 {data.ingredientTrends.slice(0, 7).map((t) => (
                   <li key={t.code}>
@@ -296,12 +305,14 @@ export function TrendsPage() {
 
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="kicker"><Sparkle className="inline h-3.5 w-3.5" aria-hidden /> Gợi ý công thức</p>
-              <h2 className="display-serif mt-1 text-[26px] font-semibold">Món nên ra mắt {data.focusSeason ? `mùa ${data.focusSeason.name}` : 'lúc này'}</h2>
+              <p className="kicker"><Sparkle className="inline h-3.5 w-3.5" aria-hidden /> {t('Gợi ý công thức', 'Recipe Suggestions')}</p>
+              <h2 className="display-serif mt-1 text-[26px] font-semibold">{t(`Món nên ra mắt ${data.focusSeason ? `mùa ${data.focusSeason.name}` : 'lúc này'}`, `Recommended Drinks ${data.focusSeason ? `for ${data.focusSeason.name}` : 'Right Now'}`)}</h2>
             </div>
             <p className="max-w-md text-xs text-muted-foreground">
-              Điểm = đúng mùa (40) + từ khóa đang hot (tối đa 30) + nguyên liệu bán chạy (tối đa 20) + món mới (10) + biên ≥ 60% (10).
-              Bấm “Đưa vào hệ thống” để tạo công thức nháp; công thức vẫn qua kiểm định và duyệt như bình thường.
+              {t(
+                'Điểm = đúng mùa (40) + từ khóa đang hot (tối đa 30) + nguyên liệu bán chạy (tối đa 20) + món mới (10) + biên ≥ 60% (10). Bấm “Tạo công thức nháp (DRAFT)” để đưa vào quy trình kiểm định & duyệt.',
+                'Score = in-season (40) + trending keywords (up to 30) + rising ingredients (up to 20) + new menu item (10) + margin ≥ 60% (10). Click “Create Draft Recipe” to enter validation & approval.',
+              )}
             </p>
           </div>
           <div className="grid gap-5 lg:grid-cols-2 2xl:grid-cols-3">

@@ -924,7 +924,7 @@ export interface SalesAggregateDto {
 }
 
 // ---------------- Pilots & Launches ----------------
-export type LaunchStatus = 'PREPARING' | 'READY' | 'LIVE' | 'WITHDRAWN'
+export type LaunchStatus = 'PREPARING' | 'READY' | 'LIVE' | 'SUSPENDED' | 'WITHDRAWN'
 export type CriterionType = 'ABSOLUTE' | 'RELATIVE' | 'RETENTION'
 export type Verdict = 'PASS' | 'FAIL' | 'INCOMPLETE'
 export type PilotState = 'DRAFT' | 'RUNNING' | 'ENDED' | 'CANCELLED'
@@ -1056,6 +1056,7 @@ export interface BranchLaunchStatusDto {
   coverageMet: boolean
   shortfall: number
   liveSince: string | null
+  branchConfirmedAt?: string | null
 }
 
 // ---------------- Quality Audits & Corrective Actions ----------------

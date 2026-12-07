@@ -20,6 +20,7 @@ import {
 } from '@/components/common/Kit'
 import { useAsyncLoad } from '@/hooks/useAsyncLoad'
 import { brewforgeApi } from '@/services/brewforgeApi'
+import { useLang } from '@/i18n/LanguageContext'
 import { AuthenticatedEvidenceImage } from '@/components/common/AuthenticatedMedia'
 import { TraceAndCompliancePanel } from '@/features/rd/RdManagerPages'
 import type {
@@ -41,6 +42,7 @@ const canRecordAudit = (role: string | undefined) => role === 'QUALITY_AUDITOR'
 const canReadAuditSummary = (role: string | undefined) => role === 'QUALITY_AUDITOR' || role === 'RD_MANAGER' || role === 'ADMIN'
 
 export function BranchAuditsPage({ embedded = false }: { embedded?: boolean }) {
+  const { t } = useLang()
   const role = useAppSelector((state) => state.auth.user?.role)
   const canRecord = canRecordAudit(role)
   const [page, setPage] = useState(1)
@@ -136,8 +138,11 @@ export function BranchAuditsPage({ embedded = false }: { embedded?: boolean }) {
     <>
       {!embedded && (
         <PageHeader
-          title="Branch Quality Audits"
-          description="Conduct on-site SOP branch audits, upload photo evidence, score compliance against the pass mark, and trigger corrective actions."
+          title={t('Kiểm định chất lượng chi nhánh (Branch Audits)', 'Branch Quality Audits')}
+          description={t(
+            'Thực hiện kiểm định SOP tại chi nhánh, tải ảnh bằng chứng, chấm điểm tuân thủ, tạm ngưng bán khi trượt tiêu chí Critical (G-13) và mở phiếu CAPA.',
+            'Conduct on-site SOP branch audits, upload photo evidence, score compliance against the pass mark, suspend sale on failed critical items (G-13), and trigger corrective actions.',
+          )}
         />
       )}
       <ErrorBox error={action.error ?? audits.error ?? lookups.error} />

@@ -502,6 +502,8 @@ export const brewforgeApi = {
       (await apiClient.post<PilotDto>(`/pilots/${id}/decision`, { decision, note: note ?? null })).data,
     listBranchLaunchStatus: async (params?: { branchId?: number; recipeId?: number; status?: string }) =>
       (await apiClient.get<BranchLaunchStatusDto[]>('/branch-launch-status', { params })).data,
+    confirmBranchReadiness: async (id: number) =>
+      (await apiClient.post<BranchLaunchStatusDto>(`/branch-launch-status/${id}/confirm-readiness`)).data,
     withdrawBranchLaunch: async (id: number) =>
       (await apiClient.post<BranchLaunchStatusDto>(`/branch-launch-status/${id}/withdraw`)).data,
   },
