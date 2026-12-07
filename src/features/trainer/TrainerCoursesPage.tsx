@@ -1,5 +1,8 @@
+import { useLang } from '@/i18n/LanguageContext'
+import { PageTabs, Tab, useActiveTab } from '@/components/common/PageTabs'
 import { LessonMediaGallery, LessonMediaManager } from '@/components/common/LessonMedia'
-import { InlineOrDrawer } from '@/components/common/Drawer'
+import { CourseExcelImportPanel } from './CourseExcelImportPanel'
+import { InlineOrDrawer, CreateDrawer } from '@/components/common/Drawer'
 import { useCallback, useEffect, useState } from 'react'
 import { CheckCircle2 } from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
@@ -113,8 +116,11 @@ export function TrainerCoursesPage() {
     }
   }, [])
 
+  const { t } = useLang()
+  const [, setTab] = useActiveTab()
   const handleSelect = (course: CourseDto) => {
     setSelectedId(course.id)
+    setTab('editor')
     void loadDetail(course.id)
   }
 
@@ -157,7 +163,9 @@ export function TrainerCoursesPage() {
       <ErrorBox error={action.error ?? courses.error ?? recipes.error} />
       <SuccessBox message={action.message} />
 
-      <Panel title="Create New Course">
+
+      <PageTabs actions={<>
+      <CreateDrawer label="Create New Course">
         <div className="grid gap-3 md:grid-cols-4">
           <Field label="Title">
             <TextInput value={newTitle} onChange={(e) => setNewTitle(e.target.value)} placeholder="e.g. Espresso Craft & Standards" />
@@ -187,8 +195,9 @@ export function TrainerCoursesPage() {
             </Button>
           </div>
         </div>
-      </Panel>
-
+      </CreateDrawer>
+      </>}>
+      <Tab id="catalog" label="Course Catalog">
       <Panel title="Course Catalog">
         <Toolbar>
           <Field label="Search">
@@ -228,8 +237,10 @@ export function TrainerCoursesPage() {
         />
         <Pager page={page} size={PAGE_SIZE} total={courses.data.total} onPage={setPage} />
       </Panel>
+      </Tab>
 
       {selectedDetail && (
+      <Tab id="editor" label={`${t('Soạn khóa', 'Course studio')} · ${selectedDetail.title}`}>
         <Panel
           title={`Course Studio: #${selectedDetail.id} · ${selectedDetail.title}`}
           description={`State: ${selectedDetail.state} · Type: ${selectedDetail.courseType} · Recipe: ${selectedDetail.recipeCode ?? 'None'}`}
@@ -657,7 +668,19 @@ export function TrainerCoursesPage() {
             onLessonCreated={() => void loadDetail(selectedDetail.id)}
           />
         </Panel>
+      </Tab>
       )}
+      <Tab id="excel-import" label="Import Excel (.xlsx)">
+        <CourseExcelImportPanel
+          selectedCourse={selectedDetail}
+          recipes={recipes.data}
+          onImported={() => {
+            courses.reload()
+            if (selectedDetail) void loadDetail(selectedDetail.id)
+          }}
+        />
+      </Tab>
+      </PageTabs>
     </>
   )
 }
@@ -1059,7 +1082,9 @@ export function QuestionBankPage() {
       <ErrorBox error={action.error ?? questions.error} />
       <SuccessBox message={action.message} />
 
-      <Panel title="Create Bank Question">
+
+      <PageTabs actions={<>
+      <CreateDrawer label="Create Bank Question">
         <div className="grid gap-3 md:grid-cols-3">
           <Field label="Question Type">
             <Select value={formType} onChange={(e) => setFormType(e.target.value as QuestionType)}>
@@ -1098,8 +1123,9 @@ export function QuestionBankPage() {
         <Button size="sm" className="mt-3" disabled={action.busy || !formText.trim()} onClick={handleCreate}>
           Save to Question Bank
         </Button>
-      </Panel>
-
+      </CreateDrawer>
+      </>}>
+      <Tab id="questions" label="Repository Questions">
       <Panel title="Repository Questions">
         <Toolbar>
           <Field label="Search">
@@ -1173,6 +1199,8 @@ export function QuestionBankPage() {
         />
         <Pager page={page} size={PAGE_SIZE} total={questions.data.total} onPage={setPage} />
       </Panel>
+      </Tab>
+      </PageTabs>
 
       <QuestionBankEssaySection />
     </>
