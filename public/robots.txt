@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://brewforge.site/sitemap.xml

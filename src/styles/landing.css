@@ -315,6 +315,49 @@ html.landing-page body {
 
 .nav-links a {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+}
+
+.nav-menu-btn {
+  display: none;
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(24, 17, 14, 0.72);
+  color: #ffffff;
+}
+
+.mobile-nav-drawer {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  margin: 10px var(--g) 0;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: #18110e;
+  border: 1px solid rgba(244, 235, 225, 0.18);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.mobile-nav-drawer a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 13px;
+  color: #faf8f5;
+  border-bottom: 1px solid rgba(244, 235, 225, 0.08);
+}
+
+.mobile-nav-drawer a:last-child {
+  border-bottom: none;
 }
 
 .nav-links a::after {
@@ -341,12 +384,11 @@ html.landing-page body {
 }
 
 .js .nav {
-  opacity: 0;
+  opacity: 1;
 }
 
 .js.ready .nav {
   opacity: 1;
-  transition: opacity 0.8s ease 0.55s;
 }
 
 /* Phone Mockup Traveling */
@@ -453,7 +495,7 @@ html.landing-page body {
   align-items: center;
   gap: 8px;
   margin-top: calc(var(--pw) * 0.03);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .ph-av {
@@ -466,14 +508,14 @@ html.landing-page body {
 
 .ph-handle {
   font-family: var(--f-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.02em;
 }
 
 .ph-time {
   opacity: 0.65;
   font-family: var(--f-mono);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .ph-cap {
@@ -490,7 +532,7 @@ html.landing-page body {
   white-space: nowrap;
   margin-top: 8px;
   font-family: var(--f-mono);
-  font-size: 10px;
+  font-size: 12px;
   opacity: 0.85;
 }
 
@@ -540,14 +582,13 @@ html.landing-page body {
 }
 
 .js .intro-fade {
-  opacity: 0;
-  transform: translateY(14px);
+  opacity: 1;
+  transform: none;
 }
 
 .js.ready .intro-fade {
   opacity: 1;
   transform: none;
-  transition: opacity 1s ease 0.55s, transform 1.2s var(--ease) 0.55s;
 }
 
 .slot {
@@ -612,6 +653,7 @@ html.landing-page body {
   position: relative;
   z-index: 1;
   pointer-events: none;
+  min-height: clamp(72px, 13vw, 180px);
 }
 
 .wm-l {
@@ -807,7 +849,7 @@ html.landing-page body {
   font-weight: 600;
   padding: 3px 7px 2px;
   border-radius: 2px;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 /* Floating Stats Layer */
@@ -838,7 +880,7 @@ html.landing-page body {
 .stat span {
   display: block;
   font-family: var(--f-mono);
-  font-size: 9.5px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--mute);
@@ -918,7 +960,7 @@ html.landing-page body {
   justify-content: space-between;
   color: #ffffff;
   font-family: var(--f-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   opacity: 0.88;
@@ -1256,7 +1298,7 @@ html.landing-page body {
 
 .price small {
   font-family: var(--f-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
   color: #4f4139;
@@ -1622,7 +1664,7 @@ html.landing-page body {
   display: grid;
   place-items: center;
   font-family: var(--f-mono);
-  font-size: 9px;
+  font-size: 12px;
   transition: background 0.3s, color 0.3s;
 }
 
@@ -1728,9 +1770,26 @@ html.landing-page body {
   }
 }
 
+/* Prevent phone mockup from overlapping hero headline on 1024px laptops */
+@media (max-width: 1280px) and (min-width: 701px) {
+  .hero-copy .h1 {
+    max-width: 44vw;
+    font-size: clamp(32px, 4vw, 56px);
+  }
+  .slot-hero {
+    left: calc(70% - var(--pw) / 2);
+  }
+}
+
 @media (max-width: 700px) {
+  .nav {
+    mix-blend-mode: normal;
+  }
   .nav-links {
     display: none;
+  }
+  .nav-menu-btn {
+    display: inline-flex;
   }
   .hero-copy {
     padding-top: calc(env(safe-area-inset-top, 0px) + 74px);
@@ -1752,8 +1811,8 @@ html.landing-page body {
     max-width: 18em;
   }
   .tag {
-    font-size: 9px;
-    padding: 4px 6px 3px;
+    font-size: 12px;
+    padding: 4px 8px 4px;
   }
   .tag-p.t3, .tag-p.t4 {
     display: none;

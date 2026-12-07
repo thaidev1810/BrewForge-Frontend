@@ -21,8 +21,8 @@ html.theme-switching, html.theme-switching *, html.theme-switching *::before, ht
 /* ---------- header controls ---------- */
 .crumbs { align-items: center; gap: .5rem; font-size: 14px; }
 .crumb-sep { color: var(--input); }
-.lang-switch { display: inline-flex; align-items: center; height: 40px; padding: 4px; gap: 2px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); }
-.lang-switch button { height: 30px; min-width: 36px; padding: 0 .6rem; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: var(--muted-foreground); transition: background var(--dur-1), color var(--dur-1); }
+.lang-switch { display: inline-flex; align-items: center; min-height: 44px; padding: 3px; gap: 2px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); }
+.lang-switch button { min-height: 38px; min-width: 44px; padding: 0 .7rem; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--muted-foreground); transition: background var(--dur-1), color var(--dur-1); }
 .lang-switch button:hover { color: var(--foreground); }
 .lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--ink-fg); }
 .icon-btn.is-sm { width: 34px; height: 34px; }
@@ -161,3 +161,48 @@ html.theme-switching, html.theme-switching *, html.theme-switching *::before, ht
   .dash-hero .hero-headline { margin-top: 1rem; }
 }
 .landing-root .lroom-beat { text-transform: none; }
+
+/* ---------- Page tabs: one block of a long page at a time ---------- */
+.page-tabs {
+  position: sticky; top: 64px; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  margin: -0.5rem 0 1.5rem; padding: .55rem 0;
+  background: color-mix(in oklab, var(--background) 86%, transparent);
+  backdrop-filter: saturate(1.3) blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.page-tabs-list { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1 1 auto; }
+.page-tabs-list::-webkit-scrollbar { display: none; }
+.page-tab {
+  position: relative; display: inline-flex; align-items: center; gap: .5rem; flex: none;
+  height: 38px; padding: 0 .95rem; border-radius: 10px;
+  font-size: 13.5px; font-weight: 600; letter-spacing: -.005em; color: var(--muted-foreground);
+  transition: color var(--dur-1, .15s), background var(--dur-1, .15s);
+}
+.page-tab:hover { color: var(--foreground); background: rgb(var(--fg-rgb) / .05); }
+.page-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.page-tab[aria-selected="true"] { color: var(--foreground); background: rgb(var(--fg-rgb) / .08); }
+.page-tab[aria-selected="true"]::after {
+  content: ""; position: absolute; left: .95rem; right: .95rem; bottom: -.6rem; height: 2px; border-radius: 2px;
+  background: var(--brand, var(--latte));
+  animation: page-tab-in .28s cubic-bezier(.2, .8, .2, 1) both;
+}
+.page-tab-count {
+  display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  background: rgb(var(--fg-rgb) / .08); color: var(--muted-foreground);
+}
+.page-tab[aria-selected="true"] .page-tab-count { background: rgb(var(--fg-rgb) / .14); color: var(--foreground); }
+.page-tab-count.is-alert { background: var(--brick); color: #fff; }
+.page-tab-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--brick); }
+.page-tabs-actions { display: flex; align-items: center; gap: .5rem; flex: none; }
+.page-tab-panel { animation: page-panel-in .32s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes page-tab-in { from { transform: scaleX(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes page-panel-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .page-tab-panel, .page-tab[aria-selected="true"]::after { animation: none; } }
+@media (max-width: 1023px) { .page-tabs { position: static; background: none; backdrop-filter: none; } }
+@media (max-width: 640px) { .page-tabs-actions { width: 100%; justify-content: flex-end; } .page-tabs-list { mask-image: linear-gradient(90deg, #000 85%, transparent); } }
+
+/* A detail view opened from a row: a calm summary line on top of the drawer. */
+.detail-meta { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-bottom: 1.2rem; font-size: 13px; color: var(--muted-foreground); }
+.detail-meta b { color: var(--foreground); font-weight: 600; }

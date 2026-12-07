@@ -1,0 +1,21 @@
+{
+  "name": "BrewForge · Recipe Standardization & Barista Academy",
+  "short_name": "BrewForge",
+  "description": "One released recipe per drink, courses and certificates built on it, and readiness views for every branch of a tea and coffee chain.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0e0a08",
+  "theme_color": "#0e0a08",
+  "icons": [
+    {
+      "src": "/brewforge-icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/brewforge-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

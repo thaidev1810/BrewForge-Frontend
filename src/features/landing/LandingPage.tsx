@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowUpRight, CheckCircle2, Coffee } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Coffee, Menu, X } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { login } from '@/features/auth/authSlice';
 import { DEMO_PASSWORD } from '@/features/auth/mockAuthService';
@@ -14,6 +14,7 @@ export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { user, isAuthenticated } = useAppSelector((state) => state.auth);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleQuickLogin = async (role: Role) => {
     const email = `${role.toLowerCase()}@demo.brewforge.test`;
@@ -29,6 +30,8 @@ export const LandingPage: React.FC = () => {
 
   useEffect(() => {
     const d = document, root = d.documentElement;
+    const prevLang = root.lang;
+    root.lang = 'en';
     root.classList.add('js', 'landing-page');
     const $ = (s: string, r: ParentNode = d) => r.querySelector(s) as HTMLElement | null;
     const $$ = (s: string, r: ParentNode = d) => Array.from(r.querySelectorAll(s)) as HTMLElement[];
@@ -894,12 +897,12 @@ export const LandingPage: React.FC = () => {
       root.classList.add('ready');
       setTimeout(bakeSome, 250);
     };
+    // Start immediately on first frame for fast LCP on mobile & desktop; re-measure once fonts settle.
+    requestAnimationFrame(go);
     type DocumentWithFonts = Document & { fonts?: { ready?: Promise<void> } };
     const docFonts = (d as DocumentWithFonts).fonts;
-    const fontsReady = docFonts?.ready ?? Promise.resolve();
-    Promise.race([fontsReady, new Promise(r => setTimeout(r, 1400))]).then(() => requestAnimationFrame(go));
     if (docFonts?.ready) docFonts.ready.then(() => setTimeout(onResize, 50));
-    const fallbackTO = setTimeout(go, 2500);
+    const fallbackTO = setTimeout(go, 400);
 
     return () => {
       disposed = true;
@@ -917,6 +920,7 @@ export const LandingPage: React.FC = () => {
       ro?.disconnect();
       io.disconnect();
       root.classList.remove('js', 'ready', 'landing-page');
+      if (prevLang) root.lang = prevLang;
     };
   }, []);
 
@@ -935,6 +939,16 @@ export const LandingPage: React.FC = () => {
               <a href="#roles"><span data-scramble>Roles</span></a>
               <a href="#faq"><span data-scramble>FAQ</span></a>
             </nav>
+            <button
+              type="button"
+              className="nav-menu-btn"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+            >
+              {mobileMenuOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
+            </button>
             {isAuthenticated && user ? (
               <button
                 type="button"
@@ -956,6 +970,14 @@ export const LandingPage: React.FC = () => {
             )}
           </div>
         </div>
+        {mobileMenuOpen && (
+          <nav id="mobile-nav-drawer" className="mobile-nav-drawer mono" aria-label="Mobile navigation">
+            <a href="#work" onClick={() => setMobileMenuOpen(false)}>How it works</a>
+            <a href="#services" onClick={() => setMobileMenuOpen(false)}>Platform</a>
+            <a href="#roles" onClick={() => setMobileMenuOpen(false)}>Roles</a>
+            <a href="#faq" onClick={() => setMobileMenuOpen(false)}>FAQ</a>
+          </nav>
+        )}
       </header>
 
       {/* 3D Traveling Phone Mockup */}
@@ -998,7 +1020,7 @@ export const LandingPage: React.FC = () => {
               Recipe standardization and barista training for a tea and coffee chain. Release one trusted recipe per drink, train every branch on it, and certify who can make it.
             </p>
             {isDemoMode && <div className="roles-bar intro-fade" style={{ marginTop: '20px' }}>
-              <span className="mono" style={{ color: 'var(--mute)', fontSize: '10px' }}>Quick Access:</span>
+              <span className="mono" style={{ color: 'var(--mute)', fontSize: '12px' }}>Quick Access:</span>
               {ROLES.map((role) => (
                 <button
                   key={role}
