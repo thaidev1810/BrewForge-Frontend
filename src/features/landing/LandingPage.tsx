@@ -998,7 +998,7 @@ export const LandingPage: React.FC = () => {
               Recipe standardization and barista training for a tea and coffee chain. Release one trusted recipe per drink, train every branch on it, and certify who can make it.
             </p>
             {isDemoMode && <div className="roles-bar intro-fade" style={{ marginTop: '20px' }}>
-              <span className="mono" style={{ color: 'var(--mute)', fontSize: '10px' }}>Quick Demo:</span>
+              <span className="mono" style={{ color: 'var(--mute)', fontSize: '10px' }}>Quick Access:</span>
               {ROLES.map((role) => (
                 <button
                   key={role}
@@ -1173,7 +1173,7 @@ export const LandingPage: React.FC = () => {
               <div>
                 <h2 className="h2" data-split>Questions, answered</h2>
                 <p className="sub" data-r>
-                  Recipes, certification, and how the demo works.
+                  Recipes, certification, and how the platform works.
                 </p>
                 <div className="faq-list" id="faqList"></div>
               </div>
