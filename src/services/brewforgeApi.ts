@@ -645,5 +645,55 @@ export const brewforgeApi = {
     optimizeFinance: async (body: FinanceOptimizeRequest) =>
       (await apiClient.post<FinanceOptimizationResultDto>('/intelligence/finance/optimize', body)).data,
   },
+
+  inventory: {
+    read: async (branchId?: number) =>
+      (await apiClient.get<any>('/branch-inventory', { params: branchId ? { branchId } : undefined })).data,
+    receiveLot: async (body: { ingredientId: number; quantity: number; receivedOn: string; expiresOn: string; location: string; reason: string; idempotencyKey?: string }) =>
+      (await apiClient.post<number>('/branch-inventory/lots', body)).data,
+    replenishLot: async (id: number, body: { quantity: number; reason: string; idempotencyKey?: string }) =>
+      (await apiClient.post<number>(`/branch-inventory/lots/${id}/replenish`, body)).data,
+    wasteLot: async (id: number, body: { quantity: number; reason: string; idempotencyKey?: string }) =>
+      (await apiClient.post<number>(`/branch-inventory/lots/${id}/waste`, body)).data,
+    addAsset: async (body: { equipmentClass: string; code: string; status: string; reason: string }) =>
+      (await apiClient.post<any>('/branch-inventory/assets', body)).data,
+    updateAssetStatus: async (id: number, body: { status: string; reason: string }) =>
+      (await apiClient.put<any>(`/branch-inventory/assets/${id}/status`, body)).data,
+    setHold: async (body: { recipeId?: number | null; ingredientId?: number | null; active: boolean; reason: string }) =>
+      (await apiClient.put<any>('/branch-inventory/holds', body)).data,
+  },
+
+  workshops: {
+    list: async () => (await apiClient.get<any[]>('/workshops')).data,
+    courses: async () => (await apiClient.get<any[]>('/workshops/courses')).data,
+    requirements: async (courseId: number) => (await apiClient.get<any[]>(`/workshops/courses/${courseId}/requirements`)).data,
+    addRequirement: async (courseId: number, body: { name: string; skill: string; durationMinutes: number; passCriteria: string; criticalSkills: string[]; preparationModuleIds?: number[] }) =>
+      (await apiClient.post<any>(`/workshops/courses/${courseId}/requirements`, body)).data,
+    createSession: async (body: { requirementId: number; startsAt: string; endsAt: string; room: string; address: string; capacity: number; equipmentClass?: string | null; assetId?: number | null; reason: string }) =>
+      (await apiClient.post<any>('/workshops', body)).data,
+    assignTrainer: async (id: number, body: { trainerId: number; reason: string }) => {
+      await apiClient.post(`/workshops/${id}/assign`, body)
+    },
+    reply: async (id: number, body: { accept: boolean; reason: string }) => {
+      await apiClient.post(`/workshops/${id}/reply`, body)
+    },
+    cancel: async (id: number, reason: string) => {
+      await apiClient.post(`/workshops/${id}/cancel`, { accept: false, reason })
+    },
+  },
+
+  feedback: {
+    choices: async () => (await apiClient.get<any[]>('/recipe-feedback/choices')).data,
+    list: async (params?: { page?: number; size?: number; recipeId?: number; state?: string; source?: string; mine?: boolean }) =>
+      (await apiClient.get<PagedResult<any>>('/recipe-feedback', { params })).data,
+    submit: async (recipeId: number, body: { source: 'STAFF' | 'CUSTOMER'; category: string; content: string; rating?: number | null; recipeVersionId?: number | null }) =>
+      (await apiClient.post<any>(`/recipes/${recipeId}/feedback`, body)).data,
+    accept: async (id: number, note?: string) =>
+      (await apiClient.post<any>(`/recipe-feedback/${id}/accept`, { note: note || null })).data,
+    reject: async (id: number, note: string) =>
+      (await apiClient.post<any>(`/recipe-feedback/${id}/reject`, { note })).data,
+    address: async (id: number, recipeVersionId: number) =>
+      (await apiClient.post<any>(`/recipe-feedback/${id}/address`, { recipeVersionId })).data,
+  },
 }
 

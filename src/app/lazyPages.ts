@@ -82,3 +82,8 @@ export const TrendsPage = lazyWithReload(() => import('@/features/trends/TrendsP
 export const ExamPage = lazyWithReload(() => import('@/features/exam/ExamPage').then((m) => ({ default: m.ExamPage })))
 export const ExamLiveRoomPage = lazyWithReload(() => import('@/features/exam/ExamLiveRoomPage').then((m) => ({ default: m.ExamLiveRoomPage })))
 export const TestLabPage = lazyWithReload(() => import('@/features/test-lab/TestLabPage').then((m) => ({ default: m.TestLabPage })))
+
+// BRANCH INVENTORY, WORKSHOPS & RECIPE FEEDBACK
+export const BranchInventoryPage = lazyWithReload(() => import('@/features/operations/BranchInventoryPage').then((m) => ({ default: m.BranchInventoryPage })))
+export const WorkshopsPage = lazyWithReload(() => import('@/features/operations/WorkshopsPage').then((m) => ({ default: m.WorkshopsPage })))
+export const RecipeFeedbackPage = lazyWithReload(() => import('@/features/operations/RecipeFeedbackPage').then((m) => ({ default: m.RecipeFeedbackPage })))
