@@ -18,7 +18,7 @@ const metricLabel: Record<ModelServerMetricDto['name'], string> = {
 
 function Warning({ children }: { children: string }) {
   return (
-    <p className="rounded-xl border border-[#f2d58e]/30 bg-[#f2d58e]/10 px-3.5 py-2.5 text-xs leading-relaxed text-[#f4e3b5]">
+    <p className="rounded-xl border border-[var(--butter)]/30 bg-[var(--butter)]/10 px-3.5 py-2.5 text-xs leading-relaxed text-[#f4e3b5]">
       {children}
     </p>
   )

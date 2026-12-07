@@ -279,7 +279,7 @@ export function ExamPage() {
           </ol>
           <ErrorBox error={error} />
           <label className="mt-2 flex items-start gap-3 text-sm">
-            <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#d8b48f]" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
+            <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[var(--latte)]" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
             Tôi đã đọc quy chế và đồng ý để hệ thống ghi lại các hành vi trên trong lúc thi.
           </label>
           <Button className="mt-6 w-full" size="default" variant="accent" disabled={!agreed || starting} onClick={() => void start()}>
@@ -306,11 +306,11 @@ export function ExamPage() {
             </ScoreRing>
             </div>
           ) : (
-            <ShieldAlert className="mx-auto h-14 w-14 text-[#f0907a]" aria-hidden />
+            <ShieldAlert className="mx-auto h-14 w-14 text-[var(--coral)]" aria-hidden />
           )}
           <h1 className="display-serif mt-5 text-[30px] font-semibold">{title}</h1>
           {result && (
-            <p className={cn('mt-2 text-lg font-semibold', result.passed ? 'text-[#a8d8a6]' : 'text-[#f0907a]')}>
+            <p className={cn('mt-2 text-lg font-semibold', result.passed ? 'text-[var(--mint)]' : 'text-[var(--coral)]')}>
               {result.passed ? 'Đạt' : 'Chưa đạt'} · điểm chuẩn {result.passScore}% · lần thi {result.attemptNo}
             </p>
           )}
@@ -371,7 +371,7 @@ export function ExamPage() {
               <i key={i} className={i < session.violationCount ? 'on' : ''} />
             ))}
           </span>
-          {online ? <Wifi className="h-4 w-4 text-[#a8d8a6]" aria-label="Đang kết nối" /> : <WifiOff className="h-4 w-4 text-[#f0907a]" aria-label="Mất kết nối" />}
+          {online ? <Wifi className="h-4 w-4 text-[var(--mint)]" aria-label="Đang kết nối" /> : <WifiOff className="h-4 w-4 text-[var(--coral)]" aria-label="Mất kết nối" />}
           <Button size="sm" variant="accent" disabled={submitting} onClick={() => { if (window.confirm('Nộp bài ngay? Bạn không thể sửa sau khi nộp.')) void submit() }}>
             {submitting ? 'Đang nộp…' : 'Nộp bài'}
           </Button>
@@ -414,7 +414,7 @@ export function ExamPage() {
                 </button>
               ))}
             </div>
-            <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground"><CheckCircle2 className="h-3.5 w-3.5 text-[#a8d8a6]" aria-hidden /> Câu trả lời được lưu lên máy chủ ngay khi chọn.</p>
+            <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground"><CheckCircle2 className="h-3.5 w-3.5 text-[var(--mint)]" aria-hidden /> Câu trả lời được lưu lên máy chủ ngay khi chọn.</p>
           </aside>
         </div>
       )}
@@ -422,7 +422,7 @@ export function ExamPage() {
       {!fullscreen && (
         <div className="exam-veil" role="alertdialog" aria-modal="true" aria-labelledby="veil-title">
           <div className="exam-gate-card text-center">
-            <ShieldAlert className="mx-auto h-12 w-12 text-[#f2d58e]" aria-hidden />
+            <ShieldAlert className="mx-auto h-12 w-12 text-[var(--butter)]" aria-hidden />
             <h2 id="veil-title" className="display-serif mt-4 text-2xl font-semibold">Bạn đã thoát toàn màn hình</h2>
             <p className="mt-2 text-sm text-muted-foreground">Đồng hồ vẫn chạy. Quay lại toàn màn hình để tiếp tục làm bài.</p>
             <Button className="mt-6" variant="accent" onClick={() => void enterFullscreen()}><Expand /> Quay lại toàn màn hình</Button>

@@ -54,6 +54,8 @@ export interface AuthState {
   isAuthenticated: boolean
   loading: boolean
   error: string | null
+  /** The server refused the session mid-work: the page stays mounted under a re-login dialog (Playbook D-11). */
+  expired?: boolean
 }
 
 export interface AuthService {
@@ -71,9 +73,10 @@ export interface SeededAccount {
   branchCode?: string
 }
 
-export const DEV_SEED_PASSWORD = 'BrewForge@2026'
+// Dev builds only: a production bundle folds these to empty values, so no seed password ships (Playbook D-05).
+export const DEV_SEED_PASSWORD = import.meta.env.DEV ? 'BrewForge@2026' : ''
 
-export const seededDevAccounts: SeededAccount[] = [
+export const seededDevAccounts: SeededAccount[] = !import.meta.env.DEV ? [] : [
   { username: 'admin', label: 'Administrator (admin)', role: 'ADMIN' },
   { username: 'rdspec', label: 'R&D Specialist (rdspec)', role: 'RD_SPECIALIST' },
   { username: 'rdmanager', label: 'R&D Manager #1 (rdmanager)', role: 'RD_MANAGER' },

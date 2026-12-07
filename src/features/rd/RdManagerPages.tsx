@@ -415,14 +415,14 @@ export function ImpactAnalysisPage() {
 
 // ------------------------------------------------------------------ sales & analytics (RD manager + training manager)
 
-const CHART_PALETTE = ['#d8b48f', '#c84b31', '#a8d8a6', '#f2d58e', '#a9c8e8', '#f0907a', '#e09238', '#8ab89c']
+const CHART_PALETTE = ['var(--latte)', 'var(--brick)', 'var(--mint)', 'var(--butter)', 'var(--sky)', 'var(--coral)', 'var(--gold)', '#8ab89c']
 
 const TOOLTIP_STYLE = {
-  backgroundColor: '#1f1712',
-  border: '1px solid rgba(216,180,143,0.35)',
+  backgroundColor: 'var(--popover)',
+  border: '1px solid rgb(var(--brand-rgb) / 0.35)',
   borderRadius: '12px',
   fontSize: '12px',
-  color: '#f4ebe1',
+  color: 'var(--foreground)',
 }
 
 export function SalesAggregatePanel() {
@@ -584,22 +584,22 @@ export function SalesAggregatePanel() {
                     <AreaChart data={chartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
                       <defs>
                         <linearGradient id="salesAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#d8b48f" stopOpacity={0.5} />
-                          <stop offset="95%" stopColor="#d8b48f" stopOpacity={0.02} />
+                          <stop offset="5%" stopColor="var(--latte)" stopOpacity={0.5} />
+                          <stop offset="95%" stopColor="var(--latte)" stopOpacity={0.02} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(244,235,225,0.08)" vertical={false} />
-                      <XAxis dataKey="name" stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
-                      <YAxis stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--fg-rgb) / 0.08)" vertical={false} />
+                      <XAxis dataKey="name" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
+                      <YAxis stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
                       <Tooltip contentStyle={TOOLTIP_STYLE} />
-                      <Area type="monotone" dataKey="cups" name="Số ly bán" stroke="#d8b48f" strokeWidth={2.5} fill="url(#salesAreaGrad)" />
+                      <Area type="monotone" dataKey="cups" name="Số ly bán" stroke="var(--latte)" strokeWidth={2.5} fill="url(#salesAreaGrad)" />
                     </AreaChart>
                   ) : (
                     <BarChart data={chartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }} barGap={8}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(244,235,225,0.08)" vertical={false} />
-                      <XAxis dataKey="name" stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
-                      <YAxis stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
-                      <Tooltip cursor={{ fill: 'rgba(244,235,225,0.04)' }} contentStyle={TOOLTIP_STYLE} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--fg-rgb) / 0.08)" vertical={false} />
+                      <XAxis dataKey="name" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
+                      <YAxis stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
+                      <Tooltip cursor={{ fill: 'rgb(var(--fg-rgb) / 0.04)' }} contentStyle={TOOLTIP_STYLE} />
                       <Bar dataKey="cups" name="Tổng ly bán" radius={[8, 8, 2, 2]} maxBarSize={48}>
                         {chartData.map((entry, idx) => (
                           <Cell key={idx} fill={entry.color} />
@@ -742,10 +742,10 @@ export function BranchPerformancePanel() {
             <div className="mt-5 h-[270px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={summary.recipeRanking} margin={{ top: 10, right: 12, left: -10, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(244,235,225,0.08)" vertical={false} />
-                  <XAxis dataKey="recipe" stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
-                  <YAxis stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
-                  <Tooltip cursor={{ fill: 'rgba(244,235,225,0.04)' }} contentStyle={TOOLTIP_STYLE} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--fg-rgb) / 0.08)" vertical={false} />
+                  <XAxis dataKey="recipe" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
+                  <YAxis stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
+                  <Tooltip cursor={{ fill: 'rgb(var(--fg-rgb) / 0.04)' }} contentStyle={TOOLTIP_STYLE} />
                   <Bar dataKey="cups" name="Tổng ly bán" radius={[8, 8, 2, 2]} maxBarSize={42}>
                     {summary.recipeRanking.map((_, idx) => (
                       <Cell key={idx} fill={CHART_PALETTE[idx % CHART_PALETTE.length]} />
@@ -903,21 +903,21 @@ export function TrainingProgressPanel() {
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-foreground">Phân bổ học viên theo khóa học</span>
             <div className="flex items-center gap-3 font-mono text-[11px]">
-              <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[#a8d8a6]" /> Đã đạt</span>
-              <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[#d8b48f]" /> Đang học</span>
-              <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[#f0907a]" /> Quá hạn</span>
+              <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[var(--mint)]" /> Đã đạt</span>
+              <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[var(--latte)]" /> Đang học</span>
+              <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-full bg-[var(--coral)]" /> Quá hạn</span>
             </div>
           </div>
           <div className="h-[220px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 8, right: 12, left: -14, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(244,235,225,0.08)" vertical={false} />
-                <XAxis dataKey="name" stroke="#a3928a" fontSize={10.5} tickLine={false} axisLine={false} />
-                <YAxis stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
-                <Tooltip cursor={{ fill: 'rgba(244,235,225,0.04)' }} contentStyle={TOOLTIP_STYLE} />
-                <Bar dataKey="passed" name="Đã đạt" stackId="a" fill="#a8d8a6" radius={[0, 0, 0, 0]} maxBarSize={36} />
-                <Bar dataKey="inProgress" name="Đang học" stackId="a" fill="#d8b48f" maxBarSize={36} />
-                <Bar dataKey="overdue" name="Quá hạn" stackId="a" fill="#f0907a" radius={[6, 6, 0, 0]} maxBarSize={36} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--fg-rgb) / 0.08)" vertical={false} />
+                <XAxis dataKey="name" stroke="var(--muted-foreground)" fontSize={10.5} tickLine={false} axisLine={false} />
+                <YAxis stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
+                <Tooltip cursor={{ fill: 'rgb(var(--fg-rgb) / 0.04)' }} contentStyle={TOOLTIP_STYLE} />
+                <Bar dataKey="passed" name="Đã đạt" stackId="a" fill="var(--mint)" radius={[0, 0, 0, 0]} maxBarSize={36} />
+                <Bar dataKey="inProgress" name="Đang học" stackId="a" fill="var(--latte)" maxBarSize={36} />
+                <Bar dataKey="overdue" name="Quá hạn" stackId="a" fill="var(--coral)" radius={[6, 6, 0, 0]} maxBarSize={36} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -1013,12 +1013,12 @@ export function CourseEffectivenessPanel() {
             <div className="h-[220px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={summary.chartData} margin={{ top: 8, right: 12, left: -14, bottom: 0 }} barGap={4}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(244,235,225,0.08)" vertical={false} />
-                  <XAxis dataKey="name" stroke="#a3928a" fontSize={10.5} tickLine={false} axisLine={false} />
-                  <YAxis stroke="#a3928a" fontSize={11} domain={[0, 100]} tickLine={false} axisLine={false} />
-                  <Tooltip cursor={{ fill: 'rgba(244,235,225,0.04)' }} contentStyle={TOOLTIP_STYLE} />
-                  <Bar dataKey="passRate" name="Đỗ lần đầu (%)" fill="#d8b48f" radius={[6, 6, 0, 0]} maxBarSize={26} />
-                  <Bar dataKey="attendance" name="Chuyên cần (%)" fill="#a8d8a6" radius={[6, 6, 0, 0]} maxBarSize={26} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--fg-rgb) / 0.08)" vertical={false} />
+                  <XAxis dataKey="name" stroke="var(--muted-foreground)" fontSize={10.5} tickLine={false} axisLine={false} />
+                  <YAxis stroke="var(--muted-foreground)" fontSize={11} domain={[0, 100]} tickLine={false} axisLine={false} />
+                  <Tooltip cursor={{ fill: 'rgb(var(--fg-rgb) / 0.04)' }} contentStyle={TOOLTIP_STYLE} />
+                  <Bar dataKey="passRate" name="Đỗ lần đầu (%)" fill="var(--latte)" radius={[6, 6, 0, 0]} maxBarSize={26} />
+                  <Bar dataKey="attendance" name="Chuyên cần (%)" fill="var(--mint)" radius={[6, 6, 0, 0]} maxBarSize={26} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

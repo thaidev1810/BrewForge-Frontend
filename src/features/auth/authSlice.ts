@@ -83,6 +83,14 @@ const authSlice = createSlice({
       writeStoredSession(null)
       return emptyState
     },
+    sessionExpired: (state) => {
+      if (!state.user) return emptyState
+      writeStoredSession(null)
+      state.accessToken = null
+      state.refreshToken = null
+      state.expired = true
+      state.loading = false
+    },
     clearAuthError: (state) => {
       state.error = null
     },
@@ -108,6 +116,7 @@ const authSlice = createSlice({
         state.refreshToken = action.payload.refreshToken ?? null
         state.isAuthenticated = true
         state.loading = false
+        state.expired = false
         writeStoredSession(action.payload)
       })
       .addCase(login.rejected, (state, action) => {
@@ -118,5 +127,5 @@ const authSlice = createSlice({
   },
 })
 
-export const { logout, clearAuthError, sessionRefreshed } = authSlice.actions
+export const { logout, clearAuthError, sessionRefreshed, sessionExpired } = authSlice.actions
 export default authSlice.reducer

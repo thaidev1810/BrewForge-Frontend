@@ -5,7 +5,9 @@ import { z } from 'zod'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Eye, EyeOff } from 'lucide-react'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
-import { isDemoMode } from '@/constants/config'
+import { isDemoMode, showSeedAccounts } from '@/constants/config'
+import { useLang } from '@/i18n/LanguageContext'
+import { LanguageSwitch, ThemeToggle } from '@/components/layout/AppHeader'
 import { roleConfig } from '@/constants/roles'
 import { CoffeeCanvas } from '@/components/common/CoffeeCanvas'
 import { login } from './authSlice'
@@ -13,8 +15,8 @@ import { DEV_SEED_PASSWORD, seededDevAccounts } from './authTypes'
 import { DEMO_PASSWORD, demoUsers } from './mockAuthService'
 
 const schema = z.object({
-  username: z.string().trim().min(1, 'Enter your username or email.'),
-  password: z.string().min(1, 'Enter your password.'),
+  username: z.string().trim().min(1, 'username'),
+  password: z.string().min(1, 'password'),
 })
 
 type LoginForm = z.infer<typeof schema>
@@ -27,14 +29,15 @@ const SHOWCASE: [number, string, string][] = [
   [1, 'espresso', 'Single origin · Medium roast'],
 ]
 
-const STATS: [string, string][] = [
-  ['1', 'Released version per drink'],
-  ['80%', 'Quiz pass mark'],
-  ['8', 'Roles, one standard'],
+const STATS: [string, string, string][] = [
+  ['1', 'Phiên bản ban hành cho mỗi món', 'Released version per drink'],
+  ['80%', 'Điểm đạt bài quiz', 'Quiz pass mark'],
+  ['8', 'Vai trò, một chuẩn chung', 'Roles, one standard'],
 ]
 
 export function LoginPage() {
   const dispatch = useAppDispatch()
+  const { t } = useLang()
   const { loading, error } = useAppSelector((state) => state.auth)
   const [showPassword, setShowPassword] = useState(false)
   const [picked, setPicked] = useState('')
@@ -67,9 +70,12 @@ export function LoginPage() {
     }
   }, [])
 
+  // Seeded accounts and their password never reach a deployed build (Playbook D-05).
   const accounts = useMemo(
     () =>
-      isDemoMode
+      !showSeedAccounts
+        ? []
+        : isDemoMode
         ? demoUsers.map((user) => ({ value: user.email, short: user.username ?? user.role.toLowerCase(), label: `${roleConfig[user.role].label} (${user.username})`, password: DEMO_PASSWORD }))
         : seededDevAccounts.map((acc) => ({ value: acc.username, short: acc.username, label: acc.label, password: DEV_SEED_PASSWORD })),
     [],
@@ -80,7 +86,7 @@ export function LoginPage() {
   return (
     <main className="grid min-h-screen bg-background lg:grid-cols-[minmax(0,1.12fr)_minmax(460px,.88fr)]">
       {/* Showcase */}
-      <section className="grain relative hidden overflow-hidden bg-[#120b09] text-[#f6efe7] lg:block">
+      <section className="grain theme-dark relative hidden overflow-hidden bg-[#120b09] text-[#f6efe7] lg:block">
         <div className={`absolute inset-x-0 top-0 h-[78%] [mask-image:linear-gradient(to_bottom,#000_72%,transparent)] transition-opacity duration-500 ${fading ? 'opacity-0' : 'opacity-100'}`} aria-hidden="true">
           <CoffeeCanvas seed={seed} palette={palette} zoom={1.9} quality={0.75} />
         </div>
@@ -91,7 +97,7 @@ export function LoginPage() {
               <img
                 src="/brewforge-icon.png"
                 alt="BrewForge Logo"
-                className="size-11 rounded-[14px] object-cover shadow-[0_10px_24px_-10px_rgba(200,75,49,.9)]"
+                className="size-11 rounded-[14px] object-cover shadow-[0_10px_24px_-10px_rgb(var(--brick-rgb)_/_.9)]"
               />
               <span className="font-display text-xl font-extrabold tracking-[-0.02em]">BrewForge</span>
             </div>
@@ -99,19 +105,19 @@ export function LoginPage() {
           </div>
 
           <div>
-            <h2 className="rise text-[clamp(48px,5.8vw,104px)] font-semibold leading-[.92] tracking-[-0.05em]">
-              One recipe.
+            <h2 className="rise text-[clamp(48px,5.8vw,104px)] font-semibold leading-[.95] tracking-[-0.05em] text-balance">
+              {t('Một công thức.', 'One recipe.')}
               <br />
-              <span className="serif-i">Every cup.</span>
+              <span className="serif-i">{t('Mọi ly đều chuẩn.', 'Every cup.')}</span>
             </h2>
             <p className="rise mt-6 max-w-md text-[17px] leading-snug text-white/70" style={{ '--d': 2 } as React.CSSProperties}>
-              Recipe standardization and barista training for a tea and coffee chain, from the R&amp;D bench to the counter.
+              {t('Chuẩn hóa công thức và đào tạo barista cho chuỗi trà và cà phê, từ bàn R&D đến quầy pha chế.', 'Recipe standardization and barista training for a tea and coffee chain, from the R&D bench to the counter.')}
             </p>
             <dl className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-white/15 pt-6">
-              {STATS.map(([value, label], i) => (
-                <div key={label} className="rise" style={{ '--d': 3 + i } as React.CSSProperties}>
+              {STATS.map(([value, vi, en], i) => (
+                <div key={en} className="rise" style={{ '--d': 3 + i } as React.CSSProperties}>
                   <dt className="text-[34px] font-semibold leading-none tracking-[-0.04em]">{value}</dt>
-                  <dd className="eyebrow plain mt-2 !text-[10px] !text-white/55">{label}</dd>
+                  <dd className="eyebrow plain mt-2 !text-[11px] !text-white/65">{t(vi, en)}</dd>
                 </div>
               ))}
             </dl>
@@ -120,10 +126,16 @@ export function LoginPage() {
       </section>
 
       {/* Form */}
-      <section className="relative flex min-h-screen flex-col justify-center px-6 py-10 sm:px-12 xl:px-20">
-        <Link to="/" className="eyebrow plain absolute left-6 top-8 inline-flex items-center gap-2 transition hover:text-brand sm:left-12 xl:left-20">
-          <ArrowLeft className="size-3.5" aria-hidden="true" /> Back to home
-        </Link>
+      <section className="relative flex min-h-screen flex-col justify-center px-6 pb-10 pt-24 sm:px-12 xl:px-20">
+        <div className="absolute inset-x-6 top-6 flex items-center justify-between gap-3 sm:inset-x-12 xl:inset-x-20">
+          <Link to="/" className="eyebrow plain inline-flex min-h-11 items-center gap-2 transition hover:text-brand">
+            <ArrowLeft className="size-3.5" aria-hidden="true" /> {t('Về trang chủ', 'Back to home')}
+          </Link>
+          <div className="flex items-center gap-2">
+            <LanguageSwitch />
+            <ThemeToggle />
+          </div>
+        </div>
 
         <div className="mx-auto w-full max-w-[440px]">
           <div className="mb-8 flex items-center gap-3">
@@ -134,21 +146,22 @@ export function LoginPage() {
             />
             <div>
               <span className="font-display text-xl font-extrabold tracking-[-0.02em]">BrewForge</span>
-              <span className="block text-xs text-muted-foreground">Recipe Standardization &amp; Barista Academy</span>
+              <span className="block text-xs text-muted-foreground">{t('Chuẩn hóa công thức & Học viện Barista', 'Recipe Standardization & Barista Academy')}</span>
             </div>
           </div>
 
-          <p className="eyebrow rise mb-5">Sign in</p>
-          <h1 className="rise text-[clamp(40px,4.4vw,60px)] font-semibold leading-[.98] tracking-[-0.045em]" style={{ '--d': 1 } as React.CSSProperties}>
-            Welcome <span className="serif-i text-brand">back.</span>
+          <p className="eyebrow rise mb-5">{t('Đăng nhập', 'Sign in')}</p>
+          <h1 className="rise text-[clamp(40px,4.4vw,60px)] font-semibold leading-[1.02] tracking-[-0.045em]" style={{ '--d': 1 } as React.CSSProperties}>
+            {t('Chào mừng', 'Welcome')} <span className="serif-i text-brand">{t('trở lại.', 'back.')}</span>
           </h1>
           <p className="rise mt-4 text-[16px] leading-snug text-muted-foreground" style={{ '--d': 2 } as React.CSSProperties}>
-            Your workspace for consistent craft and confident teams.
+            {t('Không gian làm việc cho tay nghề đồng đều và đội ngũ tự tin.', 'Your workspace for consistent craft and confident teams.')}
           </p>
 
-          <div className="rise mt-8" style={{ '--d': 3 } as React.CSSProperties}>
+          {accounts.length > 0 && (
+          <div className="rise mt-8 rounded-2xl border border-dashed border-[var(--butter)]/50 p-4" style={{ '--d': 3 } as React.CSSProperties}>
             <div className="mb-3 flex items-baseline justify-between gap-3">
-              <p id="quick-fill" className="eyebrow plain">{isDemoMode ? 'Try a demo role' : 'Quick fill a seeded account'}</p>
+              <p id="quick-fill" className="eyebrow plain"><span className="badge badge-warning mr-2">Demo</span>{isDemoMode ? t('Thử một vai trò demo', 'Try a demo role') : t('Tài khoản thử nghiệm (chỉ máy dev)', 'Seeded accounts (dev only)')}</p>
               <p className="eyebrow plain !text-[10px]">
                 {isDemoMode ? 'Demo' : 'Seed'} password · <span className="text-foreground">{isDemoMode ? DEMO_PASSWORD : DEV_SEED_PASSWORD}</span>
               </p>
@@ -172,9 +185,10 @@ export function LoginPage() {
               ))}
             </div>
             <p className="mt-3 min-h-5 text-[13px] text-muted-foreground" aria-live="polite">
-              {pickedAccount ? pickedAccount.label : 'Pick one to fill the form, or type your own below.'}
+              {pickedAccount ? pickedAccount.label : t('Chọn một tài khoản để điền sẵn, hoặc tự nhập bên dưới.', 'Pick one to fill the form, or type your own below.')}
             </p>
           </div>
+          )}
 
           <form
             className="rise mt-6 space-y-5"
@@ -185,13 +199,16 @@ export function LoginPage() {
           >
             <div>
               <label htmlFor="username" className="eyebrow plain mb-2 block">
-                Username
+                {t('Tên đăng nhập hoặc email', 'Username or email')}
               </label>
               <input
                 id="username"
                 type="text"
                 autoComplete="username"
-                placeholder="e.g. admin, rdspec, trainer…"
+                inputMode="email"
+                autoCapitalize="none"
+                spellCheck={false}
+                placeholder={t('vd. nguyen.barista', 'e.g. nguyen.barista')}
                 className="field-ctl"
                 aria-invalid={!!errors.username}
                 aria-describedby={errors.username ? 'username-error' : undefined}
@@ -199,13 +216,13 @@ export function LoginPage() {
               />
               {errors.username && (
                 <p id="username-error" className="mt-1.5 text-sm text-destructive">
-                  {errors.username.message}
+                  {t('Nhập tên đăng nhập hoặc email.', 'Enter your username or email.')}
                 </p>
               )}
             </div>
             <div>
               <label htmlFor="password" className="eyebrow plain mb-2 block">
-                Password
+                {t('Mật khẩu', 'Password')}
               </label>
               <div className="relative">
                 <input
@@ -219,8 +236,8 @@ export function LoginPage() {
                 />
                 <button
                   type="button"
-                  className="absolute right-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-muted-foreground transition hover:bg-accent hover:text-foreground"
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-1.5 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted-foreground transition hover:bg-accent hover:text-foreground"
+                  aria-label={showPassword ? t('Ẩn mật khẩu', 'Hide password') : t('Hiện mật khẩu', 'Show password')}
                   aria-pressed={showPassword}
                   onClick={() => setShowPassword((value) => !value)}
                 >
@@ -229,7 +246,7 @@ export function LoginPage() {
               </div>
               {errors.password && (
                 <p id="password-error" className="mt-1.5 text-sm text-destructive">
-                  {errors.password.message}
+                  {t('Nhập mật khẩu.', 'Enter your password.')}
                 </p>
               )}
             </div>
@@ -241,12 +258,12 @@ export function LoginPage() {
             <button className="btn-go" disabled={loading} type="submit">
               {loading ? (
                 <>
-                  <span className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" aria-hidden="true" />
-                  Signing in…
+                  <span className="size-4 animate-spin rounded-full border-2 border-current/30 border-t-current" aria-hidden="true" />
+                  {t('Đang đăng nhập…', 'Signing in…')}
                 </>
               ) : (
                 <>
-                  Sign in
+                  {t('Đăng nhập', 'Sign in')}
                   <ArrowRight className="arr size-4" aria-hidden="true" />
                 </>
               )}
@@ -254,7 +271,7 @@ export function LoginPage() {
           </form>
 
           <p className="eyebrow plain rise mt-10 !text-[10px]" style={{ '--d': 5 } as React.CSSProperties}>
-            BrewForge · Recipe standardization &amp; barista training
+            BrewForge · {t('Chuẩn hóa công thức & đào tạo barista', 'Recipe standardization & barista training')}
           </p>
         </div>
       </section>

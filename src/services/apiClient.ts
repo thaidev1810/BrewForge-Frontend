@@ -53,6 +53,18 @@ function sharedRefresh(): Promise<string | null> {
   return refreshInFlight
 }
 
+/**
+ * The access token to use right now, refreshed first when it is about to expire. For requests that
+ * cannot go through axios, such as the notification stream (fetch streaming carries the header; EventSource cannot).
+ */
+export async function currentAccessToken(forceRefresh = false): Promise<string | null> {
+  const token = getAccessToken()
+  if (forceRefresh) return (await sharedRefresh()) ?? null
+  if (!token) return null
+  const left = secondsLeft(token)
+  return left !== null && left < 15 ? (await sharedRefresh()) ?? token : token
+}
+
 apiClient.interceptors.request.use(async (config) => {
   if (!config.baseURL) throw new ApiError('Set VITE_API_BASE_URL before using the backend API.')
   let token = getAccessToken()
@@ -72,6 +84,10 @@ apiClient.interceptors.response.use(
   (response) => response,
   async (error: unknown) => {
     const normalized = normalizeApiError(error)
+    // A client-side timeout is the same story as a gateway 504 for the person waiting: show the banner (Playbook D-09).
+    if (axios.isAxiosError(error) && error.code === 'ECONNABORTED' && !error.response) {
+      reportBusy({ status: 504, retryAfterSeconds: 1, at: Date.now() })
+    }
     if ((normalized.status === 429 || normalized.status === 503 || normalized.status === 504) && axios.isAxiosError(error)) {
       const wait = parseRetryAfter(error.response?.headers?.['retry-after'])
       reportBusy({ status: normalized.status, retryAfterSeconds: wait, at: Date.now() })

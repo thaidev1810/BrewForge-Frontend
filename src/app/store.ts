@@ -1,5 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit'
-import authReducer, { logout, sessionRefreshed } from '@/features/auth/authSlice'
+import authReducer, { logout, sessionExpired, sessionRefreshed } from '@/features/auth/authSlice'
 import { authService } from '@/features/auth/authService'
 import { configureApiAuth } from '@/services/apiClient'
 import productsReducer from '@/features/products/productSlice'
@@ -32,7 +32,9 @@ export const store = configureStore({
 configureApiAuth(
   () => store.getState().auth.accessToken,
   () => {
-    store.dispatch(logout())
+    // Signed in and working: keep the page and what was typed, and ask for the password again. Otherwise, a plain sign-out.
+    const { user, isAuthenticated } = store.getState().auth
+    store.dispatch(user && isAuthenticated ? sessionExpired() : logout())
   },
   async () => {
     const refreshToken = store.getState().auth.refreshToken

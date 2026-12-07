@@ -93,13 +93,13 @@ export function BranchStaffReadinessPage() {
             <div className="mt-4 h-[230px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={stats.chartData} margin={{ top: 8, right: 12, left: -14, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(244,235,225,0.08)" vertical={false} />
-                  <XAxis dataKey="name" stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
-                  <YAxis stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
-                  <Tooltip contentStyle={{ backgroundColor: '#1f1712', border: '1px solid rgba(216,180,143,0.35)', borderRadius: '12px', fontSize: '12px', color: '#f4ebe1' }} />
-                  <Bar dataKey="certified" name="Kỹ năng đạt chuẩn" fill="#a8d8a6" radius={[6, 6, 0, 0]} maxBarSize={32} />
-                  <Bar dataKey="inTraining" name="Đang học" fill="#d8b48f" radius={[6, 6, 0, 0]} maxBarSize={32} />
-                  <Bar dataKey="overdue" name="Quá hạn" fill="#f0907a" radius={[6, 6, 0, 0]} maxBarSize={32} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--fg-rgb) / 0.08)" vertical={false} />
+                  <XAxis dataKey="name" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
+                  <YAxis stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
+                  <Tooltip contentStyle={{ backgroundColor: 'var(--popover)', border: '1px solid rgb(var(--brand-rgb) / 0.35)', borderRadius: '12px', fontSize: '12px', color: 'var(--foreground)' }} />
+                  <Bar dataKey="certified" name="Kỹ năng đạt chuẩn" fill="var(--mint)" radius={[6, 6, 0, 0]} maxBarSize={32} />
+                  <Bar dataKey="inTraining" name="Đang học" fill="var(--latte)" radius={[6, 6, 0, 0]} maxBarSize={32} />
+                  <Bar dataKey="overdue" name="Quá hạn" fill="var(--coral)" radius={[6, 6, 0, 0]} maxBarSize={32} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -332,15 +332,15 @@ export function BranchSalesPage() {
                 <AreaChart data={salesTrendData} margin={{ top: 8, right: 12, left: -14, bottom: 0 }}>
                   <defs>
                     <linearGradient id="branchSalesGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#d8b48f" stopOpacity={0.5} />
-                      <stop offset="95%" stopColor="#d8b48f" stopOpacity={0.02} />
+                      <stop offset="5%" stopColor="var(--latte)" stopOpacity={0.5} />
+                      <stop offset="95%" stopColor="var(--latte)" stopOpacity={0.02} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(244,235,225,0.08)" vertical={false} />
-                  <XAxis dataKey="date" stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
-                  <YAxis stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
-                  <Tooltip contentStyle={{ backgroundColor: '#1f1712', border: '1px solid rgba(216,180,143,0.35)', borderRadius: '12px', fontSize: '12px', color: '#f4ebe1' }} />
-                  <Area type="monotone" dataKey="cups" name="Số ly bán" stroke="#d8b48f" strokeWidth={2.5} fill="url(#branchSalesGrad)" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--fg-rgb) / 0.08)" vertical={false} />
+                  <XAxis dataKey="date" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
+                  <YAxis stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
+                  <Tooltip contentStyle={{ backgroundColor: 'var(--popover)', border: '1px solid rgb(var(--brand-rgb) / 0.35)', borderRadius: '12px', fontSize: '12px', color: 'var(--foreground)' }} />
+                  <Area type="monotone" dataKey="cups" name="Số ly bán" stroke="var(--latte)" strokeWidth={2.5} fill="url(#branchSalesGrad)" />
                 </AreaChart>
               </ResponsiveContainer>
             </div>

@@ -59,6 +59,7 @@ import type {
   LessonDto,
   LessonRequest,
   MyNotificationDto,
+  NotificationCountDto,
   OpenClassResultDto,
   PagedResult,
   PageQueryParams,
@@ -149,8 +150,12 @@ export const brewforgeApi = {
   },
 
   notifications: {
-    myNotifications: async (params?: PageQueryParams) =>
+    myNotifications: async (params?: PageQueryParams & { unread?: boolean }) =>
       (await apiClient.get<PagedResult<MyNotificationDto>>('/me/notifications', { params })).data,
+    count: async () => (await apiClient.get<NotificationCountDto>('/me/notifications/count')).data,
+    markRead: async (id: number) => (await apiClient.post<MyNotificationDto>(`/me/notifications/${id}/read`)).data,
+    markAllRead: async (upToId?: number) =>
+      (await apiClient.post<NotificationCountDto>('/me/notifications/read-all', null, { params: { upToId } })).data,
     getPushConfig: async () => (await apiClient.get<PushConfigDto>('/push/config')).data,
     listPushSubscriptions: async () => (await apiClient.get<PushSubscriptionDto[]>('/me/push-subscriptions')).data,
     subscribePush: async (endpoint: string, p256dh: string, auth: string) =>

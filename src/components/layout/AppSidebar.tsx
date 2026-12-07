@@ -2,45 +2,8 @@ import { Link, NavLink } from 'react-router-dom'
 import { useAppSelector } from '@/app/hooks'
 import { dashboardPath, roleConfig } from '@/constants/roles'
 import { useLang } from '@/i18n/LanguageContext'
+import { NAV_VI } from './navLabels'
 
-const NAV_VI: Record<string, string> = {
-  Dashboard: 'Tổng quan',
-  'Users & Roles': 'Nhân sự & Phân quyền',
-  Branches: 'Chi nhánh',
-  Categories: 'Danh mục',
-  Ingredients: 'Nguyên liệu',
-  'Equipment Standards': 'Chuẩn thiết bị',
-  'System Settings': 'Cấu hình hệ thống',
-  'Audit Logs': 'Nhật ký hệ thống',
-  'Finance & Cashflow': 'Tài chính & Dòng tiền',
-  'Sensory Lab': 'Phòng Cảm quan',
-  Products: 'Sản phẩm',
-  'Recipes & Versions': 'Công thức & Phiên bản',
-  'Review & Release': 'Duyệt & Ban hành',
-  'Pilots & Launches': 'Pilot & Ra mắt',
-  'Impact Analysis': 'Phân tích Tác động',
-  'Sales & Analytics': 'Doanh số & Phân tích',
-  'Trace & Compliance': 'Truy vết & Tuân thủ',
-  'Courses & Authoring': 'Khóa học & Biên soạn',
-  'Question Bank': 'Ngân hàng Câu hỏi',
-  'Classes & Attendance': 'Lớp học & Điểm danh',
-  'Needs & Assignments': 'Nhu cầu & Gán khóa',
-  'Practical Grading': 'Chấm thi Thực hành',
-  'My Certifications': 'Chứng chỉ của tôi',
-  'Course Approvals': 'Duyệt khóa học',
-  Regulations: 'Quy định đào tạo',
-  Enrollments: 'Quản lý Ghi danh',
-  Effectiveness: 'Hiệu quả đào tạo',
-  'Branch Audits': 'Kiểm toán Chi nhánh',
-  'Corrective Actions': 'Hành động Khắc phục',
-  'Compliance & Trace': 'Tuân thủ & Truy vết',
-  'Team Readiness': 'Sẵn sàng Đội ngũ',
-  'Drink Launches': 'Ra mắt Đồ uống',
-  'Sales & POS': 'Doanh số & POS',
-  'Branch Quality': 'Chất lượng Chi nhánh',
-  'My Learning': 'Phòng học của tôi',
-  'Certificates & Skills': 'Chứng chỉ & Kỹ năng',
-}
 
 const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(-2).map((part) => part[0]?.toUpperCase()).join('') || 'BF'
 
@@ -77,7 +40,7 @@ export function AppSidebar() {
           ))}
         </nav>
 
-        <div className="mt-auto flex items-center gap-3 rounded-2xl border border-border bg-black/20 p-3">
+        <div className="mt-auto flex items-center gap-3 rounded-2xl border border-border bg-foreground/[0.03] p-3">
           <span className="avatar">{initials(user.name)}</span>
           <div className="min-w-0 leading-tight">
             <p className="truncate text-[13.5px] font-semibold">{user.name}</p>

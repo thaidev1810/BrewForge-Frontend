@@ -108,7 +108,7 @@ export function FormulaTracker({ formulas }: { formulas: FinanceFormulaDto[] }) 
               <label key={lever.key} className="block">
                 <span className="flex items-center justify-between text-xs">
                   <span className="font-semibold">{lever.label}</span>
-                  <span className={`tabular-nums ${levers[lever.key] > 0 ? 'text-[#a8d8a6]' : levers[lever.key] < 0 ? 'text-[#f0907a]' : 'text-muted-foreground'}`}>
+                  <span className={`tabular-nums ${levers[lever.key] > 0 ? 'text-[var(--mint)]' : levers[lever.key] < 0 ? 'text-[var(--coral)]' : 'text-muted-foreground'}`}>
                     {levers[lever.key] > 0 ? '+' : ''}{levers[lever.key]}%
                   </span>
                 </span>
@@ -142,7 +142,7 @@ export function FormulaTracker({ formulas }: { formulas: FinanceFormulaDto[] }) 
                     <div className="text-right">
                       <p className="formula-result">{fmt(f.result, f.unit)}</p>
                       {delta !== null && Math.abs(delta) > 0.005 && (
-                        <p className={`text-xs font-semibold tabular-nums ${delta > 0 ? 'text-[#a8d8a6]' : 'text-[#f0907a]'}`}>
+                        <p className={`text-xs font-semibold tabular-nums ${delta > 0 ? 'text-[var(--mint)]' : 'text-[var(--coral)]'}`}>
                           → {fmt(next!, f.unit)}
                         </p>
                       )}

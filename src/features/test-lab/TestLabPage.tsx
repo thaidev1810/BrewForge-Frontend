@@ -213,17 +213,17 @@ export function TestLabPage() {
             <div className="mt-5 h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={report.timeline} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
-                  <CartesianGrid stroke="rgba(244,235,225,.07)" vertical={false} />
+                  <CartesianGrid stroke="rgb(var(--fg-rgb) / .07)" vertical={false} />
                   <XAxis dataKey="second" tick={{ fill: '#a8988c', fontSize: 11 }} tickFormatter={(s) => `${s}s`} />
                   <YAxis yAxisId="n" tick={{ fill: '#a8988c', fontSize: 11 }} />
                   <YAxis yAxisId="ms" orientation="right" tick={{ fill: '#a8988c', fontSize: 11 }} tickFormatter={(v) => `${v}ms`} />
-                  <Tooltip contentStyle={{ background: '#1a1410', border: '1px solid rgba(244,235,225,.12)', borderRadius: 12 }} />
+                  <Tooltip contentStyle={{ background: '#1a1410', border: '1px solid rgb(var(--fg-rgb) / .12)', borderRadius: 12 }} />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar yAxisId="n" dataKey="ok" stackId="r" name="2xx" fill="#a8d8a6" />
-                  <Bar yAxisId="n" dataKey="limited" stackId="r" name="429" fill="#f2d58e" />
-                  <Bar yAxisId="n" dataKey="busy" stackId="r" name="503" fill="#f0907a" />
+                  <Bar yAxisId="n" dataKey="ok" stackId="r" name="2xx" fill="var(--mint)" />
+                  <Bar yAxisId="n" dataKey="limited" stackId="r" name="429" fill="var(--butter)" />
+                  <Bar yAxisId="n" dataKey="busy" stackId="r" name="503" fill="var(--coral)" />
                   <Bar yAxisId="n" dataKey="failed" stackId="r" name="lỗi khác" fill="#7d6b60" />
-                  <Line yAxisId="ms" dataKey="p95" name="p95 (ms)" stroke="#d8b48f" strokeWidth={2} dot={false} />
+                  <Line yAxisId="ms" dataKey="p95" name="p95 (ms)" stroke="var(--latte)" strokeWidth={2} dot={false} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
@@ -251,7 +251,7 @@ export function TestLabPage() {
                 const Icon = ok ? CheckCircle2 : row.status === 'error' ? CircleSlash : XCircle
                 return (
                   <li key={row.path} className="flex items-center gap-3 px-4 py-2.5 text-sm">
-                    <Icon className={cn('h-4 w-4 shrink-0', ok ? 'text-[#a8d8a6]' : 'text-[#f0907a]')} aria-hidden />
+                    <Icon className={cn('h-4 w-4 shrink-0', ok ? 'text-[var(--mint)]' : 'text-[var(--coral)]')} aria-hidden />
                     <span className="flex-1">{row.label} <code className="ml-2 font-mono text-xs text-muted-foreground">{row.path}</code></span>
                     <span className="w-14 text-right tabular-nums text-muted-foreground">{row.ms} ms</span>
                     <StatusBadge variant={ok ? 'success' : 'error'}>{row.status}</StatusBadge>

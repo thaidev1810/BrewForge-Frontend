@@ -161,7 +161,7 @@ function InteractiveEssayTrainer({
                 <span>Đề tự luận #{idx + 1}:</span>
                 <span className="max-w-[210px] truncate">{p.title}</span>
                 {done && (
-                  <span className="ml-1 rounded-full bg-[var(--mint)] px-1.5 py-0.2 font-mono text-[10px] font-bold text-[#13261a]">
+                  <span className="ml-1 rounded-full bg-[var(--mint)] px-1.5 py-0.2 font-mono text-[10px] font-bold text-[var(--on-mint)]">
                     {submissions[p.id].overallScore}%
                   </span>
                 )}
@@ -437,7 +437,7 @@ function InteractiveBaristaWorkbench({ courseTitle }: { courseTitle: string }) {
               className={cn(
                 'rounded px-2 py-0.5 font-mono text-xs font-bold transition',
                 sweetnessLevel === lvl
-                  ? 'bg-brand text-[#17110d]'
+                  ? 'bg-brand text-[var(--on-brand)]'
                   : 'border border-border bg-card text-muted-foreground hover:text-foreground',
               )}
             >
@@ -1104,7 +1104,7 @@ export function TraineeLearningPage() {
                     aria-pressed={selectedId === e.id}
                     className="flex w-full items-center gap-4 px-5 py-3.5 text-left transition-colors hover:bg-accent/40 aria-pressed:bg-accent/60"
                   >
-                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--mint)] text-[#13261a]"><Check className="size-4" strokeWidth={3} aria-hidden="true" /></span>
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--mint)] text-[var(--on-mint)]"><Check className="size-4" strokeWidth={3} aria-hidden="true" /></span>
                     <div className="min-w-0 flex-1">
                       <span className="block truncate text-[14.5px] font-medium">{cleanCourseTitle(e.courseTitle)}</span>
                       <span className="font-mono text-[11px] text-muted-foreground">{tr.shortLabel}</span>
@@ -1491,7 +1491,7 @@ export function CertificatesPage() {
               className={cn(
                 'rounded-xl px-3.5 py-2 text-xs font-bold transition',
                 viewTab === tab.id
-                  ? 'bg-brand text-[#17110d] shadow-xs'
+                  ? 'bg-brand text-[var(--on-brand)] shadow-xs'
                   : 'text-muted-foreground hover:bg-accent/50 hover:text-foreground',
               )}
             >

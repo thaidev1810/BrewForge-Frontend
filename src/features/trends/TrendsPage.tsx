@@ -37,7 +37,7 @@ function Growth({ value }: { value: number | null }) {
 }
 
 function ScoreBar({ suggestion }: { suggestion: RecipeSuggestionDto }) {
-  const colors = ['#d8b48f', '#f2d58e', '#a8d8a6', '#a9c8e8', '#f0907a']
+  const colors = ['var(--latte)', 'var(--butter)', 'var(--mint)', 'var(--sky)', 'var(--coral)']
   return (
     <div>
       <div className="score-track" role="img" aria-label={`Điểm ${suggestion.score} trên 110`}>
@@ -50,7 +50,7 @@ function ScoreBar({ suggestion }: { suggestion: RecipeSuggestionDto }) {
       <ul className="mt-3 space-y-1.5 text-xs">
         {suggestion.scoreParts.map((part, i) => (
           <li key={part.label} className="flex gap-2">
-            <span className="mt-1 h-2 w-2 shrink-0 rounded-full" style={{ background: part.points > 0 ? colors[i % colors.length] : 'rgba(244,235,225,.15)' }} />
+            <span className="mt-1 h-2 w-2 shrink-0 rounded-full" style={{ background: part.points > 0 ? colors[i % colors.length] : 'rgb(var(--fg-rgb) / .15)' }} />
             <span className="w-[118px] shrink-0 font-semibold">{part.label}</span>
             <span className="w-8 shrink-0 tabular-nums text-muted-foreground">+{part.points}</span>
             <span className="text-muted-foreground">{part.reason}</span>
@@ -96,7 +96,7 @@ function SuggestionCard({
       <dl className="idea-facts">
         <div><dt>{t('Giá gợi ý', 'Suggested Price')}</dt><dd>{vnd.format(suggestion.suggestedPriceVnd)} đ</dd></div>
         <div><dt>{t('Giá vốn ước tính', 'Est. COGS')}</dt><dd>{vnd.format(suggestion.estimatedCostVnd)} đ{!suggestion.costComplete && '*'}</dd></div>
-        <div><dt>{t('Biên gộp', 'Gross Margin')}</dt><dd className={margin !== null && margin >= 60 ? 'text-[#a8d8a6]' : ''}>{margin === null ? '—' : `${margin}%`}{!suggestion.costComplete && '*'}</dd></div>
+        <div><dt>{t('Biên gộp', 'Gross Margin')}</dt><dd className={margin !== null && margin >= 60 ? 'text-[var(--mint)]' : ''}>{margin === null ? '—' : `${margin}%`}{!suggestion.costComplete && '*'}</dd></div>
       </dl>
 
       <ScoreBar suggestion={suggestion} />
@@ -321,7 +321,7 @@ export function TrendsPage() {
             ))}
           </div>
           {data.suggestions.some((s) => s.existingRecipeId !== null) && (
-            <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground"><CheckCircle2 className="h-4 w-4 text-[#a8d8a6]" aria-hidden /> Món đã đưa vào hệ thống vẫn hiện ở đây để theo dõi điểm theo mùa.</p>
+            <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground"><CheckCircle2 className="h-4 w-4 text-[var(--mint)]" aria-hidden /> Món đã đưa vào hệ thống vẫn hiện ở đây để theo dõi điểm theo mùa.</p>
           )}
         </>
       )}

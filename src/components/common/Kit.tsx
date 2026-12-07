@@ -1,4 +1,5 @@
-import type { ComponentProps, ReactNode } from 'react'
+import { useEffect, type ComponentProps, type ReactNode } from 'react'
+import { toast } from '@/components/feedback/toastStore'
 import { cn } from '@/utils/cn'
 import { StatusBadge } from './StatusBadge'
 
@@ -38,13 +39,12 @@ export function ErrorBox({ error }: { error: string | null | undefined }) {
   )
 }
 
+/** Save, copy and update confirmations go to a toast (Playbook §5, event 18); the page keeps its layout. */
 export function SuccessBox({ message }: { message: string | null | undefined }) {
-  if (!message) return null
-  return (
-    <p role="status" className="note note-success mb-4">
-      {message}
-    </p>
-  )
+  useEffect(() => {
+    if (message) toast.success(message)
+  }, [message])
+  return null
 }
 
 export function Loading({ show, text = 'Loading…' }: { show: boolean; text?: string }) {
@@ -189,5 +189,5 @@ export function Toolbar({ children }: { children: ReactNode }) {
 }
 
 export function JsonView({ value }: { value: unknown }) {
-  return <pre className="max-h-72 overflow-auto rounded-2xl border border-border bg-black/30 p-4 font-mono text-xs leading-relaxed text-[#f1dfd0]">{JSON.stringify(value, null, 2)}</pre>
+  return <pre className="max-h-72 overflow-auto rounded-2xl border border-border bg-foreground/[0.04] p-4 font-mono text-xs leading-relaxed text-[var(--text-soft)]">{JSON.stringify(value, null, 2)}</pre>
 }

@@ -7,6 +7,8 @@ import { DEMO_PASSWORD } from '@/features/auth/mockAuthService';
 import { dashboardPath, roleConfig } from '@/constants/roles';
 import { ROLES, type Role } from '@/features/auth/authTypes';
 import { COFFEE_FS } from '@/lib/coffeeShader';
+import { isDemoMode } from '@/constants/config';
+import { CertificateScene, JourneyScene } from './LandingScenes';
 
 export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
@@ -152,18 +154,18 @@ export const LandingPage: React.FC = () => {
     ];
 
     const BRANDS: [string, string, string, number, number, string][] = [
-      ['Espresso Machine', 'circle', 'Archivo', 800, 17, '-0.2'],
-      ['Milk Steamer', 'bars', 'Archivo', 900, 18, '1.0'],
-      ['Digital Scale', 'grid', 'Geist Mono', 600, 17, '0'],
-      ['Shaker', 'tri', 'Inter Tight', 600, 20, '-0.4'],
-      ['Sugar Dispenser', 'dots', 'Inter Tight', 600, 18, '-0.4'],
-      ['Sealing Machine', 'slash', 'Geist Mono', 600, 16, '1.2'],
-      ['Blender', 'sun', 'Inter Tight', 700, 21, '-0.6'],
+      ['Espresso Machine', 'circle', 'Be Vietnam Pro', 800, 17, '-0.2'],
+      ['Milk Steamer', 'bars', 'Be Vietnam Pro', 900, 18, '1.0'],
+      ['Digital Scale', 'grid', 'JetBrains Mono', 600, 17, '0'],
+      ['Shaker', 'tri', 'Be Vietnam Pro', 600, 20, '-0.4'],
+      ['Sugar Dispenser', 'dots', 'Be Vietnam Pro', 600, 18, '-0.4'],
+      ['Sealing Machine', 'slash', 'JetBrains Mono', 600, 16, '1.2'],
+      ['Blender', 'sun', 'Be Vietnam Pro', 700, 21, '-0.6'],
       ['Tea Brewer', 'leaf', 'Georgia, serif', 400, 20, '0.2'],
-      ['Ice Machine', 'diamond', 'Inter Tight', 600, 19, '-0.3'],
-      ['Thermometer', 'arc', 'Archivo', 700, 17, '-0.5'],
+      ['Ice Machine', 'diamond', 'Be Vietnam Pro', 600, 19, '-0.3'],
+      ['Thermometer', 'arc', 'Be Vietnam Pro', 700, 17, '-0.5'],
       ['Timer', 'ring', 'Georgia, serif', 400, 22, '0'],
-      ['Grinder', 'star', 'Archivo', 900, 19, '0.4']
+      ['Grinder', 'star', 'Be Vietnam Pro', 900, 19, '0.4']
     ];
 
     const SERVICES = [
@@ -181,9 +183,9 @@ export const LandingPage: React.FC = () => {
         href: '/login', cta: 'Explore head office', solid: false
       },
       {
-        n: 'Training', word: 'TRAIN', unit: 'Trainer', tag: 'Core flow',
+        n: 'Training', word: 'TRAIN', unit: 'Trainer · Training Manager', tag: 'Core flow',
         d: 'Turn a released recipe into a course, assign it, record attendance, and certify baristas after the quiz and the counter practical.',
-        f: ['Courses built from the released recipe', 'Assignments with deadlines', 'Attendance, quiz and practical assessment', 'Certificates tied to a recipe version'],
+        f: ['Trainer: courses built from the released recipe', 'Trainer: attendance, quiz, live exam room, practicals', 'Training Manager: course approval and regulations', 'Certificates tied to a recipe version'],
         href: '/login', cta: 'Open the trainer workspace', solid: true
       },
       {
@@ -208,7 +210,7 @@ export const LandingPage: React.FC = () => {
       ['Who can change a released recipe?', 'Nobody. A released version is locked. To change a drink, R&D creates a new version, a manager reviews and releases it, and the old one is kept in the history. The person who wrote a version cannot be the one to release it.'],
       ['How does a barista get certified?', 'They enrol in a course, attend its sessions, and need at least 80% attendance to open the quiz. They pass the quiz at 80% or more, then a trainer assesses them at the counter. A failed critical item, such as skipping an expiry check, fails the practical. Passing both earns a certificate for that recipe version.'],
       ['What happens to training when a recipe changes?', 'Courses built on the old version are flagged out of date, and certificates on it are flagged for re-certification. Nothing is deleted, so past results stay on record.'],
-      ['Is this a live product?', 'It is a capstone project. The workspace you open from here runs in demo mode with seven sample accounts, one per role, and its data is kept in the browser session only. Use "Quick Demo" below the headline to sign in as any role.']
+      ['Is this a live product?', 'It is a capstone project (FA26SE311) with a working .NET backend. Accounts are created by an administrator for each of the eight roles; there is no self sign-up.']
     ];
 
     /* ---------- build DOM elements ---------- */
@@ -995,7 +997,7 @@ export const LandingPage: React.FC = () => {
             <p className="hero-lead intro-fade">
               Recipe standardization and barista training for a tea and coffee chain. Release one trusted recipe per drink, train every branch on it, and certify who can make it.
             </p>
-            <div className="roles-bar intro-fade" style={{ marginTop: '20px' }}>
+            {isDemoMode && <div className="roles-bar intro-fade" style={{ marginTop: '20px' }}>
               <span className="mono" style={{ color: 'var(--mute)', fontSize: '10px' }}>Quick Demo:</span>
               {ROLES.map((role) => (
                 <button
@@ -1009,7 +1011,7 @@ export const LandingPage: React.FC = () => {
                   {roleConfig[role].label}
                 </button>
               ))}
-            </div>
+            </div>}
           </div>
           <div className="slot slot-hero" id="slotHero"></div>
           <div className="tags mono" aria-hidden="true">
@@ -1095,6 +1097,10 @@ export const LandingPage: React.FC = () => {
               <div className="svc-list" id="svcList"></div>
             </section>
 
+            {/* Scroll story: the seven modules, then the live room and the certificate (Playbook §8). */}
+            <JourneyScene />
+            <CertificateScene />
+
             {/* Showreel Section */}
             <section className="reel pad" aria-label="BrewForge highlights animation">
               <div className="reel-card" id="reelCard" role="button" tabIndex={0} aria-label="Play or pause the highlights animation">
@@ -1113,7 +1119,7 @@ export const LandingPage: React.FC = () => {
             <div className="sec-grid">
               <div><span className="vlabel mono"><i className="sq"></i>Roles</span></div>
               <div>
-                <h2 className="h2" data-split>One workspace, seven roles</h2>
+                <h2 className="h2" data-split>One workspace, eight roles</h2>
                 <p className="sub" data-r>
                   Each person sees only what their job needs, from head office to the counter.
                 </p>
@@ -1124,9 +1130,9 @@ export const LandingPage: React.FC = () => {
               <div className="art" data-pal="forge" data-seed="11" data-zoom="1.3"></div>
               <div>
                 <p className="mono" style={{ color: 'var(--mute-d)' }}>Want to see it work?</p>
-                <h3>Try the 7-role interactive simulation.</h3>
+                <h3>Eight roles, one released recipe.</h3>
                 <p>
-                  Switch instantly between Administrator, R&amp;D Specialist, R&amp;D Manager, Trainer, Store Manager, Barista, and Quality Auditor to experience how BrewForge powers your entire operation.
+                  Administrator, R&amp;D Specialist, R&amp;D Manager, Trainer, Training Manager, Store Manager, Barista and Quality Auditor each open the same standard from their own side of the counter.
                 </p>
                 <button
                   type="button"
@@ -1134,7 +1140,7 @@ export const LandingPage: React.FC = () => {
                   onClick={() => navigate('/login')}
                   style={{ marginTop: '16px' }}
                 >
-                  <span className="btn-l" data-scramble>Open Demo Workspace</span>
+                  <span className="btn-l" data-scramble>Open the workspace</span>
                   <span className="btn-a" aria-hidden="true"><i>→</i><i>→</i></span>
                 </button>
               </div>
@@ -1181,10 +1187,10 @@ export const LandingPage: React.FC = () => {
             <div className="wm wm-foot" id="wmFoot" role="img" aria-label="BREWFORGE"></div>
             <div className="foot-grid">
               <div className="news">
-                <p className="mono">Try the demo</p>
-                <p>Sign in as any of the seven roles with the demo accounts. Nothing is saved outside your browser session.</p>
+                <p className="mono">Open the workspace</p>
+                <p>Sign in with the account your administrator gave you. Each of the eight roles lands on the one screen that answers its first question of the day.</p>
                 <button type="button" className="btn btn-light" onClick={() => navigate('/login')} style={{ marginTop: '12px' }}>
-                  <span className="btn-l" data-scramble>Open the demo workspace</span>
+                  <span className="btn-l" data-scramble>Sign in</span>
                   <span className="btn-a" aria-hidden="true"><i>→</i><i>→</i></span>
                 </button>
               </div>
@@ -1201,7 +1207,7 @@ export const LandingPage: React.FC = () => {
               </div>
               <div className="fcontact">
                 <p className="mono">Workspace Access</p>
-                <a className="big" href="/login">Sign in to the demo</a>
+                <a className="big" href="/login">Sign in to BrewForge</a>
                 <address className="mono">
                   BrewForge<br />
                   Recipe standardization<br />

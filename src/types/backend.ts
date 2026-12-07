@@ -170,6 +170,21 @@ export interface MyNotificationDto {
   pushStatus: DeliveryStatus
   createdAt: string
   processedAt: string | null
+  /** Server-side inbox (Playbook §5). Optional so an older backend still works. */
+  readAt?: string | null
+  /** COURSE, SCHEDULE, WORKSHOP, CERTIFICATE, APPROVAL, RECIPE, READINESS, LAUNCH, RETRAINING or INFO. */
+  category?: string | null
+  /** INFO, SUCCESS, WARNING or DANGER. */
+  severity?: string | null
+  /** The page this notification is about, for the caller's role, e.g. /trainee/learning?course=12. */
+  deepLink?: string | null
+  targetType?: string | null
+  targetId?: number | null
+}
+
+export interface NotificationCountDto {
+  unread: number
+  latestId: number
 }
 
 export interface PushConfigDto {

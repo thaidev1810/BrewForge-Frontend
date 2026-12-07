@@ -4,7 +4,7 @@
 html.landing-page,
 .landing-root {
   --ink: #18110e;
-  --accent: #c84b31;
+  --accent: #b8402a; /* 5.2:1 on paper (Playbook §4); was #c84b31 at 4.4:1 */
   --gold: #e09238;
   --paper: #faf8f5;
   --fog: #f3ebe3;
@@ -13,9 +13,10 @@ html.landing-page,
   --mute-d: #b8a99f;
   --line: rgba(75, 48, 40, 0.22);
   --line-d: rgba(255, 255, 255, 0.16);
-  --f-display: "Inter Tight", "Inter Display", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --f-mono: "Geist Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  --f-wm: "Archivo", "Arial Black", "Helvetica Neue", Impact, sans-serif;
+  /* Same two families as the app (Playbook §4): Be Vietnam Pro carries Vietnamese marks at every weight. */
+  --f-display: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --f-wm: "Be Vietnam Pro", "Arial Black", "Helvetica Neue", Impact, sans-serif;
   --g: clamp(16px, 2.1vw, 30px);
   --r: clamp(18px, 2vw, 28px);
   --pw: 300px;
@@ -249,7 +250,7 @@ html.landing-page body {
 }
 
 .btn-red {
-  --bb: #c84b31;
+  --bb: #b8402a;
   --bf: #ffffff;
 }
 
@@ -1246,7 +1247,7 @@ html.landing-page body {
   font-family: var(--f-wm);
   font-stretch: 62%;
   font-weight: 700;
-  color: #c84b31;
+  color: #b8402a;
   font-size: clamp(38px, 3.2vw, 48px);
   line-height: 0.9;
   font-variant-numeric: tabular-nums;

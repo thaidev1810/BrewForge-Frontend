@@ -69,8 +69,8 @@ export function ExamLiveRoomPage() {
 
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <div className="stat-card"><Users className="h-5 w-5 text-[var(--latte)]" aria-hidden /><p className="stat-value">{active.length}</p><p className="stat-desc">đang thi</p></div>
-        <div className="stat-card"><Activity className="h-5 w-5 text-[#a8d8a6]" aria-hidden /><p className="stat-value">{active.filter((r) => r.online).length}</p><p className="stat-desc">đang kết nối (tín hiệu trong 30 giây)</p></div>
-        <div className="stat-card"><AlertTriangle className="h-5 w-5 text-[#f0907a]" aria-hidden /><p className="stat-value">{flagged.length}</p><p className="stat-desc">bài có vi phạm (3 giờ gần nhất)</p></div>
+        <div className="stat-card"><Activity className="h-5 w-5 text-[var(--mint)]" aria-hidden /><p className="stat-value">{active.filter((r) => r.online).length}</p><p className="stat-desc">đang kết nối (tín hiệu trong 30 giây)</p></div>
+        <div className="stat-card"><AlertTriangle className="h-5 w-5 text-[var(--coral)]" aria-hidden /><p className="stat-value">{flagged.length}</p><p className="stat-desc">bài có vi phạm (3 giờ gần nhất)</p></div>
       </div>
 
       <Panel title="Các lượt thi" description="Đang thi ở trên; bài đã kết thúc trong 3 giờ gần nhất ở dưới.">
@@ -99,13 +99,13 @@ export function ExamLiveRoomPage() {
                       <p className="text-lg font-semibold tabular-nums">{r.answered}/{r.total}</p>
                     </div>
                     {r.status === 'ACTIVE' ? (
-                      <p className={cn('flex items-center gap-1.5 font-mono text-lg font-semibold tabular-nums', left < 60 && 'text-[#f0907a]')}><Clock className="h-4 w-4" aria-hidden />{clock(left)}</p>
+                      <p className={cn('flex items-center gap-1.5 font-mono text-lg font-semibold tabular-nums', left < 60 && 'text-[var(--coral)]')}><Clock className="h-4 w-4" aria-hidden />{clock(left)}</p>
                     ) : r.score !== null ? (
-                      <p className={cn('text-lg font-semibold tabular-nums', r.passed ? 'text-[#a8d8a6]' : 'text-[#f0907a]')}>{r.score} điểm</p>
+                      <p className={cn('text-lg font-semibold tabular-nums', r.passed ? 'text-[var(--mint)]' : 'text-[var(--coral)]')}>{r.score} điểm</p>
                     ) : null}
                     <div className="text-right">
                       <p className="text-[11px] text-muted-foreground">Vi phạm</p>
-                      <p className={cn('text-lg font-semibold tabular-nums', r.violationCount > 0 && 'text-[#f0907a]')}>{r.violationCount}/3</p>
+                      <p className={cn('text-lg font-semibold tabular-nums', r.violationCount > 0 && 'text-[var(--coral)]')}>{r.violationCount}/3</p>
                     </div>
                   </div>
                   <div className="progress mt-3" aria-hidden><span style={{ width: `${r.total ? (r.answered / r.total) * 100 : 0}%` }} /></div>

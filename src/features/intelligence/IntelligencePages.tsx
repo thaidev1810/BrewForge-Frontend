@@ -68,10 +68,10 @@ function QuadrantBadge({ quadrant }: { quadrant: RecipeUnitEconomicsDto['menuQua
 
 /** Dark tooltip that matches the espresso theme. */
 const chartTooltip = {
-  contentStyle: { background: '#1f1712', border: '1px solid rgba(244,235,225,0.12)', borderRadius: 12, color: '#f4ebe1' },
-  labelStyle: { color: '#a3928a' },
-  itemStyle: { color: '#f4ebe1' },
-  cursor: { stroke: 'rgba(244,235,225,0.15)' },
+  contentStyle: { background: 'var(--popover)', border: '1px solid rgb(var(--fg-rgb) / 0.12)', borderRadius: 12, color: 'var(--foreground)' },
+  labelStyle: { color: 'var(--muted-foreground)' },
+  itemStyle: { color: 'var(--foreground)' },
+  cursor: { stroke: 'rgb(var(--fg-rgb) / 0.15)' },
 }
 
 // ================================================================== Finance & Cashflow Page
@@ -237,34 +237,34 @@ export function FinanceIntelligencePage() {
             <div className="h-80 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={ov.timeline}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(244,235,225,0.08)" />
-                  <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#a3928a' }} minTickGap={18} />
-                  <YAxis tickFormatter={fmtMillion} tick={{ fontSize: 11, fill: '#a3928a' }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--fg-rgb) / 0.08)" />
+                  <XAxis dataKey="date" tick={{ fontSize: 11, fill: 'var(--muted-foreground)' }} minTickGap={18} />
+                  <YAxis tickFormatter={fmtMillion} tick={{ fontSize: 11, fill: 'var(--muted-foreground)' }} />
                   <Tooltip formatter={tooltipVnd} {...chartTooltip} />
                   <Legend />
                   <Area
                     type="monotone"
                     dataKey="cashInflowVnd"
                     name="Cash Inflow (Doanh thu)"
-                    fill="#f2d58e"
+                    fill="var(--butter)"
                     fillOpacity={0.14}
-                    stroke="#f2d58e"
+                    stroke="var(--butter)"
                     strokeWidth={2}
                   />
                   <Area
                     type="monotone"
                     dataKey="cogsOutflowVnd"
                     name="COGS Outflow (Giá vốn)"
-                    fill="#a9c8e8"
+                    fill="var(--sky)"
                     fillOpacity={0.12}
-                    stroke="#a9c8e8"
+                    stroke="var(--sky)"
                     strokeWidth={1.5}
                   />
                   <Line
                     type="monotone"
                     dataKey="netCashflowVnd"
                     name="Net Cashflow (Dòng tiền ròng)"
-                    stroke="#a8d8a6"
+                    stroke="var(--mint)"
                     strokeWidth={2.5}
                     dot={false}
                   />
@@ -364,25 +364,25 @@ export function FinanceIntelligencePage() {
                 <div className="h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={optResult.forecastComparison}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(244,235,225,0.08)" />
-                      <XAxis dataKey="date" tick={{ fontSize: 10, fill: '#a3928a' }} minTickGap={15} />
-                      <YAxis tickFormatter={fmtMillion} tick={{ fontSize: 10, fill: '#a3928a' }} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--fg-rgb) / 0.08)" />
+                      <XAxis dataKey="date" tick={{ fontSize: 10, fill: 'var(--muted-foreground)' }} minTickGap={15} />
+                      <YAxis tickFormatter={fmtMillion} tick={{ fontSize: 10, fill: 'var(--muted-foreground)' }} />
                       <Tooltip formatter={tooltipVnd} {...chartTooltip} />
                       <Legend />
                       <Area
                         type="monotone"
                         dataKey="baselineCumulativeVnd"
                         name="Baseline Lũy Kế"
-                        stroke="#a9c8e8"
-                        fill="#a9c8e8"
+                        stroke="var(--sky)"
+                        fill="var(--sky)"
                         fillOpacity={0.2}
                       />
                       <Area
                         type="monotone"
                         dataKey="optimizedCumulativeVnd"
                         name="Optimized Lũy Kế"
-                        stroke="#a8d8a6"
-                        fill="#a8d8a6"
+                        stroke="var(--mint)"
+                        fill="var(--mint)"
                         fillOpacity={0.25}
                       />
                     </AreaChart>
@@ -640,14 +640,14 @@ export function SensoryTwinPage() {
             <div className="h-80 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <RadarChart data={radarData}>
-                  <PolarGrid stroke="rgba(244,235,225,0.12)" />
-                  <PolarAngleAxis dataKey="axis" tick={{ fontSize: 11, fill: '#a3928a' }} />
-                  <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fontSize: 10, fill: '#a3928a' }} />
+                  <PolarGrid stroke="rgb(var(--fg-rgb) / 0.12)" />
+                  <PolarAngleAxis dataKey="axis" tick={{ fontSize: 11, fill: 'var(--muted-foreground)' }} />
+                  <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fontSize: 10, fill: 'var(--muted-foreground)' }} />
                   <Radar
                     name={profile.recipeName}
                     dataKey="score"
-                    stroke="#d8b48f"
-                    fill="#d8b48f"
+                    stroke="var(--latte)"
+                    fill="var(--latte)"
                     fillOpacity={0.45}
                   />
                   <Tooltip {...chartTooltip} />

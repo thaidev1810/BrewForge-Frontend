@@ -20,6 +20,7 @@ import {
   ShieldCheck,
   ShoppingBag,
   Store,
+  RefreshCw,
   TrendingUp,
   Users,
 } from 'lucide-react'
@@ -67,6 +68,28 @@ interface DashboardBundle {
   feedItems: FeedItem[]
   primaryCta: { label: string; to: string }
   secondaryCta?: { label: string; to: string }
+  /** The one thing to do next (Playbook §6). Roles without their own fall back to the top of the priority queue. */
+  nextStep?: NextStep
+}
+
+interface NextStep {
+  title: string
+  meta: string
+  progress?: number
+  cta: { label: string; to: string }
+  empty?: boolean
+}
+
+/** The question each role opens the app with (Playbook §6); the hero card answers it. */
+const ROLE_QUESTION: Record<Role, [string, string]> = {
+  TRAINEE: ['Tôi học gì tiếp?', 'What do I learn next?'],
+  TRAINER: ['Hôm nay tôi dạy và chấm gì?', 'What do I teach and grade today?'],
+  TRAINING_MANAGER: ['Cái gì đang chờ tôi duyệt?', 'What is waiting for my approval?'],
+  RD_MANAGER: ['Cái gì đang chờ tôi duyệt?', 'What is waiting for my approval?'],
+  BRANCH_MANAGER: ['Chi nhánh mình đã sẵn sàng chưa?', 'Is my branch ready?'],
+  ADMIN: ['Hệ thống có gì lệch?', 'What needs attention in the system?'],
+  RD_SPECIALIST: ['Công thức nào cần tôi xử lý?', 'Which recipe needs me next?'],
+  QUALITY_AUDITOR: ['Chất lượng có gì lệch?', 'Where is quality slipping?'],
 }
 
 const ROLE_SUBHEADING: Record<Role, { badge: string; titleVi: string; titleEn: string; subtitleVi: string; subtitleEn: string }> = {
@@ -137,6 +160,7 @@ export function RoleDashboard({ role }: { role: Role }) {
   const [bundle, setBundle] = useState<DashboardBundle | null>(null)
   const [loading, setLoading] = useState(() => !(isDemoMode || isMockServicesMode))
   const [error, setError] = useState<string | null>(null)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     if (isDemoMode || isMockServicesMode) {
@@ -148,10 +172,10 @@ export function RoleDashboard({ role }: { role: Role }) {
         chartSubtitle: 'Demo metrics overview',
         chartType: 'bar',
         chartData: [
-          { label: 'Tea Track', primary: 92, color: '#d8b48f' },
-          { label: 'Coffee Track', primary: 88, color: '#c84b31' },
-          { label: 'Matcha Track', primary: 95, color: '#a8d8a6' },
-          { label: 'Ops & QA', primary: 97, color: '#f2d58e' },
+          { label: 'Tea Track', primary: 92, color: 'var(--latte)' },
+          { label: 'Coffee Track', primary: 88, color: 'var(--brick)' },
+          { label: 'Matcha Track', primary: 95, color: 'var(--mint)' },
+          { label: 'Ops & QA', primary: 97, color: 'var(--butter)' },
         ],
         primaryLegend: 'Readiness %',
         progressTitle: 'Domain Milestones',
@@ -194,19 +218,19 @@ export function RoleDashboard({ role }: { role: Role }) {
           chartSubtitle: tr('Tổng quan các thực thể lõi đang vận hành trên toàn hệ thống BrewForge', 'Overview of core entities managed across BrewForge'),
           chartType: 'bar',
           chartData: [
-            { label: tr('Nhân sự', 'Users'), primary: users.total, color: '#d8b48f' },
-            { label: tr('Nguyên liệu', 'Ingredients'), primary: ingredients.total, color: '#a8d8a6' },
-            { label: tr('Công thức', 'Recipes'), primary: recipes.total, color: '#e09238' },
-            { label: tr('Danh mục', 'Categories'), primary: categories.total, color: '#a9c8e8' },
-            { label: tr('Thiết bị', 'Equipment'), primary: equipment.total, color: '#f2d58e' },
-            { label: tr('Chi nhánh', 'Branches'), primary: branches.total, color: '#f0907a' },
+            { label: tr('Nhân sự', 'Users'), primary: users.total, color: 'var(--latte)' },
+            { label: tr('Nguyên liệu', 'Ingredients'), primary: ingredients.total, color: 'var(--mint)' },
+            { label: tr('Công thức', 'Recipes'), primary: recipes.total, color: 'var(--gold)' },
+            { label: tr('Danh mục', 'Categories'), primary: categories.total, color: 'var(--sky)' },
+            { label: tr('Thiết bị', 'Equipment'), primary: equipment.total, color: 'var(--butter)' },
+            { label: tr('Chi nhánh', 'Branches'), primary: branches.total, color: 'var(--coral)' },
           ],
           primaryLegend: tr('Số lượng bản ghi', 'Total Records'),
           progressTitle: tr('Tình Trạng Hạ Tầng & Quản Trị', 'Governance & Infrastructure Health'),
           progressItems: [
-            { label: tr('Chi nhánh đang hoạt động', 'Active Branches'), value: activeBranches, max: Math.max(branches.total, 1), detail: `${activeBranches}/${branches.total} ${tr('chi nhánh', 'branches')}`, color: '#a8d8a6' },
-            { label: tr('Công thức đã chuẩn hóa', 'Standardized Recipes'), value: recipes.total, max: Math.max(recipes.total, 20), detail: `${recipes.total} ${tr('công thức SOP', 'SOP recipes')}`, color: '#d8b48f' },
-            { label: tr('Danh mục sản phẩm & nguyên liệu', 'Catalog Categories'), value: categories.total, max: Math.max(categories.total, 10), detail: `${categories.total} ${tr('danh mục', 'categories')}`, color: '#f2d58e' },
+            { label: tr('Chi nhánh đang hoạt động', 'Active Branches'), value: activeBranches, max: Math.max(branches.total, 1), detail: `${activeBranches}/${branches.total} ${tr('chi nhánh', 'branches')}`, color: 'var(--mint)' },
+            { label: tr('Công thức đã chuẩn hóa', 'Standardized Recipes'), value: recipes.total, max: Math.max(recipes.total, 20), detail: `${recipes.total} ${tr('công thức SOP', 'SOP recipes')}`, color: 'var(--latte)' },
+            { label: tr('Danh mục sản phẩm & nguyên liệu', 'Catalog Categories'), value: categories.total, max: Math.max(categories.total, 10), detail: `${categories.total} ${tr('danh mục', 'categories')}`, color: 'var(--butter)' },
           ],
           feedTitle: tr('Chi Nhánh Đang Vận Hành', 'Active Branches'),
           feedItems: branches.items.slice(0, 5).map((b) => ({
@@ -249,16 +273,16 @@ export function RoleDashboard({ role }: { role: Role }) {
           chartSubtitle: tr('Phân bổ các công thức SOP đã số hóa theo từng nhóm thức uống cốt lõi', 'Distribution of digitized SOP formulas across beverage tracks'),
           chartType: 'bar',
           chartData: [
-            { label: tr('Trà & Trà Sữa', 'Tea & Milk Tea'), primary: trackCounts.TEA, color: '#d8b48f' },
-            { label: tr('Cà Phê & Phin', 'Coffee & Phin'), primary: trackCounts.COFFEE, color: '#c84b31' },
-            { label: tr('Matcha & Đá Xay', 'Matcha & Freeze'), primary: trackCounts.MATCHA, color: '#a8d8a6' },
-            { label: tr('Khác / Sơ chế', 'Prep & Ops'), primary: trackCounts.OPS, color: '#f2d58e' },
+            { label: tr('Trà & Trà Sữa', 'Tea & Milk Tea'), primary: trackCounts.TEA, color: 'var(--latte)' },
+            { label: tr('Cà Phê & Phin', 'Coffee & Phin'), primary: trackCounts.COFFEE, color: 'var(--brick)' },
+            { label: tr('Matcha & Đá Xay', 'Matcha & Freeze'), primary: trackCounts.MATCHA, color: 'var(--mint)' },
+            { label: tr('Khác / Sơ chế', 'Prep & Ops'), primary: trackCounts.OPS, color: 'var(--butter)' },
           ],
           primaryLegend: tr('Số công thức', 'Recipes'),
           progressTitle: tr('Tiến Độ Chuẩn Hóa Menu', 'Menu Standardization Progress'),
           progressItems: [
-            { label: tr('Tỷ lệ công thức đã Released', 'Released Recipe Coverage'), value: releasedCount, max: Math.max(recipes.items.length, 1), detail: `${releasedCount}/${recipes.items.length} ${tr('công thức', 'recipes')}`, color: '#a8d8a6' },
-            { label: tr('Công thức ở trạng thái Active', 'Active Recipes'), value: activeRecipes.total, max: Math.max(recipes.total, 1), detail: `${activeRecipes.total}/${recipes.total} Active`, color: '#d8b48f' },
+            { label: tr('Tỷ lệ công thức đã Released', 'Released Recipe Coverage'), value: releasedCount, max: Math.max(recipes.items.length, 1), detail: `${releasedCount}/${recipes.items.length} ${tr('công thức', 'recipes')}`, color: 'var(--mint)' },
+            { label: tr('Công thức ở trạng thái Active', 'Active Recipes'), value: activeRecipes.total, max: Math.max(recipes.total, 1), detail: `${activeRecipes.total}/${recipes.total} Active`, color: 'var(--latte)' },
           ],
           feedTitle: tr('Công Thức Gần Nhất Trong Xưởng R&D', 'Recent R&D Recipes'),
           feedItems: recipes.items.slice(0, 5).map((r) => ({
@@ -295,16 +319,16 @@ export function RoleDashboard({ role }: { role: Role }) {
           chartSubtitle: tr('So sánh số lượng món đang bán chính thức (LIVE), đang chuẩn bị và đánh giá chất lượng', 'Comparison of LIVE drinks, preparing launches, and audit outcomes'),
           chartType: 'bar',
           chartData: [
-            { label: tr('Món LIVE', 'LIVE Drinks'), primary: liveCount, color: '#a8d8a6' },
-            { label: tr('Chuẩn Bị/Ready', 'Preparing'), primary: preparingCount, color: '#f2d58e' },
-            { label: tr('Audit Đạt', 'Audits Passed'), primary: auditSummary.passed, color: '#d8b48f' },
-            { label: tr('Audit Lỗi', 'Audits Failed'), primary: auditSummary.failed, color: '#f0907a' },
+            { label: tr('Món LIVE', 'LIVE Drinks'), primary: liveCount, color: 'var(--mint)' },
+            { label: tr('Chuẩn Bị/Ready', 'Preparing'), primary: preparingCount, color: 'var(--butter)' },
+            { label: tr('Audit Đạt', 'Audits Passed'), primary: auditSummary.passed, color: 'var(--latte)' },
+            { label: tr('Audit Lỗi', 'Audits Failed'), primary: auditSummary.failed, color: 'var(--coral)' },
           ],
           primaryLegend: tr('Số lượng', 'Count'),
           progressTitle: tr('Chỉ Số Chất Lượng & Triển Khai', 'Quality & Rollout Metrics'),
           progressItems: [
-            { label: tr('Tỷ lệ Audit đạt chuẩn toàn chuỗi', 'Chain Audit Compliance Rate'), value: passRate, max: 100, detail: `${passRate}% ${tr('đạt chuẩn', 'passed')}`, color: '#a8d8a6' },
-            { label: tr('Độ phủ triển khai LIVE', 'LIVE Launch Coverage'), value: liveCount, max: Math.max(launches.length, 1), detail: `${liveCount}/${launches.length} ${tr('điểm bán', 'launches')}`, color: '#d8b48f' },
+            { label: tr('Tỷ lệ Audit đạt chuẩn toàn chuỗi', 'Chain Audit Compliance Rate'), value: passRate, max: 100, detail: `${passRate}% ${tr('đạt chuẩn', 'passed')}`, color: 'var(--mint)' },
+            { label: tr('Độ phủ triển khai LIVE', 'LIVE Launch Coverage'), value: liveCount, max: Math.max(launches.length, 1), detail: `${liveCount}/${launches.length} ${tr('điểm bán', 'launches')}`, color: 'var(--latte)' },
           ],
           feedTitle: tr('Chiến Dịch Thử Nghiệm (Pilot Programs)', 'Active Pilot Programs'),
           feedItems: pilots.items.slice(0, 5).map((p) => ({
@@ -347,16 +371,16 @@ export function RoleDashboard({ role }: { role: Role }) {
           chartSubtitle: tr('Số lượng khóa học hiện có trên 4 nhóm chứng chỉ chuyên môn của Học viện BrewForge', 'Course count across the 4 Barista Academy mastery tracks'),
           chartType: 'bar',
           chartData: [
-            { label: tr('Trà & Trà Sữa', 'Tea Track'), primary: trackMap.TEA, color: '#c84b31' },
-            { label: tr('Cà Phê', 'Coffee Track'), primary: trackMap.COFFEE, color: '#d8b48f' },
-            { label: tr('Matcha / Đá Xay', 'Matcha / Freeze'), primary: trackMap.MATCHA, color: '#a8d8a6' },
-            { label: tr('Thiết Bị & QA', 'Equipment & QA'), primary: trackMap.OPS, color: '#f2d58e' },
+            { label: tr('Trà & Trà Sữa', 'Tea Track'), primary: trackMap.TEA, color: 'var(--brick)' },
+            { label: tr('Cà Phê', 'Coffee Track'), primary: trackMap.COFFEE, color: 'var(--latte)' },
+            { label: tr('Matcha / Đá Xay', 'Matcha / Freeze'), primary: trackMap.MATCHA, color: 'var(--mint)' },
+            { label: tr('Thiết Bị & QA', 'Equipment & QA'), primary: trackMap.OPS, color: 'var(--butter)' },
           ],
           primaryLegend: tr('Số khóa học', 'Courses'),
           progressTitle: tr('Hiệu Suất Vận Hành Đào Tạo', 'Training Operations Health'),
           progressItems: [
-            { label: tr('Tỷ lệ khóa học đã xuất bản', 'Published Course Ratio'), value: publishedCount, max: Math.max(courses.items.length, 1), detail: `${publishedCount}/${courses.items.length} ${tr('khóa', 'courses')}`, color: '#a8d8a6' },
-            { label: tr('Lịch sát hạch đã sắp xếp', 'Scheduled Practical Exams'), value: schedules.total, max: Math.max(schedules.total + 4, 5), detail: `${schedules.total} ${tr('phiên thi', 'sessions')}`, color: '#d8b48f' },
+            { label: tr('Tỷ lệ khóa học đã xuất bản', 'Published Course Ratio'), value: publishedCount, max: Math.max(courses.items.length, 1), detail: `${publishedCount}/${courses.items.length} ${tr('khóa', 'courses')}`, color: 'var(--mint)' },
+            { label: tr('Lịch sát hạch đã sắp xếp', 'Scheduled Practical Exams'), value: schedules.total, max: Math.max(schedules.total + 4, 5), detail: `${schedules.total} ${tr('phiên thi', 'sessions')}`, color: 'var(--latte)' },
           ],
           feedTitle: tr('Lịch Sát Hạch Thực Hành Sắp Tới', 'Upcoming Practical Assessments'),
           feedItems: schedules.items.slice(0, 5).map((s) => ({
@@ -390,16 +414,16 @@ export function RoleDashboard({ role }: { role: Role }) {
           chartSubtitle: tr('Cân đối giữa giáo trình đang hoạt động, khóa chờ duyệt và nhu cầu đào tạo mở', 'Balance of published courses, pending approvals, and open needs'),
           chartType: 'bar',
           chartData: [
-            { label: tr('Đã Xuất Bản', 'Published'), primary: published.total, color: '#a8d8a6' },
-            { label: tr('Chờ Duyệt', 'Pending'), primary: pending.total, color: '#f2d58e' },
-            { label: tr('Quy Định', 'Regulations'), primary: regulations.length, color: '#d8b48f' },
-            { label: tr('Nhu Cầu Mở', 'Open Needs'), primary: needs.length, color: '#f0907a' },
+            { label: tr('Đã Xuất Bản', 'Published'), primary: published.total, color: 'var(--mint)' },
+            { label: tr('Chờ Duyệt', 'Pending'), primary: pending.total, color: 'var(--butter)' },
+            { label: tr('Quy Định', 'Regulations'), primary: regulations.length, color: 'var(--latte)' },
+            { label: tr('Nhu Cầu Mở', 'Open Needs'), primary: needs.length, color: 'var(--coral)' },
           ],
           primaryLegend: tr('Số lượng', 'Count'),
           progressTitle: tr('Mức Độ Phủ Quy Chuẩn Đào Tạo', 'Governance Coverage'),
           progressItems: [
-            { label: tr('Giáo trình sẵn sàng giảng dạy', 'Courses Ready to Teach'), value: published.total, max: Math.max(published.total + pending.total, 1), detail: `${published.total} Published`, color: '#a8d8a6' },
-            { label: tr('Quy định quản trị hiệu lực', 'Active Governance Rules'), value: regulations.length, max: Math.max(regulations.length, 5), detail: `${regulations.length} ${tr('quy định', 'rules')}`, color: '#d8b48f' },
+            { label: tr('Giáo trình sẵn sàng giảng dạy', 'Courses Ready to Teach'), value: published.total, max: Math.max(published.total + pending.total, 1), detail: `${published.total} Published`, color: 'var(--mint)' },
+            { label: tr('Quy định quản trị hiệu lực', 'Active Governance Rules'), value: regulations.length, max: Math.max(regulations.length, 5), detail: `${regulations.length} ${tr('quy định', 'rules')}`, color: 'var(--latte)' },
           ],
           feedTitle: tr('Khóa Học Chờ Duyệt & Đang Hoạt Động', 'Pending & Published Courses'),
           feedItems: [...pending.items, ...published.items].slice(0, 5).map((c) => ({
@@ -449,8 +473,8 @@ export function RoleDashboard({ role }: { role: Role }) {
           secondaryLegend: tr('Ngưỡng đạt (90%)', 'Pass Mark (90%)'),
           progressTitle: tr('Chỉ Số An Toàn & Tuân Thủ', 'Compliance Health'),
           progressItems: [
-            { label: tr('Tỷ lệ phiên kiểm toán đạt chuẩn', 'Audit Pass Rate'), value: passRate, max: 100, detail: `${summary.passed}/${Math.max(summary.audits, 1)} ${tr('đạt', 'passed')}`, color: '#a8d8a6' },
-            { label: tr('Tỷ lệ xử lý Corrective Actions', 'CA Closure Health'), value: Math.max(0, 100 - openCa.total * 10), max: 100, detail: `${openCa.total} ${tr('phiếu mở', 'open')}`, color: '#f2d58e' },
+            { label: tr('Tỷ lệ phiên kiểm toán đạt chuẩn', 'Audit Pass Rate'), value: passRate, max: 100, detail: `${summary.passed}/${Math.max(summary.audits, 1)} ${tr('đạt', 'passed')}`, color: 'var(--mint)' },
+            { label: tr('Tỷ lệ xử lý Corrective Actions', 'CA Closure Health'), value: Math.max(0, 100 - openCa.total * 10), max: 100, detail: `${openCa.total} ${tr('phiếu mở', 'open')}`, color: 'var(--butter)' },
           ],
           feedTitle: tr('Phiếu Hành Động Khắc Phục Đang Mở', 'Open Corrective Actions'),
           feedItems: openCa.items.slice(0, 5).map((ca) => ({
@@ -492,14 +516,14 @@ export function RoleDashboard({ role }: { role: Role }) {
             label: emp.fullName.split(' ').slice(-1)[0] || `#${emp.userId}`,
             primary: emp.certifiedSkills,
             secondary: emp.inTraining,
-            color: '#d8b48f',
+            color: 'var(--latte)',
           })),
           primaryLegend: tr('Đã cấp chứng chỉ', 'Certified'),
           secondaryLegend: tr('Đang học', 'In Training'),
           progressTitle: tr('Độ Sẵn Sàng Vận Hành Cửa Hàng', 'Branch Operational Readiness'),
           progressItems: [
-            { label: tr('Tỷ lệ sẵn sàng tay nghề đội ngũ', 'Team Skill Readiness'), value: avgReadiness, max: 100, detail: `${totalCertified} ${tr('chứng chỉ', 'certs')}`, color: '#a8d8a6' },
-            { label: tr('Món chuẩn SOP đang phục vụ', 'LIVE Menu Coverage'), value: liveDrinks, max: Math.max(launches.length, 1), detail: `${liveDrinks}/${launches.length} LIVE`, color: '#d8b48f' },
+            { label: tr('Tỷ lệ sẵn sàng tay nghề đội ngũ', 'Team Skill Readiness'), value: avgReadiness, max: 100, detail: `${totalCertified} ${tr('chứng chỉ', 'certs')}`, color: 'var(--mint)' },
+            { label: tr('Món chuẩn SOP đang phục vụ', 'LIVE Menu Coverage'), value: liveDrinks, max: Math.max(launches.length, 1), detail: `${liveDrinks}/${launches.length} LIVE`, color: 'var(--latte)' },
           ],
           feedTitle: tr('Tình Trạng Sẵn Sàng Nhân Sự Quầy Bar', 'Barista Readiness Queue'),
           feedItems: employees.slice(0, 5).map((e) => ({
@@ -586,6 +610,22 @@ export function RoleDashboard({ role }: { role: Role }) {
         }),
         primaryCta: { label: tr('Vào Phòng Học & Luyện Tự Luận', 'Open Learning & Essay Studio'), to: '/trainee/learning' },
         secondaryCta: { label: tr('Xem Chứng Chỉ Theo Khóa', 'View Track Certificates'), to: '/trainee/certificates' },
+        nextStep: (() => {
+          // Overdue first, then the course closest to done: finishing beats starting.
+          const next = [...activeEnrollments].sort((a, b) => Number(b.overdue) - Number(a.overdue) || b.progressPercent - a.progressPercent)[0]
+          if (!next) {
+            return enrollments.length === 0
+              ? { title: tr('Chưa có khóa học nào', 'No course yet'), meta: tr('Quản lý đào tạo sẽ giao khóa cho bạn; bạn sẽ nhận thông báo ngay khi có.', 'Your training manager assigns courses; you will be notified as soon as one arrives.'), cta: { label: tr('Xem lộ trình', 'See the path'), to: '/trainee/learning' }, empty: true }
+              : { title: tr('Bạn đã hoàn thành mọi khóa được giao', 'You finished every assigned course'), meta: tr(`${validCerts.length} chứng chỉ đang hiệu lực.`, `${validCerts.length} certificates are valid.`), cta: { label: tr('Xem chứng chỉ', 'View certificates'), to: '/trainee/certificates' } }
+          }
+          const tk = classifyCourseTrack(next.courseTitle, null, next.courseType)
+          return {
+            title: cleanCourseTitle(next.courseTitle),
+            meta: `${lang === 'vi' ? TRACK_DEFINITIONS[tk].shortLabel : trackLabelsEn[tk]}${next.overdue ? tr(' · Đã quá hạn, nên học ngay', ' · Overdue, best done now') : ''}`,
+            progress: next.progressPercent,
+            cta: { label: next.progressPercent > 0 ? tr('Học tiếp', 'Continue') : tr('Bắt đầu học', 'Start learning'), to: '/trainee/learning' },
+          }
+        })(),
       }
     }
 
@@ -603,7 +643,7 @@ export function RoleDashboard({ role }: { role: Role }) {
     return () => {
       active = false
     }
-  }, [role, user?.id, config.nav, config.prefix, lang])
+  }, [role, user?.id, config.nav, config.prefix, lang, attempt])
 
   const quickLinks = config.nav.filter((item) => !item.to.endsWith('/dashboard'))
   const hour = new Date().getHours()
@@ -644,7 +684,7 @@ export function RoleDashboard({ role }: { role: Role }) {
                 {roleCopy.badge}
               </span>
               <StatusBadge variant={isDemoMode ? 'warning' : 'success'}>
-                {isDemoMode ? 'Sandbox' : 'Live Sync'}
+                {isDemoMode ? 'Demo' : t('Dữ liệu thật', 'Live data')}
               </StatusBadge>
             </div>
 
@@ -660,16 +700,12 @@ export function RoleDashboard({ role }: { role: Role }) {
               <span className="text-foreground">{t(roleCopy.titleVi, roleCopy.titleEn)}.</span> {t(roleCopy.subtitleVi, roleCopy.subtitleEn)}
             </p>
 
-            {bundle && (
-              <div className="mt-7 flex flex-wrap items-center gap-2.5">
-                <Link to={bundle.primaryCta.to} className="hero-cta">
-                  <span>{bundle.primaryCta.label}</span>
-                  <span className="hero-cta-ico"><ArrowRight className="size-4" aria-hidden="true" /></span>
-                </Link>
+            {bundle?.secondaryCta && (
+              <div className="mt-7 hidden flex-wrap items-center gap-2.5 sm:flex">
                 {bundle.secondaryCta && (
                   <Link
                     to={bundle.secondaryCta.to}
-                    className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-4 py-2.5 text-sm font-medium text-foreground transition hover:border-brand/50 hover:bg-card"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background/60 px-4 py-2.5 text-sm font-medium text-foreground transition hover:border-brand/50 hover:bg-card"
                   >
                     <span>{bundle.secondaryCta.label}</span>
                     <ArrowUpRight className="size-4 text-brand" aria-hidden="true" />
@@ -705,14 +741,22 @@ export function RoleDashboard({ role }: { role: Role }) {
         />
       )}
 
+      {/* One hero answer to the role's question (Playbook §6). */}
+      {bundle && !error && <NextStepCard role={role} bundle={bundle} />}
+
       {error && (
-        <p role="alert" className="note note-error">
-          {error}
-        </p>
+        <div role="alert" className="state-card is-error">
+          <span className="state-ico"><AlertTriangle className="size-5" aria-hidden="true" /></span>
+          <p className="font-semibold text-foreground">{t('Chưa tải được số liệu', 'Could not load your numbers')}</p>
+          <p className="max-w-md">{error}</p>
+          <button type="button" className="btn-retry" onClick={() => setAttempt((n) => n + 1)}>
+            <RefreshCw className="size-4" aria-hidden="true" /> {t('Thử lại', 'Try again')}
+          </button>
+        </div>
       )}
 
       {/* KPI Row */}
-      {loading || !bundle ? (
+      {error ? null : loading || !bundle ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" role="status" aria-label="Đang tải số liệu">
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className="skeleton h-[142px] !rounded-[22px]" />
@@ -743,7 +787,7 @@ export function RoleDashboard({ role }: { role: Role }) {
             <section className="dash-panel p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="kicker">LIVE TELEMETRY &amp; INSIGHTS</p>
+                  <p className="kicker">{t('Số liệu', 'Insights')}</p>
                   <h2 className="mt-1 text-lg font-bold tracking-tight text-foreground">
                     {bundle.chartTitle}
                   </h2>
@@ -761,27 +805,27 @@ export function RoleDashboard({ role }: { role: Role }) {
                     <AreaChart data={bundle.chartData} margin={{ top: 10, right: 12, left: -18, bottom: 0 }}>
                       <defs>
                         <linearGradient id="brewGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#d8b48f" stopOpacity={0.45} />
-                          <stop offset="95%" stopColor="#d8b48f" stopOpacity={0.02} />
+                          <stop offset="5%" stopColor="var(--latte)" stopOpacity={0.45} />
+                          <stop offset="95%" stopColor="var(--latte)" stopOpacity={0.02} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(244,235,225,0.08)" vertical={false} />
-                      <XAxis dataKey="label" stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
-                      <YAxis stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--fg-rgb) / 0.08)" vertical={false} />
+                      <XAxis dataKey="label" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
+                      <YAxis stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
                       <Tooltip
                         contentStyle={{
-                          backgroundColor: '#1f1712',
-                          border: '1px solid rgba(216,180,143,0.35)',
+                          backgroundColor: 'var(--popover)',
+                          border: '1px solid rgb(var(--brand-rgb) / 0.35)',
                           borderRadius: '12px',
                           fontSize: '12px',
-                          color: '#f4ebe1',
+                          color: 'var(--foreground)',
                         }}
                       />
                       <Area
                         type="monotone"
                         dataKey="primary"
                         name={bundle.primaryLegend}
-                        stroke="#d8b48f"
+                        stroke="var(--latte)"
                         strokeWidth={2.5}
                         fill="url(#brewGrad)"
                       />
@@ -790,7 +834,7 @@ export function RoleDashboard({ role }: { role: Role }) {
                           type="monotone"
                           dataKey="secondary"
                           name={bundle.secondaryLegend}
-                          stroke="#a8d8a6"
+                          stroke="var(--mint)"
                           strokeWidth={1.5}
                           strokeDasharray="4 4"
                           fill="none"
@@ -799,29 +843,29 @@ export function RoleDashboard({ role }: { role: Role }) {
                     </AreaChart>
                   ) : (
                     <BarChart data={bundle.chartData} margin={{ top: 10, right: 12, left: -18, bottom: 0 }} barGap={6}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(244,235,225,0.08)" vertical={false} />
-                      <XAxis dataKey="label" stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
-                      <YAxis stroke="#a3928a" fontSize={11} tickLine={false} axisLine={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--fg-rgb) / 0.08)" vertical={false} />
+                      <XAxis dataKey="label" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
+                      <YAxis stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
                       <Tooltip
-                        cursor={{ fill: 'rgba(244,235,225,0.04)' }}
+                        cursor={{ fill: 'rgb(var(--fg-rgb) / 0.04)' }}
                         contentStyle={{
-                          backgroundColor: '#1f1712',
-                          border: '1px solid rgba(216,180,143,0.35)',
+                          backgroundColor: 'var(--popover)',
+                          border: '1px solid rgb(var(--brand-rgb) / 0.35)',
                           borderRadius: '12px',
                           fontSize: '12px',
-                          color: '#f4ebe1',
+                          color: 'var(--foreground)',
                         }}
                       />
                       <Bar dataKey="primary" name={bundle.primaryLegend} radius={[8, 8, 2, 2]} maxBarSize={44}>
                         {bundle.chartData.map((entry, idx) => (
-                          <Cell key={idx} fill={entry.color ?? '#d8b48f'} />
+                          <Cell key={idx} fill={entry.color ?? 'var(--latte)'} />
                         ))}
                       </Bar>
                       {bundle.secondaryLegend && (
                         <Bar
                           dataKey="secondary"
                           name={bundle.secondaryLegend}
-                          fill="#a8d8a6"
+                          fill="var(--mint)"
                           radius={[8, 8, 2, 2]}
                           maxBarSize={44}
                         />
@@ -844,7 +888,7 @@ export function RoleDashboard({ role }: { role: Role }) {
                       <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-muted">
                         <div
                           className="h-full rounded-full transition-all duration-500"
-                          style={{ width: `${pct}%`, backgroundColor: item.color ?? '#d8b48f' }}
+                          style={{ width: `${pct}%`, backgroundColor: item.color ?? 'var(--latte)' }}
                         />
                       </div>
                     </div>
@@ -857,7 +901,7 @@ export function RoleDashboard({ role }: { role: Role }) {
             <section className="dash-panel flex flex-col p-6">
               <div className="flex items-center justify-between gap-2 border-b border-border pb-4">
                 <div>
-                  <p className="kicker">PRIORITY QUEUE</p>
+                  <p className="kicker">{t('Hàng ưu tiên', 'Priority queue')}</p>
                   <h2 className="mt-1 text-lg font-bold tracking-tight text-foreground">
                     {bundle.feedTitle}
                   </h2>
@@ -969,5 +1013,38 @@ function KpiTile({ title, value, description, icon: Icon, trend, index, total }:
         {description && <p className="stat-desc">{description}</p>}
       </div>
     </div>
+  )
+}
+
+function NextStepCard({ role, bundle }: { role: Role; bundle: DashboardBundle }) {
+  const { t } = useLang()
+  const [vi, en] = ROLE_QUESTION[role]
+  const top = bundle.feedItems[0]
+  const step: NextStep = bundle.nextStep ?? (top
+    ? { title: top.title, meta: top.subtitle, cta: { label: t('Xử lý ngay', 'Handle it'), to: top.to } }
+    : { title: t('Không có việc tồn đọng', 'Nothing is waiting'), meta: t('Mọi hạng mục đang ổn định. Bạn có thể bắt đầu từ phân hệ chính.', 'Everything is on track. Start from your main workspace.'), cta: bundle.primaryCta, empty: true })
+  return (
+    <section className="next-card rise" aria-labelledby="next-step-title">
+      <div className="min-w-0">
+        <p className="next-q inline-flex items-center gap-2">
+          <span className="steam" aria-hidden="true"><i /><i /><i /></span>
+          {t(vi, en)}
+        </p>
+        <h2 id="next-step-title" className="next-title">{step.title}</h2>
+        <p className="next-meta">{step.meta}</p>
+        {typeof step.progress === 'number' && (
+          <div className="next-progress">
+            <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={step.progress} aria-label={t('Tiến độ khóa học', 'Course progress')}>
+              <span style={{ width: `${Math.min(100, step.progress)}%` }} />
+            </div>
+            <b>{step.progress}%</b>
+          </div>
+        )}
+      </div>
+      <Link to={step.cta.to} className="next-cta">
+        {step.cta.label}
+        <ArrowRight className="size-4" aria-hidden="true" />
+      </Link>
+    </section>
   )
 }
